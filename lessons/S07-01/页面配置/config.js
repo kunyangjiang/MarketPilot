@@ -9,10 +9,10 @@ const ctrl = '<div class="pf-ctrl"><button type="button" data-a="prev">上一步
 
 /* 五本账：看什么、规则、这一笔 */
 const CARDS = [
-  { who: '价值型', way: '按估值', side: 'buy', qty: D.vTrade, see: `价格 ${m(46)} 与自己的估值 $${D.V}`, rule: `想持有 ${n(D.K)} ×（${D.V} − 价格）股，最多 ${n(D.CAP)} 股，不卖空`, trade: `${n(D.v0)} → ${n(D.v1)}` },
-  { who: '趋势型', way: '按过去的价格', side: 'sell', qty: -D.tTrade, see: `${m(46)} 与一个月前的 $50`, rule: `高于一个月前持有 ${n(D.TREND)} 股多头，低于持有 ${n(D.TREND)} 股空头`, trade: `${s(D.t0)} → ${s(D.t1)}` },
+  { who: '价值型', way: '按估值', side: 'buy', qty: D.vTrade, see: `价格 ${m(46)} 与自己的估值 $${D.V}`, rule: `月底调仓：想持有 ${n(D.K)} ×（${D.V} − 价格）股，最多 ${n(D.CAP)} 股，不卖空`, trade: `${n(D.v0)} → ${n(D.v1)}` },
+  { who: '趋势型', way: '按过去的价格', side: 'sell', qty: -D.tTrade, see: `${m(46)} 与一个月前的 $50`, rule: `月底调仓：高于上月底持有 ${n(D.TREND)} 股多头，低于持有 ${n(D.TREND)} 股空头`, trade: `${s(D.t0)} → ${s(D.t1)}` },
   { who: '指数基金', way: '按指数和资金', side: 'buy', qty: D.idxBuy, see: '当天有人申购，相当于基金规模的 1%', rule: '按指数比例买；价格变动本身不交易', trade: `${n(D.idx0)} → ${n(D.idx0 + D.idxBuy)}` },
-  { who: '老股东', way: '需要现金', side: 'sell', qty: D.HOLDER, see: '下周要付一笔款', rule: '不判断价格贵不贵，要用钱就卖', trade: '' },
+  { who: '老股东', way: '需要现金', side: 'sell', qty: D.HOLDER, see: '下周要交房子首付', rule: '付款日期写在合同上，要用钱就卖', trade: '' },
   { who: '做市商', way: '看自己的存货', side: 'buy', qty: D.mm, see: '前四笔加起来，卖出的比买进的多，差额它接下来', rule: '存货每多 1,000 股，两边报价一起下调 2 美分', trade: `报价 ${m(D.bid0)} / ${m(D.ask0)} → ${m(D.bid1)} / ${m(D.ask1)}` }
 ];
 const sideTxt = c => (c.side === 'buy' ? '买' : '卖') + ' ' + n(c.qty) + ' 股';
@@ -23,9 +23,6 @@ function card(c, i) {
 }
 
 /* 开场：同一个 $46，买卖两栏等长（形式 D）。高度按股数 */
-const buyParts = [['价值型', D.vTrade], ['指数基金', D.idxBuy], ['做市商', D.mm]];
-const sellParts = [['趋势型', -D.tTrade], ['老股东', D.HOLDER]];
-const part = (a, cls) => a.map(([k, v]) => `<li class="${cls}" style="flex:${v} 1 0"><span>${k}</span><b>${n(v)}</b></li>`).join('');
 
 const rowsFig2 = D.months.slice(1).map((mo, i) => {
   const pm = D.months[i];
@@ -37,16 +34,13 @@ module.exports = {
   n: 1,
   q: '市场参与者在目标、期限和约束上有哪些差别？',
   goal: '能描述价值型、趋势型、做市型和被动型参与者各自的决策规则与约束',
-  desc: 'MarketPilot S07-01：同一个 $46，价值型买、趋势型卖、指数基金买、老股东卖、做市商接下差额。四类参与者各自看什么、能等多久、被什么卡住，以及谁急着成交。',
+  desc: 'MarketPilot S07-01：同一个下午、同一个 $46，为什么有人急着买、有人急着卖。价值型、趋势型、做市型和被动型参与者各按什么规矩做决定，能等多久，被什么卡住。',
   scripts: ['data.js'],
   hero: `    <figure class="h71 card" aria-labelledby="h71-cap">
-      <p class="h71-k" id="h71-cap">北岭电池收盘前，同一个 <b>$46</b></p>
-      <div class="h71-cols" role="img" aria-label="买进 ${n(D.buys)} 股：价值型 ${n(D.vTrade)}、指数基金 ${n(D.idxBuy)}、做市商 ${n(D.mm)}；卖出 ${n(D.sells)} 股：趋势型 ${n(-D.tTrade)}、老股东 ${n(D.HOLDER)}。两边相等">
-        <div class="h71-col"><p class="h71-ch"><span>买进</span><b>${n(D.buys)} 股</b></p><ul class="h71-st">${part(buyParts, 'buy')}</ul></div>
-        <div class="h71-eq" aria-hidden="true">=</div>
-        <div class="h71-col"><p class="h71-ch"><span>卖出</span><b>${n(D.sells)} 股</b></p><ul class="h71-st">${part(sellParts, 'sell')}</ul></div>
-      </div>
-      <p class="h71-sum">每一笔成交都有一买一卖；差出来的 ${n(D.mm)} 股，由做市商接下</p>
+      <p class="h71-k" id="h71-cap">北岭电池，本月没有任何新消息</p>
+      <p class="h71-price"><span><small>上月底</small>$50</span><i aria-hidden="true">→</i><span class="now"><small>本月最后一天</small>$46</span></p>
+      <ul class="h71-who"><li>研究过财报的投资者</li><li>只看价格的交易者</li><li>指数基金</li><li>要交首付的老股东</li><li>做市商</li></ul>
+      <p class="h71-sum">同一个下午，五个人都在下单。谁在买，谁在卖？</p>
       <p class="h71-src">假设的例子，只在本课成立</p>
     </figure>`,
   credits: `  <p class="credits">开场图与课内各图均为原创示意，数字全是为这一课设的假设；北岭电池是虚构的公司。</p>`,

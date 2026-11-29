@@ -69,6 +69,8 @@ function convert(md) {
         const rows = nonEmpty.filter(x => /^\|/.test(x));
         out.push('<aside class="cn hist" aria-label="历史补充"><b>历史补充 · ' + inline(m[1].trim()) + '</b>' + nonEmpty.slice(1).filter(x => !/^\|/.test(x)).map(x => '<p>' + inline(x) + '</p>').join('') + (rows.length ? table(rows) : '') + '</aside>');
       }
+      // 选读内容默认收起：**【展开】标题**，用于不影响主线的研究方法细节
+      else if ((m = first.match(/^\*\*【展开】(.+?)\*\*$/))) out.push('<details class="more"><summary>展开：' + inline(m[1].trim()) + '</summary>' + nonEmpty.slice(1).map(x => '<p>' + inline(x) + '</p>').join('') + '</details>');
       else if (/^\|/.test(first)) out.push(table(nonEmpty));
       else throw new Error('未知引用块：' + first);
       continue;
