@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ETF 的价格，为什么几乎总是贴着它持有的那一篮子股票？ · S03-04 · MarketPilot</title>
+<meta name="description" content="MarketPilot S03-04：ETF 有净值和市场价格两个价格。授权参与人的申购与赎回怎样把两者拉近，套利成本为什么留下一段无套利区间，以及 2020 年 3 月公司债 ETF 的 5% 折价为什么有两种读法。">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2212%22 fill=%22%23D4FF3A%22 stroke=%22%23111827%22 stroke-width=%227%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<a class="skip" href="#lesson-body">跳到正文</a>
+
+<header class="top"><div class="w">
+  <a class="logo" href="../../"><i></i>MarketPilot</a>
+  <nav class="mainnav" aria-label="主导航">
+    <a href="../../">首页</a>
+    <a href="../../#courses" aria-current="page">课程</a>
+    <a href="../../#stories">故事</a>
+  </nav>
+  <a class="sbtn" href="../../?search=" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>搜索</span></a>
+</div>
+<div class="rprog" aria-hidden="true"><i id="rprog"></i></div>
+</header>
+
+<main class="w" id="main">
+  <div class="crumb"><a href="../../#courses">课程</a><span>/</span><a href="../../#layer-1">第一层 货币、市场与资产</a><span>/</span><a href="../../#S03">S03 投资者到底在交易什么</a><span>/</span>第 4 课</div>
+
+  <section class="lhero" aria-labelledby="lesson-title">
+    <div class="card l">
+      <div class="lab">MarketPilot · S03 投资者到底在交易什么 · 第 4 课</div>
+      <h1 id="lesson-title">ETF 的价格，为什么几乎总是贴着它持有的那一篮子股票？</h1>
+      <p class="q">是什么力量把 ETF 的价格拉回资产净值？申赎套利在什么时候失灵？</p>
+      <p class="goal"><b>学习目标</b>能说明申购赎回套利如何让 ETF 价格通常贴近资产净值，并解释为什么折价和溢价不会被完全消除</p>
+    </div>
+    <figure class="duo" aria-labelledby="duo-cap">
+      <div class="duo-a">
+        <p class="duo-k">平时<span>SEC 用 2018 年数据回测</span></p>
+        <p class="duo-n">49<small>只</small></p>
+        <p class="duo-t">2,046 只交易所交易基金里，份额价格连续超过 7 个交易日比持有的资产多值或少值 2% 以上、会触发披露的数量</p>
+      </div>
+      <div class="duo-b">
+        <p class="duo-k">2020 年 3 月 19 日<span>欧洲和美国的投资级公司债 ETF</span></p>
+        <p class="duo-n">5.3<small>%</small></p>
+        <p class="duo-t">份额价格平均比账上的债券低这么多；以短期债券为主的那一部分，平均低 6.9%</p>
+      </div>
+      <figcaption id="duo-cap">SEC《交易所交易基金》最终规则（2019）· BIS Bulletin No. 6（2020）</figcaption>
+    </figure>
+  </section>
+
+  <div class="card reader">
+    <nav class="ltoc" aria-label="本课章节">
+      <div class="lab">本课 9 节</div>
+      <ol id="toc">
+        <li><a href="#s1"><span class="n">01</span>49 只，和 5.3%</a></li>
+        <li><a href="#s2"><span class="n">02</span>一只 ETF 的两个价格</a></li>
+        <li><a href="#s3"><span class="n">03</span>能把篮子换成份额的人</a></li>
+        <li><a href="#s4"><span class="n">04</span>套利：两边同时推</a></li>
+        <li><a href="#s5"><span class="n">05</span>为什么拉不到零</a></li>
+        <li><a href="#s6"><span class="n">06</span>债券篮子：难买、难卖、难估价</a></li>
+        <li><a href="#s7"><span class="n">07</span>2020 年 3 月</a></li>
+        <li><a href="#s8"><span class="n">08</span>同一个折价，两种读法</a></li>
+        <li><a href="#s9"><span class="n">09</span>投资者每天能看到的数字</a></li>
+        <li><a href="#keys"><span class="n">··</span>本课要点</a></li>
+        <li><a href="#srcs"><span class="n">··</span>来源</a></li>
+      </ol>
+    </nav>
+
+    <article id="lesson-body" tabindex="-1">
+<section id="s1" aria-labelledby="h-s1"><h2 id="h-s1" tabindex="-1"><span class="hn">第 01 节</span>49 只，和 5.3%</h2>
+<p>2019 年，美国证券交易委员会（SEC）给交易所交易基金定了一套统一的规则。其中有一条披露要求：一只基金的份额在交易所里的价格，如果连续超过 7 个交易日比它持有的资产多值或少值 2% 以上，基金就要在自己的网站上说明原因。</p>
+<p>定这条线之前，SEC 用 2018 年的数据做了一次回测：假如这条规则那一年已经生效，当时的 2,046 只这类基金里，会触发披露的有 49 只。把门槛提到 5%，只剩 5 只；提到 10%，一只也没有。这 49 只里，投资应税债券的只有 1 只。</p>
+<p>一年多以后，2020 年 3 月 19 日。国际清算银行（BIS）的两位研究员统计了欧洲和美国的公司债交易所交易基金。其中投资级公司债的那一类，份额在交易所里的价格，平均比它们账上的债券低 5.3%；以短期债券为主的那一部分，平均低 6.9%。一只装着几百上千张公司债的基金，份额卖得比它装着的债券便宜了 5% 以上。</p>
+<p>平时，是什么力量让这种差距几乎不出现？2020 年 3 月那几天，这股力量去了哪里？还是说，那 5% 根本不是「便宜」？</p>
+</section>
+
+<section id="s2" aria-labelledby="h-s2"><h2 id="h-s2" tabindex="-1"><span class="hn">第 02 节</span>一只 ETF 的两个价格</h2>
+<p>先说基金。很多人把钱交给同一只基金，基金用这些钱买下一篮子证券；每个出钱的人按出资多少，拿到基金的若干<strong>份额</strong>（share）。基金的全部资产减去负债，再除以份额总数，叫<strong>每份资产净值</strong>（net asset value per share，常简称 NAV）。通俗地讲，净值回答的是：按基金账上的资产来算，一份值多少钱。</p>
+<p><strong>交易所交易基金</strong>（exchange-traded fund，ETF）是这样一种基金：它的份额在交易所上市，交易日里随时可以像股票一样买卖。SEC 给投资者的说明写道，每一份 ETF 代表对基金资产组合按比例的所有权。本阶段第 1 课讲过买下一股股票拥有什么；持有 ETF 份额，拥有的是基金资产的一份，不是直接持有篮子里的那些股票。</p>
+<p>于是一只 ETF 有两个价格。</p>
+<p>第一个是<strong>净值</strong>。SEC 要求 ETF 每个营业日计算一次每份净值，多数基金在主要交易所收盘时计算，通常是美东时间下午 4 点。它由基金按持有资产的价格算出来。</p>
+<p>第二个是<strong>市场价格</strong>：份额在交易所里成交的价格，由买卖份额的投资者报出来。SEC 的 ETF 规则在计算溢价折价时，把市场价格定义为官方收盘价；如果全国最优报价的中间价更能反映算净值那一刻的价值，也可以用中间价。全国最优报价是第 2 阶段第 2 课讲过的 NBBO，中间价是第 2 阶段第 3 课讲过的买一和卖一的正中间。</p>
+<p>两个价格之差，按规则这样算：</p>
+<p>溢价或折价 =（市场价格 − 每份净值）÷ 每份净值</p>
+<p>结果是正数，叫<strong>溢价</strong>（premium），份额比净值贵；负数叫<strong>折价</strong>（discount），份额比净值便宜。每份净值 $25.00 的 ETF，中间价 $25.10，溢价就是 0.40%。</p>
+<p>交易时段里，净值还没算出来，市场价格却每秒都在变。为了有个参照，会有人在交易时段里不断估算净值，叫<strong>日内参考价值</strong>（intraday indicative value，IIV，也叫 iNAV）。它是估算，不是成交价。SEC 在 2019 年的 ETF 规则里不再把发布它作为条件，理由之一是：对很少成交的证券，比如流动性差的债券，这个估算可能陈旧、不准；做市商和后面要讲的授权参与人，一般用自己的模型来估。</p>
+<p>两个价格由不同的人、在不同的时间算出来。如果故事到这里为止，份额的价格就像任何一只股票一样，只由买卖份额的人决定，没有理由一定要贴着净值。把它拉回来的，是 ETF 结构里的另一扇门。</p>
+</section>
+
+<section id="s3" aria-labelledby="h-s3"><h2 id="h-s3" tabindex="-1"><span class="hn">第 03 节</span>能把篮子换成份额的人</h2>
+<p>普通投资者只能在交易所里买卖 ETF 份额，和别的投资者成交。第 2 阶段第 1 课把这叫作二级市场。</p>
+<p>另有一小类机构，可以绕过交易所，直接和基金交换。SEC 的规则叫它们<strong>授权参与人</strong>（authorized participant，AP）：在 SEC 注册的清算机构的成员或参与者，并且和这只 ETF 签了书面协议。SEC 给投资者的说明里写，它们通常是大型券商。</p>
+<p>AP 和基金之间的交换有两个方向。</p>
+<p><strong>申购</strong>（creation）：AP 把一篮子证券交给基金，基金新造出一批份额交给 AP。这一篮子证券就叫<strong>篮子</strong>（basket），要哪些证券、各多少，由基金定；它通常和基金的持仓大体一致。凑不整的零头用现金补齐，叫<strong>现金差额</strong>（cash balancing amount）。用证券而不是现金来交换，叫<strong>实物申赎</strong>（in-kind）。</p>
+<p><strong>赎回</strong>（redemption）：反过来，AP 把份额交还给基金，基金把一篮子证券交给 AP，交回来的份额就此注销。</p>
+<p>这种交换只能整批做，一批叫一个<strong>申赎单位</strong>（creation unit）。SEC 的说明举的例子是 50,000 份。所以 ETF 的份额总数不是固定的：申购一次，多出一批；赎回一次，少掉一批。</p>
+<p>第 2 阶段第 1 课讲过一级市场：公司发行新股，钱进公司。申购有点像一个一直开着的一级市场，份额是新造出来的，SEC 也把 AP 和基金之间的交易叫作一级市场交易。区别在于，换进来的篮子进的是基金，不是哪一家公司。</p>
+<p>AP 也不是第 2 阶段第 2 课的做市商。做市商在交易所里同时挂买单和卖单；AP 的特别之处，是能和基金直接交换。两种身份可以落在同一家大券商身上，但说的是两件事。按 SEC 的描述，AP 可以替自己申赎，也可以收费替做市商等其他机构申赎。</p>
+<p>这扇门开得并不频繁。BIS 季报 2021 年 3 月的一篇文章写到，一只 ETF 通常只有 3 到 5 个活跃的 AP，实际的申赎平均每 2 到 4 天才发生一次；它引用的行业统计说，ETF 份额的日常交易约九成发生在二级市场。</p>
+<p>打个比方。集市上有个摊位卖现成的果篮，旁边就能买到篮子里的每一样水果。如果允许人们自己把散果装成果篮卖给摊主，也允许把果篮拆开、按散果卖掉，那么果篮比散果贵时，就会有人买散果、装篮卖；果篮便宜时，就会有人买果篮、拆开卖。果篮的价格不会离散果的总价太远。</p>
+<p>比喻也有不准的地方。散果的价格摆在那里，一眼就看得见；而基金篮子里的东西，如果是很少成交的债券，它们值多少有时只是估算。这一点后面会变得很要紧。</p>
+<figure class="pf f1fig" id="fig1" data-mode="cre" aria-labelledby="fig1-t">
+  <figcaption class="pf-hd"><span class="flab">图 1</span><span id="fig1-t">申购与赎回：<span class="f1-tm">溢价时</span></span><span class="kind model">简化例子</span></figcaption>
+  <div class="ctl"><span class="seg" role="group" aria-label="看哪一种情形"><button type="button" data-m="cre" aria-pressed="true">溢价 0.40%</button><button type="button" data-m="red" aria-pressed="false">折价 0.40%</button></span></div>
+  <div class="pf-stage f1">
+    <div class="f1-top">
+      <p class="f1-px"><span>份额中间价 <b class="f1-mid"></b></span><span>篮子合每份 <b>$25.00</b></span><span class="f1-pd"></span></p>
+      <p class="f1-tot"><span>份额总数</span><b class="f1-tn"></b></p>
+    </div>
+    <div class="f1-grid">
+      <div class="bx mkt" data-b="mkt"><p class="bx-h"><b>交易所</b><small>二级市场</small></p>
+        <div class="f1-q"><span class="f1-qk">ETF 份额</span><span class="f1-qv" data-q="etf"></span><span class="f1-ps" data-p="etf"></span></div>
+        <div class="f1-q"><span class="f1-qk">股票甲 · 乙 · 丙</span><span class="f1-qv" data-q="stk"></span><span class="f1-ps" data-p="stk"></span></div>
+      </div>
+      <div class="bx ap" data-b="ap"><p class="bx-h"><b>AP</b><small>授权参与人</small></p><dl class="bx-l"></dl></div>
+      <div class="bx fund" data-b="fund"><p class="bx-h"><b>基金</b><small>一级市场</small></p><p class="bx-t"></p></div>
+    </div>
+    <ol class="f1-flows" aria-label="这一步的流向"></ol>
+  </div>
+  <div class="f1-run" data-m="cre"><p class="f1-rh">溢价时：申购</p><div class="pf-now" aria-live="polite"></div><div class="pf-ctrl"><button type="button" data-a="prev">上一步</button><button type="button" class="pri" data-a="next">下一步</button><button type="button" data-a="again">重来</button><span class="cnt"></span></div><ol class="pf-steps"></ol></div>
+  <div class="f1-run idle" hidden data-m="red"><p class="f1-rh">折价时：赎回</p><div class="pf-now" aria-live="polite"></div><div class="pf-ctrl"><button type="button" data-a="prev">上一步</button><button type="button" class="pri" data-a="next">下一步</button><button type="button" data-a="again">重来</button><span class="cnt"></span></div><ol class="pf-steps"></ol></div>
+  <details class="tbl"><summary>表格：篮子与两种情形的账</summary><div class="tblw">
+    <table class="bs"><caption>一个篮子（换 50,000 份）</caption><thead><tr><th>股票</th><th>股数</th></tr></thead><tbody><tr><td>股票甲</td><td class="n">10,000 股</td></tr><tr><td>股票乙</td><td class="n">5,000 股</td></tr><tr><td>股票丙</td><td class="n">12,500 股</td></tr></tbody></table>
+    <table class="bs"><caption>溢价 +0.40%：申购</caption><thead><tr><th>步骤</th><th>金额</th></tr></thead><tbody>
+      <tr><td>买篮子（多付半个价差）</td><td class="n">−$1,250,325.00</td></tr>
+      <tr><td>申购费</td><td class="n">−$500.00</td></tr>
+      <tr><td>按买一 $25.09 卖出 50,000 份</td><td class="n">+$1,254,500.00</td></tr>
+      <tr><td>第 31 条费用</td><td class="n">−$25.84</td></tr>
+      <tr class="tot"><td>净利润</td><td class="n">+$3,649.16</td></tr>
+    </tbody></table>
+    <table class="bs"><caption>折价 0.40%：赎回</caption><thead><tr><th>步骤</th><th>金额</th></tr></thead><tbody>
+      <tr><td>按卖一 $24.91 买进 50,000 份</td><td class="n">−$1,245,500.00</td></tr>
+      <tr><td>赎回费</td><td class="n">−$500.00</td></tr>
+      <tr><td>卖出换回的股票（少拿半个价差）</td><td class="n">+$1,249,675.00</td></tr>
+      <tr><td>第 31 条费用</td><td class="n">−$25.74</td></tr>
+      <tr class="tot"><td>净利润</td><td class="n">+$3,649.26</td></tr>
+    </tbody></table>
+  </div></details>
+  <p class="pf-note">假设的股票 ETF，不对应任何真实基金。实线是钱，虚线是股票或份额</p>
+</figure>
+</section>
+
+<section id="s4" aria-labelledby="h-s4"><h2 id="h-s4" tabindex="-1"><span class="hn">第 04 节</span>套利：两边同时推</h2>
+<p>在一个地方便宜买进，同时在另一个地方贵卖出同一样东西，叫<strong>套利</strong>（arbitrage）。ETF 里的「同一样东西」，就是篮子和份额：一个申赎单位的份额，正好能换一个篮子。</p>
+<p>用一只假设的股票 ETF 把账算一遍。下面的数字全是教学假设，不对应任何真实基金。</p>
+<p><strong>假设</strong>这只 ETF 的申赎单位是 50,000 份，篮子里是三只股票，都按中间价算：</p>
+<div class="tblw"><table class="bs"><thead><tr><th>股票</th><th>股数</th><th>中间价</th><th>市值</th><th>半个价差</th></tr></thead><tbody><tr><td>股票甲</td><td class="n">10,000</td><td class="n">$50.00</td><td class="n">$500,000</td><td class="n">$0.01</td></tr><tr><td>股票乙</td><td class="n">5,000</td><td class="n">$100.00</td><td class="n">$500,000</td><td class="n">$0.02</td></tr><tr><td>股票丙</td><td class="n">12,500</td><td class="n">$20.00</td><td class="n">$250,000</td><td class="n">$0.01</td></tr><tr class="tot"><td>合计</td><td></td><td></td><td class="n">$1,250,000</td><td></td></tr></tbody></table></div>
+<p>再假设基金没有负债，篮子之外也没有别的资产，没有现金差额。每份净值就是 $1,250,000 ÷ 50,000 = $25.00。</p>
+<p>某一刻，交易所里这只 ETF 的买一是 $25.09，卖一是 $25.11，中间价 $25.10，溢价 0.40%。</p>
+<p>只看中间价，每份贵了 $0.10，50,000 份就是 $5,000。AP 把这 $5,000 拿到手，要做三件事：在股票市场买下篮子；把篮子交给基金，申购 50,000 份；在交易所卖掉这 50,000 份。</p>
+<div class="tblw"><table class="bs"><thead><tr><th>步骤</th><th>怎么算</th><th>金额</th></tr></thead><tbody><tr><td>买篮子（每只股票多付半个价差）</td><td>$1,250,000 + 10,000 × $0.01 + 5,000 × $0.02 + 12,500 × $0.01</td><td class="n">−$1,250,325.00</td></tr><tr><td>申购费</td><td>假设</td><td class="n">−$500.00</td></tr><tr><td>按买一卖出 50,000 份</td><td>50,000 × $25.09</td><td class="n">+$1,254,500.00</td></tr><tr><td>第 31 条费用</td><td>$1,254,500 × $20.60 ÷ 1,000,000</td><td class="n">−$25.84</td></tr><tr><td>净利润</td><td></td><td class="n"><strong>+$3,649.16</strong></td></tr></tbody></table></div>
+<p>逐项看。买篮子时，想马上买到，只能按卖一成交，每股比中间价多付半个价差，这是第 2 阶段第 3 课的道理。申购费是基金为弥补办理申赎的成本而收的；BIS 季报那篇文章说，常见的是每次 $250 到 $1,000，这里取 $500。卖出份额时，按买一成交，又少拿半个价差。最后一行是第 2 阶段第 3 课讲过的第 31 条费用：按 2026 年 4 月 4 日起每百万美元卖出金额 $20.60 的费率折算，只算卖出的那一边。</p>
+<p>$5,000 的表面差价，扣完各项，剩下 $3,649.16。</p>
+<p>这笔交易对价格的影响，比利润更重要。SEC 在 ETF 规则里这样描述：AP 买入篮子，给篮子里的股票带来上涨的压力；卖出份额，给份额带来下跌的压力。两边一起推，份额价格和净值互相靠近。份额总数也多了 50,000 份，多出来的份额被二级市场里的买家买走。</p>
+<p>折价时反过来。假设中间价 $24.90，折价 0.40%：AP 按卖一 $24.91 买进 50,000 份，花 $1,245,500；交给基金赎回，假设赎回费也是 $500，换回篮子；按买一卖掉三只股票，拿到 $1,249,675，再付卖出的第 31 条费用约 $25.74。净利润 $3,649.26。买份额推高份额价格，卖股票压低股票价格，两边又一起往中间推。</p>
+<p>有一点要说清楚：AP 没有义务这样做。BIS 季报那篇文章，以及两位学者 Pan 和 Zeng 的工作论文都写到，AP 并不承担维持价格的法律义务；做不做，看有没有钱赚。所以要问的是：钱什么时候不够赚？</p>
+<div class="quiz" id="q1" data-answer="1">
+  <p class="qq"><span class="qh">小题 1</span>一只股票 ETF 的每份净值是 $40.00，交易所里的中间价是 $40.20，溢价 0.5%。如果这个差距足够覆盖各项成本，AP 最可能怎么做？</p>
+  <ul class="opts"><li>在交易所买进份额，交给基金赎回，再卖出换回的股票</li><li>买进篮子里的股票，交给基金申购，再在交易所卖出新得到的份额</li><li>什么都不做，因为 AP 有义务等价格自己回落</li><li>在交易所挂出大量低价卖单，把份额价格压回 $40.00</li></ul>
+  <p class="qhint" hidden><b>提示：</b>份额比篮子贵。哪一边贵，就卖哪一边；卖的东西从哪里来？</p>
+  <p class="qans" hidden><b>答案：</b>B。份额贵、篮子便宜，就买篮子、换成份额、卖份额，两边同时被推向中间。A 方向反了，那是折价时的做法；C 弄错了 AP 的角色，它没有维持价格的义务，做不做看是否有利可图；D 只是把价格往下压，没有在份额和篮子之间赚到差价，也不会让份额总数变化。</p>
+</div>
+</section>
+
+<section id="s5" aria-labelledby="h-s5"><h2 id="h-s5" tabindex="-1"><span class="hn">第 05 节</span>为什么拉不到零</h2>
+<p>把前面那张账倒过来问：溢价小到多少，AP 就不赚钱了？</p>
+<p>成本几乎不随溢价变：买篮子 $1,250,325，申购费 $500，第 31 条费用约占卖出金额的十万分之二。让卖出份额拿到的钱刚好盖住这些，ETF 的买一要到约 $25.017，对应的中间价约 $25.027，溢价约 0.11%。折价那一边对称，也是约 0.11%。</p>
+<p>所以在这个模型里，溢价和折价落在 −0.11% 到 +0.11% 之间时，没有人有动力去消除它。这样一段叫<strong>无套利区间</strong>（no-arbitrage band）：价格可以在区间里自由晃动，只有越出区间，套利者才会出手，把它推回来。这也是溢价和折价不会被完全消除的原因：申赎套利让价格贴近净值，贴近的是一段区间，不是一个点。</p>
+<p>这个区间还算窄了，因为模型漏掉了好几样成本。</p>
+<p><strong>价格冲击。</strong>第 2 阶段第 3 课讲过，订单越大，越要往订单簿更远的档位成交。AP 一次要买 10,000 股甲、5,000 股乙、12,500 股丙，不一定都能按卖一买到。</p>
+<p><strong>时间。</strong>买完篮子到卖完份额，中间会过一段时间，这段时间里价格可能朝不利的方向走。AP 要么承担这个风险，要么花钱对冲。</p>
+<p><strong>资金和资产负债表。</strong>买下一百多万美元的篮子要占用资金，篮子在 AP 手里的时候要占用它的资产负债表空间，这都有成本。</p>
+<p>把这些加进去，区间就变宽。篮子里的东西越难买卖，区间越宽。</p>
+<p>不是 AP 的投资者，也可以在交易所里买进看起来便宜的份额，等差距收窄再卖。但他没有赎回这扇门，没法把份额换成篮子锁住差价，只能赌差距会收窄。研究 2020 年 3 月的三位学者 Haddad、Moreira 和 Muir 提醒过，这样做没有对冲：差距可能一直开着，份额价格也可能继续往下跌。</p>
+<p>区间窄的时候，效果是看得见的。SEC 在制定规则时写到，按大类、按几个月的平均来看，ETF 的市场价格和净值偏离得相对较小。开场那 49 只就是这个意思：按 SEC 的回测，2,046 只里，一年当中会因为连续 7 个交易日以上偏离超过 2% 而触发披露的，只有 49 只。SEC 还估计，2008 年到 2018 年，每一年里至少会触发一次这条要求的 ETF，占比在 1.5% 到 10% 之间。</p>
+<figure class="pf" id="fig2" aria-labelledby="fig2-t">
+  <figcaption class="pf-hd"><span class="flab">图 2</span><span id="fig2-t">无套利区间</span><span class="kind model">教学模型</span></figcaption>
+  <p class="pf-desc">拖动溢价或折价，看 AP 会不会出手、能赚多少</p>
+  <div class="ctl"><label class="rng" for="fig2-p">溢价 / 折价 <span class="val" id="fig2-pv">+0.40%</span><input type="range" id="fig2-p" min="-100" max="100" step="1" value="40" aria-describedby="fig2-st"></label></div>
+  <div class="ctl"><label class="tg"><input type="checkbox" id="fig2-hard"> 篮子更难买（三只股票的半个价差都放大到 5 倍）</label></div>
+  <div class="pf-stage f2">
+    <svg class="f2w" id="fig2-w" viewBox="0 0 640 110" aria-hidden="true"></svg>
+    <svg class="f2n" id="fig2-n" viewBox="0 0 340 118" aria-hidden="true"></svg>
+    <p class="f2-key" aria-hidden="true"><span class="k-band"></span>无套利区间<span class="k-now"></span>当前的溢价或折价</p>
+    <dl class="outs">
+      <div><dt>AP 的动作</dt><dd id="fig2-act"></dd></div>
+      <div><dt>净利润</dt><dd id="fig2-net"></dd></div>
+      <div><dt>当前区间</dt><dd id="fig2-band"></dd></div>
+    </dl>
+  </div>
+  <p class="verdict" id="fig2-st" aria-live="polite"></p>
+  <p class="pf-note">假设的股票 ETF，数字不对应任何真实基金。模型没有计入价格冲击、时间风险和资金成本，真实的区间更宽</p>
+  <details class="tbl"><summary>表格：九个点的结果</summary><div class="tblw">
+    <table class="bs"><caption>无套利区间：约 ±0.11%；篮子更难买时约 ±0.21%</caption><thead><tr><th>溢价 / 折价</th><th>半个价差照常</th><th>篮子更难买</th></tr></thead><tbody><tr><td class="n">−1.00%</td><td>赎回 +$11,149.26</td><td>赎回 +$9,849.28</td></tr><tr><td class="n">−0.40%</td><td>赎回 +$3,649.26</td><td>赎回 +$2,349.28</td></tr><tr><td class="n">−0.15%</td><td>赎回 +$524.26</td><td>不动（赎回 −$775.72）</td></tr><tr><td class="n">−0.10%</td><td>不动（赎回 −$100.74）</td><td>不动（赎回 −$1,400.72）</td></tr><tr><td class="n">0</td><td>不动（−$1,350.74）</td><td>不动（−$2,650.74）</td></tr><tr><td class="n">+0.10%</td><td>不动（申购 −$100.77）</td><td>不动（申购 −$1,400.77）</td></tr><tr><td class="n">+0.11%</td><td>申购 +$24.23</td><td>不动（申购 −$1,275.77）</td></tr><tr><td class="n">+0.40%</td><td>申购 +$3,649.16</td><td>申购 +$2,349.16</td></tr><tr><td class="n">+1.00%</td><td>申购 +$11,149.00</td><td>申购 +$9,849.00</td></tr></tbody></table>
+  </div></details>
+</figure>
+<div class="quiz" id="q2" data-answer="1">
+  <p class="qq"><span class="qh">小题 2</span>在上面的模型里，这只 ETF 的中间价比净值高 0.05%。为什么没有 AP 去申购套利？</p>
+  <ul class="opts"><li>规则禁止在溢价低于 2% 时申购</li><li>0.05% 的差价还盖不住买篮子多付的价差、申购费和卖出份额少拿的价差</li><li>申购只能在折价时进行</li><li>AP 每天只能申购一次</li></ul>
+  <p class="qhint" hidden><b>提示：</b>把模型里每一项成本加一遍，看看要多大的溢价才够。</p>
+  <p class="qans" hidden><b>答案：</b>B。模型里要溢价超过约 0.11% 才有钱赚，0.05% 在无套利区间之内。A 把 2% 的披露门槛当成了交易限制，2% 只决定基金要不要在网站上说明原因；C 弄反了，申购正是溢价时的做法；D 不是规则，模型里也没有这样的限制。</p>
+</div>
+<aside class="cn" aria-label="中国对照"><b>中国对照 · 申赎清单，和一天走完的套利</b><p>上海证券交易所的 ETF 业务实施细则（2020 年第二次修订）里，同样的东西有中文名字：申赎单位叫「最小申购、赎回单位」；篮子写在「申购、赎回清单」里，基金管理人每日开市前提供并公告，列明组合证券、现金替代、现金差额和基金份额净值；交易时间内，基金管理人可以委托交易所或认可的机构计算发布「基金份额参考净值」，作用相当于美国的日内参考价值。</p><p>第 2 阶段第 4 课讲过，A 股当天买进的股票要到下一个交易日才能卖。可这份细则写明，对跟踪沪市指数或跨市场指数的 ETF：当日买入的股票同日可以用于申购；当日申购的份额同日可以卖出。买股票、申购、卖份额，一天之内可以走完。股票当天不能卖，换成份额却可以，这扇门因此照样开着。</p><p>跨境 ETF 的门就窄得多。细则规定，跟踪跨境指数的 ETF，当日申购的份额要等清算交收完成后才能卖出和赎回；当日申购、赎回的总额超过基金管理人设定的限额，超出部分的申报无效。套利的那一步做不了或做不满，价格偏离净值时，能把它拉回来的力量就小。买跨境 ETF 之前，值得先看一眼它的价格和净值差多少。</p></aside>
+</section>
+
+<section id="s6" aria-labelledby="h-s6"><h2 id="h-s6" tabindex="-1"><span class="hn">第 06 节</span>债券篮子：难买、难卖、难估价</h2>
+<p>前面的篮子里是三只股票，在交易所里随时买得到、卖得掉，价格人人看得见。把篮子换成债券，三件事都变了。</p>
+<p><strong>难买、难卖。</strong>本阶段第 2 课讲过，美国国债一般不在股票那样的交易所里集中买卖，投资者一般找交易商。公司债也是这样，多在交易商居中买卖的场外市场成交。BIS 季报那篇文章写到，债券的最低交易额通常在 $100,000 以上。它还算了一个比例：债券 ETF 持有的那些债券，买卖价差平均约是 ETF 份额本身价差的 17 倍；股票 ETF 的这个比例约为 5 倍。份额好买好卖，篮子难买难卖，第 5 节的无套利区间自然就宽。</p>
+<p><strong>篮子不等于持仓。</strong>股票 ETF 的篮子通常和持仓几乎一样；债券 ETF 的篮子却系统地不同，只包含持仓里的一小部分债券。BIS 季报那篇文章举的例子是，最大的那只债券 ETF，篮子里的债券不到它实际持有债券的 3%，而且篮子每天都在变。这意味着 AP 赎回时换回来的，不一定是基金里最难卖的那些债券。</p>
+<p><strong>难估价。</strong>SEC 工作人员 2020 年 10 月的一份报告写到，多数债券交易并不频繁；债券基金，包括债券 ETF，一般依靠<strong>评估价格</strong>（evaluated prices）、矩阵价格之类的估算来计算净值。通俗地讲，净值里很多债券的价格，不是它们今天真的成交过的价格，而是估算出来的「大概值多少」。</p>
+<p>第三点改变了问题的性质。股票 ETF 偏离净值，可以放心地说份额贵了或便宜了，因为净值是由人人看得见的成交价算出来的。债券 ETF 偏离净值，先得问一句：偏的那一头，是份额，还是净值本身？</p>
+<p>还有一层。BIS 季报那篇文章写到，债券 ETF 的 AP 通常也是大的债券交易商。Pan 和 Zeng 的工作论文认为，这种双重身份会削弱套利：市场波动大、流动性差的时候，AP 作为交易商自己也有库存要管，申购赎回有时会被用来调整库存，未必跟着溢价折价的方向走。</p>
+</section>
+
+<section id="s7" aria-labelledby="h-s7"><h2 id="h-s7" tabindex="-1"><span class="hn">第 07 节</span>2020 年 3 月</h2>
+<p>2020 年 3 月，新冠疫情冲击全球市场，投资者纷纷卖出各类资产换取现金。下面的时间线和数字，取自 BIS 两位研究员 2020 年 4 月的文章、BIS 季报 2021 年 3 月的文章和 SEC 工作人员的报告。</p>
+<figure class="pf" id="fig3" aria-labelledby="fig3-t">
+  <figcaption class="pf-hd"><span class="flab">图 3</span><span id="fig3-t">2020 年 3 月：折价的几次起落</span><span class="kind">史实 · 文字记录</span></figcaption>
+  <p class="pf-desc">只摆日期和事件，不画价格曲线</p>
+  <div class="pf-stage f3">
+    <ol class="tl">
+      <li><p class="tl-d">3 月上旬</p><p class="tl-t">美国交易商从客户那里净买入的公司债金额减少（持续到 3 月 12 日）</p></li>
+      <li class="hi"><p class="tl-d">3 月 12 日</p><p class="tl-t">公司债 ETF 折价骤升；当天波动率指数 VIX 达到 2008 年金融危机以来的最高值</p></li>
+      <li class="fed"><p class="tl-d">3 月 15 日</p><p class="tl-t">美联储开始大规模购买国债和机构抵押贷款支持证券；折价随后收窄</p></li>
+      <li class="fed"><p class="tl-d">3 月 18 日</p><p class="tl-t">美联储与财政部设立支持货币市场基金的贷款工具</p></li>
+      <li class="hi"><p class="tl-d">3 月 19 日</p><p class="tl-t">折价再度扩大：投资级 ETF 平均 <b>5.3%</b>，以短期债券为主的平均 <b>6.9%</b></p></li>
+      <li class="fed"><p class="tl-d">3 月 23 日<small>美东时间上午 8 点</small></p><p class="tl-t">美联储宣布两项公司信用工具，其中一项可以购买 ETF；折价回落，部分转为溢价</p></li>
+      <li class="fed"><p class="tl-d">4 月 9 日</p><p class="tl-t">可购买的范围扩展到高收益债 ETF</p></li>
+    </ol>
+  </div>
+  <p class="pf-note">5.3% 与 6.9% 的样本：欧洲和美国持有实物债券、资产超过 2 亿美元的公司债 ETF。来源：BIS Bulletin No. 6（2020 年 4 月 14 日）；BIS Quarterly Review 2021 年 3 月（Todorov）</p>
+</figure>
+<p>BIS 两位研究员的文章写到，3 月中旬，许多公司债 ETF 的价格明显低于净值，投资级和高收益两类里都有一些最大的 ETF 折价超过 5%；高收益类的折价分化更大，有的超过 9%。3 月 19 日的那次扩大，BIS 认为可能的原因之一是：前一天货币市场基金得到了政策支持，投资者从以短期债券为主的投资级 ETF 转向货币市场基金。</p>
+<p>同一段时间，债券本身也变得很难交易。SEC 工作人员的报告引用的研究显示，3 月中旬，投资级公司债的买卖价差一度达到 1.75 到 2 个百分点，而这一年的头两个月只有 0.1 到 0.2 个百分点左右。报告估计，3 月里债券共同基金净流出约 2,550 亿美元，债券 ETF 约 210 亿美元。</p>
+<p>门有没有在转？转了。Haddad、Moreira 和 Muir 发表在《金融研究评论》上的论文写到，折价出现时，AP 确实大量赎回，约 300 亿美元；但这些赎回不足以把价差抹平。另一篇由 Koont、Ma、Pástor 和 Zeng 写的论文统计，危机最严重的时候，有 32 只 ETF 出现赎回，只有 5 只有申购。</p>
+<p>套利在做，折价却没有消失。接下来的问题是：这些折价说明了什么？</p>
+</section>
+
+<section id="s8" aria-labelledby="h-s8"><h2 id="h-s8" tabindex="-1"><span class="hn">第 08 节</span>同一个折价，两种读法</h2>
+<p>对 2020 年 3 月的折价，研究者有两种读法。课程不替它们分胜负，只看各自的证据支持到哪一步。</p>
+<p><strong>读法一：份额真的便宜了，是套利受阻。</strong>债券难卖、价差暴涨，交易商又不愿意多占用资产负债表，AP 赎回之后卖不动换回来的债券，或者只能按很低的价格卖。第 5 节那些成本一下子变得很大，无套利区间宽到能装下 5% 的折价。</p>
+<p>支持这一读法的，主要是 Haddad、Moreira 和 Muir 的论文。他们找了先锋集团的几组基金：同一个资产组合，既有 ETF 份额，也有按净值买卖的普通共同基金份额。3 月中旬，ETF 份额相对共同基金份额的折价最高约 10%，平均峰值约 5%，差不多相当于这几只债券基金一整年的平均回报。他们还指出两点。一只大型高收益公司债 ETF 在 3 月中旬并没有出现投资级那样的大折价，而高收益债通常更难交易，如果折价只是净值陈旧造成的，它本该更明显；国债 ETF 的净值，变动得比份额价格还大，这也不像是净值更新得慢。BIS 也写到，交易商为了保住资产负债表的余地，减少了承接。</p>
+<p><strong>读法二：份额没有便宜，是净值陈旧。</strong>净值里的债券价格多是估算，很多债券那几天没有成交，估算跟不上；ETF 在交易所里连续交易，份额价格先反映了债券真实的下跌。按这种读法，折价里有很大一块是净值高估了，份额的价格反而更接近能真正卖出的价格。</p>
+<p>支持这一读法的，首先是 BIS 两位研究员的文章。他们发现，ETF 价格里的意外变动，能够解释净值后来的变动，反过来却不行，说明信息是从价格流向净值的；市场波动越大，净值就越陈旧，越能用它自己前几天的变动来预测。SEC 工作人员的报告也写到，偏离净值不一定说明定价无效：ETF 连续交易，比底层债券更容易买卖，能更快吸收新信息；2020 年 3 月，一些市场参与者认为，ETF 的市场价格比净值更能说明这些资产实际能卖多少钱。</p>
+<p>两种读法不互相排斥。BIS 自己就把两类原因都列了进去：净值反映信息更慢，交易商对债券流动性的支持也减少了。还要注意样本不同：Haddad 等人说的是美国一只高收益债 ETF 没有大折价，BIS 的样本包括欧洲的高收益债 ETF，其中有的折价超过 9%。不能把哪一篇的结论推广到所有 ETF。</p>
+<p>用一个示意模型，看看同一个 5% 折价在两种读法下意味着什么。<strong>假设</strong>一只投资级公司债 ETF，按评估价格算出的每份净值是 $100.00，交易所里的买一和卖一是 $94.95 和 $95.05，中间价折价 5%。AP 按卖一买进 50,000 份，花 $4,752,500，付赎回费 $1,000，换回按净值算值 $5,000,000 的债券。它能把这些债券变成多少钱？</p>
+<div class="tblw"><table class="bs"><thead><tr><th></th><th>评估价比真实可卖价高出</th><th>债券的半个价差</th><th>大批卖出的价格冲击</th><th>资产负债表和持有成本</th><th>能变现</th><th>AP 的净利润</th></tr></thead><tbody><tr><td>读法一：套利受阻</td><td class="n">0</td><td class="n">1%</td><td class="n">1.5%</td><td class="n">2%</td><td class="n">$4,775,000</td><td class="n">+$21,500</td></tr><tr><td>读法二：净值陈旧</td><td class="n">4%</td><td class="n">1%</td><td class="n">0</td><td class="n">0</td><td class="n">$4,750,000</td><td class="n">−$3,500</td></tr></tbody></table></div>
+<p>1% 的半个价差，取的是 SEC 报告所引 1.75 到 2 个百分点那个价差的大约一半；其余几个数都是假设，只为说明道理，不对应任何真实的 ETF 或任何一天。</p>
+<p>读法一里，份额确实便宜，AP 有 $21,500 的期望利润；可是成本只要再多 0.5 个百分点，利润就变成 −$3,500。为这点不确定的利润，占用几百万美元的资产负债表、承担几天的价格风险，不去做也说得通。读法二里，份额根本不便宜，是净值把债券估高了，买份额去赎回只会亏钱。</p>
+<p>两张账算出的是同一个 5% 折价，含义却相反。这就是这一课最想说清楚的一句话：<strong>价格偏离净值，不一定是 ETF 定价错了；有时候，错的是净值。</strong></p>
+<figure class="pf" id="fig4" aria-labelledby="fig4-t">
+  <figcaption class="pf-hd"><span class="flab">图 4</span><span id="fig4-t">同一个 5% 折价，两种读法</span><span class="kind model">示意模型</span></figcaption>
+  <p class="pf-desc">每份净值 $100.00，买一 $94.95、卖一 $95.05。AP 按卖一买进 50,000 份，花 $4,752,500，付赎回费 $1,000，换回按净值算 $5,000,000 的债券</p>
+  <div class="ctl"><span class="seg" role="group" aria-label="预设" id="fig4-seg"><button type="button" data-k="one" aria-pressed="true">读法一：套利受阻</button><button type="button" data-k="two" aria-pressed="false">读法二：净值陈旧</button></span></div>
+  <div class="ctl f4-sl"><label class="rng" for="fig4-s0">评估价比真实可卖价高出 <span class="val" id="fig4-v0">0%</span><input type="range" id="fig4-s0" min="0" max="5" step="0.5" value="0"></label><label class="rng" for="fig4-s1">债券的半个价差 <span class="val" id="fig4-v1">1%</span><input type="range" id="fig4-s1" min="0" max="5" step="0.5" value="1"></label><label class="rng" for="fig4-s2">大批卖出的价格冲击 <span class="val" id="fig4-v2">1.5%</span><input type="range" id="fig4-s2" min="0" max="5" step="0.5" value="1.5"></label><label class="rng" for="fig4-s3">资产负债表和持有成本 <span class="val" id="fig4-v3">2%</span><input type="range" id="fig4-s3" min="0" max="5" step="0.5" value="2"></label></div>
+  <div class="pf-stage f4">
+    <p class="f4-h">每份 $100.00 的净值与 $95.05 的买入价之间，差 <b>$4.95</b>，拆成三段</p>
+    <svg class="f4w" id="fig4-w" viewBox="0 0 640 92" aria-hidden="true"></svg>
+    <svg class="f4n" id="fig4-n" viewBox="0 0 340 92" aria-hidden="true"></svg>
+    <dl class="f4-parts" id="fig4-parts"></dl>
+    <dl class="outs">
+      <div><dt>四项合计</dt><dd id="fig4-sum"></dd></div>
+      <div><dt>能变现</dt><dd id="fig4-real"></dd></div>
+      <div><dt>AP 的净利润</dt><dd id="fig4-net"></dd></div>
+    </dl>
+  </div>
+  <p class="verdict" id="fig4-st" aria-live="polite"></p>
+  <p class="pf-note">示意，不对应任何真实 ETF 或任何一天。1% 的半个价差取 SEC 工作人员报告所引 3 月中旬投资级公司债价差（1.75 到 2 个百分点）的大约一半；其余参数都是假设。这张图只能说明两种读法各意味着什么，不能告诉你哪一种更对</p>
+  <details class="tbl"><summary>表格：两种读法</summary><div class="tblw">
+    <table class="bs"><thead><tr><th></th><th>评估价比真实可卖价高出</th><th>债券的半个价差</th><th>大批卖出的价格冲击</th><th>资产负债表和持有成本</th><th>能变现</th><th>净利润</th></tr></thead><tbody>
+      <tr><td>读法一：套利受阻</td><td class="n">0</td><td class="n">1%</td><td class="n">1.5%</td><td class="n">2%</td><td class="n">$4,775,000</td><td class="n">+$21,500</td></tr>
+      <tr><td>读法二：净值陈旧</td><td class="n">4%</td><td class="n">1%</td><td class="n">0</td><td class="n">0</td><td class="n">$4,750,000</td><td class="n">−$3,500</td></tr>
+    </tbody></table>
+    <p class="tnote">四项合计 4.93% 时盈亏平衡。盈亏平衡的卖一：读法一 $95.48（中间价折价约 4.57%），读法二 $94.98（约 5.07%）</p>
+  </div></details>
+</figure>
+<div class="quiz" id="q3" data-answer="2">
+  <p class="qq"><span class="qh">小题 3</span>下面四条证据里，哪一条更支持「净值陈旧」的读法？</p>
+  <ul class="opts"><li>一只大型高收益公司债 ETF 在 3 月中旬没有出现大折价</li><li>国债 ETF 的净值变动得比份额价格还大</li><li>ETF 价格里的意外变动能解释净值后来的变动，反过来却不行</li><li>折价出现时，AP 大量赎回，但没能把价差抹平</li></ul>
+  <p class="qhint" hidden><b>提示：</b>「净值陈旧」说的是：份额价格先动，净值后跟。哪一条证据说的是信息先到价格、后到净值？</p>
+  <p class="qans" hidden><b>答案：</b>C。这是 BIS 的发现：信息从 ETF 价格流向净值。A 和 B 是 Haddad 等人用来反驳「纯粹是净值陈旧」的证据；D 说明 AP 认为份额确实便宜、值得去套，更接近读法一。</p>
+</div>
+</section>
+
+<section id="s9" aria-labelledby="h-s9"><h2 id="h-s9" tabindex="-1"><span class="hn">第 09 节</span>投资者每天能看到的数字</h2>
+<p>两种读法要靠研究者去争。普通投资者能做的，是读懂基金每天公布的那几组数。</p>
+<p>SEC 的 ETF 规则要求基金每个营业日在网站上免费公布：开市前的持仓；前一个营业日的每份净值、市场价格和溢价折价；最近一个完整日历年及之后各季度，溢价和折价各有多少天的表格与折线图；最近 30 天的买卖价差中位数。溢价或折价连续超过 7 个交易日大于 2% 的，还要说明原因，并在网站上至少保留一年。开场那 49 只，就是用这条线回测出来的。</p>
+<p>读这些数的时候，记住这一课的两件事。第一，申赎套利会把价格拉向净值，但只拉到一段区间里，区间多宽，要看篮子好不好买卖。第二，净值本身也可能是估算：对股票 ETF，偏离大多说明份额价格偏了；对债券 ETF，尤其是在市场剧烈波动的日子，偏离的可能是净值。</p>
+<p>ETF 是把很多证券装进一个篮子的工具。篮子能分散什么风险，留到第 5 阶段；「同样的东西不能有两个价格」作为一般的定价原理，第 5 阶段也会回到这里。</p>
+</section>
+
+
+<section id="keys" class="keys" aria-labelledby="h-keys"><h2 id="h-keys" tabindex="-1">本课要点</h2>
+<ul><li>ETF 有两个价格：每份净值按基金持有资产的价格每天算一次；市场价格在交易所里随时成交。溢价或折价 =（市场价格 − 每份净值）÷ 每份净值。日内参考价值是交易时段里对净值的估算，不是成交价。</li><li>授权参与人可以和基金直接交换：申购时交篮子、换新份额，赎回时交份额、换篮子。份额总数因此会变。溢价时买篮子、申购、卖份额，折价时反过来，两边同时被推向中间；AP 没有义务这样做。</li><li>套利有成本：价差、申赎费、第 31 条费用、价格冲击、时间风险和资金占用。成本决定了一段无套利区间，价格只被拉进区间，不会拉到零。模型里这段区间约 ±0.11%，篮子越难买卖，区间越宽。</li><li>债券 ETF 的篮子难买难卖，篮子和持仓差别很大，净值多依靠评估价格估算。2020 年 3 月，许多公司债 ETF 出现 5% 以上的折价。</li><li>对这些折价有两种读法：套利受阻，份额真的便宜；净值陈旧，份额价格更及时。两者都有证据，也可以同时成立。价格偏离净值，不一定是 ETF 定价错了。</li></ul></section>
+
+<section class="srcs" id="srcs" aria-labelledby="h-srcs"><h2 id="h-srcs" tabindex="-1">来源</h2>
+<ul><li>17 CFR § 270.6c-11, <em>Exchange-traded funds</em>（Cornell LII 文本，含 85 FR 83291 修订），(a)(1) 定义与 (c)(1) 网站披露要求。</li><li>U.S. Securities and Exchange Commission, <em>Exchange-Traded Funds</em>, Final Rule, Release Nos. 33-10695; IC-33646, 84 FR 57162 (October 24, 2019)，第 57164–57165 页、第 57178–57179 页（日内参考价值）、第 57191–57192 页及表 2。</li><li>U.S. Securities and Exchange Commission, Office of Investor Education and Advocacy, <em>Updated Investor Bulletin: Exchange-Traded Funds (ETFs)</em>, February 23, 2023.</li><li>U.S. Securities and Exchange Commission, Division of Economic and Risk Analysis (staff), <em>U.S. Credit Markets: Interconnectedness and the Effects of the COVID-19 Economic Shock</em>, October 2020，第 36–38 页。</li><li>Aramonte, Sirio, and Fernando Avalos. "The recent distress in corporate bond markets: cues from ETFs." <em>BIS Bulletin</em> No. 6, April 14, 2020.</li><li>Todorov, Karamfil. "The anatomy of bond ETF arbitrage." <em>BIS Quarterly Review</em>, March 2021, pp. 41–53.</li><li>Haddad, Valentin, Alan Moreira, and Tyler Muir. "When Selling Becomes Viral: Disruptions in Debt Markets in the COVID-19 Crisis and the Fed's Response." <em>Review of Financial Studies</em> 34, no. 11 (2021): 5309–5351，第 2.3 节。</li><li>Koont, Naz, Yiming Ma, Ľuboš Pástor, and Yao Zeng. "Steering a Ship in Illiquid Waters: Active Management of Passive Funds." NBER Working Paper 30039, 2022；作者网站所载修订版（标注发表于 <em>Review of Financial Studies</em> 38, no. 10, 2025）。</li><li>Pan, Kevin, and Yao Zeng. "ETF Arbitrage under Liquidity Mismatch." ESRB Working Paper No. 59, December 2017（工作论文）。</li><li>上海证券交易所：《上海证券交易所交易型开放式指数基金业务实施细则（2020 年第二次修订）》，第十六条、第二十二条、第三十条、第三十一条。</li></ul></section>
+    </article>
+
+    <aside class="notesR" aria-label="读图说明">
+      <div><b>读图</b><span class="sw" style="border-top:3px solid var(--ink)"></span>实线：钱<br><span class="sw" style="border-top:3px dashed var(--ink)"></span>虚线：股票、份额<br><span class="sw" style="border-top:8px solid var(--pale)"></span>浅紫：无套利区间<br><span class="sw" style="border-top:8px solid var(--lime)"></span>荧光：这一步、当前位置</div>
+      <div><b>史实与模型</b>开场和图 3 的日期与数字来自 SEC 和 BIS 的原文。图 1、图 2 的股票 ETF 与股票甲、乙、丙是假设的，图 2 是教学模型，没有计入价格冲击、时间风险和资金成本。图 4 的公司债 ETF 是示意，不对应任何真实 ETF 或任何一天</div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site"><div class="w">
+  <div class="row"><b style="color:var(--ink)">MarketPilot</b><span>S03-04</span></div>
+  <p class="credits"><b>数据</b> 开场与图 3：美国证券交易委员会 2019 年 ETF 规则；国际清算银行 BIS Bulletin No. 6（2020）与 BIS Quarterly Review（2021 年 3 月），只引用文字中的数字 · 开场与各图均为原创排版，图 1、图 2、图 4 的基金都是假设的</p>
+</div></footer>
+
+<button class="totop" id="totop" type="button" aria-label="回到顶部" title="回到顶部（长按可拖动，双击复位）">
+  <svg class="ring" viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="31" r="28"/></svg>
+  <svg class="ico-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  <svg class="ico-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg>
+</button>
+<div class="totop-tip" id="totop-tip" role="status" aria-live="polite"></div>
+
+<script src="../../assets/totop.js"></script>
+<script src="data.js"></script>
+<script src="steps.js"></script>
+<script src="lesson.js"></script>
+<script src="../S02-02/reader.js"></script>
+</body>
+</html>

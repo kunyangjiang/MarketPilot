@@ -1,0 +1,120 @@
+/* 开场：一盎司金条的十年（形式 D，原创图解） */
+.vt{margin:0;border-radius:24px;border:1.5px solid var(--ink);background:var(--card);padding:26px 30px 18px;display:flex;flex-direction:column;gap:14px;justify-content:center;min-height:460px}
+.vt-hd{display:flex;align-items:center;gap:18px;border-bottom:2.5px solid var(--ink);padding-bottom:12px}
+.vt-bar{width:96px;height:auto;flex:none}
+.vt-k{margin:0;font:700 13px/1.5 var(--zh);color:var(--ink2);letter-spacing:.04em}
+.vt-n{margin:0;font:700 64px/1.05 var(--mono);letter-spacing:-.04em}
+.vt-l{margin:0;font:700 14px var(--zh);color:var(--ink2)}
+.vt-y{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.vt-y li{margin:0;border:1.5px solid var(--ink);border-radius:12px;padding:6px 10px;display:flex;flex-direction:column}
+.vt-y span{font:600 12px var(--zh);color:var(--ink2)}
+.vt-y b{font:700 24px/1.2 var(--mono)}
+.vt-fee{margin:0;font:500 14px/1.7 var(--zh);color:var(--vio2)}
+.vt-q{margin:0;font:700 18px/1.6 var(--serif);background:var(--lime);padding:8px 12px;border-radius:10px;align-self:flex-start}
+.vt figcaption{font:500 12px/1.6 var(--zh);color:var(--ink2)}
+
+/* 表格视图 */
+details.tbl{margin:12px 0 0}
+details.tbl summary{cursor:pointer;font:700 13px var(--zh);color:var(--ink2);padding:4px 2px;width:max-content;max-width:100%}
+details.tbl summary:focus-visible{outline:3px solid var(--vio);outline-offset:2px;border-radius:6px}
+details.tbl .tblw{margin:8px 0 0}
+details.tbl table.bs{font-size:14px;margin:0 0 12px}
+details.tbl table.bs td.n{font-size:13.5px}
+
+/* ---------- 图 1：两个问题，两张清单 ---------- */
+.f1s .f1w{display:block}
+.f1s svg text{font-family:var(--zh)}
+.f1s .h{font:800 14px var(--zh);fill:var(--ink2)}
+.f1s .bx{fill:var(--card);stroke:var(--ink);stroke-width:1.5}
+.f1s .bt{font:700 15px var(--zh);fill:var(--ink)}
+.f1s .sm{font:500 12.5px var(--zh);fill:var(--ink2)}
+.f1s .ln{stroke:var(--ink);stroke-width:3}
+.f1s .ld{stroke:var(--ink);stroke-width:2;stroke-dasharray:5 4}
+.f1s .ah{fill:var(--ink)}
+.f1s .px{fill:var(--lime);stroke:var(--ink);stroke-width:2}
+.f1s .pt{font:800 15px var(--zh);fill:var(--ink)}
+.f1s .lb{font:700 12.5px var(--zh);fill:var(--ink)}
+.f1t{display:none}
+.f1t-h{margin:0 0 6px;font:800 13.5px var(--zh);color:var(--ink2)}
+.f1t ul{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:6px}
+.f1t li{margin:0;display:flex;justify-content:space-between;align-items:center;gap:6px 10px;flex-wrap:wrap;border:1.5px solid var(--ink);border-radius:12px;padding:8px 12px;font:700 14.5px/1.5 var(--zh)}
+.f1t li small{display:block;font:500 12px/1.5 var(--zh);color:var(--ink2)}
+.f1t li em{font:700 12.5px var(--zh);font-style:normal;padding:1px 10px;border-radius:999px;border:1.5px dashed var(--ink)}
+.f1t li.dir em{background:var(--lime);border-style:solid}
+@media (max-width:620px){ .f1s .f1w{display:none} .f1t{display:block} }
+
+/* ---------- 图 2：一桶原油去了哪里 ---------- */
+.f2{display:flex;flex-direction:column;gap:12px}
+.f2-grid{display:grid;grid-template-columns:1.1fr 1.1fr .9fr;gap:10px}
+.bx{border:1.5px solid var(--ink);border-radius:12px;padding:9px 12px;background:var(--card);min-width:0;transition:opacity .25s}
+.bx.cur{box-shadow:0 0 0 3px var(--lime)}
+.bx.off{opacity:.3;border-style:dashed}
+.bx-h{margin:0 0 6px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+.bx-h b{font:800 14px/1.4 var(--zh)}
+.bx-h small{font:600 11.5px var(--zh);color:var(--ink2)}
+.bx-t,.f2-oil{margin:0;font:500 13px/1.6 var(--zh);color:var(--ink2)}
+.f2-bill{margin:6px 0 0;font:700 15px var(--mono);display:inline-block;padding:1px 10px;border:1.5px dashed var(--ink);border-radius:6px}
+.f2-bill:empty{display:none}
+.f2-bill.hl{background:var(--lime);border-style:solid}
+.f2-flows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.fl{display:grid;grid-template-columns:minmax(0,max-content) minmax(110px,1fr) minmax(0,max-content);align-items:center;gap:2px 10px;margin:0;padding:6px 10px;border-radius:10px;background:var(--bg);font:600 13px/1.5 var(--zh)}
+.fl .fr,.fl .to{font-weight:800}
+.fl .ar{position:relative;display:flex;justify-content:center;padding-bottom:6px}
+.fl .ar::before{content:"";position:absolute;left:0;right:8px;bottom:0;border-top:3px solid var(--ink)}
+.fl .ar::after{content:"";position:absolute;right:0;bottom:-5px;border-left:10px solid var(--ink);border-top:6.5px solid transparent;border-bottom:6.5px solid transparent}
+.fl .ar em{font:700 13px var(--mono);font-style:normal;white-space:nowrap}
+.fl.stock .ar::before{border-top-style:dashed}
+.fl small{grid-column:1/-1;font:500 12px/1.5 var(--zh);color:var(--ink2)}
+.fl.none{display:block;font-weight:500;color:var(--ink2)}
+.f2-tag{margin:0;display:flex;align-items:baseline;gap:10px;font:600 13px var(--zh);color:var(--ink2)}
+.f2-tag b{font:700 22px var(--mono);color:var(--ink);background:var(--lime);padding:0 10px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){.bx{transition:none}}
+
+/* ---------- 图 3：同一笔 $4,000 ---------- */
+.f3-note{margin:0 0 10px;font:500 13.5px var(--zh);color:var(--ink2)}
+.f3b svg text{font:600 12.5px var(--mono);fill:var(--ink2)}
+.f3b .ax{stroke:var(--ink);stroke-width:2}
+.f3b .z{stroke:var(--ink);stroke-width:3}
+.f3b .g{stroke:var(--line);stroke-width:1.5}
+.f3b .s-cf{fill:var(--lime);stroke:var(--ink);stroke-width:1.5}
+.f3b .s-price{fill:var(--ink)}
+.f3b .s-cost{fill:var(--pale);stroke:var(--vio2);stroke-width:2}
+.f3b .s-roll{fill:var(--vio)}
+.f3n{display:none!important}
+@media (max-width:560px){ .f3w{display:none!important} .f3n{display:block!important} }
+.f3-segs{margin:8px 0 0;display:flex;flex-direction:column;gap:4px}
+.f3-segs div{display:flex;align-items:center;gap:10px;padding:5px 8px;border-radius:8px;font:600 13.5px var(--zh)}
+.f3-segs i{flex:none;width:16px;height:14px;border-radius:3px;border:1.5px solid var(--ink)}
+.f3-segs i.s-cf{background:var(--lime)}
+.f3-segs i.s-price{background:var(--ink)}
+.f3-segs i.s-cost{background:var(--pale);border-color:var(--vio2)}
+.f3-segs i.s-roll{background:var(--vio);border-color:var(--vio)}
+.f3-segs dt{flex:1}
+.f3-segs dd{margin:0;font:700 15px var(--mono)}
+.f3-segs div.none dt,.f3-segs div.none dd{color:var(--ink3);font-weight:500}
+.f3-segs div.none dd{font-family:var(--zh);font-size:13px}
+.f3-tot{margin:8px 0 0;display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);padding-top:8px;font:700 14px var(--zh)}
+.f3-tot b{font:700 24px var(--mono);background:var(--lime);padding:0 8px;border-radius:6px}
+.f3-tot b.neg{background:var(--pale);color:var(--vio2)}
+
+/* ---------- 手机 ---------- */
+@media (max-width:1100px) and (min-width:761px){ .vt-n{font-size:52px} }
+@media (max-width:760px){
+  .vt{min-height:0;padding:16px 16px 12px;gap:10px}
+  .vt-bar{width:64px}
+  .vt-n{font-size:40px}
+  .vt-k{font-size:12px}
+  .vt-y{gap:5px}
+  .vt-y li{padding:4px 6px;border-radius:8px}
+  .vt-y span{font-size:10.5px}
+  .vt-y b{font-size:16px}
+  .vt-fee{font-size:12.5px;line-height:1.6}
+  .vt-q{font-size:15px}
+  .f2-grid{grid-template-columns:1fr 1fr}
+  .bx.inv{grid-column:1/-1}
+  .bx{padding:8px 10px}
+  .fl{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 8px}
+  .fl .ar{grid-column:1/-1;grid-row:2;justify-content:flex-start}
+  .fl .to{text-align:right}
+}
+@media print{ .vt{break-inside:avoid;min-height:0} details.tbl summary{display:none} }

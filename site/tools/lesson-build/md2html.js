@@ -60,7 +60,11 @@ function convert(md) {
       if ((m = first.match(/^\*\*【图 (\d+)(，续)?】/))) out.push('<!--FIG:' + m[1] + (m[2] ? 'b' : '') + '-->');
       else if (/^\*\*【开场图】/.test(first)) { /* 开场另做 */ }
       else if ((m = first.match(/^\*\*【小题 (\d+)】/))) out.push(quiz(nonEmpty, +m[1]).html);
-      else if (/^\*\*【中国对照】/.test(first)) out.push('<aside class="cn" aria-label="中国对照"><b>中国对照</b>' + nonEmpty.slice(1).map(x => '<p>' + inline(x) + '</p>').join('') + '</aside>');
+      else if ((m = first.match(/^\*\*【中国对照】(.*?)\*\*\s*(.*)$/))) {
+        // 标记同一行可以带小标题（**【中国对照】标题**）或正文第一段（**【中国对照】** 正文）；「（选读，可跳过）」不显示
+        const lead = m[2] && !/^（选读/.test(m[2]) ? [m[2]] : [];
+        out.push('<aside class="cn" aria-label="中国对照"><b>中国对照' + (m[1].trim() ? ' · ' + inline(m[1].trim()) : '') + '</b>' + lead.concat(nonEmpty.slice(1)).map(x => '<p>' + inline(x) + '</p>').join('') + '</aside>');
+      }
       else if ((m = first.match(/^\*\*历史补充[：:](.+)\*\*$/))) {
         const rows = nonEmpty.filter(x => /^\|/.test(x));
         out.push('<aside class="cn hist" aria-label="历史补充"><b>历史补充 · ' + inline(m[1].trim()) + '</b>' + nonEmpty.slice(1).filter(x => !/^\|/.test(x)).map(x => '<p>' + inline(x) + '</p>').join('') + (rows.length ? table(rows) : '') + '</aside>');

@@ -19,7 +19,7 @@ const r = convert(md);
 let body = r.body.replace(/<!--FIG:(\w+)-->/g, (m, k) => { if (!cfg.figs[k]) throw new Error('缺图 ' + k); return cfg.figs[k]; });
 if (/<!--FIG/.test(body)) throw new Error('图占位未替换');
 for (const [a, b] of cfg.replace || []) { if (!body.includes(a)) throw new Error('替换目标不存在：' + a); body = body.replace(a, b); }
-const h1 = md.match(/^# (.+)$/m)[1].trim();
+const h1 = md.match(/^# (.+)$/m)[1].trim().replace(/^S\d\d-\d\d\s+/, '').replace(/"([^"]*)"/g, '「$1」').replace(/“/g, '「').replace(/”/g, '」');
 const pad = n => String(n).padStart(2, '0');
 const vm = require('vm'), cat = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'site', 'assets', 'catalog.js'), 'utf8'), cat);

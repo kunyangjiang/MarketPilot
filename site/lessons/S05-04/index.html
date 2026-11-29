@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>不预测股票涨跌，怎么可能算出一份期权值多少钱？ · S05-04 · MarketPilot</title>
+<meta name="description" content="MarketPilot S05-04：不预测涨跌，用股票和借款复制一份期权，价格必须等于复制成本；多走一步，delta 随股价变化，复制必须调整；期权多头与空头的对冲方向相反，合成保护性看跌期权为什么在下跌时卖出。">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2212%22 fill=%22%23D4FF3A%22 stroke=%22%23111827%22 stroke-width=%227%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<a class="skip" href="#lesson-body">跳到正文</a>
+
+<header class="top"><div class="w">
+  <a class="logo" href="../../"><i></i>MarketPilot</a>
+  <nav class="mainnav" aria-label="主导航">
+    <a href="../../">首页</a>
+    <a href="../../#courses" aria-current="page">课程</a>
+    <a href="../../#stories">故事</a>
+  </nav>
+  <a class="sbtn" href="../../?search=" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>搜索</span></a>
+</div>
+<div class="rprog" aria-hidden="true"><i id="rprog"></i></div>
+</header>
+
+<main class="w" id="main">
+  <div class="crumb"><a href="../../#courses">课程</a><span>/</span><a href="../../#layer-2">第二层 价值、风险与信息</a><span>/</span><a href="../../#S05">S05 风险：度量、分散、定价与转移</a><span>/</span>第 4 课</div>
+
+  <section class="lhero" aria-labelledby="lesson-title">
+    <div class="card l">
+      <div class="lab">MarketPilot · S05 风险：度量、分散、定价与转移 · 第 4 课</div>
+      <h1 id="lesson-title">不预测股票涨跌，怎么可能算出一份期权值多少钱？</h1>
+      <p class="q">能被复制的东西为什么必须和复制品同价？股价变动之后，复制组合需要怎样调整？</p>
+      <p class="goal"><b>学习目标</b>能用一期二叉树以股票加借款复制一份期权，说明多期里对冲比例为何随股价变化，并区分对冲已有的期权头寸与动态复制，解释两者买卖方向为什么可能相反</p>
+    </div>
+    <figure class="h54" aria-labelledby="h54-cap">
+      <p class="h54-k" aria-hidden="true">行权价 $50 的看涨期权 · 三个月后到期<span>股价 $60 或 $40</span></p>
+      <div class="h54-two" aria-hidden="true">
+        <div class="h54-v"><p class="h54-who">认为九成会涨到 $60</p><p class="h54-pr">$5.20</p></div>
+        <div class="h54-v"><p class="h54-who">认为只有一成会涨到 $60</p><p class="h54-pr">$5.20</p></div>
+      </div>
+      <p class="h54-eq" aria-hidden="true"><b>半股</b>股票<span>＋</span>借款<b>$19.80</b><em>两种结果下都和期权分毫不差</em></p>
+      <p class="h54-note" aria-hidden="true">教学模型 · 股价、利率都是假设</p>
+      <figcaption class="sr" id="h54-cap">假设股价三个月后涨到 $60 或跌到 $40，利率 1%。不论认为上涨的概率是九成还是一成，行权价 $50 的看涨期权今天都值约 $5.20：用半股股票加 $19.80 的借款，就能在两种结果下复制它。教学模型</figcaption>
+    </figure>
+  </section>
+
+  <div class="card reader">
+    <nav class="ltoc" aria-label="本课章节">
+      <div class="lab">本课 9 节</div>
+      <ol id="toc">
+        <li><a href="#s1"><span class="n">01</span>$60，或者 $40</a></li>
+        <li><a href="#s2"><span class="n">02</span>先把假设摆在桌上</a></li>
+        <li><a href="#s3"><span class="n">03</span>用股票和借款搭一份看涨期权</a></li>
+        <li><a href="#s4"><span class="n">04</span>为什么必须是这个数</a></li>
+        <li><a href="#s5"><span class="n">05</span>没有用上的那个数</a></li>
+        <li><a href="#s6"><span class="n">06</span>多走一步：股数为什么要变</a></li>
+        <li><a href="#s7"><span class="n">07</span>同一次上涨，两个人往相反方向交易</a></li>
+        <li><a href="#s8"><span class="n">08</span>抵消，还是制造</a></li>
+        <li><a href="#s9"><span class="n">09</span>哪一条最先失效</a></li>
+        <li><a href="#keys"><span class="n">··</span>本课要点</a></li>
+        <li><a href="#srcs"><span class="n">··</span>来源</a></li>
+      </ol>
+    </nav>
+
+    <article id="lesson-body" tabindex="-1">
+<section id="s1" aria-labelledby="h-s1"><h2 id="h-s1" tabindex="-1"><span class="hn">第 01 节</span>$60，或者 $40</h2>
+<p>第 3 阶段第 7 课留下了一个问题。那一课里，北岭电池收在 $50，一份三个月后到期、行权价 $50 的看涨期权，权利金写成每股 $3。那是一个假设的数。课文只说权利金由市场买卖决定，没有说它应该是多少。</p>
+<p>这一课来算。先把情形压到最简单。<strong>假设</strong>北岭电池三个月后公布新电池的测试结果：结果好，股价涨到 $60；结果不好，跌到 $40；没有第三种可能。行权价 $50、三个月后到期的看涨期权，到期时要么值 $10（股价 $60，按 $50 买进，立刻值 $60），要么一文不值。</p>
+<p>它今天值多少？</p>
+<p>多数人的第一反应是：要看测试成功的可能有多大。十有八九会成功，它差不多值 $10；多半会失败，它就不值什么钱。看好的人和看坏的人，应该给出很不一样的价格。</p>
+<p>这一课要说明，在几条写明的假设下，这个直觉是错的：不管你认为上涨的概率是九成还是一成，答案都是同一个数。办法不是预测，而是复制：用股票和借来的钱，搭出一个到期时和期权分毫不差的组合。接着再看一件一期模型里看不到的事：股价一动，这个组合就得跟着调整；往哪个方向调整，取决于你手里的期权是买来的，还是卖出去的。</p>
+</section>
+
+<section id="s2" aria-labelledby="h-s2"><h2 id="h-s2" tabindex="-1"><span class="hn">第 02 节</span>先把假设摆在桌上</h2>
+<p>复制能不能成立，全看下面几条假设。结论在哪里成立、在哪里不成立，也由它们决定，所以先把它们列出来：</p>
+<ol><li><strong>股价下一期只有两种可能。</strong> 三个月后要么 $60，要么 $40。真实的股价当然可以落在任何地方。后面会看到，把时间切细、一小步一小步地走，可以让这个假设不那么粗糙。</li><li><strong>可以按无风险利率借钱和存钱。</strong> 上一课讲过，无风险利率是模型里的一个设定：这一期之内，回报完全确定。在这一课里，它只要求一件事：借出去的钱到期一定按约收回，借进来的钱按同一个利率付息，没有违约。这一课<strong>假设</strong>三个月的利率是 1%：今天借 $100，三个月后还 $101；今天存 $100，三个月后拿回 $101。</li><li><strong>股票可以自由买卖，也可以卖空，没有交易成本。</strong> 买半股也可以；卖空收到的钱可以全部拿去用；没有手续费、买卖价差、保证金和税。</li><li><strong>需要调整的时候，总能及时调整。</strong> 这一条在一期模型里用不上，到了多期才要紧：股价从一个价位走到下一个价位，中间不会一下子跳过去，让人来不及在该调整的地方调整。</li></ol>
+<p>另外还有两处简化。北岭电池在这段时间里不分红。期权只能在到期日行权，这叫<strong>欧式期权</strong>（European-style option）。第 3 阶段第 7 课说过，美国的股票期权一般是美式的，到期前任何一个交易日都能行权；提前行权会让计算多出一步比较，这一课不讨论。</p>
+<p>再注意这张清单里<strong>没有</strong>的东西：上涨的概率是多少，投资者怕不怕风险。这两样，复制都用不着。</p>
+</section>
+
+<section id="s3" aria-labelledby="h-s3"><h2 id="h-s3" tabindex="-1"><span class="hn">第 03 节</span>用股票和借款搭一份看涨期权</h2>
+<p>期权到期时只有两种结果：$10 或 $0。要找的，是一个在这两种结果下给出完全相同的钱的组合。</p>
+<p>先看股票。股价在两种结果之间差 $20（$60 对 $40），期权差 $10（$10 对 $0）。期权的起伏正好是股票的一半，所以持有<strong>半股</strong>股票，起伏就和期权一样大：股价 $60 时值 $30，$40 时值 $20，也差 $10。</p>
+<p>可是半股股票比期权多出了一截：两种结果下都多 $20。去掉这一截的办法是借钱。今天借一笔钱，让三个月后连本带息正好还 $20。利率 1%，今天能借到 $20 ÷ 1.01 ≈ $19.80。</p>
+<p>把两样放在一起：</p>
+<div class="tblw"><table class="bs"><thead><tr><th>三个月后</th><th>半股股票</th><th>归还借款</th><th>组合合计</th><th>看涨期权</th></tr></thead><tbody><tr><td>股价 $60</td><td class="n">$30</td><td class="n">−$20</td><td class="n">$10</td><td class="n">$10</td></tr><tr><td>股价 $40</td><td class="n">$20</td><td class="n">−$20</td><td class="n">$0</td><td class="n">$0</td></tr></tbody></table></div>
+<p>两种结果下，组合都和期权一模一样。这个组合今天的成本是：买半股花 $25，借来的 $19.80 抵掉一部分，自己只需出 $25 − $19.80 = $5.20。</p>
+<p>这里用到第 2 阶段第 5 课的一个看法：借钱，就是持有一笔负的现金；卖空，就是持有负的股票。组合里的借款，就是一笔 −$19.80 的现金。考克斯（John Cox）、罗斯（Stephen Ross）与鲁宾斯坦（Mark Rubinstein）1979 年的论文里有一句同样意思的注释：买债券等于借出，卖债券等于借入。</p>
+<p><strong>所以，这份看涨期权今天值 $5.20</strong>（更精确地说约 $5.198）。</p>
+<p>刚才那个「半股」有专门的名字。期权的起伏与股价的起伏之比，(10 − 0) ÷ (60 − 40) = 0.5，叫期权的 <strong>delta</strong>（Δ），也叫<strong>对冲比例</strong>（hedge ratio）。通俗地讲，delta 说的是两件事：股价变动 $1，期权价值大约跟着变动多少；复制一份期权，需要多少股股票。芝加哥期权交易所的术语表把 delta 定义为标的价格变动 $1 时期权价格的变动，并写明看涨期权的 delta 为正、看跌期权的为负。</p>
+<figure class="pf" id="fig1" aria-labelledby="fig1-t">
+  <figcaption class="pf-hd"><span class="flab">图 1</span><span id="fig1-t">一期复制，一步一步搭</span><span class="kind model">教学模型</span></figcaption>
+  <p class="pf-desc">股价三个月后只有两种结果；看每一格能不能对上</p>
+  <div class="pf-stage f1">
+    <div class="g1" id="fig1-g" role="group" aria-label="复制表">
+      <div class="c h" data-s="1"></div><div class="c h" data-s="1">今天</div><div class="c h" data-s="1">股价 $60</div><div class="c h" data-s="1">股价 $40</div>
+      <div class="c lb" data-s="1">股价</div><div class="c" data-s="1">$50</div><div class="c" data-s="1">$60</div><div class="c" data-s="1">$40</div>
+      <div class="c lb al" data-s="2">看涨期权（到期值）</div><div class="c al" data-s="2">？</div><div class="c al" data-s="2">$10</div><div class="c al" data-s="2">$0</div>
+      <div class="c lb" data-s="3">半股股票</div><div class="c" data-s="5">$25</div><div class="c" data-s="3">$30</div><div class="c" data-s="3">$20</div>
+      <div class="c lb vio" data-s="4">借款</div><div class="c vio" data-s="5">＋$19.80</div><div class="c vio" data-s="4">−$20</div><div class="c vio" data-s="4">−$20</div>
+      <div class="c lb sum al2" data-s="4">组合合计</div><div class="c sum al2" data-s="5">$5.20</div><div class="c sum al2" data-s="4">$10</div><div class="c sum al2" data-s="4">$0</div>
+    </div>
+    <p class="f1-cost" data-s="5" id="fig1-cost">今天的成本：$25 − $19.80 = <b>$5.20</b></p>
+    <div class="f1-p" data-s="6" id="fig1-p">
+      <label class="rng" for="fig1-r">上涨的概率 <span class="val" id="fig1-rv">50%</span><input type="range" id="fig1-r" min="10" max="90" step="5" value="50" aria-describedby="fig1-po"></label>
+      <dl class="outs" id="fig1-po" aria-live="polite">
+        <div><dt>按这个概率算出的平均到期值</dt><dd id="fig1-av"></dd></div>
+        <div class="fix"><dt>复制成本</dt><dd>$5.20</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="pf-now" aria-live="polite"></div>
+  <div class="pf-ctrl"><button type="button" data-a="prev">上一步</button><button type="button" class="pri" data-a="next">下一步</button><button type="button" data-a="again">重来</button><span class="cnt"></span></div>
+  <ol class="pf-steps"></ol>
+  <details class="tbl"><summary>表格：两种结果与今天的成本</summary><div class="tblw">
+    <table class="bs"><thead><tr><th>三个月后</th><th>半股股票</th><th>归还借款</th><th>组合合计</th><th>看涨期权</th></tr></thead><tbody>
+      <tr><td>股价 $60</td><td class="n">$30</td><td class="n">−$20</td><td class="n">$10</td><td class="n">$10</td></tr>
+      <tr><td>股价 $40</td><td class="n">$20</td><td class="n">−$20</td><td class="n">$0</td><td class="n">$0</td></tr>
+    </tbody></table>
+    <table class="bs"><caption>今天的成本</caption><thead><tr><th>买半股</th><th>借来的钱</th><th>自己出</th></tr></thead><tbody><tr><td class="n">$25</td><td class="n">$19.80（$20 ÷ 1.01）</td><td class="n">$5.20</td></tr></tbody></table>
+  </div></details>
+  <p class="pf-note">教学模型：股价、涨跌幅度与利率都是假设</p>
+</figure>
+</section>
+
+<section id="s4" aria-labelledby="h-s4"><h2 id="h-s4" tabindex="-1"><span class="hn">第 04 节</span>为什么必须是这个数</h2>
+<p>$5.20 不是一个「合理的估计」，而是一个「必须」。理由是第 3 阶段第 4 课讲过的<strong>套利</strong>：同一样东西在两处价格不同，就在便宜处买、在贵处卖。这里的「同一样东西」不是同一张纸，而是同一串将来的钱：期权和复制组合在每一种结果下付出的钱都一样，它们在经济上就是同一样东西。</p>
+<p>假设市场上这份期权卖 $6。那就卖出一份期权，收 $6；同时花 $5.20 搭一个复制组合，买半股、借 $19.80。三个月后，不管股价是 $60 还是 $40，组合的钱正好够应付卖出的期权，两边相抵。今天多出的 $0.80 留在手里，不承担任何风险。</p>
+<p>反过来，假设期权只卖 $4.50。那就买进期权，同时把组合反过来搭：卖空半股，收 $25，再借出 $19.80。今天净收 $25 − $19.80 − $4.50 = $0.70。三个月后，股价 $60 时，期权到期值 $10，收回借出的 $20，正好够花 $30 买回半股还掉；股价 $40 时，期权一文不值，收回的 $20 正好够买回半股。两种结果都不亏不赚，$0.70 也白赚。</p>
+<p>只要价格不是 $5.20，就有人能这样无风险地赚钱，而他们的买卖会把价格推回去。考克斯、罗斯与鲁宾斯坦正是这样推理的：如果没有无风险套利的机会，期权价格就必须等于复制组合的成本。</p>
+<div class="quiz" id="q1" data-answer="0">
+  <p class="qq"><span class="qh">小题 1</span>这份看涨期权在市场上卖 $5.50。不承担任何风险，今天最多能留下多少钱？</p>
+  <ul class="opts"><li>$0.30</li><li>$0.80</li><li>$5.50</li></ul>
+  <p class="qhint" hidden><b>提示：</b>先判断期权比复制组合贵还是便宜，再决定卖哪一边、买哪一边。复制组合的成本是多少？</p>
+  <p class="qans" hidden><b>答案：</b>A。期权比复制组合贵，就卖出期权收 $5.50，同时花 $5.20 买半股、借 $19.80 搭复制组合，今天留下 $0.30；三个月后两边相抵。B 是上面期权卖 $6 时的数；C 忘了收到的钱要拿去搭复制组合，否则卖出的期权在股价 $60 时会亏 $10。</p>
+</div>
+</section>
+
+<section id="s5" aria-labelledby="h-s5"><h2 id="h-s5" tabindex="-1"><span class="hn">第 05 节</span>没有用上的那个数</h2>
+<p>回头看整个计算，用到的是：今天的股价 $50，两种结果 $60 和 $40，行权价 $50，利率 1%。没有用到上涨的概率。</p>
+<p>拿两个人对比。甲认为测试九成会成功，乙认为只有三成。按各自的估计，期权到期时平均能拿到的钱，甲算出 0.9 × $10 = $9，乙算出 0.3 × $10 = $3。可他们面对的是同一个复制组合：半股股票加 $19.80 的借款，成本 $5.20。甲如果坚持按 $9 买进期权，任何人都可以卖给他，再花 $5.20 复制，稳赚 $3.80。论文的说法是：看多的人和看空的人，在期权相对于股价的价值上，必须意见一致。</p>
+<p>这不等于概率没有用。它去哪儿了？它已经在 $50 里面了。如果大家都相信九成会涨到 $60，今天就不会有人肯按 $50 卖股票。期权的价格是<strong>相对于股价</strong>算出来的：给定今天的股价、两种结果和利率，期权的价格就定了。投资者对概率的判断、对风险的态度，会通过股价间接起作用，但不是期权价格单独的决定因素。论文第 3 节对这一点说得很明白。</p>
+<p>真正起作用的，是股价可能走多远。把两种结果从 $60 和 $40 换成 $55 和 $45，期权到期时最多值 $5，同样的算法得出约 $2.72。所以第 3 阶段第 7 课那个 $3，并不是从这棵树里算出来的：两课的数都是假设，树换一个幅度，价格就跟着变。</p>
+<div class="quiz" id="q2" data-answer="1">
+  <p class="qq"><span class="qh">小题 2</span>判断：在这一课的模型里，如果市场上多数人突然相信测试成功的概率从五成升到九成，而今天的股价仍是 $50，两种结果和利率也都不变，这份看涨期权的价格应该上升。</p>
+  <ul class="opts"><li class="add">对</li><li class="add">错</li></ul>
+  <p class="qhint" hidden><b>提示：</b>复制组合的成本，是用哪几个数算出来的？其中有没有概率？</p>
+  <p class="qans" hidden><b>答案：</b>错。复制组合仍是半股股票加 $19.80 的借款，成本仍是 $5.20；期权价格只要偏离它，就有无风险套利。现实里，人们看法变了，通常先反映在股价上；股价一变，期权的价格才跟着变。</p>
+</div>
+<p>看跌期权也能这样复制，后面会用到。同一个行权价 $50 的看跌期权，到期时股价 $60 值 $0，股价 $40 值 $10。它和股价反着走，所以要<strong>卖空</strong>半股，再<strong>存</strong>一笔钱，让三个月后正好拿回 $30。股价 $60 时，买回半股要 $30，存款正好抵上，合计 $0；股价 $40 时，买回半股要 $20，存款还剩 $10。今天卖空半股收入 $25，存入 $30 ÷ 1.01 ≈ $29.70，净成本约 $4.70。看跌期权的 delta 是 (0 − 10) ÷ (60 − 40) = −0.5：负号表示复制它要卖空股票。</p>
+</section>
+
+<section id="s6" aria-labelledby="h-s6"><h2 id="h-s6" tabindex="-1"><span class="hn">第 06 节</span>多走一步：股数为什么要变</h2>
+<p>到这里，复制组合一旦搭好就不用再动：三个月后期权到期，一切结清。这是一期模型的特点，也是它的局限。真实的股价不会三个月只动一次。</p>
+<p>下面的内容，一期模型推不出来。把期权换成<strong>六个月后</strong>到期、行权价仍是 $50，让树多走一步。<strong>假设</strong>每三个月，股价都在当时的基础上涨 20% 或跌 20%，利率每三个月仍是 1%。三个月后股价是 $60 或 $40；六个月后有三种可能：$72（涨两次）、$48（一涨一跌，不论先后）、$32（跌两次）。</p>
+<p>先看三个月后的两个节点。从那里到期满只剩一步，正好可以用上一节的算法。</p>
+<p><strong>如果股价涨到了 $60</strong>：再过三个月，股价是 $72 或 $48，看涨期权到期分别值 $22 和 $0。期权差 $22，股价差 $24，delta = 22 ÷ 24 ≈ 0.92。</p>
+<p><strong>如果股价跌到了 $40</strong>：再过三个月，股价是 $48 或 $32，都低于行权价，期权到期都值 $0。期权没有起伏，delta = 0。</p>
+<p><strong>起点</strong>的 delta，要先用同样的算法算出三个月后两个节点上期权各值多少，再看它们的起伏与股价起伏之比。这一步的做法和前面完全相同，这里只给结果：约 0.57。</p>
+<p>把三个数放在一起：起点要持有约 0.57 股；股价涨到 $60 后，要持有约 0.92 股；跌到 $40 后，一股都不要。<strong>股价涨了，复制需要的股票变多；股价跌了，需要的变少。</strong></p>
+<p>道理不难想。涨到 $60 以后，期权到期时有价值的可能大了，它越来越像股票本身，delta 向 1 靠近；跌到 $40 以后，剩下的两种结果都让它一文不值，它越来越像一张废纸，delta 落到 0。看跌期权的 delta 是负数，变化的方向却一样，也是随股价上涨而变大：起点约 −0.43，涨到 $60 后约 −0.08，离 0 更近；跌到 $40 后是 −1，因为从 $40 出发，$48 和 $32 都低于行权价，看跌期权到期一定有价值，复制它要卖空整整一股。</p>
+<p>如果按起点的 0.57 股搭好组合，之后一动不动，会怎样？六个月后，股价 $72 时，看涨期权值 $22，组合只值约 $18.07，少了约 $3.93；股价 $48 时，期权一文不值，组合却还值约 $4.35；股价 $32 时，组合连借款都还不清，倒欠约 $4.80。一个固定不动的组合，只能在一步之内对上两种结果；树多走一步，它就对不上了。</p>
+<p>所以，复制组合必须随着股价持续调整。用股票和现金一路跟着调整、造出一份期权，叫<strong>动态复制</strong>（dynamic replication）；用同样的调整去抵消一个已经持有的期权头寸的风险，叫<strong>动态对冲</strong>（dynamic hedging）。两者用的是同一套 delta，目的却相反，这一点后面专门讲。</p>
+<p>还有一处值得注意：调整不用额外掏钱，也拿不出多余的钱。论文第 3 节证明了这一点：每到一个节点，原来的组合正好值够搭下一步所需的组合。复制者只是在股票和现金之间挪动，不往里加钱，也不往外拿钱。</p>
+<figure class="pf" id="fig2" aria-labelledby="fig2-t">
+  <figcaption class="pf-hd"><span class="flab">图 2</span><span id="fig2-t">两期树：每个节点该持有多少股</span><span class="kind model">教学模型</span></figcaption>
+  <p class="pf-desc">每三个月涨 20% 或跌 20%；六个月后到期，行权价 $50；图里只显示到期价值和 delta</p>
+  <p class="f-key" aria-hidden="true"><span class="k-d">持有多少股（delta）</span><span class="k-pay">到期时的期权价值</span></p>
+  <div class="pf-stage f2">
+    <p class="f2-ttl" id="fig2-ttl" aria-hidden="true"></p>
+    <svg class="sw-w" id="fig2-w" viewBox="0 0 640 330" aria-hidden="true"></svg>
+    <svg class="sw-n" id="fig2-n" viewBox="0 0 340 440" aria-hidden="true"></svg>
+    <p class="sr" id="fig2-sr"></p>
+  </div>
+  <div class="pf-now" aria-live="polite"></div>
+  <div class="pf-ctrl"><button type="button" data-a="prev">上一步</button><button type="button" class="pri" data-a="next">下一步</button><button type="button" data-a="again">重来</button><span class="cnt"></span></div>
+  <ol class="pf-steps"></ol>
+  <details class="tbl"><summary>表格：每个节点的股价与 delta</summary><div class="tblw">
+    <table class="bs"><thead><tr><th>节点</th><th>股价</th><th>看涨 delta</th><th>看跌 delta</th></tr></thead><tbody>
+      <tr><td>起点</td><td class="n">$50</td><td class="n">约 0.57</td><td class="n">约 −0.43</td></tr>
+      <tr><td>三个月后涨到 $60</td><td class="n">$60</td><td class="n">0.92（$22 ÷ $24）</td><td class="n">约 −0.08</td></tr>
+      <tr><td>三个月后跌到 $40</td><td class="n">$40</td><td class="n">0</td><td class="n">−1</td></tr>
+    </tbody></table>
+    <table class="bs"><caption>六个月后到期时的期权价值（行权价 $50）</caption><thead><tr><th>股价</th><th>$72</th><th>$48</th><th>$32</th></tr></thead><tbody>
+      <tr><td>看涨</td><td class="n">$22</td><td class="n">$0</td><td class="n">$0</td></tr>
+      <tr><td>看跌</td><td class="n">$0</td><td class="n">$2</td><td class="n">$18</td></tr>
+    </tbody></table>
+  </div></details>
+  <p class="pf-note">教学模型：股价、涨跌幅度与利率都是假设；delta 保留两位小数</p>
+</figure>
+</section>
+
+<section id="s7" aria-labelledby="h-s7"><h2 id="h-s7" tabindex="-1"><span class="hn">第 07 节</span>同一次上涨，两个人往相反方向交易</h2>
+<p>现在把 delta 交到两个具体的人手里。他们都做 <strong>delta 对冲</strong>：按 delta 买卖股票，让整个头寸在股价小幅变动时既不赚也不亏。第 3 阶段第 6 课的套期保值，是在期货上做一笔和现货方向相反的交易；这里是在股票上做一笔和期权方向相反的交易，道理相同，只是要跟着 delta 不断调整。下面都按 1 张合约、也就是 100 股计算，股数保留一位小数。</p>
+<p><strong>第一个人买入了 1 张看涨期权</strong>，也就是<strong>期权多头</strong>。起点 delta 约 0.57，他的期权相当于持有 57.2 股股票的涨跌。要抵消，他就卖空 57.2 股。</p>
+<ul><li>股价涨到 $60：delta 变成约 0.92，期权相当于 91.7 股。他要把卖空加到 91.7 股，也就是再<strong>卖出</strong> 34.5 股。</li><li>股价跌到 $40：delta 变成 0。他不再需要卖空，要把 57.2 股全部<strong>买回</strong>。</li></ul>
+<p>涨了卖，跌了买：<strong>他的对冲交易与价格走势反向。</strong></p>
+<p><strong>第二个人卖出了 1 张看涨期权</strong>，也就是<strong>期权空头</strong>。他的头寸正好是第一个人的反面，相当于卖空 57.2 股的涨跌。要抵消，他就持有 57.2 股。</p>
+<ul><li>股价涨到 $60：他要持有 91.7 股，于是<strong>买入</strong> 34.5 股。</li><li>股价跌到 $40：他不再需要股票，于是<strong>卖出</strong>全部 57.2 股。</li></ul>
+<p>涨了买，跌了卖：<strong>他的对冲交易与价格走势同向。</strong>考克斯、罗斯与鲁宾斯坦论文第 4 节的例子正是这样一位卖出看涨期权并对冲的人：股价上涨后，他按新的 delta 买入更多股票；股价下跌后，他卖出股票。</p>
+<p>换成看跌期权，结论不变。买入看跌期权并对冲的人，起点持有 42.8 股；股价涨到 $60，只需持有 8.3 股，卖出 34.5 股；跌到 $40，要持有 100 股，买入 57.2 股，仍是逆着价格走。卖出看跌期权的人则处处相反。决定方向的，不是看涨还是看跌，而是<strong>买入还是卖出</strong>。</p>
+<p>这就是为什么「期权卖方追涨杀跌」「做市商追涨杀跌」这类笼统的说法站不住。涨了买、跌了卖，俗称<strong>追涨杀跌</strong>；它描述的只是期权空头的对冲。第 2 阶段第 2 课讲过，<strong>做市商</strong>（market maker）同时挂买单和卖单，赚中间的差价。期权做市商也是这样，有人来买就卖给他，有人来卖就从他手里买，所以他手里可能是卖出的期权多，也可能是买入的多。他的对冲往哪边走，要看他手中期权的<strong>净头寸</strong>：净买入，对冲倾向于逆着价格走；净卖出，倾向于顺着价格走。整个市场的做市商净头寸是什么样子，对股价的短期波动有多大影响，是第 10 阶段第 3 课的问题。这一课只讲一个头寸的机制。</p>
+<p>现在可以给这个现象起名字了。delta 随股价变化的程度，叫 <strong>gamma</strong>（Γ）。通俗地讲，gamma 说的是：股价每变动 $1，delta 会变多少。芝加哥期权交易所的术语表正是这样定义的。买入的期权，不论看涨还是看跌，delta 都随股价上涨而变大：看涨从 0 到 0.57 再到 0.92，看跌从 −1 到 −0.43 再到 −0.08。所以期权多头的 <strong>gamma 为正</strong>（positive gamma）。卖出期权的人，头寸的 delta 处处反过来，<strong>gamma 为负</strong>（negative gamma）。前面的规律于是可以缩成一句：gamma 为正的对冲者逆着价格交易，gamma 为负的对冲者顺着价格交易。</p>
+<p>顺着价格交易，意味着买在高处、卖在低处。期权空头为什么肯这样做？因为他事先收下了权利金。在模型里，这笔权利金正好够支付这套对冲从头到尾的净成本，不多也不少。这是「期权价格等于复制成本」换一个角度的说法。</p>
+<div class="quiz open" id="q3">
+  <p class="qq"><span class="qh">小题 3 · 想一想</span>某人卖出了 1 张行权价 $50、六个月后到期的看跌期权，并按这一课的两期树做 delta 对冲。三个月后股价从 $50 涨到 $60。他要买入还是卖出股票？约多少股？</p>
+  <p class="qhint" hidden><b>提示：</b>先想清楚他起点持有还是卖空股票：卖出看跌期权，股价下跌时他亏，所以他的头寸像持有还是像卖空？再看看跌期权的 delta 从 −0.43 变成了多少。</p>
+  <p class="qans" hidden><b>参考答案：</b>买入约 34.5 股。卖出看跌期权的人在股价下跌时亏钱，他的头寸相当于持有 42.8 股，所以起点要卖空 42.8 股来抵消。涨到 $60 后，看跌期权的 delta 约 −0.08，只需卖空 8.3 股，于是买回 34.5 股。股价涨了他买入，是顺着价格交易，和 gamma 为负一致。</p>
+</div>
+</section>
+
+<section id="s8" aria-labelledby="h-s8"><h2 id="h-s8" tabindex="-1"><span class="hn">第 08 节</span>抵消，还是制造</h2>
+<p>对冲一个已经持有的期权头寸，目的是<strong>抵消</strong>它对股价的敏感度。动态复制一份期权，目的是<strong>制造</strong>出这份敏感度。两者的符号相反，所以针对同一份期权，买卖的方向也相反。</p>
+<p>第 3 阶段第 7 课讲过<strong>保护性看跌期权</strong>（protective put）：持有股票，再买入看跌期权，给股票上一份保险。如果市场上买不到合适的看跌期权呢？可以自己合成：手里的股票，加上一份用卖空股票加存款复制出来的看跌期权。两者合在一起，就是「少持有一些股票，其余放在现金里」。在两期树的起点，1 股加上复制的看跌期权（卖空 0.43 股），合计持有约 0.57 股，其余是现金。股价一跌，看跌期权的 delta 变得更负，合起来要持有的股票就更少。</p>
+<p>把三种做法放在一起，看同一份看跌期权（行权价 $50，六个月后到期，1 张即 100 股）在股价从 $50 跌到 $40 时，各自要怎样交易：</p>
+<div class="tblw"><table class="bs"><thead><tr><th>做法</th><th>目的</th><th>起点的股票</th><th>跌到 $40 后需要</th><th>股价下跌时的交易</th></tr></thead><tbody><tr><td>持有看跌期权，并做 delta 对冲</td><td>抵消手中看跌期权的敏感度</td><td>持有 42.8 股</td><td>持有 100 股</td><td>买入 57.2 股</td></tr><tr><td>卖出看跌期权，并做 delta 对冲</td><td>抵消卖出的看跌期权的敏感度</td><td>卖空 42.8 股</td><td>卖空 100 股</td><td>卖出 57.2 股</td></tr><tr><td>手里没有任何期权，用股票加现金合成保护性看跌期权</td><td>制造一份看跌期权多头</td><td>持有 57.2 股，其余现金</td><td>0 股，全部现金</td><td>卖出 57.2 股</td></tr></tbody></table></div>
+<figure class="pf" id="fig3" aria-labelledby="fig3-t">
+  <figcaption class="pf-hd"><span class="flab">图 3</span><span id="fig3-t">同一次涨跌，三种人怎样交易</span><span class="kind model">教学模型</span></figcaption>
+  <p class="pf-desc">选期权和价格，再点「下一步」，三行依次亮起；1 张合约 = 100 股</p>
+  <div class="ctl">
+    <span class="seg" role="group" aria-label="看哪一种期权" id="fig3-t1"><button type="button" data-v="put" aria-pressed="true">看跌期权</button><button type="button" data-v="call" aria-pressed="false">看涨期权</button></span>
+    <span class="seg" role="group" aria-label="股价怎么走" id="fig3-t2"><button type="button" data-v="down" aria-pressed="true">股价跌到 $40</button><button type="button" data-v="up" aria-pressed="false">股价涨到 $60</button></span>
+  </div>
+  <div class="pf-stage f3">
+    <ol class="cards" id="fig3-c"></ol>
+    <p class="sr" id="fig3-sr"></p>
+  </div>
+  <div class="pf-now" aria-live="polite"></div>
+  <div class="pf-ctrl"><button type="button" data-a="prev">上一步</button><button type="button" class="pri" data-a="next">下一步</button><button type="button" data-a="again">重来</button><span class="cnt"></span></div>
+  <ol class="pf-steps"></ol>
+  <details class="tbl"><summary>表格：看跌、看涨，上涨、下跌</summary><div class="tblw">
+    <table class="bs"><thead><tr><th>情形</th><th>做法</th><th>目的</th><th>起点</th><th>之后</th><th>交易</th></tr></thead><tbody>
+      <tr><td>看跌 · 股价涨到 $60</td><td>持有看跌期权，并做 delta 对冲</td><td>抵消</td><td class="n">持有 42.8 股</td><td class="n">持有 8.3 股</td><td>卖出 34.5 股</td></tr>
+      <tr><td>看跌 · 股价涨到 $60</td><td>卖出看跌期权，并做 delta 对冲</td><td>抵消</td><td class="n">卖空 42.8 股</td><td class="n">卖空 8.3 股</td><td>买入 34.5 股</td></tr>
+      <tr><td>看跌 · 股价涨到 $60</td><td>没有期权，用股票加现金合成保护性看跌期权</td><td>制造</td><td class="n">持有 57.2 股</td><td class="n">持有 91.7 股</td><td>买入 34.5 股</td></tr>
+      <tr><td>看跌 · 股价跌到 $40</td><td>持有看跌期权，并做 delta 对冲</td><td>抵消</td><td class="n">持有 42.8 股</td><td class="n">持有 100 股</td><td>买入 57.2 股</td></tr>
+      <tr><td>看跌 · 股价跌到 $40</td><td>卖出看跌期权，并做 delta 对冲</td><td>抵消</td><td class="n">卖空 42.8 股</td><td class="n">卖空 100 股</td><td>卖出 57.2 股</td></tr>
+      <tr><td>看跌 · 股价跌到 $40</td><td>没有期权，用股票加现金合成保护性看跌期权</td><td>制造</td><td class="n">持有 57.2 股</td><td class="n">0 股</td><td>卖出 57.2 股</td></tr>
+      <tr><td>看涨 · 股价涨到 $60</td><td>持有看涨期权，并做 delta 对冲</td><td>抵消</td><td class="n">卖空 57.2 股</td><td class="n">卖空 91.7 股</td><td>卖出 34.5 股</td></tr>
+      <tr><td>看涨 · 股价涨到 $60</td><td>卖出看涨期权，并做 delta 对冲</td><td>抵消</td><td class="n">持有 57.2 股</td><td class="n">持有 91.7 股</td><td>买入 34.5 股</td></tr>
+      <tr><td>看涨 · 股价涨到 $60</td><td>没有期权，用股票加借款合成看涨期权</td><td>制造</td><td class="n">持有 57.2 股</td><td class="n">持有 91.7 股</td><td>买入 34.5 股</td></tr>
+      <tr><td>看涨 · 股价跌到 $40</td><td>持有看涨期权，并做 delta 对冲</td><td>抵消</td><td class="n">卖空 57.2 股</td><td class="n">0 股</td><td>买入 57.2 股</td></tr>
+      <tr><td>看涨 · 股价跌到 $40</td><td>卖出看涨期权，并做 delta 对冲</td><td>抵消</td><td class="n">持有 57.2 股</td><td class="n">0 股</td><td>卖出 57.2 股</td></tr>
+      <tr><td>看涨 · 股价跌到 $40</td><td>没有期权，用股票加借款合成看涨期权</td><td>制造</td><td class="n">持有 57.2 股</td><td class="n">0 股</td><td>卖出 57.2 股</td></tr>
+    </tbody></table>
+  </div></details>
+  <p class="pf-note">教学模型：股价、涨跌幅度与利率都是假设；股数保留一位小数</p>
+</figure>
+<p>第三行和第二行的交易一模一样。原因在于：卖出看跌期权的人要抵消风险，手里就得拿着一份这份看跌期权的复制品，而合成者做的也正是复制这份看跌期权。<strong>合成一份期权多头，就要做出和期权空头对冲者相同的交易。</strong></p>
+<p>第三行跌到 $40 时为什么一股不留？从 $40 出发，下一步是 $48 或 $32，都低于 $50；股票加看跌期权到期时一定正好值 $50。要在两种结果下都拿到 $50，最简单的做法就是今天把 $50 ÷ 1.01 ≈ $49.50 全部放在现金里。保险兜底，靠的正是「跌了就卖」。</p>
+<p>这张表还藏着一处关键的不对称。如果这份看跌期权是在市场上真实买卖的，就有一个买方、一个卖方。卖方对冲时在下跌中卖出；买方如果也做对冲，就在下跌中买入，两边的股票交易可能部分抵消。合成的保护性看跌期权没有这样的对面一方：没有人卖给合成者一份期权，也就没有一个承担对应期权风险、在下跌时买入股票的对手方。它在下跌时的卖出，是单方面的。</p>
+<p>1980 年代，美国一些机构投资者正是用这种办法给股票组合「上保险」，叫<strong>组合保险</strong>（portfolio insurance）。1988 年 1 月，美国总统任命的市场机制工作组（主席是尼古拉斯·布雷迪）在报告里描述它：目的是让机构在市场上涨时分享涨幅，在下跌时保护组合；做法是借助从股票期权分析推导出来的计算机模型，算出不同市场价位上股票与现金的最优比例。报告把它归入在下跌的市场里卖出、在上涨的市场里买入的策略。也就是说，组合保险就是上表第三行的动态复制。鲁宾斯坦与利兰（Hayne Leland）1981 年发表的文章，在摘要里也写到，机构可以用这样的复制组合，为没有上市期权的股票自己造出保护性看跌期权。</p>
+</section>
+
+<section id="s9" aria-labelledby="h-s9"><h2 id="h-s9" tabindex="-1"><span class="hn">第 09 节</span>哪一条最先失效</h2>
+<p>回到开头那张假设清单。复制的结论很硬，硬在它的假设上；现实里，每一条都会松动，松动的程度却不一样。</p>
+<p><strong>只有两种结果。</strong> 这一条看起来最假，其实最好补救。股价一步只走两种，步数一多，股价就能落在很多不同的价位上；论文第 5 节就是让每一步越来越短、步数越来越多，去逼近真实的价格变动。可如果一步之内真有三种结果，复制就会失灵，下面的小题会算给你看。</p>
+<p><strong>按无风险利率借贷。</strong> 真实世界里，借钱的利率高于存钱的利率。复制的成本于是不再是一个点，而是一段区间，就像第 3 阶段第 4 课里交易成本让 ETF 的价格可以在一段无套利区间里浮动。</p>
+<p><strong>没有交易成本。</strong> 动态复制要不停地调整。每调整一次，都要付手续费和买卖价差；调得越勤，花得越多，调得太少，又对不准。</p>
+<p><strong>及时调整，价格不会跳过调整点。</strong> 这一条最容易失效，后果也最严重。前三条出问题时，复制只是变贵了、变粗了；这一条出问题时，复制者在跳过去的那一段里根本没有机会交易。以合成保护性看跌期权为例：按计划，股价跌到 $40 时应当把股票卖光；如果股价一下子从 $50 跳到 $32，中间没有停在 $40，他手里还拿着 57.2 股，保险的底就破了。而且股价跌得越多，按计划要卖的股票就越多。</p>
+<p>组合保险依赖的正是最后这一条：需要卖的时候，能按接近当时的价格卖出去。1987 年 10 月 19 日，这一条失效了。总统工作组的报告写道，采用组合保险的机构以为能在很短的时间里卖出巨大的头寸、价格却变动不大，这个信念在那年 10 月被证明不现实。那一天的经过，以及组合保险该负多大责任，留到第 8 阶段第 5 课。</p>
+<div class="quiz open" id="q4">
+  <p class="qq"><span class="qh">小题 4 · 想一想</span>假设三个月后北岭电池有三种可能：$60、$50 或 $40。用这一课的半股股票加 $19.80 借款，还能复制行权价 $50 的看涨期权吗？</p>
+  <p class="qhint" hidden><b>提示：</b>分别算出三种结果下组合值多少、期权值多少。三个数能不能都对上？如果调整股数和借款，能不能让三个数同时对上？</p>
+  <p class="qans" hidden><b>参考答案：</b>不能。股价 $60 和 $40 时，组合分别值 $10 和 $0，和期权一致；但股价 $50 时，组合值 $25 − $20 = $5，期权到期却值 $0。只有两样工具（股票和借款），一般只能同时对上两种结果。论文第 3 节也指出，三种结果的价格变动，无法单靠套利推出期权的价格。</p>
+</div>
+<p>回到标题。不预测涨跌也能算出期权的价格，是因为期权可以用股票和借款复制出来，而复制品的成本不需要任何人猜对方向。但复制不是一次就完的事：股价一动，股数就得变；同样一次下跌，抵消期权风险的人在买，制造期权的人在卖。看清自己站在哪一边，才知道这套机制在市场里推的是哪个方向。</p>
+</section>
+
+
+<section id="keys" class="keys" aria-labelledby="h-keys"><h2 id="h-keys" tabindex="-1">本课要点</h2>
+<ul><li>在写明的假设下（下一期只有两种结果；能按无风险利率借贷；能自由买卖和卖空、没有交易成本；多期时能及时调整），一份期权可以用股票加借款复制。期权价格必须等于复制组合的成本，否则就有无风险套利。</li><li>一期例子：股价 $50，三个月后 $60 或 $40，利率 1%，行权价 $50。看涨期权 = 0.5 股 − $19.80 借款 ≈ $5.20；看跌期权 = 卖空 0.5 股 + $29.70 存款 ≈ $4.70。计算里没有上涨的概率；概率通过股价间接起作用。</li><li>delta 是期权起伏与股价起伏之比，也是复制所需的股数。两期树里，看涨期权的 delta 从约 0.57 变为约 0.92（上涨后）或 0（下跌后）。这是一期模型推不出的新内容：复制和对冲都必须持续调整。</li><li>调整的方向取决于头寸：期权多头的对冲逆着价格交易（gamma 为正），期权空头的对冲顺着价格交易（gamma 为负）。不能笼统地说期权卖方或做市商追涨杀跌，要看净头寸。</li><li>对冲已有头寸是抵消敏感度，动态复制是制造敏感度。同一份看跌期权在下跌时：持有者对冲要买，卖出者对冲要卖，合成保护性看跌期权（组合保险）也要卖，而且没有对手方的买入与之对应。</li><li>最容易失效的假设是「价格不会跳过调整点」。组合保险依赖它，它在 1987 年 10 月 19 日失效；那一天的经过见第 8 阶段第 5 课。</li></ul></section>
+
+<section class="srcs" id="srcs" aria-labelledby="h-srcs"><h2 id="h-srcs" tabindex="-1">来源</h2>
+<ul><li>Cox, John C., Stephen A. Ross, and Mark Rubinstein. 「Option Pricing: A Simplified Approach.」 Working paper, March 1979 (revised July 1979), Sections 2–5; published under the same title in <em>Journal of Financial Economics</em> 7, no. 3 (1979): 229–263.</li><li>The Presidential Task Force on Market Mechanisms (Nicholas F. Brady, Chairman). <em>Report of the Presidential Task Force on Market Mechanisms</em>. Washington, DC: U.S. Government Printing Office, January 1988, pp. 7, 9, 55–56.</li><li>Rubinstein, Mark, and Hayne E. Leland. 「Replicating Options with Positions in Stock and Cash.」 <em>Financial Analysts Journal</em> 37, no. 4 (1981): 63–72（摘要）.</li><li>Cboe Options Institute. <em>Glossary</em>: 「Delta」, 「Gamma」, 「European Exercise」, 「American Exercise」.</li><li>Cboe. <em>Equity Options Product Specifications</em>.</li></ul></section>
+    </article>
+
+    <aside class="notesR" aria-label="读图说明">
+      <div><b>读图</b><span class="sw" style="border-top:3px solid var(--ink)"></span>墨黑：股价、持有的股票<br><span class="sw" style="border-top:3px solid var(--vio)"></span>紫色：借款、卖空、卖出<br><span class="sw" style="border-top:8px solid var(--lime)"></span>荧光：这一步<br><span class="sw" style="border-top:2px dashed var(--ink2)"></span>虚线：只有一步之内才对得上</div>
+      <div><b>史实与模型</b>本课全部是教学模型：$50、涨跌 20%、每三个月利率 1%、行权价 $50 都是假设的，北岭电池是虚构的。图里不出现两期的期权价格，只显示到期价值和 delta。组合保险与 1987 年的事实见课文，不在图里</div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site"><div class="w">
+  <div class="row"><b style="color:var(--ink)">MarketPilot</b><span>S05-04</span></div>
+  <p class="credits"><b>说明</b> 开场与课内各图均为原创示意，数字是教学假设，不含任何真实价格或指数序列；北岭电池是虚构的。</p>
+</div></footer>
+
+<button class="totop" id="totop" type="button" aria-label="回到顶部" title="回到顶部（长按可拖动，双击复位）">
+  <svg class="ring" viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="31" r="28"/></svg>
+  <svg class="ico-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  <svg class="ico-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg>
+</button>
+<div class="totop-tip" id="totop-tip" role="status" aria-live="polite"></div>
+
+<script src="../../assets/totop.js"></script>
+<script src="data.js"></script>
+<script src="steps.js"></script>
+<script src="lesson.js"></script>
+<script src="../S02-02/reader.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+/* ---------- 开场：三次降息（文字排版，形式 B） ---------- */
+.cuts{margin:0;border-radius:24px;border:1.5px solid var(--ink);background:var(--card);padding:28px 32px 24px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.cuts-k{margin:0;font:700 13px var(--zh);letter-spacing:.06em;color:var(--ink2)}
+.cuts-h{margin:-8px 0 0;font:900 27px/1.4 var(--serif);color:var(--ink)}
+.cuts-h b{font:700 42px/1 var(--mono);letter-spacing:-.03em;background:var(--lime);padding:0 8px;border-radius:6px;vertical-align:-3px}
+.cuts-tl{list-style:none;margin:0;padding:22px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative}
+.cuts-tl::before{content:"";position:absolute;left:6px;right:6px;top:7px;border-top:2.5px solid var(--ink)}
+.cuts-tl li{position:relative;display:flex;flex-direction:column;gap:2px;margin:0}
+.cuts-tl li::before{content:"";position:absolute;left:0;top:-21px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2.5px solid var(--ink)}
+.cuts-tl li.a::before{background:var(--ink)}
+.cuts-tl li:last-child{align-items:flex-end;text-align:right}
+.cuts-tl li:last-child::before{left:auto;right:0}
+.cuts-tl li:nth-child(2){align-items:center;text-align:center}
+.cuts-tl li:nth-child(2)::before{left:calc(50% - 6px)}
+.cuts-tl span{font:700 14px var(--zh);color:var(--ink)}
+.cuts-tl b{font:700 26px/1.15 var(--mono);letter-spacing:-.02em;color:var(--ink)}
+.cuts-tl small{font:500 12px var(--zh);color:var(--ink2)}
+.cuts-tl li.m span,.cuts-tl li.m b{color:var(--ink3)}
+.cuts-out{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cuts-out div{border-top:2.5px solid var(--ink);padding-top:8px}
+.cuts-out div.dn{border-top:2.5px dashed var(--vio2)}
+.cuts-out dt{font:700 13.5px/1.5 var(--zh);color:var(--ink2)}
+.cuts-out dd{margin:2px 0 0;font:700 15px var(--zh);color:var(--ink)}
+.cuts-out dd b{display:block;font:700 38px/1.15 var(--mono);letter-spacing:-.03em;white-space:nowrap}
+.cuts-out div.dn dd b{color:var(--vio2)}
+.cuts-src{margin:0;align-self:flex-start;border:1.5px dashed var(--ink2);border-radius:8px;padding:5px 10px;font:500 12.5px/1.6 var(--zh);color:var(--ink2)}
+
+/* ---------- 图通用 ---------- */
+.pf .off{opacity:.12}
+details.tbl{margin:12px 0 0}
+details.tbl summary{cursor:pointer;font:700 13px var(--zh);color:var(--ink2);padding:4px 2px;width:max-content;max-width:100%}
+details.tbl summary:focus-visible{outline:3px solid var(--vio);outline-offset:2px;border-radius:6px}
+details.tbl .tblw{margin:8px 0 0}
+details.tbl table.bs{font-size:14px}
+details.tbl table.bs td.n{font-size:13.5px}
+details.tbl table.bs th[scope=row]{background:none;color:var(--ink);font-size:13px}
+
+/* ---------- 图 1：两张日期卡 ---------- */
+.f1-cards{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto repeat(5,auto);gap:0 14px}
+.f1-day{display:grid;grid-row:span 6;grid-template-rows:subgrid;border:1.5px solid var(--ink);border-radius:14px;padding:0 14px 6px}
+.f1-day dl{display:contents}
+.f1-date{margin:0;padding:12px 0 8px;font:900 18px var(--serif);border-bottom:2.5px solid var(--ink)}
+.f1-r{padding:9px 0;border-bottom:1px solid var(--line);transition:opacity .25s}
+.f1-r:last-child{border-bottom:0}
+.f1-r dt{font:600 12px var(--zh);color:var(--ink2);margin:0 0 2px}
+.f1-r dd{margin:0;font:700 15px/1.6 var(--zh);color:var(--ink)}
+.f1-r dd small{display:block;font:500 12.5px var(--zh);color:var(--ink2)}
+.f1-r .yl{display:block;font:700 16px var(--mono)}
+.f1-r .mv{font:700 24px var(--mono);white-space:nowrap}
+.f1-r .mv.dn{color:var(--vio2)}
+.mv i,.cuts-out dd b i{font:700 .62em var(--zh);font-style:normal}
+.f1 .f1-r.off{opacity:1}
+.f1 .f1-r.off dd{visibility:hidden}
+.f1 .f1-r.off dt{color:var(--ink3)}
+.f1 .f1-r.cur{background:var(--lime);border-radius:8px;margin:0 -8px;padding-left:8px;padding-right:8px}
+.f1-end{margin:12px 0 0;text-align:center;font:800 16px/1.6 var(--serif);transition:opacity .25s}
+.f1 .f1-end.cur{background:var(--lime);border-radius:8px}
+
+/* ---------- 图 2：示意折线 ---------- */
+.f2 svg text{font:500 12px var(--mono);fill:var(--ink2)}
+.f2 .g{stroke:var(--line);stroke-width:1}
+.f2 .g.one{stroke:var(--ink3);stroke-dasharray:4 4}
+.f2 .axl,.f2 .tk{stroke:var(--ink);stroke-width:1.5}
+.f2 svg text.axt{font:600 12px var(--zh)}
+.f2 .m0{fill:var(--lime);opacity:.55}
+.f2 svg text.m0t{font:700 11.5px var(--zh);fill:var(--ink)}
+.f2 .ln{fill:none;stroke-width:3;stroke-linejoin:round}
+.f2 .ln.good{stroke:var(--ink)}
+.f2 .ln.bad{stroke:var(--vio2);stroke-dasharray:8 5}
+.f2 .dt.good{fill:var(--ink)}
+.f2 .dt.bad{fill:var(--vio2)}
+.f2 .st{fill:var(--card);stroke:var(--ink);stroke-width:2.5}
+.f2 svg text.stt{font:700 12px var(--zh);fill:var(--ink)}
+.f2 svg text.lb{font:700 12.5px var(--zh)}
+.f2 svg text.lv{font:700 13px var(--mono)}
+.f2 svg text.good{fill:var(--ink)}
+.f2 svg text.bad{fill:var(--vio2)}
+.f2-zoom{margin:8px 0 0;font:600 13.5px/1.6 var(--zh);color:var(--ink);border-left:5px solid var(--lime);padding-left:10px;transition:opacity .25s}
+.f2-msg{margin:10px 0 0;font:800 16px/1.6 var(--serif);color:var(--ink);transition:opacity .25s}
+.f2 .off{opacity:0}
+.f2 .f2-msg.cur{background:var(--lime);border-radius:8px;padding:2px 8px}
+.f2n{display:none!important}
+@media (max-width:560px){ .f2w{display:none!important} .f2n{display:block!important} }
+
+/* ---------- 图 3：分步柱 ---------- */
+.f3{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:center}
+.f3 svg text{font:500 12px var(--mono);fill:var(--ink2)}
+.f3 .g{stroke:var(--line);stroke-width:1}
+.f3 .axl{stroke:var(--ink);stroke-width:1.5}
+.f3 .bar.base{fill:#6B7280}
+.f3 .bar.cf{fill:var(--ink)}
+.f3 .bar.dr{fill:var(--vio2)}
+.f3 .ghost{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:5 4}
+.f3 .ref{stroke:var(--ink2);stroke-width:2;stroke-dasharray:6 4}
+.f3 svg text.bn{font:700 13.5px var(--zh);fill:var(--ink)}
+.f3 svg text.bv{font:700 18px var(--mono);fill:var(--ink)}
+
+.f3 svg text.bv tspan.bs2{font:600 12px var(--mono)}
+.f3 svg text.bs2{font:600 13px var(--mono);fill:var(--ink2)}
+.f3 svg text.reft{font:600 12px var(--zh);fill:var(--ink2)}
+.f3n{display:none!important}
+.f3-side{display:flex;flex-direction:column;gap:8px}
+.f3-tag{margin:0;align-self:flex-start;font:800 13px var(--zh);padding:3px 12px;border-radius:999px;border:1.5px solid var(--ink)}
+.f3-tag[data-k=cf]{background:var(--ink);color:var(--lime)}
+.f3-tag[data-k=dr]{background:var(--vio2);border-color:var(--vio2);color:#fff}
+.f3-in{margin:0;display:flex;flex-direction:column}
+.f3-in div{padding:7px 8px;border-bottom:1px solid var(--line);border-radius:6px}
+.f3-in dt{font:600 12px var(--zh);color:var(--ink2)}
+.f3-in dd{margin:1px 0 0;font:600 15px var(--mono);color:var(--ink)}
+.f3-in dd small{display:block;font:500 12px var(--zh);color:var(--ink2)}
+.f3-in div.chg{background:var(--lime)}
+.f3-in div.chg dd{font-weight:800}
+.f3-in div.chg dt,.f3-in div.chg dd small{color:var(--ink)}
+.f3-p{margin:2px 0 0;font:600 13.5px/1.6 var(--zh);color:var(--ink2)}
+.f3-p b{font:700 16px var(--mono);color:var(--ink)}
+
+@media (prefers-reduced-motion:reduce){ .f1-r,.f1-end,.f2-zoom,.f2-msg{transition:none} }
+
+/* ---------- 手机 ---------- */
+@media (max-width:1100px) and (min-width:761px){ .cuts-out dd b{font-size:32px} .cuts-h{font-size:23px} }
+@media (max-width:760px){
+  .cuts{padding:18px 18px 16px;gap:12px}
+  .cuts-h{font-size:19px}
+  .cuts-h b{font-size:30px}
+  .cuts-tl b{font-size:19px}
+  .cuts-tl span{font-size:12.5px}
+  .cuts-tl small{font-size:11px}
+  .cuts-out dd b{font-size:27px}
+  .cuts-out dt{font-size:12.5px}
+  .f1-cards{grid-template-columns:1fr;grid-template-rows:none;gap:12px}
+  .f1-day{grid-row:auto;grid-template-rows:none;display:block}
+  .f1-day dl{display:block;margin:0}
+  .f1-r{display:flex;justify-content:space-between;align-items:baseline;gap:2px 12px;flex-wrap:wrap}
+  .f1-r dd{text-align:right}
+  .f3{grid-template-columns:1fr}
+  .f3w{display:none!important}
+  .f3n{display:block!important}
+}
+@media print{ .cuts{break-inside:avoid} details.tbl summary{display:none} .pf .off{opacity:1} .f1 .f1-r.off dd{visibility:visible} }
+
+.f3 svg text.bv.in,.f3 svg text.bs2.in,.f3 svg text.bv.in tspan{fill:#fff}

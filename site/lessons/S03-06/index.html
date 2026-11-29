@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>期货原本是怎样帮助人们管理风险的？ · S03-06 · MarketPilot</title>
+<meta name="description" content="MarketPilot S03-06：期货从远期合约演变而来。套期保值与基差、保证金与逐日盯市、到期收敛与持有成本，以及 2020 年 4 月 20 日 WTI 5 月合约为什么结算在每桶 −$37.63。">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2212%22 fill=%22%23D4FF3A%22 stroke=%22%23111827%22 stroke-width=%227%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<a class="skip" href="#lesson-body">跳到正文</a>
+
+<header class="top"><div class="w">
+  <a class="logo" href="../../"><i></i>MarketPilot</a>
+  <nav class="mainnav" aria-label="主导航">
+    <a href="../../">首页</a>
+    <a href="../../#courses" aria-current="page">课程</a>
+    <a href="../../#stories">故事</a>
+  </nav>
+  <a class="sbtn" href="../../?search=" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>搜索</span></a>
+</div>
+<div class="rprog" aria-hidden="true"><i id="rprog"></i></div>
+</header>
+
+<main class="w" id="main">
+  <div class="crumb"><a href="../../#courses">课程</a><span>/</span><a href="../../#layer-1">第一层 货币、市场与资产</a><span>/</span><a href="../../#S03">S03 投资者到底在交易什么</a><span>/</span>第 6 课</div>
+
+  <section class="lhero" aria-labelledby="lesson-title">
+    <div class="card l">
+      <div class="lab">MarketPilot · S03 投资者到底在交易什么 · 第 6 课</div>
+      <h1 id="lesson-title">期货原本是怎样帮助人们管理风险的？</h1>
+      <p class="q">一份未来交割的合约，怎样转移价格风险？</p>
+      <p class="goal"><b>学习目标</b>能用一个套保例子和一个保证金账户，说明期货怎样锁定价格、怎样每天结清盈亏，并解释 2020 年 4 月 20 日的负价格从哪里来</p>
+    </div>
+    <figure class="tape" aria-labelledby="tape-t">
+      <div class="tape-hd"><span id="tape-t">WTI 原油期货 · 2020 年 5 月交割</span><span class="tape-x">NYMEX · 每份 1,000 桶 · 美元/桶</span></div>
+      <p class="tape-d">2020 年 4 月 20 日，星期一</p>
+      <ol class="tape-rows">
+        <li><span class="tm">前一天傍晚</span><span class="ev">开盘</span><b>$17.73</b></li>
+        <li class="thin"><span class="tm">下午 2:08 前后</span><span class="ev">跌破零</span></li>
+        <li><span class="tm">下午 2:29</span><span class="ev">盘中最低成交</span><b>−$40.32</b></li>
+        <li class="hit"><span class="tm">下午 2:30</span><span class="ev">当天结算价</span><b>−$37.63</b></li>
+        <li class="nx"><span class="tm">4 月 21 日</span><span class="ev">到期结算</span><b>$10.01</b></li>
+      </ol>
+      <p class="tape-src">CFTC 工作人员中期报告，2020 年 11 月 23 日</p>
+    </figure>
+  </section>
+
+  <div class="card reader">
+    <nav class="ltoc" aria-label="本课章节">
+      <div class="lab">本课 9 节</div>
+      <ol id="toc">
+        <li><a href="#s1"><span class="n">01</span>一份合约，怎么会低于零</a></li>
+        <li><a href="#s2"><span class="n">02</span>先有远期，后有期货</a></li>
+        <li><a href="#s3"><span class="n">03</span>把价格提前定下来：套期保值</a></li>
+        <li><a href="#s4"><span class="n">04</span>基差：套保锁不住的那一点</a></li>
+        <li><a href="#s5"><span class="n">05</span>保证金不是首付：逐日盯市</a></li>
+        <li><a href="#s6"><span class="n">06</span>到期那天，期货为什么贴着现货</a></li>
+        <li><a href="#s7"><span class="n">07</span>远月为什么更贵或更便宜：持有成本</a></li>
+        <li><a href="#s8"><span class="n">08</span>回到那一天</a></li>
+        <li><a href="#s9"><span class="n">09</span>期货转移了风险，没有消灭风险</a></li>
+        <li><a href="#keys"><span class="n">··</span>本课要点</a></li>
+        <li><a href="#srcs"><span class="n">··</span>来源</a></li>
+      </ol>
+    </nav>
+
+    <article id="lesson-body" tabindex="-1">
+<section id="s1" aria-labelledby="h-s1"><h2 id="h-s1" tabindex="-1"><span class="hn">第 01 节</span>一份合约，怎么会低于零</h2>
+<p>2020 年 4 月 20 日，星期一。纽约商品交易所（NYMEX）的 WTI 原油期货里，2020 年 5 月交割的那份合约，这个交易日从前一天星期日傍晚开盘，开盘价是每桶 $17.73。星期一下午 2 点 08 分前后，它跌破了零；2 点 29 分，最低成交到每桶 −$40.32；2 点 30 分，交易所给出当天的结算价：每桶 −$37.63。</p>
+<p>这是这份合约 1983 年上市以来，第一次以负价格成交。美国商品期货交易委员会（CFTC）的工作人员事后写了一份报告，专门复盘这一天。</p>
+<p>负价格是什么意思？买方不但不付钱，还要从卖方那里收钱。换句话说，手里拿着这份合约的人，愿意倒贴每桶近 $40，请别人把它接走。</p>
+<p>奇怪的是，同一天，同一种原油、晚一个月交割的 6 月合约，结算价是每桶 $20.43，是正的。第二天，5 月合约到期，最后的结算价是 $10.01，也是正的。原油本身并没有在一夜之间变得一文不值。</p>
+<p>这件事要讲清楚，得先回答一个更早的问题：期货是做什么用的。上一课说过，期货是一种今天约定价格、将来交割货物的合约。这一课先回到它被发明出来的地方，看它原本帮谁解决了什么问题；然后讲清楚它运转的几个零件：套期保值、基差、保证金、逐日盯市、到期收敛和持有成本。最后再回到 2020 年 4 月 20 日。到那时，这个负价格就不再神秘了。</p>
+</section>
+
+<section id="s2" aria-labelledby="h-s2"><h2 id="h-s2" tabindex="-1"><span class="hn">第 02 节</span>先有远期，后有期货</h2>
+<p>种小麦的农户，春天播种，秋天收获。播种时他已经花了种子、化肥和人工的钱，可秋天麦子卖多少钱，春天谁也不知道。价格跌了，一年白干；涨了，才有赚头。磨面粉的厂家正好相反：它最怕的是麦价上涨。</p>
+<p>两边都怕价格变，一个自然的办法，是春天就把秋天的价钱谈好。农户和面粉厂坐下来签一份合同：秋天交多少小麦、什么等级、在哪里交货、每单位多少钱，到时候一手交货，一手交钱。这样的合同叫<strong>远期合约</strong>（forward contract）。通俗地讲，就是把将来的买卖提前谈定。</p>
+<p>按 CFTC 整理的历史年表，芝加哥期货交易所（Chicago Board of Trade，CBOT）1848 年 4 月 3 日成立时，是一个谷物的现货市场，而一种叫「到货合约」（to-arrive contract）的远期合约，几乎立刻就在那里交易起来。</p>
+<p>远期合约解决了价格不确定，却带来两个新麻烦。</p>
+<p>第一个麻烦是<strong>找人难、转手难</strong>。每份合同的数量、等级、日期都是两家单独谈的，农户想中途改主意，很难找到一个条件正好合适的人接手。</p>
+<p>第二个麻烦是<strong>对方会不会履约</strong>。第 2 阶段第 4 课讲过对手方风险：如果秋天麦价大跌，面粉厂会后悔按春天的高价收购；如果大涨，农户会想把麦子卖给别人。签约时的价格离秋天的市价越远，吃亏的一方越想反悔。</p>
+<p>期货就是为解决这两个麻烦一步步演变出来的。CFTC 的年表记下了几个节点：1858 年，到货合约有了标准化的条款；1865 年 10 月 13 日，CBOT 订立正式的交易规则，尤其是关于保证金和交割程序的规则；1883 年，第一家清算机构成立，为 CBOT 的合约做清算，起初是自愿参加的。年表还特别注明，CFTC 早年的年报把 1859 年当作 CBOT 谷物期货交易的开端，而 CBOT 后来的文件把 1877 年开始定期公布期货价格当作「真正」的开端。期货不是哪一天被发明的，而是从远期合约慢慢长出来的。</p>
+<p>到今天，<strong>期货合约</strong>（futures contract）可以这样定义：在交易所统一制定的标准化合约，约定在将来某个时间、某个地点，按今天定下的价格，交割一定数量和等级的货物。和远期相比，它有三个特点。</p>
+<p>一是<strong>标准化</strong>。数量、等级、交割时间和地点都由交易所写死，买卖双方只谈价格。比如 NYMEX 的 WTI 原油期货，每份合约是 1,000 桶，交割地点是俄克拉何马州的库欣（Cushing）。</p>
+<p>二是<strong>在交易所集中交易</strong>。条款都一样，谁想买、谁想卖，都到同一个地方报价，转手容易得多。买进期货的一方叫<strong>多头</strong>（long），卖出的一方叫<strong>空头</strong>（short）。到期前做一笔方向相反、数量相同的交易，就能把手里的合约了结，这叫<strong>平仓</strong>（offset）。</p>
+<p>三是<strong>有清算所站在中间</strong>。成交之后，交易所的<strong>清算所</strong>（clearinghouse）成为买方的卖方、卖方的买方。它就是第 2 阶段第 4 课讲过的中央对手方：买卖双方不用再担心对方是谁、靠不靠得住，只需要面对清算所。清算所靠什么保证得起，后面讲保证金时回答。</p>
+</section>
+
+<section id="s3" aria-labelledby="h-s3"><h2 id="h-s3" tabindex="-1"><span class="hn">第 03 节</span>把价格提前定下来：套期保值</h2>
+<p>回到那位农户。假设现在是春天，交易所里 12 月交割的小麦期货，价格是每蒲式耳 $6.00（蒲式耳是谷物常用的容量单位）。他预计秋天能收 10,000 蒲式耳，就卖出相当于 10,000 蒲式耳的 12 月小麦期货。本节所有价格都是为了好算取的整数，不是哪一天的真实报价。</p>
+<p>他并不打算把小麦送到交易所指定的地方交割。他的小麦照旧在本地卖给收粮的商人，期货只是一份「对冲」用的合约：到秋天卖粮时，同时把期货平仓。</p>
+<p>还要知道一件事：他所在的县离交割地点很远，本地的收购价通常比期货价低一些。假设他从往年的经验估计，秋天本地价大约比 12 月期货低 $0.20。</p>
+<p><strong>情景一：价格跌了。</strong> 秋天，12 月期货跌到 $5.00，本地收购价是 $4.80。他把小麦卖给本地商人，收到 10,000 × $4.80 = $48,000。期货那边，他当初按 $6.00 卖出，现在按 $5.00 买回平仓，每蒲式耳赚 $1.00，合计 $10,000。两边加起来是 $58,000，相当于每蒲式耳 $5.80。</p>
+<p><strong>情景二：价格涨了。</strong> 12 月期货涨到 $7.00，本地价是 $6.80。卖粮收到 $68,000；期货按 $6.00 卖出、$7.00 买回，亏 $10,000。两边加起来还是 $58,000。</p>
+<p>价格往哪边走，他最后拿到的都是每蒲式耳 $5.80，也就是春天的期货价 $6.00，加上秋天本地价与期货价的差 −$0.20。这种做法叫<strong>套期保值</strong>（hedging），通常简称套保。通俗地讲，就是在期货市场上做一笔和自己手里的生意方向相反的交易，让两边的涨跌互相抵消。农户手里将来有小麦要卖，怕价格跌，所以卖出期货；这叫<strong>卖出套保</strong>（short hedge）。</p>
+<figure class="pf" id="fig1" aria-labelledby="fig1-t">
+  <figcaption class="pf-hd"><span class="flab">图 1</span><span id="fig1-t">农户的两个秋天</span><span class="kind model">简化例子</span></figcaption>
+  <p class="pf-desc">10,000 蒲式耳小麦；春天以 $6.00 卖出 12 月期货；秋天本地价比期货低 $0.20</p>
+  <div class="ctl f1-ctl">
+    <span class="seg" role="group" aria-label="秋天的价格" id="fig1-sc"><button type="button" data-k="down" aria-pressed="true">价格跌了</button><button type="button" data-k="up" aria-pressed="false">价格涨了</button></span>
+    <span class="seg" role="group" aria-label="是否套保" id="fig1-hg"><button type="button" data-k="1" aria-pressed="true">套保</button><button type="button" data-k="0" aria-pressed="false">不套保</button></span>
+  </div>
+  <div class="pf-stage f1">
+    <p class="f1-px" id="fig1-px"></p>
+    <div class="f1-bars" id="fig1-bars">
+      <div class="br" data-r="sale"><span class="bk">卖粮收入</span><span class="bt"><i class="z"></i><i class="b"></i></span><b class="bv"></b></div>
+      <div class="br" data-r="fut"><span class="bk">期货盈亏</span><span class="bt"><i class="z"></i><i class="b"></i></span><b class="bv"></b></div>
+      <div class="br tot" data-r="tot"><span class="bk">合计</span><span class="bt"><i class="z"></i><i class="b"></i></span><b class="bv"></b></div>
+    </div>
+    <p class="f1-per" id="fig1-per"></p>
+  </div>
+  <p class="verdict">套保把两个秋天变成了同一个数</p>
+  <p class="sr" id="fig1-out" aria-live="polite"></p>
+  <details class="tbl"><summary>表格：四种组合</summary><div class="tblw"><table class="bs"><thead><tr><th>组合</th><th>卖粮收入</th><th>期货盈亏</th><th>合计</th><th>每蒲式耳</th></tr></thead><tbody><tr><td>价格跌了 · 套保（期货 $5.00、本地 $4.80）</td><td class="n">$48,000</td><td class="n">+$10,000</td><td class="n">$58,000</td><td class="n">$5.80</td></tr><tr><td>价格跌了 · 不套保（期货 $5.00、本地 $4.80）</td><td class="n">$48,000</td><td class="n">$0</td><td class="n">$48,000</td><td class="n">$4.80</td></tr><tr><td>价格涨了 · 套保（期货 $7.00、本地 $6.80）</td><td class="n">$68,000</td><td class="n">−$10,000</td><td class="n">$58,000</td><td class="n">$5.80</td></tr><tr><td>价格涨了 · 不套保（期货 $7.00、本地 $6.80）</td><td class="n">$68,000</td><td class="n">$0</td><td class="n">$68,000</td><td class="n">$6.80</td></tr></tbody></table></div></details>
+</figure>
+<p>套保不是白得的好处。情景二里，如果他没有套保，能拿到 $68,000；套保让他放弃了价格上涨的那部分。套保换来的是确定，不是更多的钱。</p>
+<p>面粉厂的处境正好相反。一家炼油厂和原油的关系也一样：它将来要买原油，怕油价上涨，就可以先<strong>买入</strong>原油期货。将来油价真涨了，买原油多花的钱，由期货的盈利补回来；油价跌了，买原油省下的钱，被期货的亏损吃掉。这叫<strong>买入套保</strong>（long hedge）。</p>
+<p>那么，农户卖出的期货，是谁买去了？可能是一家面粉厂这样的买入套保者，也可能是想从价格变动中赚钱的交易者，也就是<strong>投机者</strong>（speculator）。价格风险并没有消失，它从不愿承担的人那里，转到了愿意承担的人那里。</p>
+<div class="quiz open" id="q1">
+  <p class="qq"><span class="qh">小题 1 · 想一想</span>如果秋天 12 月期货是 $5.50，本地收购价是 $5.30，那位套保的农户每蒲式耳一共拿到多少？</p>
+  <p class="qhint" hidden><b>提示：</b>卖粮拿一笔，期货平仓再拿一笔或者赔一笔。期货是按 $6.00 卖出的。</p>
+  <p class="qans" hidden><b>参考答案：</b>$5.80。卖粮每蒲式耳 $5.30，期货按 $6.00 卖出、$5.50 买回，每蒲式耳赚 $0.50，合计 $5.80。只要本地价比期货低 $0.20 这件事不变，结果总是 $5.80。</p>
+</div>
+</section>
+
+<section id="s4" aria-labelledby="h-s4"><h2 id="h-s4" tabindex="-1"><span class="hn">第 04 节</span>基差：套保锁不住的那一点</h2>
+<p>上一节有一个假设一直没说破：秋天本地价比期货低 $0.20，不多不少。</p>
+<p>本地现货价与期货价之差，叫<strong>基差</strong>（basis）。CFTC 的术语表通常按「现货价减期货价」来算，期货一般用最近到期的那个月份。农户的例子里，基差是 $4.80 − $5.00 = −$0.20。</p>
+<p>套保锁住的，其实是「期货价 + 秋天的基差」。期货价春天就定了，基差却要到秋天才知道。假设那一年本地丰收，收粮的商人仓库塞满，本地价比期货低了 $0.35。情景一里，他卖粮只拿到 $4.65 一蒲式耳，加上期货赚的 $1.00，合计 $5.65，比预想的少了 $0.15。这 $0.15 就是<strong>基差风险</strong>（basis risk）：从建立套保到了结套保之间，基差意外地变大或变小。</p>
+<p>所以套保不是把风险清零，而是把价格风险换成基差风险。在这个例子里，期货价在两个秋天之间相差 $2.00，基差的意外变化只有 $0.15。基差会变多少，因商品、地点和年份而不同，但套保的人押的是：它通常比价格本身变得少。</p>
+<p>有时候，找不到和自己的货完全对应的期货。假设一家航空公司担心航空煤油涨价，可找不到成交足够活跃的航空煤油期货，它只好买原油期货来套保。煤油和原油的价格大体同涨同跌，但并不总是同步。这种用另一种价格相关的商品做套保的办法，叫<strong>交叉套保</strong>（cross hedging）。它的基差风险更大，因为两种价格之间的差额本身会变。</p>
+<div class="quiz" id="q2" data-answer="1">
+  <p class="qq"><span class="qh">小题 2</span>判断：一位农户卖出期货做了套保，那么无论秋天发生什么，他每蒲式耳拿到的价钱都已经完全确定了。</p>
+  <ul class="opts"><li class="add">对</li><li class="add">错</li></ul>
+  <p class="qhint" hidden><b>提示：</b>他最后拿到的钱 = 春天的期货价 + 秋天的什么？</p>
+  <p class="qans" hidden><b>答案：</b>错。套保锁住的是期货价，秋天的基差仍然会变。本地价与期货价之差如果比预想的大或小，最后拿到的价钱也会跟着变，这就是基差风险。</p>
+</div>
+</section>
+
+<section id="s5" aria-labelledby="h-s5"><h2 id="h-s5" tabindex="-1"><span class="hn">第 05 节</span>保证金不是首付：逐日盯市</h2>
+<p>前面说，期货买卖双方只面对清算所。清算所凭什么保证得起？农户和炼油厂凭什么相信，几个月后对方真的会按约定付钱？</p>
+<p>答案是保证金。不过，「保证金」这个词在前几课已经出现过两次，三次的意思各不相同，先把它们分开：</p>
+<div class="tblw"><table class="bs"><thead><tr><th></th><th>谁交</th><th>交给谁</th><th>是什么</th></tr></thead><tbody><tr><td>清算保证金（第 2 阶段第 4 课）</td><td>清算会员券商</td><td>中央对手方 NSCC</td><td>担保会员券商自己会履约</td></tr><tr><td>融资买入的初始与维持保证金（第 2 阶段第 5 课）</td><td>投资者</td><td>自己的券商</td><td>买股票时自己出的那一份，其余是借券商的钱</td></tr><tr><td>期货保证金（本课）</td><td>期货交易者</td><td>期货经纪商，再层层交到清算所</td><td>履约担保，既不是首付，也不是借款</td></tr></tbody></table></div>
+<p>买股票时，保证金是你自己付的那一部分货款，另一部分是向券商借的，所以要付利息。期货不一样。买入一份期货的那一刻，没有任何货物换手，也没有人付货款：双方只是约定将来按某个价格交割。既然还没有货款，就谈不上首付，也谈不上借了谁的钱。</p>
+<p>那期货保证金是什么？CFTC 的术语表说得很直接：保证金不是购买的部分付款，它也叫<strong>履约保证金</strong>（performance bond）。通俗地讲，它是一笔押金，押的是「我会履约」。它可以由客户交给期货经纪商，由经纪商交给清算会员，再由清算会员交给清算所。</p>
+<p>期货保证金有两条线。<strong>初始保证金</strong>（initial margin）是建立头寸时必须交的数；<strong>维持保证金</strong>（maintenance margin）是账户里任何时候都要保持的最低数。名字和第 2 阶段第 5 课的两道线一样，内容却不同：那一课的两道线管的是你借了多少钱、抵押够不够；这里管的是押金够不够承担价格变化带来的亏损。</p>
+<p>押金放着不动，问题就解决了吗？还没有。假设一份原油期货今天成交价 $60，三个月后到期。如果中间油价一路跌到 $40，买方每桶要亏 $20；等到三个月后才算账，他可能早已付不起。所以期货不等到期才算账，而是每天都算一次。</p>
+<p>每个交易日收盘后，交易所定出一个<strong>结算价</strong>（settlement price）。清算所按当天结算价与前一天结算价的差，给每个账户算出当天的盈亏：赚了的，钱当天加进账户；亏了的，当天从账户里扣。这叫<strong>逐日盯市</strong>（mark-to-market）。每天这样转来转去的钱，叫<strong>变动保证金</strong>（variation margin）。</p>
+<p>一个账户的五天，看得最清楚。假设那家炼油厂买入 1 份原油期货，每份 1,000 桶，价格 $60.00，合约价值 $60,000。再假设经纪商要求初始保证金 $6,000、维持保证金 $5,000。这两个数和下面的价格，都是为了好算取的，不是交易所的实际要求。</p>
+<div class="tblw"><table class="bs"><thead><tr><th>天</th><th>结算价</th><th>比前一天</th><th>变动保证金</th><th>账户余额</th></tr></thead><tbody><tr><td>买入</td><td class="n">$60.00</td><td>—</td><td>—</td><td class="n">$6,000</td></tr><tr><td>第 1 天</td><td class="n">$61.20</td><td class="n">+$1.20</td><td class="n">+$1,200</td><td class="n">$7,200</td></tr><tr><td>第 2 天</td><td class="n">$59.80</td><td class="n">−$1.40</td><td class="n">−$1,400</td><td class="n">$5,800</td></tr><tr><td>第 3 天</td><td class="n">$58.50</td><td class="n">−$1.30</td><td class="n">−$1,300</td><td>$4,500 → 补 $1,500 → $6,000</td></tr><tr><td>第 4 天</td><td class="n">$59.10</td><td class="n">+$0.60</td><td class="n">+$600</td><td class="n">$6,600</td></tr><tr><td>第 5 天</td><td class="n">$57.90</td><td class="n">−$1.20</td><td class="n">−$1,200</td><td class="n">$5,400</td></tr></tbody></table></div>
+<p>每一行的算法都一样：结算价的变化乘 1,000 桶。第 3 天，余额 $4,500 低于维持保证金 $5,000，经纪商发出<strong>保证金追缴</strong>（margin call），这个词第 2 阶段第 5 课用过，意思一样：要求补钱。炼油厂要把余额补回初始保证金的水平，也就是补 $1,500。按 CFTC 术语表的说法，补的标准是回到初始水平，不是只回到维持线。</p>
+<p>五天下来，结算价从 $60.00 到 $57.90，每桶跌了 $2.10，合计亏 $2,100。把五天的变动保证金加起来：$1,200 − $1,400 − $1,300 + $600 − $1,200，正好是 −$2,100。从现金看也一样：炼油厂一共放进去 $6,000 + $1,500 = $7,500，账户里还剩 $5,400，差额也是 $2,100。逐日盯市并没有改变最后的盈亏，只是把它拆成了每天一小笔，当天结清。</p>
+<p>另一边的卖方，每天的数字正好相反：炼油厂亏的每一笔，都经过清算所，当天转到了卖方的账户里。期货本身是零和的，一方的盈利就是另一方的亏损。</p>
+<figure class="pf" id="fig2" aria-labelledby="fig2-t">
+  <figcaption class="pf-hd"><span class="flab">图 2</span><span id="fig2-t">一个期货账户的五天</span><span class="kind model">简化例子</span></figcaption>
+  <p class="pf-desc">炼油厂买入 1 份原油期货：1,000 桶，$60.00；初始保证金 $6,000，维持保证金 $5,000</p>
+  <div class="pf-stage f2">
+    <div class="f2g">
+      <div class="f2c"><p class="k">每天的结算价（美元/桶）</p><svg id="fig2-p" viewBox="0 0 300 200" aria-hidden="true"></svg></div>
+      <div class="f2c"><p class="k">账户余额与当天的变动保证金（美元）</p><svg id="fig2-b" viewBox="0 0 400 260" aria-hidden="true"></svg></div>
+    </div>
+    <dl class="f2-sum" id="fig2-sum">
+      <div><dt>五天变动保证金合计</dt><dd>$1,200 − $1,400 − $1,300 + $600 − $1,200 = <b>−$2,100</b></dd></div>
+      <div><dt>从现金看</dt><dd>放进 $7,500，剩下 $5,400，差 <b>$2,100</b></dd></div>
+    </dl>
+  </div>
+  <div class="pf-now" aria-live="polite"></div>
+  <div class="pf-ctrl"><button type="button" data-a="prev">上一步</button><button type="button" class="pri" data-a="next">下一步</button><button type="button" data-a="again">重来</button><span class="cnt"></span></div>
+  <ol class="pf-steps"></ol>
+  <details class="tbl"><summary>表格：六步的账户</summary><div class="tblw"><table class="bs"><thead><tr><th>天</th><th>结算价</th><th>比前一天</th><th>变动保证金</th><th>账户余额</th></tr></thead><tbody><tr><td>买入</td><td class="n">$60.00</td><td class="n">—</td><td class="n">—</td><td class="n">$6,000</td></tr><tr><td>第 1 天</td><td class="n">$61.20</td><td class="n">+$1.20</td><td class="n">+$1,200</td><td class="n">$7,200</td></tr><tr><td>第 2 天</td><td class="n">$59.80</td><td class="n">−$1.40</td><td class="n">−$1,400</td><td class="n">$5,800</td></tr><tr><td>第 3 天</td><td class="n">$58.50</td><td class="n">−$1.30</td><td class="n">−$1,300</td><td class="n">$4,500 → 补 $1,500 → $6,000</td></tr><tr><td>第 4 天</td><td class="n">$59.10</td><td class="n">+$0.60</td><td class="n">+$600</td><td class="n">$6,600</td></tr><tr><td>第 5 天</td><td class="n">$57.90</td><td class="n">−$1.20</td><td class="n">−$1,200</td><td class="n">$5,400</td></tr></tbody></table></div></details>
+</figure>
+<p>这样做的好处是，亏损永远不会越攒越大。清算所面对的风险，主要是「一天之内价格能走多远」：每个账户都按天结清，押金主要用来覆盖一两天之内的价格波动。第 2 阶段第 4 课说，中央对手方把风险集中到自己身上管理；逐日盯市是它管理风险的办法之一。</p>
+<p>这个例子里还藏着另一件事：炼油厂只交了 $6,000，就承担了 $60,000 原油的价格涨跌，价格变动 1%，相当于押金变动 10%。期货的盈亏是按合约价值算的，不是按保证金算的。很多人同时遇到保证金追缴时会怎样，留到第 8 阶段讲杠杆的那一课。</p>
+<div class="quiz open" id="q3">
+  <p class="qq"><span class="qh">小题 3 · 想一想</span>接着那张表：假设第 6 天结算价是 $57.40。炼油厂需要补钱吗？如果需要，补多少？</p>
+  <p class="qhint" hidden><b>提示：</b>先算第 6 天的变动保证金和新余额，再和维持保证金比；补的话，要补回到哪一条线？</p>
+  <p class="qans" hidden><b>参考答案：</b>需要，补 $1,100。第 6 天每桶跌 $0.50，变动保证金 −$500，余额从 $5,400 变成 $4,900，低于维持保证金 $5,000；要补回初始保证金 $6,000，所以补 $1,100。</p>
+</div>
+</section>
+
+<section id="s6" aria-labelledby="h-s6"><h2 id="h-s6" tabindex="-1"><span class="hn">第 06 节</span>到期那天，期货为什么贴着现货</h2>
+<p>套保能成立，靠的是一件事：到秋天，期货价和现货价要走到一起。如果到了交割的时候，期货价和现货价可以相差很远，农户在期货上赚的钱就补不回卖粮时少拿的钱。</p>
+<p>这件事确实会发生。CFTC 的术语表把它叫作<strong>收敛</strong>（convergence）：现货价和期货价相互靠拢的趋势，通常发生在交割月，也叫「基差收窄」。</p>
+<p>为什么会收敛？想象到期那天，同一个地点、同一种等级的原油，现货 $58.80，期货却是 $59.50。有人就可以当场按 $58.80 买进现货，同时按 $59.50 卖出期货，再拿买来的现货去交割，每桶稳赚 $0.70，一份合约 $700，扣掉运输和交割的费用以外，几乎没有风险。很多人都这么做，现货被买贵，期货被卖便宜，差距很快消失。反过来，期货比现货便宜，就买入期货、接货，再在现货市场卖掉。</p>
+<p>这种同时一买一卖、赚确定差价的交易，就是本阶段第 4 课讲 ETF 时说过的<strong>套利</strong>（arbitrage）。到期时，能交割的期货和能交割的现货是同一样东西，套利的力量把两个价格拉到一起。</p>
+<figure class="pf" id="fig3" aria-labelledby="fig3-t">
+  <figcaption class="pf-hd"><span class="flab">图 3</span><span id="fig3-t">基差一天天收窄</span><span class="kind model">假设的数字</span></figcaption>
+  <p class="pf-desc">同一地点、同一等级的原油；四个时点等距排列，示意，不按真实天数比例；荧光竖条是基差</p>
+  <div class="pf-stage f3"><svg class="f3w" viewBox="0 0 640 300" aria-hidden="true"><line class="g" x1="110" x2="610" y1="230.0" y2="230.0"/><text class="ax" x="104" y="234.0" text-anchor="end">$57</text><line class="g" x1="110" x2="610" y1="164.7" y2="164.7"/><text class="ax" x="104" y="168.7" text-anchor="end">$58</text><line class="g" x1="110" x2="610" y1="99.3" y2="99.3"/><text class="ax" x="104" y="103.3" text-anchor="end">$59</text><line class="g" x1="110" x2="610" y1="34.0" y2="34.0"/><text class="ax" x="104" y="38.0" text-anchor="end">$60</text><rect class="bs3" x="115.0" y="86.3" width="10" height="78.4" rx="2"/><rect class="bs3" x="275.0" y="164.7" width="10" height="39.2" rx="2"/><rect class="bs3" x="435.0" y="66.7" width="10" height="13.1" rx="2"/><polyline class="lf" points="120.0,86.3 280.0,164.7 440.0,66.7 600.0,112.4"/><polyline class="ls" points="120.0,164.7 280.0,203.9 440.0,79.7 600.0,112.4"/><circle class="pf3" cx="120.0" cy="86.3" r="4.5"/><circle class="ps3" cx="120.0" cy="164.7" r="4.5"/><text class="xl" x="120.0" y="254" text-anchor="middle">60 天前</text><text class="vf" x="120.0" y="75.3" text-anchor="middle">$59.20</text><text class="vs" x="120.0" y="185.7" text-anchor="middle">$58.00</text><text class="bl3" x="120.0" y="276" text-anchor="middle">基差 −$1.20</text><circle class="pf3" cx="280.0" cy="164.7" r="4.5"/><circle class="ps3" cx="280.0" cy="203.9" r="4.5"/><text class="xl" x="280.0" y="254" text-anchor="middle">30 天前</text><text class="vf" x="280.0" y="153.7" text-anchor="middle">$58.00</text><text class="vs" x="280.0" y="224.9" text-anchor="middle">$57.40</text><text class="bl3" x="280.0" y="276" text-anchor="middle">基差 −$0.60</text><circle class="pf3" cx="440.0" cy="66.7" r="4.5"/><circle class="ps3" cx="440.0" cy="79.7" r="4.5"/><text class="xl" x="440.0" y="254" text-anchor="middle">10 天前</text><text class="vf" x="440.0" y="55.7" text-anchor="middle">$59.50</text><text class="vs" x="440.0" y="100.7" text-anchor="middle">$59.30</text><text class="bl3" x="440.0" y="276" text-anchor="middle">基差 −$0.20</text><circle class="pf3" cx="600.0" cy="112.4" r="4.5"/><text class="xl" x="600.0" y="254" text-anchor="middle">到期</text><text class="vf" x="600.0" y="101.4" text-anchor="middle">$58.80</text><text class="bl3 z" x="600.0" y="276" text-anchor="middle">基差 $0</text><text class="nf" x="130.0" y="70.3">期货（虚线）</text><text class="ns" x="130.0" y="194.7">现货（实线）</text></svg><svg class="f3n" viewBox="0 0 360 400" aria-hidden="true"><line class="g" x1="68" x2="340" y1="296.0" y2="296.0"/><text class="ax" x="62" y="300.0" text-anchor="end">$57</text><line class="g" x1="68" x2="340" y1="208.7" y2="208.7"/><text class="ax" x="62" y="212.7" text-anchor="end">$58</text><line class="g" x1="68" x2="340" y1="121.3" y2="121.3"/><text class="ax" x="62" y="125.3" text-anchor="end">$59</text><line class="g" x1="68" x2="340" y1="34.0" y2="34.0"/><text class="ax" x="62" y="38.0" text-anchor="end">$60</text><rect class="bs3" x="73.0" y="103.9" width="10" height="104.8" rx="2"/><rect class="bs3" x="157.0" y="208.7" width="10" height="52.4" rx="2"/><rect class="bs3" x="241.0" y="77.7" width="10" height="17.5" rx="2"/><polyline class="lf" points="78.0,103.9 162.0,208.7 246.0,77.7 330.0,138.8"/><polyline class="ls" points="78.0,208.7 162.0,261.1 246.0,95.1 330.0,138.8"/><circle class="pf3" cx="78.0" cy="103.9" r="4.5"/><circle class="ps3" cx="78.0" cy="208.7" r="4.5"/><text class="xl" x="78.0" y="320" text-anchor="middle">60 天前</text><text class="vs" x="78.0" y="342" text-anchor="middle">$58.00</text><text class="vf" x="78.0" y="362" text-anchor="middle">$59.20</text><text class="bl3" x="78.0" y="382" text-anchor="middle">−$1.20</text><circle class="pf3" cx="162.0" cy="208.7" r="4.5"/><circle class="ps3" cx="162.0" cy="261.1" r="4.5"/><text class="xl" x="162.0" y="320" text-anchor="middle">30 天前</text><text class="vs" x="162.0" y="342" text-anchor="middle">$57.40</text><text class="vf" x="162.0" y="362" text-anchor="middle">$58.00</text><text class="bl3" x="162.0" y="382" text-anchor="middle">−$0.60</text><circle class="pf3" cx="246.0" cy="77.7" r="4.5"/><circle class="ps3" cx="246.0" cy="95.1" r="4.5"/><text class="xl" x="246.0" y="320" text-anchor="middle">10 天前</text><text class="vs" x="246.0" y="342" text-anchor="middle">$59.30</text><text class="vf" x="246.0" y="362" text-anchor="middle">$59.50</text><text class="bl3" x="246.0" y="382" text-anchor="middle">−$0.20</text><circle class="pf3" cx="330.0" cy="138.8" r="4.5"/><text class="xl" x="330.0" y="320" text-anchor="middle">到期</text><text class="vs" x="330.0" y="342" text-anchor="middle">$58.80</text><text class="vf" x="330.0" y="362" text-anchor="middle">$58.80</text><text class="bl3 z" x="330.0" y="382" text-anchor="middle">$0</text><text class="xl" x="4" y="342">现货</text><text class="xl" x="4" y="362">期货</text><text class="xl" x="4" y="382">基差</text><text class="nf" x="88.0" y="87.9">期货（虚线）</text><text class="ns" x="88.0" y="238.7">现货（实线）</text></svg></div>
+  <p class="sr">现货与期货的差距从 60 天前的 −$1.20，到 30 天前的 −$0.60、10 天前的 −$0.20，到期时为零；两条线各自上下起伏。各点数值见下表</p>
+  <p class="pf-note">价格本身可以涨可以跌，收窄的是两者之差</p>
+  <details class="tbl"><summary>表格：四个时点</summary><div class="tblw"><table class="bs"><thead><tr><th>距到期</th><th>现货</th><th>期货</th><th>基差（现货 − 期货）</th></tr></thead><tbody><tr><td>60 天前</td><td class="n">$58.00</td><td class="n">$59.20</td><td class="n">−$1.20</td></tr><tr><td>30 天前</td><td class="n">$57.40</td><td class="n">$58.00</td><td class="n">−$0.60</td></tr><tr><td>10 天前</td><td class="n">$59.30</td><td class="n">$59.50</td><td class="n">−$0.20</td></tr><tr><td>到期</td><td class="n">$58.80</td><td class="n">$58.80</td><td class="n">$0</td></tr></tbody></table></div></details>
+</figure>
+<p>这和本阶段第 2 课的债券有点像：收益率不变时，债券价格随到期临近走向面值。不过类比到这里为止。债券走向面值，是因为到期那天发行人按合同付 $100；期货贴近现货，靠的是交割的可能和套利的力量。</p>
+<p>要注意，收敛靠的是交割「可以做到」，而不是大家「真的去做」。EIA 写道，持有 WTI 期货直到到期的人，必须在库欣实际交割原油，除非事先另有安排；而通常只有约 1% 的期货最后进入实物交割，大多数人在到期前就平仓了。交割的大门开着，价格就被它约束着。</p>
+<p>有些期货根本不交货，到期时按某个现货价格或指数，用现金结清差额，叫<strong>现金交割</strong>（cash settlement）。实物交货的叫<strong>实物交割</strong>（physical delivery）。CFTC 的报告提到，在洲际交易所欧洲期货交易的另一种 WTI 期货就是现金交割的。现金交割的期货，到期时等于那个约定的现货价格，收敛是写进合同里的。</p>
+</section>
+
+<section id="s7" aria-labelledby="h-s7"><h2 id="h-s7" tabindex="-1"><span class="hn">第 07 节</span>远月为什么更贵或更便宜：持有成本</h2>
+<p>上一课留下了一个问题：下一个月的合约，为什么有时比当月的贵，有时便宜？这一节给出直觉。完整的推导要用到无套利复制，是第 5 阶段第 4 课的内容。</p>
+<p>先看黄金。假设一盎司黄金现货 $4,000，你想三个月后拥有它。有两个办法：</p>
+<p><strong>办法一</strong>：今天就花 $4,000 买下，存进保险库。这 $4,000 本来可以买三个月的国库券。假设年利率 4%，三个月少收约 $4,000 × 4% × 3/12 = $40 利息；保管和保险按上一课假设的每年 $20 算，三个月约 $5。</p>
+<p><strong>办法二</strong>：今天买一份三个月后交割的黄金期货，把 $4,000 先放在国库券里收利息，到期再付钱接货。</p>
+<p>两个办法三个月后得到的是同一盎司黄金。所以期货价大约应该是 $4,000 + $40 + $5 = $4,045。如果期货卖得比这贵很多，就有人现在买金、卖出期货，等着交割赚差价；便宜很多，就反过来做。这几项加在一起，叫<strong>持有成本</strong>（cost of carry）。CFTC 术语表的定义是：储存实物商品或持有金融工具一段时间的成本，包括保险、仓储和资金的利息。</p>
+<p>现在可以回答上一课那句「黄金期货的情形和利率关系很大」了：黄金储存便宜，持有成本里最大的一项是利息。利率高，期货比现货贵得多；利率低，就贵得少。</p>
+<p>原油、小麦这些商品，还要多考虑一样东西。手里有货，本身就有好处：炼油厂不至于因为原油断供而停工，可以随时应付意外的订单。这种持有现货的额外好处，经济学家叫<strong>便利收益</strong>（convenience yield）。联储的一篇工作论文把它定义为：持有库存所带来的、预期价格上涨之外的好处。它不是谁付给你的钱，而是减少了期货价应有的溢价：</p>
+<p><strong>期货价 ≈ 现货价 + 利息 + 仓储 − 便利收益</strong></p>
+<p>库存充足时，多一桶货没什么额外好处，便利收益很小，远月合约比近月贵，这叫<strong>远月升水</strong>（contango）。库存紧张时，手头有货特别值钱，便利收益可能大过利息和仓储，远月反而比近月便宜，这叫<strong>远月贴水</strong>（backwardation）。便利收益没法直接观察，通常只能从价格里倒推出来；那篇论文也提到，有学者认为这个名称带有价值判断，主张换一个中性的说法。所以把它当作一个直觉，而不是一个可以查到的数。</p>
+<p>上一课那个换月的例子，正是远月升水的情形：下一个月的合约总比到期的贵 $0.30，每次换月就要高买低卖一次，现货一分没动，展期损益却是负的。远月贴水时，展期损益反过来是正的。</p>
+<div class="quiz" id="q4" data-answer="0">
+  <p class="qq"><span class="qh">小题 4</span>某种商品的仓库已经快要装满，新的储存空间很难找。按持有成本的直觉，近月和下一个月合约的价差，最可能怎样变化？</p>
+  <ul class="opts"><li>下一个月的合约变得比近月贵得更多</li><li>下一个月的合约变得比近月便宜</li><li>两者价差不会受影响</li><li>两个月份的价格都会变成零</li></ul>
+  <p class="qhint" hidden><b>提示：</b>仓储是持有成本的一项。储存越难、越贵，今天手里的货和下个月交割的货，哪个更招人嫌？</p>
+  <p class="qans" hidden><b>答案：</b>A。储存越贵，持有现货到下个月的成本越高，近月相对远月就越便宜，远月升水拉大。2020 年 4 月的原油正是如此。</p>
+</div>
+</section>
+
+<section id="s8" aria-labelledby="h-s8"><h2 id="h-s8" tabindex="-1"><span class="hn">第 08 节</span>回到那一天</h2>
+<p>现在回到开头。</p>
+<p>先把那一天的几个数字放在一起，看清它们各是什么：</p>
+<div class="tblw"><table class="bs"><thead><tr><th>数字</th><th>是什么</th><th>出处</th></tr></thead><tbody><tr><td class="n">−$37.63</td><td>5 月合约 4 月 20 日的结算价，按交易所规则由下午 2:28 到 2:30 之间 5 月与 6 月合约价差的成交算出，用于当天的逐日盯市</td><td>CFTC 报告；EIA 的期货价格表（数据来自 NYMEX）</td></tr><tr><td class="n">−$40.32</td><td>5 月合约当天盘中的最低成交价，是一笔真实成交，不是结算价</td><td>CFTC 报告；EIA</td></tr><tr><td class="n">$20.43</td><td>6 月合约同一天的结算价</td><td>EIA 的期货价格表；与 CFTC 报告里 5 月与 6 月合约价差 −$58.06 相符</td></tr><tr><td class="n">−$36.98</td><td>库欣 WTI 原油同一天的现货价格，是数据商根据市场情况给出的评估价，不是交易所的成交价</td><td>EIA 的现货价格表（数据来自 Refinitiv）</td></tr><tr><td class="n">$10.01</td><td>5 月合约 4 月 21 日到期时的结算价</td><td>CFTC 报告；EIA</td></tr></tbody></table></div>
+<p><strong>第一，那是 5 月合约的倒数第二个交易日。</strong> 按合约规则，5 月合约在 4 月 21 日停止交易。还拿着它的人，要么在这两天里平仓，要么到期后在库欣真的接收原油。</p>
+<p><strong>第二，库欣的油罐快满了。</strong> 新冠疫情让原油的消费急剧下降，卖不出去的原油只能进罐。EIA 的周度数据显示，库欣的原油库存从 3 月 13 日那一周的约 3,845 万桶，涨到 4 月 17 日那一周的约 5,974 万桶。EIA 在事后的分析里说，库欣的工作库容约 7,600 万桶；4 月 17 日的约 6,000 万桶里，约 200 万桶还在管道等运输途中，罐区里的约 5,800 万桶，意味着库容已用了约 76%。EIA 还指出，剩下的空罐里有一部分可能已经被租出去或预订了，没有事先安排的人，很难找到储存的地方。</p>
+<p><strong>第三，到期前的收敛要靠交割。</strong> 一个没有油罐、也租不到油罐的多头，到期前必须把合约卖掉。能接货的买家，得有地方放油；在储存极其紧张的那一天，这样的买家很少，要他们接手，就得补偿他们。EIA 的描述是：一些合约持有者以负价格卖出期货，等于付钱请对方让自己退出。</p>
+<p>把这三件事放在一起，就是上一节的持有成本被推到了极端。CFTC 的报告这样描述：随着更多原油流进快要装满的库欣，近月价格不断下跌，在一定程度上是为了阻止原油继续流入；同时，市场预期需求将来会恢复，远月价格维持在较高的水平。5 月与 6 月合约的价差，4 月 17 日收在 −$6.76，到 4 月 20 日拉大到 −$58.06。收敛也照样发生了：同一天，库欣现货的评估价是 −$36.98，和 5 月合约的结算价只差 $0.65。不过，CFTC 的报告也说明，库欣的现货买卖通常是以 WTI 期货价格为参照来定价的，所以这两个数靠得近，本身就不奇怪。</p>
+<p>逐日盯市在那一天照常运转。假设有人在上一个交易日、4 月 17 日按当天的结算价 $18.27 持有 1 份 5 月合约多头，按 4 月 20 日的结算价，他一天的变动保证金是（−$37.63 − $18.27）× 1,000 = −$55,900。这比整份合约前一天的价值 $18,270 还多。价格可以跌到零以下，多头的亏损也就可以超过合约本身的价值。CFTC 的报告提到，交易所在 4 月初就发出通知，为负价格做准备；4 月 20 日价格转负之前，交易所还通知会员，WTI 等合约当天不设价格下限，可以以负价格成交。</p>
+<p>EIA 的判断是，这一次的负价格主要局限在金融市场，真正付钱把原油送走的实物卖家很少。CFTC 的报告则把它描述为一组同时出现的因素：全球原油过剩、需求骤降、储存紧张，加上到期前的交易和流动性因素。它是一份中期报告，没有说哪一个因素起了决定作用。</p>
+<figure class="pf" id="fig4" aria-labelledby="fig4-t">
+  <figcaption class="pf-hd"><span class="flab">图 4</span><span id="fig4-t">库欣的油罐，2020 年 1 月到 5 月</span><span class="kind">真实数据 · EIA 周度</span></figcaption>
+  <p class="pf-desc">柱：每周末库欣的原油库存（万桶）；虚线：罐区工作库容；荧光柱是 4 月 17 日那一周</p>
+  <div class="pf-stage f4"><svg class="f4w" viewBox="0 0 640 300" aria-hidden="true"><line class="g" x1="54" x2="620" y1="250.0" y2="250.0"/><text class="ax" x="46" y="254.0" text-anchor="end">0</text><line class="g" x1="54" x2="620" y1="194.0" y2="194.0"/><text class="ax" x="46" y="198.0" text-anchor="end">2,000</text><line class="g" x1="54" x2="620" y1="138.0" y2="138.0"/><text class="ax" x="46" y="142.0" text-anchor="end">4,000</text><line class="g" x1="54" x2="620" y1="82.0" y2="82.0"/><text class="ax" x="46" y="86.0" text-anchor="end">6,000</text><line class="g" x1="54" x2="620" y1="26.0" y2="26.0"/><text class="ax" x="46" y="30.0" text-anchor="end">8,000</text><rect class="bar" x="58.0" y="150.6" width="17.7" height="99.4" rx="2"/><line class="tk" x1="58.0" x2="58.0" y1="250" y2="256"/><text class="ax" x="58.0" y="270">1 月</text><rect class="bar" x="83.7" y="149.6" width="17.7" height="100.4" rx="2"/><rect class="bar" x="109.5" y="152.3" width="17.7" height="97.7" rx="2"/><rect class="bar" x="135.2" y="150.2" width="17.7" height="99.8" rx="2"/><rect class="bar" x="160.9" y="147.2" width="17.7" height="102.8" rx="2"/><rect class="bar" x="186.6" y="142.5" width="17.7" height="107.5" rx="2"/><line class="tk" x1="186.6" x2="186.6" y1="250" y2="256"/><text class="ax" x="186.6" y="270">2 月</text><rect class="bar" x="212.4" y="142.9" width="17.7" height="107.1" rx="2"/><rect class="bar" x="238.1" y="140.4" width="17.7" height="109.6" rx="2"/><rect class="bar" x="263.8" y="145.9" width="17.7" height="104.1" rx="2"/><rect class="bar" x="289.5" y="143.9" width="17.7" height="106.1" rx="2"/><line class="tk" x1="289.5" x2="289.5" y1="250" y2="256"/><text class="ax" x="289.5" y="270">3 月</text><rect class="bar" x="315.3" y="142.4" width="17.7" height="107.6" rx="2"/><rect class="bar" x="341.0" y="140.0" width="17.7" height="110.0" rx="2"/><rect class="bar" x="366.7" y="130.1" width="17.7" height="119.9" rx="2"/><rect class="bar" x="392.5" y="112.1" width="17.7" height="137.9" rx="2"/><line class="tk" x1="392.5" x2="392.5" y1="250" y2="256"/><text class="ax" x="392.5" y="270">4 月</text><rect class="bar" x="418.2" y="96.1" width="17.7" height="153.9" rx="2"/><rect class="bar hl" x="443.9" y="82.7" width="17.7" height="167.3" rx="2"/><text class="hv" x="452.8" y="74.7" text-anchor="middle">5,974</text><text class="hd" x="452.8" y="288" text-anchor="middle">4/17</text><rect class="bar" x="469.6" y="72.5" width="17.7" height="177.5" rx="2"/><rect class="bar" x="495.4" y="66.8" width="17.7" height="183.2" rx="2"/><line class="tk" x1="495.4" x2="495.4" y1="250" y2="256"/><text class="ax" x="495.4" y="270">5 月</text><rect class="bar" x="521.1" y="75.2" width="17.7" height="174.8" rx="2"/><rect class="bar" x="546.8" y="90.8" width="17.7" height="159.2" rx="2"/><rect class="bar" x="572.5" y="100.3" width="17.7" height="149.7" rx="2"/><rect class="bar" x="598.3" y="105.2" width="17.7" height="144.8" rx="2"/><line class="cap" x1="54" x2="620" y1="37.2" y2="37.2"/><text class="capl" x="620" y="30.2" text-anchor="end">工作库容约 7,600 万桶</text><line class="flg" x1="465.6" x2="465.6" y1="62" y2="250"/><line class="flg" x1="274" x2="465.6" y1="62" y2="62"/><rect class="fbx" x="68" y="44" width="206" height="70" rx="8"/><text class="ft" x="80" y="62">4 月 20 日（星期一）</text><text class="ft b" x="80" y="82">5 月合约结算价 −$37.63</text><text class="ft" x="80" y="102">与 6 月合约价差 −$58.06</text></svg><svg class="f4t" viewBox="0 0 360 620" aria-hidden="true"><line class="g" x1="52.0" x2="52.0" y1="34" y2="590"/><text class="ax" x="52.0" y="606" text-anchor="start">0</text><line class="g" x1="199.0" x2="199.0" y1="34" y2="590"/><text class="ax" x="199.0" y="606" text-anchor="middle">4,000</text><line class="g" x1="346.0" x2="346.0" y1="34" y2="590"/><text class="ax" x="346.0" y="606" text-anchor="end">8,000</text><text class="ax" x="46" y="55" text-anchor="end">01/03</text><rect class="bar" x="52" y="42" width="130.5" height="18" rx="2"/><text class="bv" x="177.5" y="55.5" text-anchor="end">3,550</text><text class="ax" x="46" y="77" text-anchor="end">01/10</text><rect class="bar" x="52" y="64" width="131.7" height="18" rx="2"/><text class="bv" x="178.7" y="77.5" text-anchor="end">3,584</text><text class="ax" x="46" y="99" text-anchor="end">01/17</text><rect class="bar" x="52" y="86" width="128.2" height="18" rx="2"/><text class="bv" x="175.2" y="99.5" text-anchor="end">3,488</text><text class="ax" x="46" y="121" text-anchor="end">01/24</text><rect class="bar" x="52" y="108" width="131.0" height="18" rx="2"/><text class="bv" x="178.0" y="121.5" text-anchor="end">3,564</text><text class="ax" x="46" y="143" text-anchor="end">01/31</text><rect class="bar" x="52" y="130" width="134.9" height="18" rx="2"/><text class="bv" x="181.9" y="143.5" text-anchor="end">3,671</text><text class="ax" x="46" y="165" text-anchor="end">02/07</text><rect class="bar" x="52" y="152" width="141.0" height="18" rx="2"/><text class="bv" x="188.0" y="165.5" text-anchor="end">3,838</text><text class="ax" x="46" y="187" text-anchor="end">02/14</text><rect class="bar" x="52" y="174" width="140.5" height="18" rx="2"/><text class="bv" x="187.5" y="187.5" text-anchor="end">3,824</text><text class="ax" x="46" y="209" text-anchor="end">02/21</text><rect class="bar" x="52" y="196" width="143.9" height="18" rx="2"/><text class="bv" x="190.9" y="209.5" text-anchor="end">3,915</text><text class="ax" x="46" y="231" text-anchor="end">02/28</text><rect class="bar" x="52" y="218" width="136.6" height="18" rx="2"/><text class="bv" x="183.6" y="231.5" text-anchor="end">3,718</text><text class="ax" x="46" y="253" text-anchor="end">03/06</text><rect class="bar" x="52" y="240" width="139.2" height="18" rx="2"/><text class="bv" x="186.2" y="253.5" text-anchor="end">3,788</text><text class="ax" x="46" y="275" text-anchor="end">03/13</text><rect class="bar" x="52" y="262" width="141.3" height="18" rx="2"/><text class="bv" x="188.3" y="275.5" text-anchor="end">3,845</text><text class="ax" x="46" y="297" text-anchor="end">03/20</text><rect class="bar" x="52" y="284" width="144.4" height="18" rx="2"/><text class="bv" x="191.4" y="297.5" text-anchor="end">3,930</text><text class="ax" x="46" y="319" text-anchor="end">03/27</text><rect class="bar" x="52" y="306" width="157.4" height="18" rx="2"/><text class="bv" x="204.4" y="319.5" text-anchor="end">4,282</text><text class="ax" x="46" y="341" text-anchor="end">04/03</text><rect class="bar" x="52" y="328" width="181.0" height="18" rx="2"/><text class="bv" x="228.0" y="341.5" text-anchor="end">4,924</text><text class="ax" x="46" y="363" text-anchor="end">04/10</text><rect class="bar" x="52" y="350" width="202.0" height="18" rx="2"/><text class="bv" x="249.0" y="363.5" text-anchor="end">5,497</text><text class="ax hd" x="46" y="385" text-anchor="end">04/17</text><rect class="bar hl" x="52" y="372" width="219.5" height="18" rx="2"/><text class="bv on" x="266.5" y="385.5" text-anchor="end">5,974</text><text class="ax" x="46" y="469" text-anchor="end">04/24</text><rect class="bar" x="52" y="456" width="232.9" height="18" rx="2"/><text class="bv" x="279.9" y="469.5" text-anchor="end">6,338</text><text class="ax" x="46" y="491" text-anchor="end">05/01</text><rect class="bar" x="52" y="478" width="240.5" height="18" rx="2"/><text class="bv" x="287.5" y="491.5" text-anchor="end">6,545</text><text class="ax" x="46" y="513" text-anchor="end">05/08</text><rect class="bar" x="52" y="500" width="229.5" height="18" rx="2"/><text class="bv" x="276.5" y="513.5" text-anchor="end">6,244</text><text class="ax" x="46" y="535" text-anchor="end">05/15</text><rect class="bar" x="52" y="522" width="208.9" height="18" rx="2"/><text class="bv" x="255.9" y="535.5" text-anchor="end">5,686</text><text class="ax" x="46" y="557" text-anchor="end">05/22</text><rect class="bar" x="52" y="544" width="196.5" height="18" rx="2"/><text class="bv" x="243.5" y="557.5" text-anchor="end">5,346</text><text class="ax" x="46" y="579" text-anchor="end">05/29</text><rect class="bar" x="52" y="566" width="190.1" height="18" rx="2"/><text class="bv" x="237.1" y="579.5" text-anchor="end">5,172</text><line class="cap" x1="331.3" x2="331.3" y1="18" y2="590"/><text class="capl" x="327.3" y="30" text-anchor="end">工作库容约 7,600</text><rect class="fbx" x="52" y="398" width="294" height="50" rx="8"/><text class="ft b" x="62" y="418">4 月 20 日 · 5 月合约结算价 −$37.63</text><text class="ft" x="62" y="436">与 6 月合约价差 −$58.06</text></svg></div>
+  <p class="sr">库欣原油库存 1 月初约 3,550 万桶，3 月下旬起快速上升，4 月 17 日那一周约 5,974 万桶，5 月 1 日那一周最高约 6,545 万桶；工作库容约 7,600 万桶。4 月 20 日，5 月合约结算价 −$37.63，与 6 月合约的价差 −$58.06。各周数值见下表</p>
+  <p class="pf-note f4-hl">4 月 17 日那一周：约 5,974 万桶，其中约 200 万桶还在管道等运输途中，罐区约 76% 已满（EIA 文章的口径）。周度库存含管道存量与在途原油，所以和「罐区约 76%」的算法不同</p>
+  <p class="pf-note">库存：EIA，Cushing, OK Ending Stocks of Crude Oil（2026-11-18 发布）；工作库容：EIA 文章与库容调查；4 月 20 日的两个价格：CFTC 工作人员中期报告。只写单个数字，不画价格线</p>
+  <details class="tbl"><summary>表格：2020 年各周库存</summary><div class="tblw"><table class="bs f4tb"><thead><tr><th>周末</th><th>千桶</th><th>万桶</th><th>周末</th><th>千桶</th><th>万桶</th></tr></thead><tbody><tr><td>2020/01/03</td><td class="n">35,501</td><td class="n">3,550</td><td>2020/03/20</td><td class="n">39,303</td><td class="n">3,930</td></tr><tr><td>2020/01/10</td><td class="n">35,843</td><td class="n">3,584</td><td>2020/03/27</td><td class="n">42,824</td><td class="n">4,282</td></tr><tr><td>2020/01/17</td><td class="n">34,882</td><td class="n">3,488</td><td>2020/04/03</td><td class="n">49,241</td><td class="n">4,924</td></tr><tr><td>2020/01/24</td><td class="n">35,640</td><td class="n">3,564</td><td>2020/04/10</td><td class="n">54,965</td><td class="n">5,497</td></tr><tr><td>2020/01/31</td><td class="n">36,708</td><td class="n">3,671</td><td class="hlr">2020/04/17</td><td class="n">59,741</td><td class="n">5,974</td></tr><tr><td>2020/02/07</td><td class="n">38,376</td><td class="n">3,838</td><td>2020/04/24</td><td class="n">63,378</td><td class="n">6,338</td></tr><tr><td>2020/02/14</td><td class="n">38,243</td><td class="n">3,824</td><td>2020/05/01</td><td class="n">65,446</td><td class="n">6,545</td></tr><tr><td>2020/02/21</td><td class="n">39,149</td><td class="n">3,915</td><td>2020/05/08</td><td class="n">62,444</td><td class="n">6,244</td></tr><tr><td>2020/02/28</td><td class="n">37,178</td><td class="n">3,718</td><td>2020/05/15</td><td class="n">56,857</td><td class="n">5,686</td></tr><tr><td>2020/03/06</td><td class="n">37,882</td><td class="n">3,788</td><td>2020/05/22</td><td class="n">53,462</td><td class="n">5,346</td></tr><tr><td>2020/03/13</td><td class="n">38,445</td><td class="n">3,845</td><td>2020/05/29</td><td class="n">51,723</td><td class="n">5,172</td></tr></tbody></table></div></details>
+</figure>
+<aside class="cn" aria-label="中国对照"><b>中国对照</b><p>中国的原油期货在上海国际能源交易中心交易。按它的标准合约，每手 1,000 桶，以人民币报价，实物交割；最后交易日是交割月份前一个月的最后一个交易日；每日价格波动不超过上一交易日结算价的 ±4%，这叫<strong>涨跌停板</strong>；最低交易保证金是合约价值的 5%。交易所遇到异常情况，可以调整保证金和涨跌停板幅度，实际执行的比例以交易所当时的通知为准。</p><p>涨跌停板限制了一天之内价格能走多远，也就限制了一天的变动保证金；代价是，价格碰到停板时，可能一时成交不了。2020 年 4 月 20 日那天，交易所通知 WTI 合约不设价格下限；盘中触发的，是价格变动过快时短暂暂停交易的动态熔断。</p><p>2022 年 8 月 1 日起施行的《期货和衍生品法》写明，期货交易实行保证金制度，「保证金用于结算和履约保障」；期货交易实行「当日无负债结算制度」，结算机构每天按结算价结算。这正是本课讲的逐日盯市，中文的法律名称把它的目的说得更直白：当天的亏损当天结清，不留到明天。</p><p>2020 年 12 月，原银保监会对中国银行「原油宝」产品风险事件作出行政处罚，对中国银行及其分支机构合计罚款 5,050 万元。处罚信息公开表列出的问题包括保证金相关合同条款不清晰、未对产品开展压力测试相关工作、市场风险限额设置存在缺陷等。公开表没有描述这个产品的结构。可以看到的是，保证金的规则有没有在合同里写清楚，被监管机构当作一个单独的问题来处罚。</p></aside>
+</section>
+
+<section id="s9" aria-labelledby="h-s9"><h2 id="h-s9" tabindex="-1"><span class="hn">第 09 节</span>期货转移了风险，没有消灭风险</h2>
+<p>回到这一课的问题：一份未来交割的合约，怎样转移价格风险？</p>
+<p>农户卖出期货，把麦价下跌的风险交给了买入期货的人；炼油厂买入期货，把油价上涨的风险交给了卖出期货的人。交易所把条款标准化，让这样的合约容易转手；清算所站到中间，让双方不必担心彼此；保证金和逐日盯市让每一天的输赢当天结清；交割和套利让期货在到期时贴近现货，套保因此才能成立。</p>
+<p>但每一个环节都有边界。套保锁住了期货价，锁不住基差；逐日盯市让亏损不过夜，却要求亏的一方每天拿得出现金；收敛靠的是交割，交割又靠油罐、仓库和运输。2020 年 4 月 20 日，这几条边界在同一天被碰到了。</p>
+<p>期货还有一个特点：双方都被绑定了。农户套保以后，麦价大涨，他也只能按约定的价格算账。有没有一种合约，只在价格往坏的方向走时保护你，价格往好的方向走时又不妨碍你？有，代价是先付一笔钱。这是下一课的期权。</p>
+</section>
+
+
+<section id="keys" class="keys" aria-labelledby="h-keys"><h2 id="h-keys" tabindex="-1">本课要点</h2>
+<ul><li>远期合约是双方单独谈定的将来买卖；期货是交易所统一制定的标准化合约，集中交易，由清算所作为中央对手方站在买卖双方中间。到期前做一笔方向相反的交易就能平仓。</li><li>套期保值是在期货市场做一笔和现货生意方向相反的交易，让两边的涨跌互相抵消。卖出套保锁住的是「期货价 + 了结时的基差」；基差 = 现货价 − 期货价，它的意外变化就是基差风险。套保换来确定，代价是放弃有利的价格变化。</li><li>期货保证金是履约担保，不是首付款，也不是借款。交易所每天定出结算价，按结算价的变化把盈亏当天加减到账户里（逐日盯市），这笔钱叫变动保证金；余额低于维持保证金，要补回初始保证金。五天的变动保证金之和，等于整个持有期的盈亏。</li><li>到期时，可交割的期货和现货是同一样东西，套利把两者拉到一起（收敛）；现金交割的期货按约定的现货价格结清。期货价大致等于现货价加利息和仓储、减便利收益：远月更贵叫远月升水，更便宜叫远月贴水。</li><li>2020 年 4 月 20 日，WTI 5 月合约在到期前一天结算于 −$37.63（盘中最低 −$40.32），6 月合约是 $20.43，库欣现货评估价 −$36.98；库欣罐区约 76% 已满，没有储存的多头只能付钱退出。</li></ul></section>
+
+<section class="srcs" id="srcs" aria-labelledby="h-srcs"><h2 id="h-srcs" tabindex="-1">来源</h2>
+<ul><li>U.S. Commodity Futures Trading Commission, Division of Market Oversight and Office of the Chief Economist staff, <em>Interim Staff Report: Trading in NYMEX WTI Crude Oil Futures Contract Leading up to, on, and around April 20, 2020</em>, November 23, 2020.</li><li>U.S. Commodity Futures Trading Commission, <em>CFTC Glossary</em> (Basis, Basis Risk, Convergence, Cost of Carry, Contango, Backwardation, Futures Contract, Forward Contract, Hedger, Margin, Mark-to-Market, Variation Margin, Margin Call, Settlement Price, Cash Settlement, Physical Delivery, Cross-Hedging).</li><li>U.S. Commodity Futures Trading Commission, <em>History of the CFTC: Pre-CFTC</em>.</li><li>U.S. Energy Information Administration, "Low liquidity and limited available storage pushed WTI crude oil futures prices below zero," <em>Today in Energy</em>, April 27, 2020.</li><li>U.S. Energy Information Administration, <em>Cushing, OK WTI Spot Price FOB</em> (daily, RWTC; source: Refinitiv, an LSEG business) and <em>Cushing, OK Crude Oil Future Contract 1 and 2</em> (daily; source: NYMEX).</li><li>U.S. Energy Information Administration, <em>Cushing, OK Ending Stocks of Crude Oil</em> (weekly) and <em>Working and Net Available Shell Storage Capacity</em>.</li><li>Mark W. French, "Why and When do Spot Prices of Crude Oil Revert to Futures Price Levels?" Finance and Economics Discussion Series 2005-30, Board of Governors of the Federal Reserve System, August 2005.</li><li>《中华人民共和国期货和衍生品法》（2022 年 4 月 20 日通过，2022 年 8 月 1 日起施行），第三条、第四条、第二十二条、第三十九条、第八十七条。</li><li>上海国际能源交易中心，《上海国际能源交易中心原油期货标准合约》。</li><li>中国银行保险监督管理委员会，《行政处罚信息公开表》（银保监罚决字〔2020〕60 号），2020 年 12 月 5 日公布；《中国银保监会依法查处中国银行「原油宝」产品风险事件》，2020 年 12 月 5 日。</li></ul></section>
+    </article>
+
+    <aside class="notesR" aria-label="读图说明">
+      <div><b>读图</b><span class="sw" style="border-top:3px solid var(--ink)"></span>墨黑：价格、账上的钱<br><span class="sw" style="border-top:3px solid var(--vio)"></span>紫色：扣钱、追缴、压力<br><span class="sw" style="border-top:8px solid var(--lime)"></span>荧光：这一步、基差、高亮<br><span class="sw" style="border-top:2px dashed var(--ink2)"></span>虚线：维持线、期货、公告</div>
+      <div><b>史实与模型</b>开场的五个时刻和价格来自 CFTC 工作人员的报告。图 1 至图 3 是假设的例子，农户、炼油厂和所有价格都是为了好算取的整数，不是哪一天的真实报价。图 4 的库存是 EIA 公布的真实周度数据，图上的两个价格是 CFTC 报告里的单个数字</div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site"><div class="w">
+  <div class="row"><b style="color:var(--ink)">MarketPilot</b><span>S03-06</span></div>
+  <p class="credits"><b>数据</b> 库欣原油周度库存：美国能源信息署（Source: U.S. Energy Information Administration，2026-11-18 发布）· 2020 年 4 月 20 日前后的价格：美国商品期货交易委员会工作人员中期报告（2020-11-23），只引用单个数字 · 开场与课内各图均为原创排版</p>
+</div></footer>
+
+<button class="totop" id="totop" type="button" aria-label="回到顶部" title="回到顶部（长按可拖动，双击复位）">
+  <svg class="ring" viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="31" r="28"/></svg>
+  <svg class="ico-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  <svg class="ico-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg>
+</button>
+<div class="totop-tip" id="totop-tip" role="status" aria-live="polite"></div>
+
+<script src="../../assets/totop.js"></script>
+<script src="data.js"></script>
+<script src="steps.js"></script>
+<script src="lesson.js"></script>
+<script src="../S02-02/reader.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+/* ---------- 开场（形式 D）：北岭电池的两栏 ---------- */
+.own{margin:0;border-radius:24px;border:1.5px solid var(--ink);background:var(--card);padding:24px 26px 20px;display:flex;flex-direction:column;gap:14px;min-height:460px}
+.own-k{margin:0;font:900 18px/1.4 var(--serif);border-bottom:2.5px solid var(--ink);padding-bottom:8px}
+.own-t{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-top:0}
+.own-h{display:block;font:700 12px var(--zh);letter-spacing:.06em;color:var(--ink2);margin:0 0 10px}
+.own-a{padding:4px 18px 4px 0;border-right:2.5px solid var(--ink);display:flex;flex-direction:column}
+.own-a ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;flex:1}
+.own-a li{font:700 19px/1.35 var(--zh);padding:10px 12px;border-radius:10px;background:var(--bg)}
+.own-who{margin:12px 0 0;font:600 14px var(--zh);color:var(--ink2)}
+.own-who b{color:var(--ink);font-weight:800}
+.own-r{padding:4px 0 4px 18px;display:flex;flex-direction:column}
+.own-d,.own-e{position:relative;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:64px}
+.own-d{background:repeating-linear-gradient(45deg,var(--pale) 0 6px,#fff 6px 9px);border:1.5px solid var(--vio);margin-bottom:6px}
+.own-d b{color:var(--vio2)}
+.own-e{background:var(--ink);color:#fff}
+.own-d b,.own-e b{font:800 17px var(--zh)}
+.own-d span,.own-e span{font:600 14px/1.5 var(--mono)}
+.own-e span{color:#fff}
+.own-x{position:absolute;right:14px;bottom:12px;width:6px;height:22px;border-radius:2px;background:var(--lime)}
+.own-me{margin:0;display:flex;align-items:center;gap:10px;font:700 15px/1.6 var(--zh)}
+.own-me i{flex:none;width:6px;height:22px;border-radius:2px;background:var(--lime);box-shadow:0 0 0 1.5px var(--ink)}
+
+/* ---------- 图通用 ---------- */
+details.tbl{margin:12px 0 0}
+details.tbl summary{cursor:pointer;font:700 13px var(--zh);color:var(--ink2);padding:4px 2px;width:max-content;max-width:100%}
+details.tbl summary:focus-visible{outline:3px solid var(--vio);outline-offset:2px;border-radius:6px}
+details.tbl .tblw{margin:8px 0 0}
+details.tbl table.bs{font-size:14px;margin:0}
+details.tbl table.bs td.n{font-size:13.5px}
+.pf svg .hb{fill:var(--pale)}
+.pf svg .hl{stroke:var(--vio);stroke-width:3}
+.pf svg .db{stroke:var(--vio);stroke-width:1.5}
+.pf svg .eq{fill:var(--ink)}
+.pf svg .now{fill:var(--lime);stroke:var(--ink);stroke-width:3}
+.pf svg .ax{font:500 12px var(--mono);fill:var(--ink2)}
+.vn{display:none!important}
+@media (max-width:560px){ .vw{display:none!important} .vn{display:block!important} }
+
+/* ---------- 图 1 ---------- */
+.f1-ctl{justify-content:space-between}
+.pf .seg button:focus-visible{outline:3px solid var(--vio);outline-offset:1px}
+.pf .f1-tg{border:1.5px solid var(--ink);background:var(--card)}
+.pf .f1-tg[aria-pressed=true]{background:var(--ink);color:var(--lime)}
+.f1 svg{display:block;width:100%;height:auto}
+.f1 .trk{fill:var(--bg);stroke:var(--ink3);stroke-width:1;stroke-dasharray:4 3}
+.f1 .tdb{font:700 13px var(--zh);fill:var(--vio2)}
+.f1 .teq{font:700 13px var(--zh);fill:#fff}
+.f1 .tdb.v,.f1 .teq.v{font:700 12.5px var(--mono)}
+.f1 .teq.out{fill:var(--ink)}
+.f1 .kk{stroke:var(--vio2);stroke-width:2;stroke-dasharray:5 3}
+.f1 .kt{font:700 12.5px var(--zh);fill:var(--vio2)}
+.f1 .gd{stroke:var(--line);stroke-width:1}
+.f1 .axl{font:600 12px var(--zh);fill:var(--ink2)}
+.f1 .pl{fill:none;stroke:var(--ink);stroke-width:3.5;stroke-linejoin:round}
+.f1 .sl{font:700 12.5px var(--zh);fill:var(--ink)}
+.f1 .zl{font:700 12px var(--zh);fill:var(--ink2)}
+.f1 .gu{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:3 3}
+.f1-outs{grid-template-columns:repeat(5,minmax(0,1fr))}
+.f1-outs div.me{background:var(--lime)}
+.f1-outs dd{font-size:16px}
+
+/* ---------- 图 2 ---------- */
+.f2{display:flex;flex-direction:column;gap:12px}
+.f2-bars{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.f2-col{background:var(--bg);border-radius:12px;padding:10px 12px}
+.f2-ch{margin:0 0 6px;font:800 14.5px var(--zh)}
+.f2 svg{display:block;width:100%;height:auto}
+.f2 .bl{font:700 12.5px var(--zh);fill:var(--ink)}
+.f2 .gt{font:700 12px var(--zh);fill:var(--ink2)}
+.f2 .gone{fill:none;stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:4 3}
+.f2 .gone.cur{fill:var(--lime);stroke:var(--ink)}
+.f2 .sh{fill:var(--ink)}
+.f2 .sh.gone{fill:none}
+.f2 .sh.gone.cur{fill:var(--lime)}
+.f2 .tblw{margin:0;overflow-x:auto}
+.f2-t{font-size:14px}
+.f2-t th{width:30%}
+.f2-t thead th{font-size:13px;color:var(--ink);width:auto}
+.f2-t tbody th{font:600 13.5px var(--zh);color:var(--ink2);text-align:left;background:none}
+table.bs.f2-t td.n{font:600 14.5px/1.5 var(--zh);font-variant-numeric:tabular-nums;text-align:right;white-space:normal}
+.f2-t td.q{color:var(--ink3);font:500 13px var(--zh)}
+.f2-t td.chg{background:var(--lime);font-weight:800}
+.f2-t tr.sub th{background:var(--bg);color:var(--ink);font:800 13px var(--zh);padding-top:10px}
+.f2-t tr.same td{font-weight:800;background:var(--lime)}
+
+/* ---------- 图 3 ---------- */
+.f3{padding:0;overflow:hidden}
+.f3-t{font-size:14px;border-radius:16px}
+.f3-t thead th{font-size:12px;white-space:nowrap}
+.f3-t tbody th{font:700 14px/1.5 var(--zh);text-align:left;background:none;color:var(--ink)}
+.f3-t td.n{font-size:13.5px}
+.f3-t td.k{font-weight:800}
+.f3-m{font:700 13px/1.5 var(--zh);white-space:nowrap}
+.f3-mk{display:none}
+.f3-t tr.st td,.f3-t tr.st th{color:var(--ink2)}
+
+/* ---------- 窄屏 ---------- */
+@media (max-width:1100px) and (min-width:761px){ .own-a li{font-size:16px} }
+@media all{
+  .f3-t thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .f3-t,.f3-t tbody,.f3-t tr,.f3-t th,.f3-t td{display:block;width:auto}
+  .f3-t tr{padding:10px 14px 8px;border-bottom:1.5px solid var(--line)}
+  .f3-t tr:last-child{border-bottom:0}
+  table.bs.f3-t tbody th{padding:0 0 4px;border:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+  .f3-mk{display:inline;font:700 12px var(--zh);color:var(--vio2)}
+  table.bs.f3-t td{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border:0}
+  .f3-t td::before{content:attr(data-l);font:600 12.5px var(--zh);color:var(--ink2);text-align:left}
+  .f3-t td.n{text-align:right}
+  table.bs.f3-t td.f3-m{display:none}
+}
+@media (max-width:760px){
+  .own{min-height:0;padding:18px 16px 16px;gap:12px}
+  .own-k{font-size:16px}
+  .own-a{padding-right:12px}
+  .own-r{padding-left:12px}
+  .own-a li{font-size:14.5px;padding:7px 9px}
+  .own-a ul{gap:6px}
+  .own-d,.own-e{min-height:54px;padding:8px 10px}
+  .own-d b,.own-e b{font-size:15px}
+  .own-d span,.own-e span{font-size:12px}
+  .own-me{font-size:14px}
+  .f1-outs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .f1-outs div.me{grid-column:1/-1}
+  .f2-bars{grid-template-columns:1fr;gap:8px}
+  .f2-t{font-size:13px}
+  table.bs.f2-t th,table.bs.f2-t td{padding:7px 8px}
+  table.bs.f2-t td.n{font-size:13px}
+}
+@media print{ .own{break-inside:avoid;min-height:0} details.tbl summary{display:none} .f1-line[hidden]{display:block!important} }

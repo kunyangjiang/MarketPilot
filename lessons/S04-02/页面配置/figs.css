@@ -1,0 +1,140 @@
+/* 开场：原创教学图（形式 D）。2023 年 5 月 4 日的曲线，短端高过长端 */
+.yc{margin:0;border-radius:24px;border:1.5px solid var(--ink);background:var(--card);padding:22px 28px 20px;display:flex;flex-direction:column;justify-content:center;gap:10px;min-width:0;overflow:hidden}
+.yc-hd{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap;border-bottom:2.5px solid var(--ink);padding-bottom:8px;font:800 16px var(--zh)}
+.yc-no{font:500 11px var(--mono);letter-spacing:.16em;color:var(--ink2)}
+.yc-fig svg{display:block;width:100%;height:auto}
+.yc svg text{font:600 12px var(--mono);fill:var(--ink2)}
+.yc svg text.ay{font-size:11px}
+.yc svg text.pv{font:700 14px var(--zh);fill:var(--ink)}
+.yc .gd{stroke:var(--line);stroke-width:1}
+.yc .cv{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.yc .gap{stroke:var(--vio);stroke-width:2;stroke-dasharray:5 4}
+.yc .gap2{stroke:var(--vio);stroke-width:4}
+.yc .pt{fill:var(--card);stroke:var(--ink);stroke-width:3}
+.yc .pt.hl{fill:var(--lime)}
+.yc-rows{margin:0;display:flex;flex-direction:column}
+.yc-rows div{display:flex;justify-content:space-between;align-items:baseline;gap:2px 14px;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--ink3)}
+.yc-rows dt{font:700 14.5px/1.4 var(--zh)}
+.yc-rows dd{margin:0;font:700 30px/1.1 var(--mono);letter-spacing:-.03em;white-space:nowrap}
+.yc-rows .up dd{background:var(--lime);padding:0 6px;border-radius:6px}
+.yc-src{margin:0;align-self:flex-start;border:1.5px dashed var(--ink2);border-radius:8px;padding:5px 10px;font:500 12.5px/1.6 var(--zh);color:var(--ink2)}
+
+/* 表格视图 */
+details.tbl{margin:12px 0 0}
+details.tbl summary{cursor:pointer;font:700 13px var(--zh);color:var(--ink2);padding:4px 2px;width:max-content;max-width:100%}
+details.tbl summary:focus-visible{outline:3px solid var(--vio);outline-offset:2px;border-radius:6px}
+details.tbl .tblw{margin:8px 0 0;overflow-x:auto}
+details.tbl table.bs{font-size:14px;margin:0 0 12px}
+details.tbl table.bs td.n{font-size:13.5px}
+details.tbl table.bs td{vertical-align:top}
+details.tbl caption{text-align:left;font:700 13px var(--zh);color:var(--ink);padding:4px 2px 6px}
+details.tbl tr.cur td{background:var(--lime)}
+
+/* 图通用的 SVG 记号 */
+.pf-stage svg text{font:600 12px var(--mono);fill:var(--ink2)}
+.pf-stage svg text.ay{font-size:11px}
+.pf-stage svg text.ax2,.pf-stage svg text.gl{font:600 11.5px var(--zh)}
+.pf-stage svg .gd{stroke:var(--line);stroke-width:1}
+.pf-stage svg .z{stroke:var(--ink);stroke-width:2.5}
+.pf-stage svg .ax{stroke:var(--ink);stroke-width:2}
+.pf-stage svg .tk{stroke:var(--ink);stroke-width:1.5}
+
+/* ---------- 图 1：从两个价格推出两个即期利率 ---------- */
+.f1{display:flex;flex-direction:column;gap:12px}
+.f1-hh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font:700 12px var(--zh);color:var(--ink2);margin:0 0 4px}
+.f1-hh span:first-child{display:none}
+.lane{border:1.5px solid var(--ink);border-radius:12px;padding:10px 12px 8px;margin:0 0 10px;background:var(--card)}
+.lane .lt{margin:0 0 6px;font:800 14px var(--zh)}
+.lane .cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.lane .c{border-radius:10px;background:var(--bg);padding:6px 8px;font:700 17px var(--mono);display:flex;flex-direction:column}
+.lane .c small{font:600 11px var(--zh);color:var(--ink2)}
+.lane .c.px{background:var(--ink);color:var(--lime)}
+.lane .c.px small{color:#D5D8DE}
+.lane .c.nil{background:none}
+.rs{margin:8px 0 0;padding:6px 10px;border-radius:10px;background:var(--pale);display:flex;flex-direction:column;gap:1px;transition:opacity .2s}
+.rs b{font:800 14px/1.5 var(--zh);color:var(--vio2)}
+.rs span{font:600 12.5px/1.6 var(--mono);color:var(--ink2)}
+.f1 [data-s].off{opacity:.12}
+.f1 [data-s].cur{box-shadow:0 0 0 3px var(--lime)}
+.f1-sc{border-radius:12px;padding:6px 8px}
+.rs2{margin:0 0 4px;font:800 14px var(--zh)}
+.f1-sc svg{max-width:360px}
+.f1-sc .sx{stroke:var(--ink);stroke-width:2}
+.f1-sc .mk{stroke:var(--ink);stroke-width:3}
+.f1-sc .mk.my{stroke:var(--vio);stroke-width:5}
+.f1-sc .ld{stroke:var(--ink3);stroke-width:1;fill:none}
+.f1-sc text.mt{font:700 12.5px var(--zh);fill:var(--ink)}
+.f1-sc text.mt.my{fill:var(--vio2)}
+@media (prefers-reduced-motion:reduce){.rs{transition:none}}
+
+/* ---------- 图 2：三天的收益率曲线 ---------- */
+.f2-ctl{flex-direction:column;align-items:flex-start;gap:6px;margin:0 0 10px}
+.tg{display:inline-flex;align-items:center;gap:8px;font:600 13.5px var(--zh);color:var(--ink);cursor:pointer}
+.tg input{accent-color:var(--ink);width:17px;height:17px;margin:0}
+.tg.na{opacity:.4;cursor:default}
+.tg:has(input:focus-visible){outline:3px solid var(--vio);outline-offset:2px;border-radius:6px}
+.sws{width:36px;height:10px;flex:none}
+.sws line,.f2 .ln polyline{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.sws line{stroke-width:3.5}
+.sws line.dashed,.f2 .ln.dashed polyline{stroke:var(--vio2);stroke-dasharray:9 5}
+.sws line.dotted,.f2 .ln.dotted polyline{stroke:var(--ink);stroke-dasharray:1 7}
+.f2 .ln.dotted polyline{stroke-width:4}
+.f2 .ln circle{fill:var(--card);stroke:var(--ink);stroke-width:2}
+.f2 .ln.dashed circle{stroke:var(--vio2)}
+.f2 .ln.dim{opacity:.3}
+.f2 text.tag{font:700 12.5px var(--zh);fill:var(--ink)}
+.f2 text.tag.dim{opacity:.35}
+.f2 .ar{stroke:var(--ink);stroke-width:2.5}
+.f2 .ah{fill:none;stroke:var(--ink);stroke-width:2.5}
+.f2 text.al{font:700 13px var(--mono);fill:var(--ink)}
+.f2-ax{margin:4px 0 0;font:500 12px var(--zh);color:var(--ink2)}
+.f2n{display:none!important}
+@media (max-width:560px){ .f2w{display:none!important} .f2n{display:block!important} }
+
+/* ---------- 图 3：同一个 10 年，三天、两种分法 ---------- */
+.f3 .be{fill:var(--ink)}
+.f3 .bt.pos{fill:var(--vio2)}
+.f3 .bt.neg{fill:var(--pale);stroke:var(--vio2);stroke-width:1.5;stroke-dasharray:5 3}
+.f3 text.bl{font:700 12px var(--mono);fill:#fff}
+.f3 text.bl.tpl{fill:var(--vio2)}
+.f3 text.bl.tpl.pl{fill:#fff}
+.f3 text.bn{font:700 12px var(--zh);fill:var(--ink)}
+.f3 text.bf{font:600 11px var(--mono);fill:var(--ink2)}
+.f3 .s3{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 4}
+.f3 text.s3t{font:700 11.5px var(--zh);fill:var(--ink)}
+.f3n{display:none!important}
+@media (max-width:560px){ .f3w{display:none!important} .f3n{display:block!important} }
+
+/* ---------- 图 4：倒挂，和后来的波峰 ---------- */
+.f4 .rc{fill:#D5D8DE;opacity:.85}
+.f4 .hb{fill:var(--lime);opacity:.75}
+.f4 .sl{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.f4 .sh{fill:none;stroke:var(--vio2);stroke-width:3;stroke-linejoin:round}
+.f4 .sd{fill:var(--vio2);stroke:var(--card);stroke-width:1.5}
+.f4 text.sv{font:700 12px var(--mono);fill:var(--vio2)}
+.f4 text.zl{font:700 11px var(--zh);fill:var(--ink)}
+.f4 .pk{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 3}
+.f4 text.pt{font:700 11.5px var(--zh);fill:var(--ink)}
+.f4 .rl{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 4}
+.f4 .rt{stroke:var(--ink);stroke-width:2}
+.f4 text.rtx{font:700 11.5px var(--zh);fill:var(--ink)}
+.f4-k{margin:6px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font:600 12px var(--zh);color:var(--ink2)}
+.f4-k span{display:inline-block;width:16px;height:10px;border-radius:3px;margin-left:6px}
+.f4-k span:first-child{margin-left:0}
+.f4-k .k-r{background:#D5D8DE}
+.f4-k .k-h{background:var(--lime);border:1px solid var(--ink3)}
+.f4sc{display:none;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.f4sc:focus-visible{outline:3px solid var(--vio);outline-offset:2px;border-radius:6px}
+.f4sc svg{width:900px;height:232px}
+@media (max-width:560px){ .f4w{display:none!important} .f4sc{display:block} }
+
+/* ---------- 手机 ---------- */
+@media (max-width:1100px) and (min-width:761px){ .yc-rows dd{font-size:24px} }
+@media (max-width:760px){
+  .yc{padding:16px 16px 14px;gap:8px}
+  .yc-hd{font-size:14.5px}
+  .yc-rows div{flex-direction:column;align-items:flex-start;gap:0}
+  .yc-rows dd{font-size:26px}
+  .lane .c{font-size:15px;padding:5px 6px}
+}
+@media print{ .yc{break-inside:avoid} details.tbl summary{display:none} .f4sc{overflow:visible} }

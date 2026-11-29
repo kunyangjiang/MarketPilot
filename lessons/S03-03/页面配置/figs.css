@@ -1,0 +1,104 @@
+/* ---------- 开场（形式 D）：两张借条 ---------- */
+.iouf{margin:0;border-radius:24px;border:1.5px solid var(--ink);background:var(--card);padding:24px 26px 20px;display:flex;flex-direction:column;gap:14px;min-height:460px;justify-content:center}
+.iou-k{margin:0;font:900 18px/1.4 var(--serif);border-bottom:2.5px solid var(--ink);padding-bottom:8px}
+.iou-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.iou{border:2px solid var(--ink);border-radius:8px;padding:12px 14px 12px;background:var(--bg);box-shadow:4px 4px 0 var(--ink);display:flex;flex-direction:column;gap:8px;min-width:0}
+.iou-n{margin:0;font:900 18px/1.3 var(--zh)}
+.iou-n small{display:block;font:600 11.5px var(--zh);color:var(--ink2);margin-top:2px}
+.iou-v{margin:0;display:flex;flex-direction:column;gap:2px}
+.iou-v div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;border-bottom:1px dashed var(--ink3);padding:4px 0}
+.iou-v dt{font:600 12.5px var(--zh);color:var(--ink2)}
+.iou-v dd{margin:0;font:700 26px/1.2 var(--mono);letter-spacing:-.02em;white-space:nowrap}
+.iou-b{display:flex;height:34px;border-radius:6px;overflow:hidden;border:1.5px solid var(--ink);background:var(--card)}
+.iou-b i{display:flex;align-items:center;justify-content:center;min-width:0}
+.iou-b .t{background:var(--ink);color:#fff}
+.iou-b .t b{font:700 11px var(--zh);white-space:nowrap}
+.iou-b .s{background:repeating-linear-gradient(45deg,var(--lime) 0 5px,#fff 5px 8px)}
+.iou-s{margin:0;font:600 14px var(--zh)}
+.iou-s b{font:800 20px var(--mono);background:var(--lime);padding:0 6px;border-radius:4px}
+.iou-f{margin:0;font:600 15px/1.6 var(--serif)}
+
+/* ---------- 图通用 ---------- */
+details.tbl{margin:12px 0 0}
+details.tbl summary{cursor:pointer;font:700 13px var(--zh);color:var(--ink2);padding:4px 2px;width:max-content;max-width:100%}
+details.tbl summary:focus-visible{outline:3px solid var(--vio);outline-offset:2px;border-radius:6px}
+details.tbl .tblw{margin:8px 0 0}
+details.tbl table.bs{font-size:14px;margin:0}
+details.tbl table.bs td.n{font-size:13.5px}
+.pf .seg button:focus-visible{outline:3px solid var(--vio);outline-offset:1px}
+.pf svg{display:block;width:100%;height:auto}
+.pf svg .hb{fill:var(--pale)}
+.pf svg .hl{stroke:var(--vio);stroke-width:3}
+.pf svg .gd{stroke:var(--line);stroke-width:1}
+.pf svg .ax0{stroke:var(--ink);stroke-width:1.5}
+.pf svg .ax{font:500 12px var(--mono);fill:var(--ink2)}
+.pf svg .axl{font:600 12px var(--zh);fill:var(--ink2)}
+.pf svg .bf{fill:var(--ink)}
+.pf svg .bm,.pf svg .bt{stroke:var(--vio);stroke-width:1.5}
+.pf svg .bo{fill:var(--bg);stroke:var(--ink);stroke-width:1.5;stroke-dasharray:5 3}
+.pf svg .bv{font:700 13px var(--mono);fill:var(--ink)}
+.pf svg .sv{font:700 12.5px var(--mono);fill:var(--ink)}
+.pf svg .sv.w{fill:#fff}
+.pf svg .bl{font:600 12px var(--zh);fill:var(--ink2)}
+.pf svg .bn{font:800 14px var(--zh);fill:var(--ink)}
+.pf svg .gp{font:600 12.5px var(--zh);fill:var(--vio2)}
+.vn{display:none!important}
+@media (max-width:560px){ .vw{display:none!important} .vn{display:block!important} }
+.f-key{margin:8px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font:600 12px var(--zh);color:var(--ink2)}
+.f-key span{display:inline-block;width:16px;height:10px;border-radius:3px;margin-left:6px}
+.f-key span:first-child{margin-left:0}
+.f-key .k-f{background:var(--ink)}
+.f-key .k-t{background:repeating-linear-gradient(45deg,var(--pale) 0 3px,var(--vio) 3px 4px);border:1px solid var(--vio)}
+.f-key .k-o{background:var(--bg);border:1.5px dashed var(--ink)}
+
+/* ---------- 图 1：计算器 ---------- */
+.calc{margin-top:14px;border:2px solid var(--ink);border-radius:16px;padding:12px 14px;background:var(--card)}
+.calc-h{margin:0 0 8px;justify-content:space-between}
+.calc-t{font:800 15px var(--zh)}
+.calc-in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 16px}
+.calc-i label{display:block;font:700 12.5px var(--zh);color:var(--ink2);margin-bottom:2px}
+.calc-r{display:flex;flex-direction:column;gap:4px}
+.calc-r input[type=range]{accent-color:var(--ink);width:100%}
+.calc .nb{display:flex;align-items:baseline;gap:6px}
+.calc .nb input{width:5.6em;font:700 15px var(--mono);border:1.5px solid var(--ink3);border-radius:8px;padding:3px 6px;background:var(--card);color:var(--ink)}
+.calc .nb input:focus-visible,.calc-r input[type=range]:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+.calc .nb em{font:600 12px var(--zh);font-style:normal;color:var(--ink2)}
+.calc-r0{margin:8px 0 0;font:600 12.5px var(--zh);color:var(--ink2)}
+.calc-o{margin:8px 0 0;grid-template-columns:repeat(4,minmax(0,1fr))}
+.calc-o dd{font-size:16px}
+.calc-o div.me{background:var(--lime)}
+.calc-o dd.na{font:600 13px var(--zh);color:var(--ink2)}
+
+/* ---------- 图 3：两栏对照 ---------- */
+.f3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.f3-c,.f3-d,.f3-a{border-radius:14px;padding:12px 14px;background:var(--card)}
+.f3-c.l{border:2px solid var(--ink)}
+.f3-c.r{border:2px dashed var(--ink)}
+.f3-d{grid-column:1/-1;background:var(--pale)}
+.f3-a{grid-column:1/-1;background:var(--lime)}
+.f3-h{margin:0 0 6px;font:800 14.5px/1.5 var(--zh)}
+.f3 ul{margin:0;padding-left:1.2em}
+.f3 li{font:500 14px/1.7 var(--zh);margin:2px 0}
+.f3-a p:not(.f3-h){margin:0;font:600 14.5px/1.7 var(--zh)}
+.f3-d ul{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;padding:0}
+.f3-d li{padding-left:0}
+
+/* ---------- 窄屏 ---------- */
+@media (max-width:1100px) and (min-width:761px){ .iou-v dd{font-size:22px} }
+@media (max-width:900px){ .calc-o{grid-template-columns:repeat(2,minmax(0,1fr))} .calc-in{grid-template-columns:1fr} }
+@media (max-width:760px){
+  .iouf{min-height:0;padding:16px 14px 14px;gap:10px}
+  .iou-k{font-size:15px}
+  .iou-g{gap:8px}
+  .iou{padding:9px 9px 9px;box-shadow:3px 3px 0 var(--ink)}
+  .iou-n{font-size:15px}
+  .iou-n small{font-size:10.5px}
+  .iou-v div{flex-direction:column;gap:0}
+  .iou-v dd{font-size:18px}
+  .iou-b .t b{font-size:9.5px}
+  .iou-s{font-size:12px}
+  .iou-s b{font-size:15px}
+  .iou-f{font-size:13.5px}
+  .f3{grid-template-columns:1fr}
+}
+@media print{ .iouf{break-inside:avoid;min-height:0} details.tbl summary{display:none} }

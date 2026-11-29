@@ -1,0 +1,121 @@
+/* 开场：文字排版（形式 B）。一张没有到期日的债券：每年 £2.50 一直排下去，在 2015 年被按面值收回 */
+.csl{margin:0;border-radius:24px;border:1.5px solid var(--ink);background:var(--card);padding:26px 32px 24px;display:flex;flex-direction:column;justify-content:center;gap:14px;min-width:0;overflow:hidden}
+.csl-hd{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap;border-bottom:2.5px solid var(--ink);padding-bottom:8px;font:900 20px var(--serif)}
+.csl-no{font:500 11px var(--mono);letter-spacing:.16em;color:var(--ink2)}
+.csl-k{margin:4px 0 0;font:700 14px var(--zh);color:var(--ink2)}
+.csl-strip{list-style:none;margin:0 -32px 0 0;padding:0;display:flex;gap:8px;overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent)}
+.csl-strip li{flex:none;margin:0;padding:8px 12px;border:1.5px solid var(--ink);border-radius:10px;font:700 24px/1 var(--mono);letter-spacing:-.02em}
+.csl-strip li:first-child{background:var(--lime)}
+.csl-strip li.more{border-style:dashed;font:700 15px/1.6 var(--zh);color:var(--ink2);padding:6px 12px}
+.csl-rows{margin:6px 0 0;display:flex;flex-direction:column}
+.csl-rows div{display:flex;justify-content:space-between;align-items:baseline;gap:4px 16px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--ink3)}
+.csl-rows dt{font:700 16px/1.4 var(--zh)}
+.csl-rows dd{margin:0;font:700 52px/1.05 var(--mono);letter-spacing:-.03em;white-space:nowrap}
+.csl-rows dd.d{font:900 40px/1.15 var(--serif);letter-spacing:0}
+.csl-src{margin:2px 0 0;align-self:flex-start;border:1.5px dashed var(--ink2);border-radius:8px;padding:5px 10px;font:500 12.5px/1.6 var(--zh);color:var(--ink2)}
+
+/* 表格视图 */
+details.tbl{margin:12px 0 0}
+details.tbl summary{cursor:pointer;font:700 13px var(--zh);color:var(--ink2);padding:4px 2px;width:max-content;max-width:100%}
+details.tbl summary:focus-visible{outline:3px solid var(--vio);outline-offset:2px;border-radius:6px}
+details.tbl .tblw{margin:8px 0 0}
+details.tbl table.bs{font-size:14px;margin:0 0 12px}
+details.tbl table.bs td.n{font-size:13.5px}
+details.tbl caption{text-align:left;font:700 13px var(--zh);color:var(--ink);padding:4px 2px 6px}
+.f3-tb td.n small{font:500 12px var(--mono);color:var(--ink2)}
+
+/* ---------- 图 1：一笔一笔折回今天 ---------- */
+.f1 svg text{font:600 13px var(--mono);fill:var(--ink)}
+.f1 svg text.xl{font:600 12px var(--zh);fill:var(--ink2)}
+.f1 svg text.xl.td{font-weight:800;fill:var(--ink)}
+.f1 svg text.hd{font:700 13px var(--zh);fill:var(--ink2)}
+.f1 svg text.pvl,.f1 svg tspan.pvl{fill:var(--vio2);font-weight:700}
+.f1 svg text.cum{font:700 15px var(--mono);fill:var(--vio2)}
+.f1 .ax{stroke:var(--ink);stroke-width:2}
+.f1 .dv{stroke:var(--ink3);stroke-width:1.5;stroke-dasharray:4 4}
+.f1 .amt{fill:var(--ink)}
+.f1 .gh{fill:url(#f1h);stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:4 3}
+.f1 .gh.now{stroke:var(--ink);stroke-width:2}
+.f1 .hl{stroke:var(--ink3);stroke-width:1.5}
+.f1 .sg{fill:var(--vio);stroke:var(--card);stroke-width:1}
+.f1 .sg.now{fill:var(--lime);stroke:var(--ink);stroke-width:1.5}
+.f1n{display:none!important}
+@media (max-width:560px){ .f1w{display:none!important} .f1n{display:block!important} }
+
+/* ---------- 图 2：永远取不完的账户 ---------- */
+.f2-rh{display:none;margin:16px 0 8px;font:800 14px var(--zh)}
+body.static .f2-rh{display:block}
+.f2-hd{margin:0 0 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+.f2-hd b{font:800 16px var(--zh)}
+.f2-hd span{font:600 13px var(--zh);color:var(--ink2)}
+.f2-tb{display:flex;flex-direction:column;gap:4px}
+.f2-r{display:grid;grid-template-columns:62px repeat(4,minmax(0,1fr));gap:6px;align-items:start;padding:7px 8px;border-radius:10px;transition:opacity .2s}
+.f2-th{font:700 12px var(--zh);color:var(--ink2);padding-bottom:2px}
+.f2-th span:not(:first-child){text-align:right}
+.f2-r .y{font:700 13.5px var(--zh)}
+.f2-r .v{font:700 15px var(--mono);text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.f2-r .v small{font:600 11.5px var(--zh);color:var(--vio2)}
+.f2-r .v.out{color:var(--vio2)}
+.f2-r .v .bar{display:block;height:6px;border-radius:3px;background:var(--ink);align-self:flex-end}
+.f2-r.off{opacity:.14}
+.f2-r.cur{background:var(--lime)}
+.f2-r.cur .v small{color:var(--ink)}
+.f2-0 .v.end{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.f2-r{transition:none}}
+
+/* ---------- 图 3：终值占了多少 ---------- */
+.f3-ctl{flex-direction:column;align-items:stretch;gap:8px}
+.f3-g{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}
+.f3-k{font:700 13px var(--zh);color:var(--ink2);min-width:5em}
+.f3-g .seg{flex-wrap:wrap}
+.pf .f3-g .seg button{padding:6px 11px;font-family:var(--mono)}
+.f3-top{display:flex;justify-content:space-between;align-items:center;gap:8px 14px;flex-wrap:wrap;margin:0 0 10px}
+.seg.sm{background:var(--bg)}
+.pf .seg.sm button{padding:4px 12px;font-size:12.5px}
+.f3-tot{font:700 13px var(--zh);color:var(--ink2)}
+.f3-tot b{font:700 22px var(--mono);color:var(--ink);margin-left:4px}
+.f3-bar{background:var(--bg);border-radius:8px;padding:0}
+.f3-track{display:flex;height:42px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--card)}
+.f3-track i{display:flex;align-items:center;justify-content:center;font:700 14px var(--mono);font-style:normal;white-space:nowrap;overflow:hidden}
+.f3-track .s1{background:repeating-linear-gradient(45deg,var(--pale) 0 6px,var(--card) 6px 12px);color:var(--vio2);border-right:2px solid var(--ink)}
+.f3-track .s2{background:var(--vio2);color:#fff}
+.f3-outs{margin-top:10px}
+.f3-outs .o1{box-shadow:inset 4px 0 0 var(--vio)}
+.f3-outs .o2{box-shadow:inset 4px 0 0 var(--vio2)}
+.pf-stage .f3-outs div{background:var(--bg)}
+.f3-sub{margin:16px 0 4px;font:700 12.5px var(--zh);color:var(--ink2)}
+.f3 svg text{font:600 12px var(--mono);fill:var(--ink2)}
+.f3 svg text.xl{font:600 12px var(--zh)}
+.f3 svg text.tvl{fill:var(--vio2);font-weight:700;font-size:13px}
+.f3 .ax{stroke:var(--ink);stroke-width:2}
+.f3 .yr{fill:var(--pale);stroke:var(--vio);stroke-width:1.5}
+.f3 .tv{fill:var(--vio2)}
+.f3n{display:none!important}
+@media (max-width:560px){ .f3w{display:none!important} .f3n{display:block!important} }
+
+/* ---------- 手机 ---------- */
+@media (max-width:1100px) and (min-width:761px){ .csl-rows dd{font-size:40px} .csl-rows dd.d{font-size:30px} }
+@media (max-width:760px){
+  .csl{padding:18px 18px 16px;gap:10px}
+  .csl-hd{font-size:18px}
+  .csl-strip{margin-right:-18px}
+  .csl-strip li{font-size:19px;padding:7px 10px}
+  .csl-rows div{flex-direction:column;align-items:flex-start;gap:2px;padding:8px 0}
+  .csl-rows dt{font-size:14px}
+  .csl-rows dd{font-size:38px}
+  .csl-rows dd.d{font-size:28px}
+}
+@media (max-width:560px){
+  .f2-th{display:none}
+  .f2-r{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;padding:8px 10px;border:1px solid var(--line)}
+  .f2-r .y{grid-column:1/-1}
+  .f2-r .v{align-items:flex-start;text-align:left}
+  .f2-r .v[data-l]::before{content:attr(data-l);font:600 11.5px var(--zh);color:var(--ink2)}
+  .f2-r .v .bar{align-self:flex-start}
+  .f2-0 span:empty{display:none}
+  .f2-0 .v.end{display:none}
+  .f3-top{flex-direction:row}
+}
+@media print{ .csl{break-inside:avoid} details.tbl summary{display:none} .f2-run[hidden]{display:block!important} }
+.csl-more{margin:-4px 0 0;font:700 15px/1.6 var(--zh);color:var(--ink2)}
+.csl-more::before{content:"→ ";font-family:var(--mono)}

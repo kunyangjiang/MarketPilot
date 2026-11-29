@@ -1,0 +1,147 @@
+/* ---------- 开场：一天的成交记录（形式 B，文字排版） ---------- */
+.tape{margin:0;border-radius:24px;border:1.5px solid var(--ink);background:var(--card);padding:26px 32px 22px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.tape-hd{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap;border-bottom:2.5px solid var(--ink);padding-bottom:8px;font:900 17px var(--serif)}
+.tape-x{font:500 11.5px var(--mono);letter-spacing:.06em;color:var(--ink2)}
+.tape-d{margin:0;font:900 26px/1.4 var(--serif)}
+.tape-rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.tape-rows li{display:grid;grid-template-columns:8.2em minmax(0,1fr) auto;align-items:baseline;gap:2px 12px;padding:7px 0;border-bottom:1px solid var(--line);margin:0}
+.tape-rows .tm{font:600 13px var(--zh);color:var(--ink2)}
+.tape-rows .ev{font:700 15px var(--zh);color:var(--ink)}
+.tape-rows b{font:700 28px/1.1 var(--mono);letter-spacing:-.02em;white-space:nowrap;text-align:right}
+.tape-rows li.thin{padding:3px 0;border-bottom-style:dashed}
+.tape-rows li.thin .ev{font-weight:500;color:var(--ink2);font-size:13.5px}
+.tape-rows li.hit{border-bottom:2.5px solid var(--ink);padding:10px 0}
+.tape-rows li.hit .ev{color:var(--vio2)}
+.tape-rows li.hit b{font-size:52px;background:var(--lime);border-radius:8px;padding:2px 8px}
+.tape-rows li.nx .tm,.tape-rows li.nx .ev{color:var(--ink2)}
+.tape-rows li.nx b{font-size:22px;color:var(--ink2)}
+.tape-src{margin:2px 0 0;align-self:flex-start;border:1.5px dashed var(--ink2);border-radius:8px;padding:4px 10px;font:500 12.5px/1.6 var(--zh);color:var(--ink2)}
+
+/* ---------- 图通用：选择器与表格视图 ---------- */
+.pf .seg{flex-wrap:wrap}
+.pf .seg button:focus-visible{outline:3px solid var(--vio);outline-offset:1px}
+.pf .k{font:700 12.5px var(--zh);color:var(--ink2);margin:0 0 6px;letter-spacing:.04em}
+.pf .hl{background:var(--lime);border-radius:6px;padding:0 6px}
+details.tbl{margin:12px 0 0}
+details.tbl summary{cursor:pointer;font:700 13px var(--zh);color:var(--ink2);padding:4px 2px;width:max-content;max-width:100%}
+details.tbl summary:focus-visible{outline:3px solid var(--vio);outline-offset:2px;border-radius:6px}
+details.tbl .tblw{margin:8px 0 0}
+details.tbl table.bs{font-size:14px}
+details.tbl table.bs td.n{font-size:13.5px}
+.pf svg text{font-family:var(--mono)}
+
+/* ---------- 图 1：农户的两个秋天 ---------- */
+.f1-ctl{gap:8px 12px}
+.f1-px{margin:0 0 10px;font:600 14px var(--zh);color:var(--ink2)}
+.f1-px b{font:700 15px var(--mono);color:var(--ink);margin-right:8px}
+.f1-bars{display:flex;flex-direction:column;gap:10px}
+.br{display:grid;grid-template-columns:5.2em minmax(0,1fr) 6.6em;align-items:center;gap:10px}
+.br .bk{font:700 13.5px var(--zh);color:var(--ink)}
+.br .bt{position:relative;height:28px;background:var(--bg);border-radius:6px}
+.br .bt .b{position:absolute;top:3px;bottom:3px;background:var(--ink);border-radius:4px}
+.br .bt .b.neg{background:var(--vio)}
+.br .bt .b.hl{background:var(--lime);box-shadow:inset 0 0 0 2px var(--ink);padding:0}
+.br .bt .z{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px solid var(--ink)}
+.br .bv{font:700 16px var(--mono);text-align:right;white-space:nowrap}
+.br.nil .bv{color:var(--ink2)}
+.br.tot{border-top:2px solid var(--ink);padding-top:10px}
+.br.tot .bk{font-weight:900}
+.f1-per{margin:12px 0 0;font:600 14.5px var(--zh)}
+.f1-per b{font:700 17px var(--mono)}
+
+/* ---------- 图 2：一个期货账户的五天 ---------- */
+.f2g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:14px;align-items:end}
+.f2c svg{max-width:460px;margin:0 auto}
+.f2 .g{stroke:var(--line);stroke-width:1}
+.f2 .ax{font-size:12px;fill:var(--ink2)}
+.f2 .xl{font:600 12.5px var(--zh);fill:var(--ink2)}
+.f2 .xl.on{fill:var(--ink);font-weight:800}
+.f2 .pl{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.f2 .pt{fill:var(--card);stroke:var(--ink);stroke-width:2.5}
+.f2 .pt.cur{fill:var(--lime);stroke-width:3}
+.f2 .pv{font-size:12.5px;font-weight:700;fill:var(--ink2)}
+.f2 .pv.on{fill:var(--ink)}
+.f2 .base{stroke:var(--ink);stroke-width:1.5}
+.f2 .curbg{fill:var(--lime);opacity:.45}
+.f2 .bb{fill:var(--ink)}
+.f2 .topup{fill:var(--card);stroke:var(--vio2);stroke-width:2;stroke-dasharray:4 2}
+.f2 .bvl{font-size:13px;font-weight:700;fill:var(--ink)}
+.f2 .vm{font-size:13px;font-weight:700;fill:var(--ink)}
+.f2 .vm.out{fill:var(--vio2)}
+.f2 .call{font:800 13px var(--zh);fill:var(--vio2)}
+.f2 .im{stroke:var(--ink);stroke-width:2}
+.f2 .mm{stroke:var(--vio2);stroke-width:2;stroke-dasharray:6 4}
+.f2 .lnl{font:700 12.5px var(--zh);fill:var(--ink)}
+.f2 .lnl.mmt{fill:var(--vio2)}
+.f2 .rowk{font:600 12px var(--zh);fill:var(--ink2)}
+.f2-sum{margin:12px 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.f2-sum div{background:var(--bg);border-radius:12px;padding:8px 12px}
+.f2-sum dt{font:600 12px var(--zh);color:var(--ink2)}
+.f2-sum dd{margin:2px 0 0;font:600 14px/1.6 var(--mono);color:var(--ink)}
+.f2-sum dd b{background:var(--lime);border-radius:4px;padding:0 5px}
+
+/* ---------- 图 3：基差一天天收窄 ---------- */
+.f3 .f3n{display:none;max-width:420px;margin:0 auto}
+.f3 .g{stroke:var(--line);stroke-width:1}
+.f3 .ax{font-size:11px;fill:var(--ink2)}
+.f3 .bs3{fill:var(--lime);stroke:var(--ink);stroke-width:1}
+.f3 .lf{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:7 5}
+.f3 .ls{fill:none;stroke:var(--ink);stroke-width:2.5}
+.f3 .pf3{fill:var(--card);stroke:var(--ink);stroke-width:2}
+.f3 .ps3{fill:var(--ink)}
+.f3 .vf,.f3 .vs{font-size:12px;font-weight:700;fill:var(--ink)}
+.f3 .vf{fill:var(--ink2)}
+.f3 .xl{font:700 12.5px var(--zh);fill:var(--ink)}
+.f3 .bl3{font-size:12.5px;font-weight:700;fill:var(--ink)}
+.f3 .bl3.z{fill:var(--vio2)}
+.f3 .nf,.f3 .ns{font:700 12.5px var(--zh);fill:var(--ink)}
+.f3 .nf{fill:var(--ink2)}
+
+/* ---------- 图 4：库欣的油罐 ---------- */
+.f4 .f4t{display:none;max-width:420px;margin:0 auto}
+.f4 .g{stroke:var(--line);stroke-width:1}
+.f4 .ax{font-size:10.5px;fill:var(--ink2)}
+.f4 .ax.hd{fill:var(--ink);font-weight:800}
+.f4 .tk{stroke:var(--ink2);stroke-width:1}
+.f4 .bar{fill:var(--ink)}
+.f4 .bar.hl{fill:var(--lime);stroke:var(--ink);stroke-width:2.5}
+.f4 .hv{font-size:12px;font-weight:800;fill:var(--ink)}
+.f4 .hd{font-size:11px;font-weight:800;fill:var(--ink)}
+.f4 .bv{font-size:10px;font-weight:600;fill:#fff}
+.f4 .bv.on{fill:var(--ink);font-weight:800}
+.f4 .cap{stroke:var(--vio2);stroke-width:2;stroke-dasharray:6 4}
+.f4 .capl{font:700 11.5px var(--zh);fill:var(--vio2)}
+.f4 .flg{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:3 3}
+.f4 .fbx{fill:var(--card);stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:5 3}
+.f4 .ft{font:600 12px var(--zh);fill:var(--ink2)}
+.f4 .ft.b{font-weight:800;fill:var(--ink)}
+.f4-hl{border-left:4px solid var(--lime);padding-left:8px}
+.f4tb td.hlr{background:var(--lime);font-weight:700}
+
+/* ---------- 手机 ---------- */
+@media (max-width:1100px) and (min-width:761px){ .tape-rows li.hit b{font-size:42px} }
+@media (max-width:760px){
+  .tape{padding:18px 18px 16px;gap:8px}
+  .tape-d{font-size:21px}
+  .tape-rows li{grid-template-columns:6.6em minmax(0,1fr) auto;gap:2px 8px;padding:6px 0}
+  .tape-rows .tm{font-size:12px}
+  .tape-rows .ev{font-size:13.5px}
+  .tape-rows b{font-size:21px}
+  .tape-rows li.hit b{font-size:34px;padding:1px 6px}
+  .tape-rows li.nx b{font-size:18px}
+  .br{grid-template-columns:4.6em minmax(0,1fr) 5.8em;gap:8px}
+  .br .bk{font-size:12.5px}
+  .br .bv{font-size:14px}
+  .f2g{grid-template-columns:1fr}
+  .f2-sum{grid-template-columns:1fr}
+  .f3 .f3w,.f4 .f4w{display:none}
+  .f3 .f3n,.f4 .f4t{display:block}
+}
+@media print{ .tape{break-inside:avoid} details.tbl summary{display:none} }
+
+.f4 .f4t .ax{font-size:12.5px}
+.f4 .f4t .bv{font-size:12px}
+.f4 .f4t .ft{font-size:13px}
+.f4 .f4t .capl{font-size:13px}
+.f3 .f3n .xl,.f3 .f3n .bl3,.f3 .f3n .vf,.f3 .f3n .vs,.f3 .f3n .nf,.f3 .f3n .ns{font-size:13.5px}
+.f2 .bvl,.f2 .pv,.f3 .vs,.f3 .vf,.f4 .hv{paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}

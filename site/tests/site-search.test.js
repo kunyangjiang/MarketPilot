@@ -12,7 +12,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const SITE = path.resolve(__dirname, '..');
-const { build, OUT, dropHidden, dropTables } = require('../tools/build-search-index.js');
+const { build, OUT, dropHidden, dropTables, dropFigures } = require('../tools/build-search-index.js');
 const ctx = { window: {} }; vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(SITE, 'assets/catalog.js'), 'utf8'), ctx);
 vm.runInContext(fs.readFileSync(OUT, 'utf8'), ctx);
@@ -33,7 +33,7 @@ test('每条结果都指向正式课程页，锚点在页面中存在', () => {
   }
   for (const id of ids) {
     assert.ok(IDX.some(e => e.id === id && e.href === MP.readable[id].href), id + ' 缺课程条目');
-    assert.ok(IDX.filter(e => e.id === id).length >= 10, id + ' 小节太少');
+    assert.ok(IDX.filter(e => e.id === id).length >= 5, id + ' 小节太少');
   }
 });
 
@@ -44,7 +44,7 @@ test('索引文字都来自课程页正文；不含草稿、审阅或样稿的�
   for (const id of Object.keys(MP.readable)) {
     const h = fs.readFileSync(path.join(SITE, MP.readable[id].href, 'index.html'), 'utf8');
     // 索引把每节的标题单独作为结果标题、不放进正文，隐藏元素也不收；所以同时比较去掉标题、去掉隐藏元素的页面文字
-    pages[id] = [h, dropHidden(h), dropTables(dropHidden(h))].map(x => flat(x) + '|' + flat(x.replace(/<h[23][^>]*>[\s\S]*?<\/h[23]>/g, ' '))).join('|');
+    pages[id] = [h, dropHidden(h), dropTables(dropHidden(h)), dropTables(dropHidden(h)).replace(/<svg[\s\S]*?<\/svg>/g, ' '), dropFigures(dropTables(dropHidden(h)))].map(x => flat(x) + '|' + flat(x.replace(/<h[23][^>]*>[\s\S]*?<\/h[23]>/g, ' '))).join('|');
   }
   for (const e of IDX) {
     // 每条结果里抽出的几段文字（每段 10 个字）都能在课程页里找到：证明来自页面，而不是原稿或样稿

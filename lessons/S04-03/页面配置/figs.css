@@ -1,0 +1,112 @@
+/* 开场：文字排版（形式 B）。开头那张旧表里的两个比值：期限三倍，跌幅两倍 */
+.rt{margin:0;border-radius:24px;border:1.5px solid var(--ink);background:var(--card);padding:24px 30px 22px;display:flex;flex-direction:column;justify-content:center;gap:18px;min-width:0;overflow:hidden}
+.rt-hd{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap;border-bottom:2.5px solid var(--ink);padding-bottom:8px;font:800 16px var(--zh)}
+.rt-no{font:500 11px var(--mono);letter-spacing:.14em;color:var(--ink2)}
+.rt-cols{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px 14px;align-items:center}
+.rt-c{display:flex;flex-direction:column;gap:6px;min-width:0}
+.rt-k{margin:0;font:700 14px var(--zh);color:var(--ink2)}
+.rt-n{margin:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px;font:700 24px/1.3 var(--mono);letter-spacing:-.02em;color:var(--ink2)}
+.rt-n i{font-style:normal;font-family:var(--sans);color:var(--ink3)}
+.rt-n span:last-child{color:var(--ink)}
+.rt-x{margin:0;font:900 76px/1.05 var(--serif);letter-spacing:-.03em;white-space:nowrap}
+.rt-c.up .rt-x{background:var(--lime);padding:0 10px;border-radius:10px;align-self:flex-start}
+.rt-ne{font:900 54px var(--serif);color:var(--vio2)}
+.rt-src{margin:0;align-self:flex-start;border:1.5px dashed var(--ink2);border-radius:8px;padding:5px 10px;font:500 12.5px/1.6 var(--zh);color:var(--ink2)}
+
+/* 表格视图 */
+details.tbl{margin:12px 0 0}
+details.tbl summary{cursor:pointer;font:700 13px var(--zh);color:var(--ink2);padding:4px 2px;width:max-content;max-width:100%}
+details.tbl summary:focus-visible{outline:3px solid var(--vio);outline-offset:2px;border-radius:6px}
+details.tbl .tblw{margin:8px 0 0;overflow-x:auto}
+details.tbl table.bs{font-size:14px;margin:0 0 12px}
+details.tbl table.bs td.n{font-size:13.5px}
+details.tbl caption{text-align:left;font:700 13px var(--zh);color:var(--ink);padding:4px 2px 6px}
+.pf-stage svg text{font:600 12px var(--mono);fill:var(--ink2)}
+.pf-stage svg text.ay{font-size:11px}
+.pf-stage svg text.xl{font:600 11.5px var(--zh)}
+.pf-stage svg .gd{stroke:var(--line);stroke-width:1}
+.pf-stage svg .ax{stroke:var(--ink);stroke-width:2}
+.pf-stage svg .tk{stroke:var(--ink);stroke-width:1.5}
+
+/* ---------- 图 1：时间轴上的天平 ---------- */
+.f1-rh{display:none;margin:16px 0 8px;font:800 14px var(--zh)}
+body.static .f1-rh{display:block}
+.f1 .beam{fill:var(--ink)}
+.f1 .bar{fill:var(--vio);stroke:var(--ink);stroke-width:1}
+.f1 .bar.last{fill:var(--lime);stroke:var(--ink);stroke-width:1.5}
+.f1 .brk{stroke:var(--card);stroke-width:3;fill:none}
+.f1 .fu{fill:var(--ink)}
+.f1 text.bv{font:700 11.5px var(--mono);fill:var(--ink)}
+.f1 text.bv.lv{font-size:12.5px;fill:var(--vio2)}
+.f1 text.fl{font:800 13px var(--zh);fill:var(--ink)}
+.f1n{display:none!important}
+@media (max-width:560px){ .f1w{display:none!important} .f1n{display:block!important} }
+
+/* ---------- 图 2：2022 年 ---------- */
+.f2{padding:10px 12px}
+.f2-rows{display:flex;flex-direction:column;gap:12px}
+.r2{display:grid;grid-template-columns:96px minmax(0,1.1fr) 112px minmax(0,2fr);gap:8px 14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.r2:last-child{border-bottom:0}
+.r2-n{margin:0;font:800 15px var(--zh);display:flex;flex-direction:column}
+.r2-n small{font:600 11.5px var(--mono);color:var(--ink2)}
+.r2-c{display:flex;align-items:center;gap:8px;min-width:0;border-radius:10px;padding:3px 6px;transition:opacity .2s}
+.r2-k{display:none;font:600 11.5px var(--zh);color:var(--ink2);flex:none}
+.r2-b{position:relative;flex:1 1 auto;height:20px;background:var(--bg);border-radius:6px;min-width:0}
+.r2-b i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);border-radius:6px}
+.r2-c.y .r2-b i{background:var(--ink)}
+.r2-c.p .r2-b i{background:var(--vio2)}
+.r2-c b{font:700 15px var(--mono);white-space:nowrap}
+.r2-c.d b{font:700 15px var(--mono);color:var(--vio2)}
+.r2-b em{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2.5px dashed var(--ink);font-style:normal;transition:opacity .2s}
+.r2-b em u{position:absolute;top:24px;left:-4px;text-decoration:none;font:700 11px var(--zh);color:var(--ink);white-space:nowrap}
+.r2-b em[data-s].off{opacity:0}
+.r2 .r2-c[data-s].off{opacity:.12}
+.r2 [data-s].cur{box-shadow:0 0 0 3px var(--lime)}
+.r2-b em.cur{box-shadow:none;border-left-color:var(--vio2)}
+@media (prefers-reduced-motion:reduce){.r2-c,.r2-b em{transition:none}}
+
+/* ---------- 图 3：同样 $100，价值落在哪些年 ---------- */
+.f3 .cv{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.f3 .cv.b{stroke:var(--vio2);stroke-dasharray:9 5}
+.f3 .vl{stroke:var(--ink3);stroke-width:1.5;stroke-dasharray:4 4}
+.f3 .dt{fill:var(--card);stroke:var(--ink);stroke-width:2.5}
+.f3 .dt.b{stroke:var(--vio2)}
+.f3 text.rd{font:700 12px var(--mono);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3px}
+.f3 text.rd.b{fill:var(--vio2)}
+.f3 text.nm{font:800 12.5px var(--zh);fill:var(--ink)}
+.f3 text.nm.b{fill:var(--vio2)}
+.f3n{display:none!important}
+.f3bw{margin-top:10px}
+.f3b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;transition:opacity .2s}
+.f3b.off{opacity:.12}
+.f3b.cur{box-shadow:0 0 0 3px var(--lime);border-radius:10px}
+.b3-n{margin:0 0 4px;font:800 14px var(--zh)}
+.b3-r{display:flex;align-items:center;gap:8px;margin:3px 0}
+.b3-k{flex:none;width:68px;font:600 11.5px var(--zh);color:var(--ink2)}
+.b3-b{flex:1 1 auto;height:18px;background:var(--bg);border-radius:6px;position:relative;min-width:0}
+.b3-b i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);border-radius:6px}
+.b3-b i.lo{background:var(--vio2)}
+.b3-r b{font:700 13.5px var(--mono);white-space:nowrap;display:flex;flex-direction:column;align-items:flex-end;min-width:64px}
+.b3-r b small{font:600 11px var(--zh);color:var(--vio2)}
+@media (prefers-reduced-motion:reduce){.f3b{transition:none}}
+@media (max-width:560px){ .f3w{display:none!important} .f3n{display:block!important} .f3b{grid-template-columns:1fr} }
+
+/* ---------- 手机 ---------- */
+@media (max-width:1100px) and (min-width:761px){ .rt-x{font-size:56px} .rt-n{font-size:20px} .rt-ne{font-size:40px} }
+@media (max-width:760px){
+  .rt{padding:16px 16px 14px;gap:12px}
+  .rt-hd{font-size:14px}
+  .rt-cols{grid-template-columns:1fr;gap:0}
+  .rt-ne{font-size:34px;line-height:1;text-align:left}
+  .rt-x{font-size:52px}
+  .rt-n{font-size:20px}
+}
+@media (max-width:640px){
+  .r2{grid-template-columns:1fr;gap:4px;padding:10px 0}
+  .r2-k{display:block;width:5.6em}
+  .r2-n{flex-direction:row;align-items:baseline;gap:8px}
+  .r2-b em u{top:22px}
+  .r2-c.p{padding-bottom:20px}
+}
+@media print{ .rt{break-inside:avoid} details.tbl summary{display:none} .f1-run[hidden]{display:block!important} }
+.r2-b em.rgt u{left:auto;right:-4px}

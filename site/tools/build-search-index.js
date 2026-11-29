@@ -22,8 +22,8 @@ const text = html => decode(html
    读者要先作答或操作才看得到，不能从搜索摘要里提前看到。按同名标签的嵌套层数找到配对的结束标签。 */
 function dropHidden(html) {
   for (;;) {
-    /* hidden 属性；或 class 含 free-only（只在「自由实验」模式里出现的实验控件，初始看不到，也不是正文） */
-    const m = html.match(/<([a-z][a-z0-9]*)\b(?:[^>]*?\s)(?:hidden(?=[\s>=])|class="(?:[^"]*\s)?free-only(?=[\s"]))[^>]*>/i);
+    /* hidden 属性；或 class 含 free-only / noidx（noidx：同一内容的窄屏或宽屏替代版，只在某种宽度下显示；pf-stage：图的舞台，里面是图上的标签和逐步显示的内容，不是正文，图的标题与说明仍收；只在「自由实验」模式里出现的实验控件，初始看不到，也不是正文） */
+    const m = html.match(/<([a-z][a-z0-9]*)\b(?:[^>]*?\s)(?:hidden(?=[\s>=])|class="(?:[^"]*\s)?(?:free-only|noidx|pf-stage)(?=[\s"]))[^>]*>/i);
     if (!m) return html;
     const tag = m[1].toLowerCase(), start = m.index;
     const re = new RegExp('<(/?)' + tag + '\\b[^>]*>', 'gi');
@@ -35,6 +35,8 @@ function dropHidden(html) {
 }
 /* 去掉图的表格视图（<details class="tbl">）：那是图的数据替代版，只有数字和代号，放进摘要只会是一串数字 */
 const dropTables = html => html.replace(/<details class="tbl[^"]*"[^>]*>[\s\S]*?<\/details>/g, ' ');
+/* 图（<figure class="pf">）只收标题与一句说明：图里的滑块、标签、逐步出现的文字是操作界面，读者要操作才看得到，不是正文 */
+const dropFigures = html => html.replace(/<figure\b[^>]*class="pf[\s"][^>]*>([\s\S]*?)<\/figure>/g, (m, inner) => ' ' + ((inner.match(/<figcaption[\s\S]*?<\/figcaption>/) || [''])[0]) + ' ' + ((inner.match(/<p class="pf-desc">[\s\S]*?<\/p>/) || [''])[0]) + ' ');
 const pick = (html, re) => { const m = html.match(re); return m ? text(m[1]) : ''; };
 
 function lessonEntries(id, stageLabel) {
@@ -47,7 +49,7 @@ function lessonEntries(id, stageLabel) {
   const out = [{ id, sec: '', title: id + ' ' + title, where: stageLabel, text: q + ' ' + goal, href }];
   const a = html.indexOf('<article'), b = html.indexOf('</article>');
   if (a < 0 || b < 0) throw new Error(id + '：找不到 <article>');
-  const art = dropTables(dropHidden(html.slice(a, b)));
+  const art = dropFigures(dropTables(dropHidden(html.slice(a, b))));
   const re = /<section\b[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g;
   let m;
   while ((m = re.exec(art))) {
@@ -75,7 +77,7 @@ function build() {
     'window.MP_SEARCH = ' + JSON.stringify(entries, null, 1) + ';\n';
 }
 
-module.exports = { build, OUT, dropHidden, dropTables };
+module.exports = { build, OUT, dropHidden, dropTables, dropFigures };
 if (require.main === module) {
   fs.writeFileSync(OUT, build());
   console.log('已写入', path.relative(process.cwd(), OUT));

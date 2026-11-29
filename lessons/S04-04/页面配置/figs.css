@@ -1,0 +1,102 @@
+/* 开场：文字排版（形式 B）。年报里的一句话、三个数和一个日期 */
+.dly{margin:0;border-radius:24px;border:1.5px solid var(--ink);background:var(--card);padding:26px 30px 22px;display:flex;flex-direction:column;justify-content:center;gap:12px;min-height:460px}
+.dly-k{margin:0;font:700 12px var(--sans);letter-spacing:.14em;color:var(--ink2);border-bottom:2.5px solid var(--ink);padding-bottom:8px}
+.dly-q{margin:0;font:900 30px/1.35 var(--serif);color:var(--ink)}
+.dly-n{margin:0;display:flex;flex-direction:column}
+.dly-n div{display:flex;justify-content:space-between;align-items:baseline;gap:4px 14px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}
+.dly-n dt{font:700 15px/1.4 var(--zh);color:var(--ink)}
+.dly-n dt small{display:block;font:500 12px var(--zh);color:var(--ink2)}
+.dly-n dd{margin:0;font:700 48px/1.05 var(--mono);letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
+.dly-n dd small{font:600 13px var(--zh);letter-spacing:0;margin-left:6px;color:var(--ink2)}
+.dly-n .dn dt,.dly-n .dn dd{color:var(--vio2)}
+.dly-end{margin:2px 0 0;font:600 17px/1.6 var(--zh)}
+.dly-end b{font-family:var(--mono);background:var(--lime);padding:0 6px;border-radius:4px;margin-right:8px}
+.dly-src{align-self:flex-start;border:1.5px dashed var(--ink2);border-radius:8px;padding:5px 10px;font:500 12px/1.6 var(--zh);color:var(--ink2)}
+
+/* 表格视图 */
+details.tbl{margin:12px 0 0}
+details.tbl summary{cursor:pointer;font:700 13px var(--zh);color:var(--ink2);padding:4px 2px;width:max-content;max-width:100%}
+details.tbl summary:focus-visible{outline:3px solid var(--vio);outline-offset:2px;border-radius:6px}
+details.tbl .tblw{margin:8px 0 0}
+details.tbl table.bs{font-size:14px;margin:0 0 12px}
+details.tbl table.bs td.n{font-size:13.5px}
+details.tbl caption{text-align:left;font:700 13px var(--zh);color:var(--ink);padding:4px 2px 6px}
+
+/* ---------- 图 1：三张表 ---------- */
+.f1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+.f1c.bs{grid-column:1/-1}
+.f1c{min-width:0;border:1.5px solid var(--ink);border-radius:12px;padding:10px 12px 8px;background:var(--card)}
+.f1h{margin:0 0 6px;font:800 15px/1.4 var(--zh);border-bottom:2px solid var(--ink);padding-bottom:4px}
+.f1h small{display:block;font:600 11.5px var(--zh);color:var(--ink2)}
+.f1bs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.f1t{width:100%;border-collapse:collapse}
+.f1t caption{text-align:left;font:700 11.5px var(--zh);color:var(--ink2);padding:0 0 2px;letter-spacing:.06em}
+.f1t th,.f1t td{padding:5px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.f1t th{text-align:left;font:600 13px/1.5 var(--zh);color:var(--ink)}
+.f1t th small{display:block;font:500 11.5px/1.5 var(--zh);color:var(--ink2)}
+.f1t th small.to{color:var(--vio2);font-weight:600}
+.f1t td.n{text-align:right;font:700 13.5px var(--mono);white-space:nowrap;padding-left:8px}
+.f1t td.n .lk{margin-left:6px}
+.f1t tr.tot th,.f1t tr.tot td{border-top:2px solid var(--ink);border-bottom:0;font-weight:800}
+.lk{display:inline-grid;place-items:center;margin-left:4px;font:700 13px var(--sans);color:var(--ink);padding:0 3px;border-bottom:2.5px solid var(--ink)}
+.lk2{border-bottom-style:dashed}
+.lk3{border-bottom-style:dotted;border-bottom-width:3px}
+.f1-links{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.f1-links li{display:flex;align-items:center;gap:8px;margin:0;font:500 13.5px/1.6 var(--zh)}
+.f1-links .lk{margin:0;flex:none}
+.f1-links .sw{flex:none;width:28px;height:0;border-top:2.5px solid var(--ink)}
+.f1-links .l2 .sw{border-top-style:dashed}
+.f1-links .l3 .sw{border-top:3px dotted var(--ink)}
+
+/* ---------- 阶梯图（图 2、图 3 共用） ---------- */
+.pf-stage svg text{font:600 12px var(--mono);fill:var(--ink)}
+.pf-stage svg text.cat{font:600 12px var(--zh);fill:var(--ink2)}
+.pf-stage svg text.cat.b{font-weight:800;fill:var(--ink)}
+.pf-stage svg text.cat.off{fill:var(--ink3)}
+.pf-stage svg text.bv{font:700 12.5px var(--mono);fill:var(--ink)}
+.pf-stage svg text.bv.key{font-size:14px}
+.pf-stage svg text.zl{font:600 11px var(--mono);fill:var(--ink2)}
+.pf-stage .zero{stroke:var(--ink);stroke-width:1.5}
+.pf-stage .cn{stroke:var(--ink3);stroke-width:1.2;stroke-dasharray:3 3}
+.pf-stage .bar.tot{fill:var(--ink)}
+.pf-stage .bar.up{fill:var(--card);stroke:var(--ink);stroke-width:2}
+.pf-stage .bar.dn{fill:var(--vio)}
+.pf-stage .bar.neg{fill:var(--vio2)}
+.pf-stage .bar.key{stroke:var(--ink);stroke-width:2.5}
+.pf-stage .hl{fill:var(--lime);opacity:.75}
+.wf-key{margin:8px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font:600 12px var(--zh);color:var(--ink2)}
+.wf-key span{display:inline-block;width:14px;height:10px;border-radius:2px;margin-left:6px}
+.wf-key span:first-child{margin-left:0}
+.wf-key .k-tot{background:var(--ink)}
+.wf-key .k-up{background:var(--card);border:1.5px solid var(--ink)}
+.wf-key .k-dn{background:var(--vio)}
+.wf-key .k-now{background:var(--lime)}
+.f2n,.f3 .f3t{display:none!important}
+@media (max-width:560px){ .f2w,.f3 .f3w{display:none!important} .f2n,.f3 .f3t{display:block!important;max-width:420px;margin:0 auto} }
+
+/* 图 2 的滑块 */
+.f2-sl{margin-top:12px;background:var(--card);border-radius:16px;padding:12px 14px}
+.f2-sl .ctl{margin:0}
+.f2-sl .ctl label.rng input{height:28px}
+.f2-sl .outs{margin-top:8px}
+.f2-sl .outs div{background:var(--bg)}
+.f2-sl .verdict{background:var(--bg)}
+#fig2-st[data-state=neg]{border-left-color:var(--vio);background:var(--pale)}
+#fig2-st b{margin-right:2px}
+
+/* 图 3 */
+.f3-cue{margin:10px 0 0;padding:8px 12px;border-left:4px solid var(--ink);background:var(--bg);border-radius:0 10px 10px 0;font:500 13.5px/1.65 var(--zh);color:var(--ink2)}
+.f3-cue b{display:block;font:700 14px var(--mono);color:var(--ink)}
+
+/* ---------- 手机 ---------- */
+@media (max-width:1100px) and (min-width:761px){ .dly-n dd{font-size:38px} }
+@media (max-width:760px){
+  .dly{min-height:0;padding:18px 18px 16px;gap:8px}
+  .dly-q{font-size:22px}
+  .dly-n dd{font-size:32px}
+  .dly-n dd small{font-size:12px}
+  .dly-end{font-size:15px}
+  .f1{grid-template-columns:1fr}
+}
+@media (max-width:420px){ .f1bs{grid-template-columns:1fr} }
+@media print{ .dly{break-inside:avoid;min-height:0} details.tbl summary{display:none} }

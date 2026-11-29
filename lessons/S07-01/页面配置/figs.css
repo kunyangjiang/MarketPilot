@@ -1,0 +1,97 @@
+/* 开场：同一个 $46，买卖两栏等长（形式 D，原创示意） */
+.h71{margin:0;border:1.5px solid var(--ink);padding:26px 30px 22px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.h71-k{margin:0;font:700 17px/1.6 var(--serif);border-bottom:2.5px solid var(--ink);padding-bottom:8px}
+.h71-k b{font:700 28px var(--mono);background:var(--lime);padding:0 8px;border-radius:6px}
+.h71-cols{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:0 12px;align-items:stretch}
+.h71-col{display:flex;flex-direction:column;gap:6px;min-width:0}
+.h71-ch{margin:0;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.h71-ch span{font:700 14px var(--zh);color:var(--ink2)}
+.h71-ch b{font:700 24px var(--mono);letter-spacing:-.02em}
+.h71-st{list-style:none;margin:0;padding:0;height:230px;display:flex;flex-direction:column;gap:3px}
+.h71-st li{margin:0;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:0 10px;border:1.5px solid var(--ink);border-radius:8px;font:700 13px var(--zh);min-height:26px}
+.h71-st li b{font:700 14px var(--mono)}
+.h71-st li.buy{background:var(--ink);color:#fff}
+.h71-st li.buy:last-child{background:var(--lime);color:var(--ink)}
+.h71-st li.sell{background:var(--card)}
+.h71-eq{align-self:center;font:700 34px var(--mono);color:var(--ink2)}
+.h71-sum{margin:0;font:600 15px/1.7 var(--serif)}
+.h71-src{margin:0;align-self:flex-start;border:1.5px dashed var(--ink2);border-radius:8px;padding:4px 10px;font:500 12.5px var(--zh);color:var(--ink2)}
+
+/* 表格视图 */
+details.tbl{margin:12px 0 0}
+details.tbl summary{cursor:pointer;font:700 13px var(--zh);color:var(--ink2);padding:4px 2px;width:max-content;max-width:100%}
+details.tbl summary:focus-visible{outline:3px solid var(--vio);outline-offset:2px;border-radius:6px}
+details.tbl .tblw{margin:8px 0 0}
+details.tbl table.bs{font-size:14px;margin:0 0 12px}
+details.tbl table.bs td.n{font-size:13.5px}
+
+/* 分步：还没到的步骤不显示 */
+.f1c [data-s].off{display:none}
+.f2c [data-s].off{display:none}
+
+/* ---------- 图 1：五本账 ---------- */
+.f1c{display:flex;flex-direction:column;gap:8px}
+.cd{border:1.5px solid var(--ink);border-radius:12px;padding:8px 12px;background:var(--card)}
+.cd.cur{box-shadow:0 0 0 3px var(--lime)}
+.cd-h{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.cd-h b{font:800 15px var(--zh)}
+.cd-h small{font:600 12px var(--zh);color:var(--ink2)}
+.cd-t{margin-left:auto;font:800 14px var(--zh);padding:2px 12px;border-radius:999px;border:1.5px solid var(--ink);white-space:nowrap}
+.cd-t.buy{background:var(--ink);color:#fff}
+.cd-t.sell{background:var(--card);color:var(--ink)}
+.cd-body{margin:6px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 16px}
+.cd-body div{min-width:0}
+.cd-body dt{font:600 11.5px var(--zh);color:var(--ink2)}
+.cd-body dd{margin:0;font:600 13.5px/1.6 var(--zh);color:var(--ink)}
+.cd-body dd.mono{font:700 13.5px var(--mono)}
+.f1-rec{margin:4px 0 0;padding:8px 12px;border-radius:10px;background:var(--lime);font:700 14px/1.7 var(--zh)}
+.f1-rec b{margin-right:8px}
+
+/* ---------- 图 2：价格路径与三种持仓 ---------- */
+.f2c svg text{font:600 12px var(--mono);fill:var(--ink2)}
+.f2c .ly{font:700 12.5px var(--zh);fill:var(--ink)}
+.f2c .tk{font:600 11.5px var(--mono)}
+.f2c .ax{stroke:var(--ink);stroke-width:2}
+.f2c .gr{stroke:var(--line);stroke-width:1}
+.f2c .zr{stroke:var(--ink);stroke-width:2}
+.f2c .pl{fill:none;stroke:var(--ink);stroke-width:2.5}
+.f2c .pd{fill:var(--card);stroke:var(--ink);stroke-width:2.5}
+.f2c .pd.cur{fill:var(--lime);stroke-width:3}
+.f2c .pv{font:700 12.5px var(--mono);fill:var(--ink)}
+.f2c .sv{fill:none;stroke:var(--vio);stroke-width:3}
+.f2c .svd{fill:var(--vio);stroke:var(--vio2)}
+.f2c .svl{font:800 12px var(--zh);fill:var(--vio2)}
+.f2c .st{fill:none;stroke:var(--ink);stroke-width:3;stroke-dasharray:8 5}
+.f2c .std{fill:var(--card);stroke:var(--ink);stroke-width:2.5}
+.f2c .stl{font:800 12px var(--zh);fill:var(--ink)}
+.f2c .si{stroke:var(--ink2);stroke-width:3;stroke-dasharray:2 5;stroke-linecap:round}
+.f2c .il{font:700 12px var(--mono);fill:var(--ink2)}
+.f2n{display:none!important}
+.f2-key{margin:8px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;font:600 12px var(--zh);color:var(--ink2)}
+.f2-key span{display:inline-flex;align-items:center;gap:6px}
+.f2-key i{display:inline-block;width:26px;height:0}
+.f2-key .k-v{border-top:3px solid var(--vio)}
+.f2-key .k-t{border-top:3px dashed var(--ink)}
+.f2-key .k-i{border-top:3px dotted var(--ink2)}
+.f2-axn{margin:4px 0 0;font:500 12px/1.6 var(--zh);color:var(--ink2)}
+.f2-hl{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:var(--lime);font:700 14px/1.7 var(--zh)}
+
+/* ---------- 手机 ---------- */
+@media (max-width:1100px) and (min-width:761px){ .h71-st{height:190px} }
+@media (max-width:760px){
+  .h71{padding:16px 16px 14px;gap:8px}
+  .h71-k{font-size:15px}
+  .h71-k b{font-size:22px}
+  .h71-ch b{font-size:19px}
+  .h71-st{height:150px}
+  .h71-st li{padding:0 6px;font-size:11.5px;gap:2px}
+  .h71-st li b{font-size:12px}
+  .h71-eq{font-size:22px}
+  .h71-sum{font-size:13.5px}
+}
+@media (max-width:560px){
+  .f2w{display:none!important}
+  .f2n{display:block!important}
+  body:not(.static) .f1c .cd:not(.cur) .cd-body{display:none}
+}
+@media print{ .h71{break-inside:avoid} details.tbl summary{display:none} }

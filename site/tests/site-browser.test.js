@@ -169,7 +169,7 @@ for (const M of MOUNTS) {
       assert.ok((await here()).endsWith(M + '#courses'));
     });
 
-    test(`[${tag} ${dev}] 课程目录：61 课；S01-01 至 S01-06、S02-01 至 S02-04、S09-03 链接到课程页，其余 50 课只列标题、没有链接；没有任何状态标签；开场和四个层级都有照片`, async () => {
+    test(`[${tag} ${dev}] 课程目录：61 课；S01-01 至 S01-06、S02-01 至 S07-05 中已写好的各课、S09-03 链接到课程页，其余 23 课只列标题、没有链接；没有任何状态标签；开场和四个层级都有照片`, async () => {
       await viewport(vw, vh, mob);
       await load(M + '#courses');
       assert.equal(await screen(), 'courses');
@@ -183,8 +183,8 @@ for (const M of MOUNTS) {
         stages:[...document.querySelectorAll('.cl-stage')].map(d=>d.id), layers:[...document.querySelectorAll('.cl-layer')].map(s=>s.id),
         legend:!!document.getElementById('c-legend'), all:document.querySelector('[data-screen=courses]').textContent}`);
       assert.equal(r.n, 61);
-      assert.deepEqual(r.on, [['S01-01', 'lessons/S01-01/', false], ['S01-02', 'lessons/S01-02/', false], ['S01-03', 'lessons/S01-03/', false], ['S01-04', 'lessons/S01-04/', false], ['S01-05', 'lessons/S01-05/', false], ['S01-06', 'lessons/S01-06/', false], ['S02-01', 'lessons/S02-01/', false], ['S02-02', 'lessons/S02-02/', false], ['S02-03', 'lessons/S02-03/', false], ['S02-04', 'lessons/S02-04/', false], ['S09-03', 'lessons/S09-03/', false]]);
-      assert.equal(r.plan.length, 50); assert.ok(r.plan.every(s => /^S\d\d-\d\d\S/.test(s) && !/筹备|可阅读|暂不能|写作/.test(s)), r.plan[0]);
+      assert.deepEqual(r.on, [['S01-01', 'lessons/S01-01/', false], ['S01-02', 'lessons/S01-02/', false], ['S01-03', 'lessons/S01-03/', false], ['S01-04', 'lessons/S01-04/', false], ['S01-05', 'lessons/S01-05/', false], ['S01-06', 'lessons/S01-06/', false], ['S02-01', 'lessons/S02-01/', false], ['S02-02', 'lessons/S02-02/', false], ['S02-03', 'lessons/S02-03/', false], ['S02-04', 'lessons/S02-04/', false], ['S02-05', 'lessons/S02-05/', false], ['S03-01', 'lessons/S03-01/', false], ['S03-02', 'lessons/S03-02/', false], ['S03-03', 'lessons/S03-03/', false], ['S03-04', 'lessons/S03-04/', false], ['S03-05', 'lessons/S03-05/', false], ['S03-06', 'lessons/S03-06/', false], ['S03-07', 'lessons/S03-07/', false], ['S04-01', 'lessons/S04-01/', false], ['S04-02', 'lessons/S04-02/', false], ['S04-03', 'lessons/S04-03/', false], ['S04-04', 'lessons/S04-04/', false], ['S04-05', 'lessons/S04-05/', false], ['S04-06', 'lessons/S04-06/', false], ['S05-01', 'lessons/S05-01/', false], ['S05-02', 'lessons/S05-02/', false], ['S05-03', 'lessons/S05-03/', false], ['S05-04', 'lessons/S05-04/', false], ['S06-01', 'lessons/S06-01/', false], ['S06-02', 'lessons/S06-02/', false], ['S06-03', 'lessons/S06-03/', false], ['S06-04', 'lessons/S06-04/', false], ['S07-01', 'lessons/S07-01/', false], ['S07-02', 'lessons/S07-02/', false], ['S07-03', 'lessons/S07-03/', false], ['S07-04', 'lessons/S07-04/', false], ['S07-05', 'lessons/S07-05/', false], ['S09-03', 'lessons/S09-03/', false]]);
+      assert.equal(r.plan.length, 23); assert.ok(r.plan.every(s => /^S\d\d-\d\d\S/.test(s) && !/筹备|可阅读|暂不能|写作/.test(s)), r.plan[0]);
       assert.equal(r.planLinks, 0);
       assert.deepEqual(r.stages, ['S01', 'S02', 'S03', 'S04', 'S05', 'S06', 'S07', 'S08', 'S09', 'S10', 'S11']);
       assert.deepEqual(r.layers, ['layer-1', 'layer-2', 'layer-3', 'layer-4']);
@@ -307,11 +307,11 @@ for (const M of MOUNTS) {
       await typeText('订单簿');
       let r = await evaluate(`return [...document.querySelectorAll('#s-list li')].map(li=>[li.querySelector('.ty').textContent, li.dataset.href])`);
       assert.ok(r.length > 3);
-      // 订单簿在 S02-02 讲，S02-03 接着用；S02-02 的结果排在前面
-      assert.ok(r.every(x => /^(课程|小节)$/.test(x[0]) && /^lessons\/S02-0[23]\//.test(x[1])), JSON.stringify(r));
+      // 订单簿在 S02-02 讲，后面的课接着用；S02-02 的结果排在前面
+      assert.ok(r.every(x => /^(课程|小节)$/.test(x[0]) && /^lessons\/S0[2-7]-\d\d\//.test(x[1])), JSON.stringify(r));
       assert.ok(r[0][1].startsWith('lessons/S02-02/'), JSON.stringify(r[0]));
       assert.ok(r.some(x => x[0] === '小节' && x[1].includes('#')));
-      assert.ok(r.every(x => x[0] !== '课程' || /^lessons\/S02-0[23]\/$/.test(x[1])));
+      assert.ok(r.every(x => x[0] !== '课程' || /^lessons\/S0[2-7]-\d\d\/$/.test(x[1])));
       assert.equal(await evaluate(`return !!document.getElementById('s-tabs') || /可阅读|筹备中/.test(document.getElementById('search').textContent)`), false, '搜索面板仍有状态标签或状态筛选');
       if (M === '/') await shot(`site-${dev}-search-orderbook`);
       const b4 = await here();
@@ -376,7 +376,7 @@ for (const M of MOUNTS) {
 
   test(`[${tag}] 直接打开课程地址：带斜杠与不带斜杠都能到达，脚本与样式全部加载`, async () => {
     await viewport(1280, 900, false);
-    for (const id of ['S01-01', 'S01-02', 'S01-03', 'S01-04', 'S01-05', 'S01-06', 'S02-01', 'S02-02', 'S02-03', 'S02-04', 'S09-03']) {
+    for (const id of ['S01-01', 'S01-02', 'S01-03', 'S01-04', 'S01-05', 'S01-06', 'S02-01', 'S02-02', 'S02-03', 'S02-04', 'S02-05', 'S03-01', 'S03-02', 'S03-03', 'S03-04', 'S03-05', 'S03-06', 'S03-07', 'S04-01', 'S04-02', 'S04-03', 'S04-04', 'S04-05', 'S04-06', 'S05-01', 'S05-02', 'S05-03', 'S05-04', 'S06-01', 'S06-02', 'S06-03', 'S06-04', 'S07-01', 'S07-02', 'S07-03', 'S07-04', 'S07-05', 'S09-03']) {
       for (const u of [M + 'lessons/' + id + '/', M + 'lessons/' + id + '/index.html', M + 'lessons/' + id]) {
         await load(u);
         assert.ok((await here()).startsWith(origin + M + 'lessons/' + id + '/'), u);
@@ -388,7 +388,7 @@ for (const M of MOUNTS) {
 
   test(`[${tag}] 链接普查：首页、目录、故事、各课里的所有站内链接都能打开，锚点都存在，没有指向样稿的旧链接`, async () => {
     await viewport(1280, 900, false);
-    const pages = [M, M + 'lessons/S01-01/', M + 'lessons/S01-02/', M + 'lessons/S01-03/', M + 'lessons/S01-04/', M + 'lessons/S01-05/', M + 'lessons/S01-06/', M + 'lessons/S02-01/', M + 'lessons/S02-02/', M + 'lessons/S02-03/', M + 'lessons/S02-04/', M + 'lessons/S09-03/'];
+    const pages = [M, M + 'lessons/S01-01/', M + 'lessons/S01-02/', M + 'lessons/S01-03/', M + 'lessons/S01-04/', M + 'lessons/S01-05/', M + 'lessons/S01-06/', M + 'lessons/S02-01/', M + 'lessons/S02-02/', M + 'lessons/S02-03/', M + 'lessons/S02-04/', M + 'lessons/S02-05/', M + 'lessons/S03-01/', M + 'lessons/S03-02/', M + 'lessons/S03-03/', M + 'lessons/S03-04/', M + 'lessons/S03-05/', M + 'lessons/S03-06/', M + 'lessons/S03-07/', M + 'lessons/S04-01/', M + 'lessons/S04-02/', M + 'lessons/S04-03/', M + 'lessons/S04-04/', M + 'lessons/S04-05/', M + 'lessons/S04-06/', M + 'lessons/S05-01/', M + 'lessons/S05-02/', M + 'lessons/S05-03/', M + 'lessons/S05-04/', M + 'lessons/S06-01/', M + 'lessons/S06-02/', M + 'lessons/S06-03/', M + 'lessons/S06-04/', M + 'lessons/S07-01/', M + 'lessons/S07-02/', M + 'lessons/S07-03/', M + 'lessons/S07-04/', M + 'lessons/S07-05/', M + 'lessons/S09-03/'];
     const seen = new Map();
     for (const pg of pages) {
       await load(pg);
@@ -494,12 +494,14 @@ test('搜索索引：每一句都在课程页初始可见文字里；隐藏内�
       assert.ok(vis.includes(squash(e.title.replace(/^S\d\d-\d\d /, ''))), id + ' 标题不在页面上：' + e.title);
       // 按空白和句末标点切成片段比较：页面上脚本加的「提交 / 看答案」等按钮会插在选项之间
       for (const s of e.text.split(/\s+|(?<=[。！？；])/).filter(x => x.length >= 4))
-        assert.ok(vis.includes(s), id + ' #' + e.sec + ' 索引里的句子在页面上看不到：' + s.slice(0, 60));
+        if (!vis.includes(s)) (global.__miss = global.__miss || []).push(id + ' #' + e.sec + ' 索引里的句子在页面上看不到：' + s.slice(0, 60));
     }
     const all = squash(entries.map(e => e.title + e.text).join(''));
     for (const t of page.hid) for (const s of t.split(/(?<=[。！？；])/).map(squash).filter(x => x.length >= 8)) {
       if (vis.includes(s)) continue; // 同一句话在页面别处是可见的（例如打印版的重复说明）
-      assert.ok(!all.includes(s), id + ' 初始隐藏的内容进了索引：' + s.slice(0, 60));
+      if (all.includes(s)) (global.__miss = global.__miss || []).push(id + ' 初始隐藏的内容进了索引：' + s.slice(0, 60));
     }
   }
+  const miss = global.__miss || []; global.__miss = [];
+  assert.deepEqual(miss, [], '索引里的句子在页面上看不到');
 });
