@@ -1,8 +1,8 @@
 // S01-01 课程页配置：课文之外的部分（开场插图、图、读图说明）。由 site/tools/lesson-build/assemble.js 读取
 const ctrl = '<div class="pf-ctrl"><button type="button" data-a="prev">上一步</button><button type="button" class="pri" data-a="next">下一步</button><button type="button" data-a="again">重来</button><span class="cnt"></span></div>';
 const ink = 'stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
-/* 一张 $100 纸币的线稿：只有边框、椭圆和面额，不仿印任何真实票面 */
-const note = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})"><rect width="150" height="70" rx="4" class="nt"/><rect x="7" y="7" width="136" height="56" rx="2" ${ink} stroke-width="1.6"/><ellipse cx="75" cy="35" rx="17" ry="21" ${ink} stroke-width="1.6"/><text x="14" y="25" class="nv">$100</text><text x="136" y="58" class="nv" text-anchor="end">100</text></g>`;
+/* 一张 $20 纸币的线稿：只有边框、椭圆和面额，不仿印任何真实票面 */
+const note = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})"><rect width="150" height="70" rx="4" class="nt"/><rect x="7" y="7" width="136" height="56" rx="2" ${ink} stroke-width="1.6"/><ellipse cx="75" cy="35" rx="17" ry="21" ${ink} stroke-width="1.6"/><text x="14" y="25" class="nv">$20</text><text x="136" y="58" class="nv" text-anchor="end">20</text></g>`;
 module.exports = {
   md: require('path').join(__dirname, '..', 'S01-01 课文 v1 候选.md'),
   n: 1,
@@ -13,7 +13,7 @@ module.exports = {
   hero: `    <figure class="h01 card" aria-labelledby="h01-cap">
       <div class="h01-pair">
         <div class="h01-it">
-          <svg viewBox="0 -14 240 214" role="img" aria-label="一只钱包，露出两张 $100 纸币，合计 $200">
+          <svg viewBox="0 -14 240 214" role="img" aria-label="一只钱包，露出一叠 $20 纸币，合计 $200">
             ${note(38, 22, -9)}${note(62, 30, 5)}
             <path d="M22 92h196a10 10 0 0 1 10 10v78a10 10 0 0 1-10 10H22a10 10 0 0 1-10-10v-78a10 10 0 0 1 10-10z" class="wb"/>
             <path d="M12 118h146a16 16 0 0 1 16 16v4a16 16 0 0 1-16 16H12" ${ink}/>

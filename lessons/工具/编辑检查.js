@@ -9,14 +9,16 @@ const LESSONS = path.join(__dirname, '..');
 const han = s => (s.match(/[一-鿿]/g) || []).length;
 
 function check(id) {
-  const md = fs.readFileSync(path.join(LESSONS, id, `${id} 课文 v1 候选.md`), 'utf8').replace(/\r/g, '');
+  const dir = path.join(LESSONS, id);
+  const file = fs.existsSync(path.join(dir, `${id} 课文 v1 候选.md`)) ? `${id} 课文 v1 候选.md` : fs.readdirSync(dir).find(n => /课文/.test(n) && /.md$/.test(n) && !/变更/.test(n));
+  const md = fs.readFileSync(path.join(dir, file), 'utf8').replace(/\r/g, '');
   const body = md.split(/^---\s*$/m).slice(1).join('\n').split(/^### 参考来源/m)[0];
   const blocks = body.split(/\n\n+/).map(b => b.trim()).filter(Boolean);
   const paras = blocks.filter(b => !/^[#>|\-]/.test(b));
   const lens = paras.map(han);
   const main = paras.join('\n');
 
-  const refs = main.match(/第 ?[\d一二三四五六七八九十]+ ?阶段第 ?[\d一二三四五六七八九十]+ ?课|本阶段第 ?[\d一二三四五六七八九十]+ ?课|第 ?[\d一二三四五六七八九十]+ ?阶段(?:讲|说|里|中)|S\d\d-\d\d/g) || [];
+  const refs = main.match(/第 ?[\d一二三四五六七八九十]+ ?阶段第 ?[\d一二三四五六七八九十]+ ?课|本阶段第 ?[\d一二三四五六七八九十]+ ?课|第 ?[\d一二三四五六七八九十]+ ?阶段(?:讲|说|里|中)|第 ?[\d一二三四五六七八九十]+ ?课|S\d\d-\d\d/g) || [];
   const terms = main.match(/\*\*[^*]{1,20}\*\*（[A-Za-z][^）]*）/g) || [];
   const names = main.match(/（[A-Z][a-z]+(?: [A-Z][A-Za-z.]*)+）/g) || [];
 

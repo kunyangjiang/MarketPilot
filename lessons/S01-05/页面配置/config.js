@@ -27,7 +27,6 @@ module.exports = {
   replace: [
     ["<td>约 21%</td>", "<td class=\"n\">约 21%</td>"],
     ["<tr><td>来源：联储理事会 H.15（2026 年 11 月 18 日发布版中 11 月 12 日一列）；信用卡为联储 G.19（2026 年 11 月 6 日发布），是季度数，不是同一天的数。</td></tr></tbody></table></div>", "</tbody></table></div><p class=\"tsrc\">来源：联储理事会 H.15（2026 年 11 月 18 日发布版中 11 月 12 日一列）；信用卡为联储 G.19（2026 年 11 月 6 日发布），是季度数，不是同一天的数。</p>"],
-    ["<tr><td>这是 10 月的月平均，不是 11 月 12 日的数。来源：美国财政部 HQM 公司债收益率曲线；联储理事会 H.15。</td></tr></tbody></table></div>", "</tbody></table></div><p class=\"tsrc\">这是 10 月的月平均，不是 11 月 12 日的数。来源：美国财政部 HQM 公司债收益率曲线；联储理事会 H.15。</p>"],
     ["<tr><td>来源：联储理事会，<em>Report to the Congress on the Profitability of Credit Card Operations of Depository Institutions</em>（2025 年），表 2。</td></tr></tbody></table></div>", "</tbody></table></div><p class=\"tsrc\">来源：联储理事会，<em>Report to the Congress on the Profitability of Credit Card Operations of Depository Institutions</em>（2025 年），表 2。</p>"]
   ],
   figs: {
