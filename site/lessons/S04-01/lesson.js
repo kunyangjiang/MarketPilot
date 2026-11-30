@@ -45,7 +45,7 @@
     const steps = [{ label: '合同上的一串钱', what: `十笔 $${D.CPN} 票息，加上第 ${D.N} 年末的 $${D.F} 本金，合同上合计 $${D.contract}。`, why: '这些钱到手的时间不同，要各按自己的时间折回今天。', learn: '左边「今天」那一栏还是空的。' }];
     F.forEach((f, i) => {
       if (f.kind === 'prin') {
-        steps.push({ label: '本金', what: `第 ${f.t} 年末的 $${f.amt} 本金折回今天是 $${r2[i]}，累计 ${$$(f.cum)}。`, why: `本金只是第 ${f.t} 年末的又一笔钱：$${f.amt} ÷ 1.05${sup(f.t)} ≈ $${r2[i]}。`, learn: `合计 ${$$(D.price)}，正是第 3 阶段第 2 课期限表里 10 年那一行的价格；合同上的 $${D.contract} 比它多出的部分，全是时间造成的。` });
+        steps.push({ label: '本金', what: `第 ${f.t} 年末的 $${f.amt} 本金折回今天是 $${r2[i]}，累计 ${$$(f.cum)}。`, why: `本金只是第 ${f.t} 年末的又一笔钱：$${f.amt} ÷ 1.05${sup(f.t)} ≈ $${r2[i]}。`, learn: `合计 ${$$(D.price)}，正是讲债券价格时那张期限表里 10 年那一行的价格；合同上的 $${D.contract} 比它多出的部分，全是时间造成的。` });
         return;
       }
       const learn = i === 0 ? '只除一次 1.05，缩得最少。'

@@ -138,7 +138,15 @@ eq('D14', Math.round(D22.ltd0 / 1e3) / 100, 1.02); eq('D14b', Math.round(D22.ltd
 // ---------- E. 2023 财年 10-K（S0404-R02）、2024 年 10-Q（R03）与 8-K（R04、R05） ----------
 const D23 = { sales: 415351, niAttr: -33213, gw: 9200, interest: 14194, ocf: 11217, inv: 38079, ar0: 68215, ar1: 45130, cash1: 187, fin: -12957 };
 eq('E1 销售额', Math.round(D23.sales / 1e3) / 100, 4.15); inL('E1', '4.15 亿');
-eq('E2 下降 14.3%', Math.round((1 - D23.sales / D22.sales) * 1000) / 10, 14.3); inL('E2', '14.3%');
+// 原始数据降幅 14.3%，按课文四舍五入后的 4.85 亿与 4.15 亿算是 14.4%；课文写「约 14%」，两种算法都对得上
+eq('E2 下降 14.3%（千美元原始数）', Math.round((1 - D23.sales / D22.sales) * 1000) / 10, 14.3);
+eq('E2b 按四舍五入后的亿元数', Math.round((1 - 4.15 / 4.85) * 1000) / 10, 14.4);
+eq('E2c 两种算法取整都是 14', Math.round((1 - D23.sales / D22.sales) * 100) + Math.round((1 - 4.15 / 4.85) * 100), 28);
+inL('E2', '下降约 14%'); ok('E2d 课文不再写 14.3%', !LESSON.includes('14.3%'), '课文仍有 14.3%');
+// v1.1：课号式回指为 0；要点不含数字
+ok('V1 无课号式回指', !/第\s*\d+\s*(阶段|课)/.test(LESSON.split('\n').slice(5).join('\n')), '课文正文仍有「第 N 课 / 第 N 阶段」');
+const KEY = (LESSON.split('### 本课要点')[1] || '').split('### 参考来源')[0];
+ok('V2 要点不含数字', KEY.length > 0 && !/\d/.test(KEY), '要点里有数字');
 wanL('E3 净亏损', D23.niAttr, -3321, { text: '3,321 万' });
 wanL('E4 商誉减值', D23.gw, 920);
 wanL('E5 利息', D23.interest, 1419);

@@ -45,9 +45,9 @@ module.exports = {
   desc: 'MarketPilot S04-05：同样赚 1 亿，公司可以值 6.67 亿，也可以值 20 亿。自由现金流、再投资与增长率，增长什么时候创造价值，市盈率在说什么，好公司为什么不等于好价格，以及回购怎样抬高每股收益却不抬高价值。',
   scripts: ['data.js'],
   hero: hero(),
-  credits: `  <p class="credits"><b>说明</b> 开场与图均为原创示意，所有数字来自课文里写明假设的教学模型，不代表任何真实公司 · Ritter（2005）的统计量只在正文中以文字引用</p>`,
+  credits: `  <p class="credits"><b>说明</b> 开场与图均为原创示意，所有数字来自课文里写明假设的教学模型，不代表任何真实公司 · 里特 2005 年研究的统计量只在正文中以文字引用</p>`,
   notes: `      <div><b>读图</b><span class="sw" style="border-top:3px solid var(--ink)"></span>实线：B 公司<br><span class="sw" style="border-top:3px dashed var(--ink2)"></span>虚线：A 公司（不增长）<br><span class="sw" style="border-top:8px solid var(--vio)"></span>紫色：价值低于 A、被划掉的错觉<br><span class="sw" style="border-top:8px solid var(--lime)"></span>荧光：这一步、交叉的那一年</div>
-      <div><b>史实与模型</b>A、B 两家公司和回购的那家公司都是假设的，1 亿利润、10% 的折现率、15% 的投资回报率都是为演示设的。正文里只有 SEC 对自由现金流的说明和 Ritter 2005 年的研究是真实的</div>`,
+      <div><b>史实与模型</b>A、B 两家公司和回购的那家公司都是假设的，1 亿利润、10% 的折现率、15% 的投资回报率都是为演示设的。正文里只有 SEC 对自由现金流的说明和 里特 2005 年的研究是真实的</div>`,
   figs: {
     1: `<figure class="pf" id="fig1" aria-labelledby="fig1-t">
   <figcaption class="pf-hd"><span class="flab">图 1</span><span id="fig1-t">同样赚 1 亿：再投资多少、赚回多少</span><span class="kind model">教学模型</span></figcaption>
