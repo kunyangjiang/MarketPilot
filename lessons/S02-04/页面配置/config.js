@@ -74,11 +74,10 @@ module.exports = {
   <div class="f3-card">
     <p class="k">2021 年 1 月 27 日 · NSCC 的日内保证金追缴</p>
     <dl class="outs">
-      <div><dt>收到追缴的会员</dt><dd>36 个</dd></div>
       <div><dt>追缴合计</dt><dd>69 亿美元</dd></div>
       <div><dt>当天所需保证金总额</dt><dd>255 亿美元</dd></div>
     </dl>
-    <p class="src">69 亿 = 按市价重估 21 亿 + 特别收费 48 亿（涉及 18 个会员，都按要求补交）。来源：SEC 2021 年 10 月报告。这是保证金按规则上升，不是违约</p>
+    <p class="src">来源：SEC 2021 年 10 月报告。这是保证金按规则上升，不是违约</p>
   </div>
 </figure>`,
     4: `<figure class="pf" id="fig4" aria-labelledby="fig4-t">

@@ -18,12 +18,12 @@
   const eq0 = D.cost - D.loan, sEq = D.credit - D.proceeds, cash5 = D.credit - D.fee - D.pil;
   const pct = Math.round(eq0 / D.cost * 100);
   const M = {
-    acct: '小林的账户', sub: '保证金账户 · 推演', mkt: '市场上的卖方', lndOff: true,
+    acct: '小林的账户', sub: '保证金账户 · 假设', mkt: '市场上的卖方', lndOff: true,
     steps: [
       { label: '自己的钱', what: `小林的保证金账户里有 ${usd(D.own)}。`, why: `按 ${D.IM * 100}% 的初始保证金，买 ${usd(D.cost)} 的股票，自己至少要出 ${usd(D.own)}。`, learn: '保证金是自己出的那部分，不是借来的钱。',
         rows: [['钱', usd(D.own), 1], ['股票', '0'], ['欠券商', '0'], ['权益', usd(D.own)]],
         brk: '开保证金账户的券商', mkt: `有 ${D.N} 股要卖，每股 $${D.P0}`, lnd: '这一模式下不参与', flows: [] },
-      { label: '向券商借钱', what: `券商借给他 ${usd(D.loan)}，账户里另起一行「欠券商 ${usd(D.loan)}」。`, why: '这笔借款叫借方余额，要付利息，利率由券商自己定。', learn: '欠款是一个固定的数，不跟着股价变。',
+      { label: '向券商借钱', what: `券商借给他 ${usd(D.loan)}，账户里另起一行「欠券商 ${usd(D.loan)}」。`, why: '这笔借款要付利息，利率由券商自己定。', learn: '欠款是一个固定的数，不跟着股价变。',
         rows: [['钱', usd(D.cost), 1], ['股票', '0'], ['欠券商', usd(D.loan), 1, 'owe'], ['权益', usd(eq0)]],
         brk: `借出 ${usd(D.loan)}`, mkt: `有 ${D.N} 股要卖，每股 $${D.P0}`, lnd: '这一模式下不参与',
         flows: [['money', '券商', '小林的账户', usd(D.loan), '借款']], on: ['brk', 'acct'] },
@@ -35,7 +35,7 @@
         rows: [['钱', '0'], ['股票', `${D.N} 股（${usd(D.cost)}）`, 1], ['欠券商', usd(D.loan), 0, 'owe'], ['权益', usd(eq0)]],
         brk: `${D.N} 股以街名记在这里，作借款的抵押`, mkt: `卖出 ${D.N} 股，收到 ${usd(D.cost)}`, lnd: '这一模式下不参与',
         flows: [['maybe', '券商', '其他借券人', `${D.N} 股`, '在规则和协议允许的范围内，可能被借出']], on: ['brk'] },
-      { label: '一览', what: `市值 ${usd(D.cost)}，欠款 ${usd(D.loan)}，权益 ${usd(eq0)}，占市值的 ${pct}%。`, why: `权益 = 股票市值 − 借方余额；借 ${D.DAYS} 天，利息约 ${usd(D.interest)}。`, learn: '股价的涨跌全部落在权益上：自己出一半，股价每变动 1%，权益变动约 2%。',
+      { label: '一览', what: `市值 ${usd(D.cost)}，欠款 ${usd(D.loan)}，权益 ${usd(eq0)}，占市值的 ${pct}%。`, why: `权益 = 股票市值 − 欠款；借 ${D.DAYS} 天，利息约 ${usd(D.interest)}。`, learn: '股价的涨跌全部落在权益上：自己出一半，股价每变动 1%，权益变动约 2%。',
         rows: [['钱', '0'], ['股票', `${D.N} 股（${usd(D.cost)}）`], ['欠券商', usd(D.loan), 0, 'owe'], ['权益', `${usd(eq0)}（${pct}%）`, 1], [`${D.DAYS} 天利息`, usd(D.interest), 1]],
         brk: `${D.N} 股作抵押；借出 ${usd(D.loan)}`, mkt: `卖出 ${D.N} 股，收到 ${usd(D.cost)}`, lnd: '这一模式下不参与', flows: [], on: ['acct'] }
     ]
@@ -55,7 +55,7 @@
         rows: [['现金', `${usd(D.proceeds)}（锁住）`], ['欠股票', `${D.SN} 股`, 0, 'owe']],
         brk: `借入 ${D.SN} 股，转交买方`, mkt: `收到 ${D.SN} 股：登记的股东，可以投票，也收公司的股息`, lnd: `借出 ${D.SN} 股，投票权暂时不在手上`,
         flows: [['stock', '出借方', '券商', `${D.SN} 股`, '借入'], ['stock', '券商', '买方', `${D.SN} 股`, '结算日交付']], on: ['lnd', 'brk', 'mkt'] },
-      { label: '另交保证金', what: `周岚另交 ${usd(D.deposit)}，账户里共有 ${usd(D.credit)} 现金，叫贷方余额。`, why: `Regulation T 要求卖空账户有市值的 ${D.SHORT_REQ * 100}%：100% 是卖空所得，另外 ${D.SHORT_REQ * 100 - 100}% 自己交。`, learn: `权益 = ${usd(D.credit)} − 空头市值 ${usd(D.proceeds)} = ${usd(sEq)}，正好是她自己交的钱。`,
+      { label: '另交保证金', what: `周岚另交 ${usd(D.deposit)}，账户里共有 ${usd(D.credit)} 现金。`, why: `Regulation T 要求卖空账户有市值的 ${D.SHORT_REQ * 100}%：100% 是卖空所得，另外 ${D.SHORT_REQ * 100 - 100}% 自己交。`, learn: `权益 = ${usd(D.credit)} − 空头市值 ${usd(D.proceeds)} = ${usd(sEq)}，正好是她自己交的钱。`,
         rows: [['现金', `${usd(D.credit)}`, 1], ['欠股票', `${D.SN} 股（${usd(D.proceeds)}）`, 0, 'owe'], ['权益', usd(sEq), 1]],
         brk: `按每天的市价重新计算这笔账`, mkt: `持有 ${D.SN} 股`, lnd: `借出 ${D.SN} 股，投票权暂时不在手上`,
         flows: [['money', '周岚自己的钱', '周岚的账户', usd(D.deposit), '另交 50%']], on: ['acct'] },
@@ -70,7 +70,7 @@
     ]
   };
   const MODES = { margin: M, short: S };
-  const KIND = { margin: '推演 · 虚构的数字', short: '虚构的数字' }, TITLE = { margin: '融资买入', short: '卖空' };
+  const KIND = { margin: '假设 · 虚构的数字', short: '虚构的数字' }, TITLE = { margin: '融资买入', short: '卖空' };
   const FK = { money: '钱', stock: '股票', maybe: '股票', order: '指令' };
 
   function fig1(el) {

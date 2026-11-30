@@ -30,7 +30,7 @@ module.exports = {
     </figure>`,
   credits: `  <p class="credits"><b>照片来源</b> 纽约证券交易所的交易大厅，1907 年 · 美国国会图书馆，LCCN 2006685051 · Public domain · <a href="https://commons.wikimedia.org/wiki/File:The_floor_of_the_New_York_Stock_Exchange,_secretly_shot_with_a_camera_hidden_in_the_photographer%27s_sleeve_LCCN2006685051.jpg">Wikimedia Commons</a>。照片经裁切、去色处理，仅作开场氛围；课文中的远帆科技为虚构。</p>`,
   notes: `      <div><b>读图</b><span class="sw" style="border-top:3px solid var(--ink)"></span>墨黑：成交、挂单<br><span class="sw" style="border-top:3px solid var(--vio)"></span>紫色：价格冲击、被吃掉的档位<br><span class="sw" style="border-top:8px solid var(--lime)"></span>荧光：此刻成交的一档<br><span class="sw" style="border-top:2px dashed var(--ink2)"></span>虚线：新挂单、中间价</div>
-      <div><b>模型与事实</b>远帆科技的订单簿是虚构的教学数据，所有成交由与上一课相同的撮合引擎当场计算。费率、规则来自 SEC、FINRA 和中国的法律文件，见文末来源。</div>`,
+      <div><b>模型与事实</b>远帆科技的订单簿是虚构的教学数据，小林的买入是假设账户里的推演，所有成交由与上一课相同的撮合引擎当场计算。费率、规则来自 SEC、FINRA 和中国的法律文件，见文末来源。</div>`,
   figs: {
     1: `<figure class="pf" id="fig1" aria-labelledby="fig1-t">
   <figcaption class="pf-hd"><span class="flab">图 1</span><span id="fig1-t">三个价格</span><span class="kind model">虚构订单簿</span></figcaption>
@@ -59,7 +59,7 @@ module.exports = {
   <p class="pf-note">虚构订单簿；真实订单簿里的挂单会随时增减。价差的一半和价格冲击都以中间价 $100.00 为参照。</p>
 </figure>`,
     3: `<figure class="pf" id="fig3" aria-labelledby="fig3-t">
-  <figcaption class="pf-hd"><span class="flab">图 3</span><span id="fig3-t">两本订单簿</span><span class="kind model">数据与上一课沙盘场景 6 相同</span></figcaption>
+  <figcaption class="pf-hd"><span class="flab">图 3</span><span id="fig3-t">两本订单簿</span><span class="kind model">数据与上一课沙盘的厚薄对比相同</span></figcaption>
   <div class="pf-stage f3">
     <div><p class="bk-t">股票 A · 最新 $50.00</p><div class="ladder" id="fig3-a"></div><dl class="outs one" id="fig3-ra"></dl></div>
     <div><p class="bk-t">股票 B · 最新 $50.00</p><div class="ladder" id="fig3-b"></div><dl class="outs one" id="fig3-rb"></dl></div>

@@ -18,7 +18,7 @@ function fig1(id, mode) {
   const pressed = m => String(m === mode);
   const run = m => `<div class="f1-run${m === mode ? '' : ' idle'}" data-m="${m}"><p class="f1-rh">${m === 'margin' ? '融资买入' : '卖空'}</p><div class="pf-now" aria-live="polite"></div>${ctrl}<ol class="pf-steps"></ol></div>`;
   return `<figure class="pf f1fig" id="${id}" data-mode="${mode}" aria-labelledby="${id}-t">
-  <figcaption class="pf-hd"><span class="flab">${lab}</span><span id="${id}-t">钱和股票在哪里：<span class="f1-tm">${mode === 'margin' ? '融资买入' : '卖空'}</span></span><span class="kind model f1-kind">${mode === 'margin' ? '推演 · 虚构的数字' : '虚构的数字'}</span></figcaption>
+  <figcaption class="pf-hd"><span class="flab">${lab}</span><span id="${id}-t">钱和股票在哪里：<span class="f1-tm">${mode === 'margin' ? '融资买入' : '卖空'}</span></span><span class="kind model f1-kind">${mode === 'margin' ? '假设 · 虚构的数字' : '虚构的数字'}</span></figcaption>
   <div class="ctl"><span class="seg" role="group" aria-label="看哪一种借法"><button type="button" data-m="margin" aria-pressed="${pressed('margin')}">融资买入：借钱</button><button type="button" data-m="short" aria-pressed="${pressed('short')}">卖空：借股票</button></span></div>
   <div class="pf-stage f1">
     <div class="f1-grid">
@@ -32,7 +32,7 @@ function fig1(id, mode) {
   ${run('margin')}
   ${run('short')}
   <details class="tbl"><summary>表格：每一步之后的账户</summary><div class="tblw">
-    <table class="bs"><caption>融资买入（推演中的小林）</caption><thead><tr><th>步</th><th>发生了什么</th><th>钱</th><th>股票</th><th>欠券商</th><th>权益</th></tr></thead><tbody>
+    <table class="bs"><caption>融资买入（小林的假设账户）</caption><thead><tr><th>步</th><th>发生了什么</th><th>钱</th><th>股票</th><th>欠券商</th><th>权益</th></tr></thead><tbody>
       <tr><td>1</td><td>自己的钱</td><td class="n">${usd(D.own)}</td><td class="n">0</td><td class="n">0</td><td class="n">${usd(D.own)}</td></tr>
       <tr><td>2</td><td>向券商借钱</td><td class="n">${usd(D.cost)}</td><td class="n">0</td><td class="n">${usd(D.loan)}</td><td class="n">${usd(D.cost - D.loan)}</td></tr>
       <tr><td>3</td><td>买入 ${D.N} 股，付给卖方 ${usd(D.cost)}</td><td class="n">0</td><td class="n">${D.N} 股（${usd(D.cost)}）</td><td class="n">${usd(D.loan)}</td><td class="n">${usd(D.cost - D.loan)}</td></tr>
@@ -75,7 +75,7 @@ module.exports = {
   n: 5,
   q: '卖空和融资买入的资金与证券是怎样流动的？',
   goal: '能逐步说明借券、卖出、回补的过程，并解释逼空为什么会发生',
-  desc: 'MarketPilot S02-05：融资买入是借钱买股票，卖空是先借股票卖出、以后买回归还。保证金账户的两道线、追缴与强制卖出，确认可借与交收失败，卖空账户的账，以及 1923 年 Piggly Wiggly 的囤积。',
+  desc: 'MarketPilot S02-05：卖空是先借股票卖出、以后买回归还，融资买入是它的镜像。确认可借与交收失败，卖空账户的账，追缴与召回，逼空，以及 1923 年 Piggly Wiggly 的囤积。',
   scripts: ['data.js'],
   hero: `    <figure class="clip" aria-labelledby="clip-cap">
       <div class="clip-img"><img src="${CLIP}" width="760" height="1070"
@@ -94,12 +94,12 @@ module.exports = {
   notes: `      <div><b>读图</b><span class="sw" style="border-top:3px solid var(--ink)"></span>实线：钱<br><span class="sw" style="border-top:3px dashed var(--ink)"></span>虚线：股票<br><span class="sw" style="border-top:3px solid var(--vio)"></span>紫色：欠下的、追缴、倒欠<br><span class="sw" style="border-top:8px solid var(--lime)"></span>荧光：这一步</div>
       <div><b>史实与模型</b>开场是 1923 年 3 月 20 日《晚星报》的真实版面。图 1、图 2 是假设的例子：北岭电池、周岚和小林借钱买的 400 股都是虚构的，$50 的股价、8% 的利率、3% 的借券费率也是为演示设的。图 2 是教学模型，维持要求用 FINRA 的最低值</div>`,
   figs: {
-    1: fig1('fig1', 'margin'),
-    '1b': fig1('fig1b', 'short'),
+    1: fig1('fig1', 'short'),
+    '1b': fig1('fig1b', 'margin'),
     2: `<figure class="pf" id="fig2" aria-labelledby="fig2-t">
   <figcaption class="pf-hd"><span class="flab">图 2</span><span id="fig2-t">价格线：什么时候被追缴</span><span class="kind model">教学模型</span></figcaption>
   <p class="pf-desc">拖动价格，看账户什么时候碰到维持线</p>
-  <div class="ctl"><span class="seg" role="group" aria-label="看哪一个账户" id="fig2-seg"><button type="button" data-m="margin" aria-pressed="true">融资买入（推演中的小林）</button><button type="button" data-m="short" aria-pressed="false">卖空（周岚）</button></span></div>
+  <div class="ctl"><span class="seg" role="group" aria-label="看哪一个账户" id="fig2-seg"><button type="button" data-m="margin" aria-pressed="true">融资买入（小林的假设账户）</button><button type="button" data-m="short" aria-pressed="false">卖空（周岚）</button></span></div>
   <div class="ctl"><label class="rng" for="fig2-p">北岭电池的股价 <span class="val" id="fig2-pv">$50.00</span><input type="range" id="fig2-p" min="${D.MIN}" max="${D.MAX}" step="${D.STEP}" value="${D.P0}" aria-describedby="fig2-st"></label></div>
   <div class="ctl f2-tg">
     <label class="tg" data-m="margin"><input type="checkbox" id="fig2-m30"> 券商要求 30%</label>

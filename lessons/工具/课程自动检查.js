@@ -38,6 +38,13 @@ function check(id) {
     课文: `${id} 课文 v1 候选.md`, 图: `${id} 图与交互方案 v1 候选.md`, 脚本: `${id} 数值核验.js`,
     核验: `${id} 核验记录.md`, 审阅包: `${id} 学术审阅包.md`,
   };
+  // 早期课（S02-01 至 S02-03 等）的文件名用连字符或别的版本号；标准名不存在时按关键词找
+  const KEY = { 课文: [/课文/, /\.md$/], 图: [/交互方案/, /\.md$/], 脚本: [/数值核验/, /\.js$/], 核验: [/核验记录/, /\.md$/], 审阅包: [/学术审阅包/, /\.md$/] };
+  const names = fs.existsSync(dir) ? fs.readdirSync(dir) : [];
+  for (const k of Object.keys(F)) if (!fs.existsSync(path.join(dir, F[k]))) {
+    const alt = names.find(n => KEY[k].every(r => r.test(n)) && !/变更|对照/.test(n));
+    if (alt) F[k] = alt;
+  }
   const res = []; const ok = (name, pass, note) => res.push({ name, pass: !!pass, note: note || '' });
 
   for (const [k, f] of Object.entries(F)) ok('文件：' + k, fs.existsSync(path.join(dir, f)), f);
@@ -55,7 +62,7 @@ function check(id) {
   const failN = (out.match(/失败[：: ]*(\d+)/) || [])[1];
   ok('数值脚本通过', code === 0 && !(failN && +failN > 0), (out.trim().split('\n').pop() || '').slice(0, 80));
   const src = read(path.join(dir, F.脚本));
-  ok('数值脚本读取课文核对数字', src.includes('课文 v1 候选'), '脚本须读课文文件，断言课文里出现的数字');
+  ok('数值脚本读取课文核对数字', (src.includes('课文 v1 候选') || src.includes(F.课文.replace(/\.md$/, ''))), '脚本须读课文文件，断言课文里出现的数字');
 
   // 3 课文可被页面组装工具解析
   let conv = null;

@@ -118,7 +118,7 @@ module.exports = {
   <div class="pf-now" aria-live="polite"></div>
   ${ctrl}
   <ol class="pf-steps"></ol>
-  <p class="pf-note">这是一般流程示意，不代表任何具体券商；不讲路由规则。成交之后钱和股票怎样交换，见第 4 课。</p>
+  <p class="pf-note">这是一般流程示意，不代表任何具体券商；不讲路由规则。成交之后钱和股票怎样交换，留到讲结算时再说。</p>
 </figure>`
   }
 };

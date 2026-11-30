@@ -8,7 +8,9 @@ const key = (st, l) => st * 100 + l;
 let issues = 0;
 for (const id of process.argv.slice(2)) {
   const [st, l] = id.slice(1).split('-').map(Number);
-  const f = path.join(__dirname, '..', id, `${id} 课文 v1 候选.md`);
+  const dir = path.join(__dirname, '..', id);
+  const std = path.join(dir, `${id} 课文 v1 候选.md`);
+  const f = fs.existsSync(std) ? std : path.join(dir, fs.readdirSync(dir).find(n => /课文/.test(n) && /\.md$/.test(n) && !/变更/.test(n)));
   const md = fs.readFileSync(f, 'utf8').split('---').slice(1).join('---');
   const re = /(第 ?(\d+|[一二三四五六七八九十]+) ?阶段第 ?(\d+|[一二三四五六七八九十]+) ?课|本阶段第 ?(\d+|[一二三四五六七八九十]+) ?课)/g;
   let m;
