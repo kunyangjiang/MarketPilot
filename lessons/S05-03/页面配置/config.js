@@ -9,7 +9,7 @@ const [NL, CS] = D.STOCKS, [FB, FM] = D.FF;
 const ctrl = '<div class="pf-ctrl"><button type="button" data-a="prev">上一步</button><button type="button" class="pri" data-a="next">下一步</button><button type="button" data-a="again">重来</button><span class="cnt"></span></div>';
 const EX = { 0: '股票甲（期望回报 = 无风险利率）', 0.5: '超市股（波动率 30%）', 1: '市场组合', 1.4: '北岭电池（波动率 30%）', 2: '—' };
 
-/* 开场：文字排版（形式 B）。法马与弗伦奇 2004 年综述报告的两组数 */
+/* 开场：文字排版（形式 B）。法玛与弗伦奇 2004 年综述报告的两组数 */
 const hero = `    <figure class="h53" aria-labelledby="h53-cap">
       <p class="h53-k" aria-hidden="true">美国股票按 beta 分成十组<span>${FB.span.replace(' 年', '')} · 每年平均回报</span></p>
       <div class="h53-tb" aria-hidden="true">
@@ -17,8 +17,8 @@ const hero = `    <figure class="h53" aria-labelledby="h53-cap">
 ${FB.groups.map((g, i) => `        <div class="h53-r${i ? ' hi' : ''}"><span class="g">${g.short}</span><span class="p">${pct(g.pred, 1)}</span><span class="a">${pct(g.act, 1)}</span></div>`).join('\n')}
       </div>
       <p class="h53-say" aria-hidden="true">跟着市场动得最猛的一组，赚得比模型说的少</p>
-      <p class="h53-src" aria-hidden="true">法马与弗伦奇 2004 年综述 ·《经济展望杂志》</p>
-      <figcaption class="sr" id="h53-cap">美国股票按 beta 分成十组，${FB.span.replace('—', '到')}：beta 最低的一组，CAPM 预测每年 ${pct(FB.groups[0].pred, 1)}，实际 ${pct(FB.groups[0].act, 1)}；beta 最高的一组，预测 ${pct(FB.groups[1].pred, 1)}，实际 ${pct(FB.groups[1].act, 1)}。来源：法马与弗伦奇 2004 年在《经济展望杂志》发表的综述</figcaption>
+      <p class="h53-src" aria-hidden="true">法玛与弗伦奇 2004 年综述 ·《经济展望杂志》</p>
+      <figcaption class="sr" id="h53-cap">美国股票按 beta 分成十组，${FB.span.replace('—', '到')}：beta 最低的一组，CAPM 预测每年 ${pct(FB.groups[0].pred, 1)}，实际 ${pct(FB.groups[0].act, 1)}；beta 最高的一组，预测 ${pct(FB.groups[1].pred, 1)}，实际 ${pct(FB.groups[1].act, 1)}。来源：法玛与弗伦奇 2004 年在《经济展望杂志》发表的综述</figcaption>
     </figure>`;
 
 module.exports = {
@@ -29,9 +29,9 @@ module.exports = {
   desc: 'MarketPilot S05-03：能免费分散掉的风险，竞争会把为它付的钱挤掉。CAPM 的四条假设、beta 与证券市场线、事前期望与事后结果，数据里太平的线、账面市值比与动量，多因子模型和因子暴露，以及风险补偿还是定价错误的争论。',
   scripts: ['data.js'],
   hero,
-  credits: `  <p class="credits"><b>数据</b> 开场与图 3 的数字是 Fama 与 French 2004 年综述（<em>Journal of Economic Perspectives</em> 第 18 卷第 3 期）正文报告的美国股票组合统计量，只转述数字，不复制原图。开场与课内各图均为原创排版；北岭电池、超市股和股票甲都是虚构的。</p>`,
+  credits: `  <p class="credits"><b>数据</b> 开场与图 3 的数字是 法玛与弗伦奇 2004 年综述（<em>Journal of Economic Perspectives</em> 第 18 卷第 3 期）正文报告的美国股票组合统计量，只转述数字，不复制原图。开场与课内各图均为原创排版；北岭电池、超市股和股票甲都是虚构的。</p>`,
   notes: `      <div><b>读图</b><span class="sw" style="border-top:8px solid var(--ink)"></span>墨黑：跟着市场的部分、实际<br><span class="sw" style="border-top:8px solid var(--vio);opacity:.45"></span>浅紫：自己的部分、模型预测<br><span class="sw" style="border-top:8px solid var(--lime)"></span>荧光：选中的这一项<br><span class="sw" style="border-top:2px dashed var(--ink2)"></span>虚线：分散掉的部分</div>
-      <div><b>史实与模型</b>图 1、图 2 是教学模型：北岭电池、超市股、股票甲，以及 20%、30%、4%、5% 和两个 beta 都是假设的。开场与图 3 是法马与弗伦奇 2004 年综述报告的统计量，图里不画任何回报走势</div>`,
+      <div><b>史实与模型</b>图 1、图 2 是教学模型：北岭电池、超市股、股票甲，以及 20%、30%、4%、5% 和两个 beta 都是假设的。开场与图 3 是法玛与弗伦奇 2004 年综述报告的统计量，图里不画任何回报走势</div>`,
   figs: {
     1: `<figure class="pf" id="fig1" aria-labelledby="fig1-t">
   <figcaption class="pf-hd"><span class="flab">图 1</span><span id="fig1-t">同样 30%，拆开不一样</span><span class="kind model">教学模型</span></figcaption>
@@ -88,7 +88,7 @@ ${D.BETAS.map(b => `      <tr><td class="n">${num(b)}</td><td class="n">${D.RF}%
 ${D.FF.map(f => f.groups.map(g => `      <tr><td>${f.title}，${f.span}</td><td>${g.name}${g.beta ? `（β ${num(g.beta)}）` : ''}</td><td class="n">${pct(g.pred, 1)}</td><td class="n">${pct(g.act, 1)}</td></tr>`).join('\n')).join('\n')}
     </tbody></table>
   </div></details>
-  <p class="pf-note">数字是法马与弗伦奇 2004 年综述报告的美国股票组合年化平均回报与 CAPM 预测值；按账面市值比分组的样本从 1963 年 7 月到 2003 年 12 月。图中不画任何指数走势</p>
+  <p class="pf-note">数字是法玛与弗伦奇 2004 年综述报告的美国股票组合年化平均回报与 CAPM 预测值；按账面市值比分组的样本从 1963 年 7 月到 2003 年 12 月。图中不画任何指数走势</p>
 </figure>`
   }
 };

@@ -87,7 +87,7 @@ const years = 2003 - 1927 + 1;
 ok('E 1927—2003 共 77 年', years === 77); inL('七十七年'); inL('21.0 ÷ √77');
 near('E 21.0 ÷ √77 ≈ 2.4（与论文报告的标准误差一致）', 21.0 / Math.sqrt(years), 2.4, 0.01);
 ok('E 8.3 − 2 × 2.4 = 3.5', f1(8.3 - 2 * 2.4) === '3.5'); ok('E 8.3 + 2 × 2.4 = 13.1', f1(8.3 + 2 * 2.4) === '13.1');
-inL('每年平均多赚 8.3 个百分点'); inL('标准差约 21.0 个百分点'); inL('标准误差是 2.4 个百分点'); inL('在 3.5% 到 13.1% 之间');
+inL('每年平均多赚 8.3 个百分点'); inL('标准差约 21.0 个百分点'); inL('也就是标准误差，是 2.4 个百分点'); inL('在 3.5% 到 13.1% 之间');
 
 // ===== F 组：图 3 的论文统计量（S0503-R06 第 33、42 页） =====
 for (const t of ['8.3%', '11.1%', '16.8%', '13.7%', '11.8%', '10.1%', '11.2%', '16.7%']) { ok('F 课文图 3 含 ' + t, lesson.includes(t)); ok('F 图方案含 ' + t, figs.includes(t)); }
@@ -136,7 +136,22 @@ ok('J 四道小题', (body.match(/【小题 \d】/g) || []).length === 4);
 ok('J 图方案不含指数序列', !/标普 ?500|S&P 500|纳斯达克指数|MSCI|罗素|道琼斯/.test(figs));
 ok('J 承接 S05-02 的问题', body.includes('分散不掉的那部分风险，市场会不会为它付钱？'));
 ok('J 首次出现「市场暴露」「因子暴露」', body.includes('**市场暴露**（market exposure）') && body.includes('**因子暴露**（factor exposure）'));
+ok('J 「因子暴露」先于「市场暴露」出现（v1.1：市场暴露在因子处才引入）', body.indexOf('因子暴露') < body.indexOf('市场暴露'));
 ok('J 每个「假设」的模型数字都标了假设', (body.match(/\*\*假设\*\*/g) || []).length >= 4);
+
+// ===== K 组：v1.1 改写的编辑约束 =====
+const main = body.split('### 本课要点')[0];
+ok('K 译名：法玛，不用法马', !/法马/.test(lesson) && /法玛/.test(main));
+ok('K 不用「系统性风险」', !/系统性风险/.test(lesson));
+ok('K 无课号式回指', !/第\s*\d+\s*阶段|第\s*\d+\s*课|本阶段第/.test(main));
+ok('K 正文无英文人名与英文刊名', !/Fama|French|Sharpe|Lintner|Black|Jensen|Scholes|Merton|Lakonishok|Shleifer|Vishny|Frazzini|Pedersen|Carhart|Journal|Perspectives/.test(main));
+ok('K 无「先说在前面」式预告与对照表', !/先说在前面|一层一层|常听到的说法|回到那句话/.test(main));
+ok('K 三处「展开」', (main.match(/【展开】/g) || []).length === 3);
+const expand = main.split('\n').filter(l => /^>/.test(l)).join('\n');
+for (const s of ['1931 年到 1965 年这 35 年', '8.3%、3.6% 和 5.0%', '1963 年 7 月到 2012 年 12 月', '平均每月跌 8.6%，成长股组合跌 10.3%']) ok('K 「' + s + '」放在展开里', expand.includes(s));
+const paras = main.split('\n').filter(l => l.trim() && !/^[>#|-]/.test(l) && !/^\d\./.test(l));
+const longest = Math.max(...paras.map(p => (p.match(/[一-鿿]/g) || []).length));
+ok('K 段落汉字不超过 250', longest <= 250, '最长 ' + longest);
 
 console.log('通过 ' + pass + '，失败 ' + fail);
 if (fail) process.exit(1);
