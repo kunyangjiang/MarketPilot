@@ -1,0 +1,104 @@
+/* ---------- 开场：形式 D，原创教学图。同一份债券作抵押能借到多少 ---------- */
+.h95{margin:0;border:1.5px solid var(--ink);padding:26px 30px 22px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.h95-k{margin:0;font:700 17px/1.6 var(--serif);border-bottom:2.5px solid var(--ink);padding-bottom:8px}
+.h95-rows{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:16px}
+.h95-r{margin:0}
+.h95-w{margin:0 0 6px;font:500 13.5px/1.5 var(--zh);color:var(--ink2)}
+.h95-w b{font:700 14px var(--zh);color:var(--ink);margin-right:8px}
+.h95-t{display:flex;height:46px;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden;background:var(--card)}
+.h95-l{display:flex;align-items:center;padding:0 12px;background:var(--ink);min-width:0}
+.h95-l b{font:700 17px var(--mono);color:#fff;white-space:nowrap}
+.h95-r:last-child .h95-l b{font-family:var(--zh);font-size:15.5px}
+.h95-g{display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,var(--pale) 0 6px,var(--card) 6px 10px);border-left:2px solid var(--vio2);min-width:0;overflow:hidden}
+.h95-g i{font:700 13px var(--mono);font-style:normal;color:var(--vio2);white-space:nowrap;padding:0 6px;background:var(--card);border-radius:4px}
+.h95-sum{margin:8px 0 0;font:600 16px/1.7 var(--serif)}
+.h95-src{margin:0;align-self:flex-start;border:1.5px dashed var(--ink2);border-radius:8px;padding:4px 10px;font:500 12.5px var(--zh);color:var(--ink2)}
+
+/* 表格视图 */
+details.tbl{margin:12px 0 0}
+details.tbl summary{cursor:pointer;font:700 13px var(--zh);color:var(--ink2);padding:4px 2px;width:max-content;max-width:100%}
+details.tbl summary:focus-visible{outline:3px solid var(--vio);outline-offset:2px;border-radius:6px}
+details.tbl .tblw{margin:8px 0 0}
+details.tbl table.bs{font-size:14px;margin:0 0 8px}
+details.tbl table.bs td.n{font-size:13.5px}
+
+/* ---------- 图 1：折扣率实验台 ---------- */
+.f1-ctl{gap:10px 24px}
+.f1-o{display:flex;flex-direction:column;gap:4px;min-width:0}
+.f1-ol{font:700 12.5px var(--zh);color:var(--ink2)}
+.f1-ctl .seg{flex-wrap:wrap;border-radius:18px}
+.f1-ctl .seg button{font-family:var(--mono);white-space:nowrap}
+.f1 svg text{font:600 13px var(--zh);fill:var(--ink)}
+.f1 svg text.rn{font:800 14px var(--zh)}
+.f1 svg text.tv,.f1 svg text.ts,.f1 svg text.tr,.f1 svg text.tg{font:700 13px var(--mono)}
+.f1 svg text.tr{fill:#fff}
+.f1 svg text.ts,.f1 svg text.tv.out,.f1 svg text.tg{paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.f1 svg text.ts{fill:var(--ink2)}
+.f1 svg text.tg{fill:var(--ink2);font-weight:600}
+.f1 svg text.tr.out{fill:var(--ink)}
+.f1 svg text.ct{font:800 13px var(--zh);fill:var(--vio2)}
+.f1 svg text.tk{font:500 11.5px var(--mono);fill:var(--ink2)}
+.f1 .was{fill:none;stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:5 4}
+.f1 .held{fill:var(--card);stroke:var(--ink);stroke-width:2}
+.f1 .cap{fill:var(--pale);stroke:var(--vio2);stroke-width:2}
+.f1 .repo{fill:var(--ink)}
+.f1 .hb{fill:var(--card)}
+.f1 .hl{stroke:var(--ink3);stroke-width:2}
+.f1 .gd{stroke:var(--vio2);stroke-width:1.2;stroke-dasharray:3 3}
+.f1 .ax{stroke:var(--ink3);stroke-width:1}
+.f1n{display:none!important}
+.f1-outs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.f1-outs dd{font-size:16px}
+@media (max-width:560px){ .f1w{display:none!important} .f1n{display:block!important} }
+
+/* ---------- 图 2：资金流向 ---------- */
+.f2 svg text{font:700 14px var(--zh);fill:var(--ink)}
+.f2 .f2n text{font-size:13px}
+.f2 svg text.sm{font-weight:500;font-size:12.5px;fill:var(--ink2)}
+.f2 .f2n text.sm{font-size:11.5px}
+.f2 .nd rect{fill:var(--card);stroke:var(--ink);stroke-width:2}
+.f2 .nd.old rect{stroke-dasharray:none;fill:var(--bg)}
+.f2 .ln{stroke:var(--ink);stroke-width:2;fill:none}
+.f2 .ln.dash{stroke:var(--vio2);stroke-dasharray:6 4}
+.f2 .ah{fill:context-stroke}
+.f2 .pl{fill:var(--bg);stroke:var(--ink2);stroke-width:1.5}
+.f2 svg text.pt{font:700 13px var(--zh);fill:var(--ink)}
+.f2 .f2n text.pt{font-size:12.5px}
+.f2 .nb{fill:var(--ink)}
+.f2 svg text.nt{font:700 11px var(--sans);fill:var(--lime)}
+.f2 .ch{cursor:pointer;transition:opacity .2s}
+.f2 .ch:hover .pl{stroke:var(--ink);stroke-width:2}
+.f2[data-c] .ch{opacity:.25}
+.f2[data-c] .ch.on{opacity:1}
+.f2 .ch.on .pl{fill:var(--lime);stroke:var(--ink);stroke-width:2}
+.f2 .ch.on .ln{stroke-width:3.5}
+.f2n{display:none!important}
+@media (max-width:560px){ .f2w{display:none!important} .f2n{display:block!important} }
+@media (prefers-reduced-motion:reduce){ .f2 .ch{transition:none} }
+ol.f2-list{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+article ol.f2-list li{margin:0}
+.f2-list button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border-radius:12px!important;padding:8px 12px!important;font:500 14.5px/1.7 var(--zh)!important;background:var(--card)}
+.f2-list button>b{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--lime);font:700 11px var(--sans);margin-top:2px}
+.f2-list button strong{font-weight:800;margin-right:8px}
+.f2-list li.on button{background:var(--lime)}
+
+/* ---------- 手机 ---------- */
+@media (max-width:760px){
+  .h95{padding:16px 14px 14px;gap:10px}
+  .h95-k{font-size:15px}
+  .h95-rows{gap:10px}
+  .h95-w{font-size:12.5px;margin-bottom:4px}
+  .h95-w b{font-size:13px;display:inline}
+  .h95-t{height:38px}
+  .h95-l{padding:0 8px}
+  .h95-l b{font-size:14.5px}
+  .h95-r:last-child .h95-l b{font-size:13px}
+  .h95-g i{font-size:11.5px;padding:0 3px}
+  .h95-sum{font-size:14.5px;margin-top:4px}
+  .h95-src{font-size:11.5px}
+  .f1-ctl{gap:8px}
+  .f1-outs{grid-template-columns:1fr 1fr}
+  .f1-ctl .seg button{padding:6px 11px}
+  .f2-list button{font-size:14px!important}
+}
+@media print{ .h95{break-inside:avoid} details.tbl summary{display:none} .f2[data-c] .ch{opacity:1} }

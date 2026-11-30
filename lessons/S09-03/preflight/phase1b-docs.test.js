@@ -9,7 +9,7 @@ const read = f => fs.readFileSync(path.join(dir, f), 'utf8');
 const count = (hay, needle) => hay.split(needle).length - 1;
 
 test('时间线 v2.3 候选：MT99 贷款数据单列一行；8-22 至 12-19 行不把 38 家与 36% 合成一句；10-25 行不用"保证金卖出"', () => {
-  const b = read('S09-03-史实时间线-v2.3-候选.md').split('\n');
+  const b = read('S09-03 史实时间线.md').split('\n');
   const added = b.filter(l => l.startsWith('| 1907 年恐慌期间（MT99 未给出起止日期） |'));
   assert.equal(added.length, 1);
   assert.match(added[0], /\*\*贷款\*\*下降近 37%/);
@@ -26,7 +26,7 @@ test('时间线 v2.3 候选：MT99 贷款数据单列一行；8-22 至 12-19 行
 });
 
 test('交互方案 v2.2 候选：M5 四个分支与模型测试的期望值一致', () => {
-  const spec = read('S09-03-交互方案-v2.2-候选.md');
+  const spec = read('旧稿 v2/S09-03-交互方案-v2.2-候选.md');
   const rows = spec.split('\n').filter(l => /^\| [①②③④] \| (25|40) → 借/.test(l));
   assert.equal(rows.length, 4);
   const nw = rows.map(r => r.split('|')[8].replace(/\*/g, '').trim());
@@ -38,7 +38,7 @@ test('交互方案 v2.2 候选：M5 四个分支与模型测试的期望值一�
 });
 
 test('交互方案 v2.2 候选：10-21 宣布与 10-22 暂停营业分开，不画切断时刻；美国信托、林肯信托标"清算代理关系未确立"', () => {
-  const spec = read('S09-03-交互方案-v2.2-候选.md');
+  const spec = read('旧稿 v2/S09-03-交互方案-v2.2-候选.md');
   assert.match(spec, /10-21[^\n]*已宣布终止/);
   assert.match(spec, /10-22[^\n]*暂停营业/);
   assert.match(spec, /不显示终止的具体时刻/);

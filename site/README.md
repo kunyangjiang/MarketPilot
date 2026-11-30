@@ -53,7 +53,14 @@
 | `lessons/S08-03/` | S08-03 如果聪明人知道泡沫存在，为什么不提前做空？ |
 | `lessons/S08-04/` | S08-04 借钱投资为什么可能把下跌变成连锁抛售？ |
 | `lessons/S08-05/` | S08-05 1987 年的股市为什么会在一天内暴跌？ |
+| `lessons/S09-01/` | S09-01 为什么一家资产很多的银行，也可能突然拿不出现金？ |
+| `lessons/S09-02/` | S09-02 为什么每个人都想保护存款，却可能共同造成银行挤兑？ |
 | `lessons/S09-03/` | S09-03 1907 年，一场失败的铜矿股逼空…… |
+| `lessons/S09-04/` | S09-04 一批高风险房贷，为什么能被打包成 AAA 级证券？ |
+| `lessons/S09-05/` | S09-05 2008 年，为什么金融机构不用储户排队也能遭遇挤兑？ |
+| `lessons/S09-06/` | S09-06 为什么金融机构之间的联系既能分散风险，也能传播危机？ |
+| `lessons/S09-07/` | S09-07 当金融系统开始连锁崩溃，谁能阻止它？ |
+| `lessons/S09-08/` | S09-08 救了这一次，会不会埋下下一次？ |
 
 课程页的面包屑回到 `../../#层级` 和 `../../#阶段`。从目录打开一课时，地址会先换成该课所在的阶段，所以按浏览器的"返回"会回到这个阶段。
 
@@ -63,14 +70,14 @@
 
 ## 已写好的课与目录
 
-`assets/catalog.js` 里的 `MP.readable` 列出已写好的课（目前是 S01-01 至 S01-06、S02-01 至 S08-05 中已写好的 36 课和 S09-03），它们在目录里链接到课程页。其余 18 课只列课号和标题，不链接到任何页面。**网站上不显示任何写作或开放状态**（没有「可阅读 / 筹备中」之类的标签），`tests/site-product.test.js` 会拦下这类字样。
+`assets/catalog.js` 里的 `MP.readable` 列出已写好的课（目前是 S01-01 至 S01-06、S02-01 至 S09-08 的 44 课），它们在目录里链接到课程页。其余 11 课只列课号和标题，不链接到任何页面。**网站上不显示任何写作或开放状态**（没有「可阅读 / 筹备中」之类的标签），`tests/site-product.test.js` 会拦下这类字样。
 
 开放一节新课的步骤：
 1. 放好 `lessons/<课号>/index.html`；
 2. 在 `MP.readable` 里加一行；
 3. 运行 `node site/tools/build-search-index.js`。
 
-S01-01 至 S01-06、S02-01、S02-03 至 S08-05 的页面由课文稿生成，不要直接改 `index.html`：改课文稿（`lessons/<课号>/` 下）或课程页配置（`lessons/<课号>/页面配置/`）后，运行 `node site/tools/lesson-build/assemble.js <课号>`，再重新生成搜索索引。面包屑和课程页顶部的阶段名从 `assets/catalog.js` 读取。`tests/lesson-build.test.js` 检查这些课能从仓库内的文件重新生成，并与已验收页面逐字节一致。S02-02 与 S09-03 的页面是手写的。S07-05 的页面带一份可复用的模型（`site/lessons/S07-05/model.js`），泡沫实验室与它必须使用同一个模型。
+S01-01 至 S01-06、S02-01、S02-03 至 S09-08 的页面由课文稿生成，不要直接改 `index.html`：改课文稿（`lessons/<课号>/` 下）或课程页配置（`lessons/<课号>/页面配置/`）后，运行 `node site/tools/lesson-build/assemble.js <课号>`，再重新生成搜索索引。面包屑和课程页顶部的阶段名从 `assets/catalog.js` 读取。`tests/lesson-build.test.js` 检查这些课能从仓库内的文件重新生成，并与已验收页面逐字节一致。S02-02 的页面是手写的。S09-03 的页面另带 `history.js`（保护圈图，依据 `lessons/S09-03/S09-03 史实时间线.md`）和 `liquidity.js`（沙盘模型，页面只用 M5、M6）。S07-05 的页面带一份可复用的模型（`site/lessons/S07-05/model.js`），泡沫实验室与它必须使用同一个模型。
 
 课文标题前的课号和标题里的英文直引号，组装工具会自动处理（课号去掉，引号换成「」）。
 
@@ -120,7 +127,7 @@ node --test "site/tests/*.test.js" "lessons/S09-03/preflight/*.test.js"
 | `tests/site-browser.test.js` | **测的是临时生成的发布目录**（设 `MP_ROOT=src` 改测源目录）。根路径与子路径各一遍，桌面 1280 与手机 390 各一遍：首页、目录、层级跳转、地址片段（11 个阶段和 61 个课号全部直接打开）、课程往返、搜索、故事、直接打开课程地址、链接普查、发布范围；另有一项在浏览器里核对搜索索引：每一句都在课程页初始可见文字里，初始隐藏的内容一句都不在索引里 |
 | `tests/engine.test.js`、`content-fidelity.test.js`、`browser.test.js` | S02-02 |
 | `tests/s02-batch01-*.test.js` | S02-01、S02-03、S02-04（内容与数字；真实浏览器中的交互、键盘、减少动态效果、打印、手机） |
-| `tests/lessons-s0205-s0805-browser.test.js` | S02-05 至 S08-05（真实浏览器，桌面 1280 与手机 390：无报错、无横向滚动、图都在、分步图走完并重来、小题提示与答案、减少动态效果） |
+| `tests/lessons-s0205-s0908-browser.test.js` | S02-05 至 S09-08（真实浏览器，桌面 1280 与手机 390：无报错、无横向滚动、图都在、分步图走完并重来、小题提示与答案、减少动态效果） |
 | `tests/s0903-*.test.js`、`lessons/S09-03/preflight/*.test.js` | S09-03（含时间线来源代号与图中来源的对照） |
 
 截图写到 `shots/`。
@@ -139,8 +146,8 @@ node --test "site/tests/*.test.js" "lessons/S09-03/preflight/*.test.js"
 | `assets/shell.js`、`assets/search.js`、`assets/totop.js` | 路由与渲染、搜索、回到顶部 |
 | `tools/build-search-index.js` | 生成搜索索引 |
 | `tools/build-dist.js` | 生成发布目录 |
-| `tools/lesson-build/` | 由课文稿生成 S01-01 至 S01-06、S02-01、S02-03、S02-04 的课程页 |
-| `engine/`、`lessons/S02-0*/`、`lessons/S09-03/` | 五节课及 S02-02 的撮合引擎（S02-03 也调用它） |
+| `tools/lesson-build/` | 由课文稿生成除 S02-02 以外各课的课程页 |
+| `engine/`、`lessons/` | 各课页面；`engine/` 是 S02-02 的撮合引擎（S02-03 也调用它） |
 | `tests/`、`tools/`、`shots/` | 开发用，**不应发布** |
 
 ## 不在本目录里的东西

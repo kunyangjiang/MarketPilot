@@ -10,7 +10,7 @@ const path = require('node:path');
 const dir = path.join(__dirname, '..');
 const ROOT = path.join(dir, '..', '..');
 const read = f => fs.readFileSync(path.join(dir, f), 'utf8').replace(/\r/g, '');
-const TL = read('S09-03-史实时间线-v2.3-候选.md');
+const TL = read('S09-03 史实时间线.md');
 const L = TL.split('\n');
 
 const DATES = ['1897–1907', '1903', '1907-08-22', '1906', '1906 年春', '1906 年末', '1907 年夏', '1907 年 5 月', '1907 年 2 月', '1907 年初',
@@ -53,8 +53,8 @@ test('来源归属一致：图 A / 图 B 用到的每个来源代号，都列在
 });
 
 test('当前候选文件没有被其他版本覆盖：四份文件的版本行', () => {
-  assert.match(read('S09-03-课文-v2.2-候选.md').split('\n')[2], /^> 阶段 09 · 试写稿 v2\.2 候选（= v2\.1 \+ 已批准的 R1–R6）/);
-  assert.match(read('S09-03-史实时间线-v2.3-候选.md').split('\n')[2], /^版本：v2\.3 候选（/);
-  assert.match(read('S09-03-交互方案-v2.2-候选.md').split('\n')[2], /^版本：v2\.2 候选（/);
-  assert.match(read('S09-03-核验记录与自评-v2.2-候选.md').split('\n')[2], /^版本：v2\.2 候选（/);
+  assert.match(read('旧稿 v2/S09-03-课文-v2.2-候选.md').split('\n')[2], /^> 阶段 09 · 试写稿 v2\.2 候选（= v2\.1 \+ 已批准的 R1–R6）/);
+  assert.match(read('S09-03 史实时间线.md').split('\n')[2], /^版本：v2\.3 候选（/);
+  assert.match(read('旧稿 v2/S09-03-交互方案-v2.2-候选.md').split('\n')[2], /^版本：v2\.2 候选（/);
+  assert.match(read('旧稿 v2/S09-03-核验记录与自评-v2.2-候选.md').split('\n')[2], /^版本：v2\.2 候选（/);
 });

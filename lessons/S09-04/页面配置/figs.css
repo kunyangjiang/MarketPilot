@@ -1,0 +1,175 @@
+/* ---------- 开场：形式 B，文字排版。装进去的房贷与换回来的 79.35% ---------- */
+.h94{margin:0;border:1.5px solid var(--ink);padding:24px 30px 20px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.h94-k{margin:0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;border-bottom:2.5px solid var(--ink);padding-bottom:8px;font:700 15px/1.5 var(--mono)}
+.h94-k span+span{font:600 13px var(--zh);color:var(--ink2);align-self:flex-end}
+.h94-io{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:stretch}
+.h94-l{margin:0 0 8px;font:700 12.5px var(--zh);color:var(--ink2);letter-spacing:.04em}
+.h94-in{border-right:1px solid var(--line);padding-right:20px}
+.h94-in ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.h94-in li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;align-items:baseline;margin:0}
+.h94-in li b{font:700 19px var(--mono);white-space:nowrap}
+.h94-in li span{font:500 13px/1.5 var(--zh);color:var(--ink2)}
+.h94-in li:last-child b{color:var(--vio2)}
+.h94-out{display:flex;flex-direction:column;justify-content:center}
+.h94-n{margin:0;font:700 92px/1 var(--mono);letter-spacing:-.04em}
+.h94-n i{font-style:normal;font-size:44px;margin-left:4px;letter-spacing:0}
+.h94-bar{margin:14px 0 8px;height:12px;border:1.5px solid var(--ink);border-radius:3px;background:repeating-linear-gradient(45deg,var(--pale) 0 4px,var(--card) 4px 7px);overflow:hidden}
+.h94-bar span{display:block;height:100%;background:var(--ink)}
+.h94-s{margin:0;font:500 13px/1.6 var(--zh);color:var(--ink2)}
+.h94-q{margin:4px 0 0;font:600 17px/1.65 var(--serif);border-left:5px solid var(--lime);padding-left:12px}
+.h94-src{margin:0;align-self:flex-start;border:1.5px dashed var(--ink2);border-radius:8px;padding:4px 10px;font:500 12.5px var(--zh);color:var(--ink2)}
+
+/* 表格视图 */
+details.tbl{margin:12px 0 0}
+details.tbl summary{cursor:pointer;font:700 13px var(--zh);color:var(--ink2);padding:4px 2px;max-width:100%}
+details.tbl summary:focus-visible{outline:3px solid var(--vio);outline-offset:2px;border-radius:6px}
+details.tbl .tblw{margin:8px 0 0}
+details.tbl table.bs{font-size:14px;margin:0 0 12px}
+details.tbl table.bs td.n{font-size:13.5px}
+details.tbl table.bs th{white-space:nowrap}
+
+/* ---------- 图 1：资本结构 ---------- */
+.f1 svg{overflow:visible}
+.f1 svg text{font:600 13px var(--zh);fill:var(--ink2)}
+.f1 svg text.hd{font:700 12px var(--zh);fill:var(--ink2);letter-spacing:.04em}
+.f1 svg text.lv{font:700 13.5px var(--mono);fill:var(--ink)}
+.f1 svg text.lv.big{font-size:20px;fill:var(--vio2)}
+.f1 svg text.rv{font:700 13.5px var(--zh);fill:var(--ink)}
+.f1 svg text.rv.big{font-size:17px}
+.f1 svg text.rv tspan.pc{font-family:var(--mono)}
+.f1 svg text.in{font:600 11.5px var(--mono);fill:#fff}
+.f1 .tr{fill:var(--card);stroke:var(--ink3);stroke-width:.8}
+.f1 .gb{fill:none;stroke:var(--ink);stroke-width:1.6}
+.f1 .g1[data-g="5"] .tr{fill:var(--ink);stroke:#4b5563}
+.f1 .g1[data-g="4"] .tr{fill:var(--ink2)}
+.f1 .g1[data-g="3"] .tr{fill:var(--ink3)}
+.f1 .g1[data-g="2"] .tr{fill:#C9CED8}
+.f1 .g1[data-g="0"] .tr{fill:var(--pale);stroke:var(--vio2)}
+.f1 .ld{fill:none;stroke:var(--ink3);stroke-width:1}
+.f1 .base{stroke:var(--ink);stroke-width:2}
+.f1 .br{fill:none;stroke:var(--vio2);stroke-width:2}
+.f1 .g1{cursor:pointer;outline:none}
+.f1 .g1.on .gb{stroke:var(--vio2);stroke-width:3}
+.f1 .g1.on text.rv,.f1 .g1.on text.lv{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.f1 .g1:focus-visible .gb{stroke:var(--vio);stroke-width:4}
+.f1-tip{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--bg);min-height:7.5em}
+.f1-th{margin:0 0 6px;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;font:600 13.5px/1.6 var(--zh);color:var(--ink2)}
+.f1-th b{font:800 15px var(--zh);color:var(--ink)}
+.f1-tip table.bs{font-size:13.5px}
+.f1-tip table.bs th,.f1-tip table.bs td{padding:5px 10px}
+.f1-tip table.bs td.n{font-size:13px}
+article .f1-tn{margin:6px 0 0;font-size:13px;line-height:1.6;color:var(--ink2)}
+.f1n{display:none!important}
+@media (max-width:560px){ .f1w{display:none!important} .f1n{display:block!important} }
+
+/* ---------- 图 2、图 3：证券化分层瀑布图 ---------- */
+.wf .mode{margin:0 0 12px;font:500 13.5px/1.7 var(--zh);color:var(--ink2)}
+.wf .mode b{display:inline-block;margin-right:8px;padding:1px 10px;border-radius:999px;background:var(--ink);color:var(--lime);font:700 12px var(--zh)}
+.wf .ctl{gap:10px 18px;align-items:flex-end}
+.wf .ctl label.rng{flex:1 1 100%}
+.sg{display:flex;flex-direction:column;gap:4px;min-width:0}
+.sg-l{font:700 12.5px var(--zh);color:var(--ink2)}
+.wf .seg{background:var(--bg);flex-wrap:wrap}
+.wf .seg button{white-space:nowrap}
+.sg .fix{font:700 14px var(--mono);padding:6px 0}
+.pf .tw-reset{background:var(--bg)}
+.f3-mode{margin-bottom:10px}
+
+/* 模式一：楼 */
+.tw-body{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-start}
+.tw-svg{flex:0 1 300px;width:300px;max-width:100%}
+.tw-out{flex:1 1 230px;min-width:0}
+.tw svg text{font:600 12.5px var(--zh);fill:var(--ink2)}
+.tw .fl{stroke:var(--ink);stroke-width:1.5}
+.tw .fl.eq{fill:#E7E9EE}
+.tw .fl.mz{fill:#F4F5F8}
+.tw .fl.sn{fill:var(--card)}
+.tw .fd{stroke:var(--ink);stroke-width:2}
+.tw .wt{fill:var(--vio);fill-opacity:.32}
+.tw .wl{stroke:var(--vio2);stroke-width:2.5}
+.tw .sp{fill:none;stroke:var(--vio2);stroke-width:1.2;stroke-dasharray:4 3}
+.tw .gd{stroke:var(--ink);stroke-width:3}
+.tw .brk{fill:none;stroke:var(--ink);stroke-width:1.5}
+.tw svg text.fn{font:800 13px var(--zh);fill:var(--ink)}
+.tw svg text.fv{font:600 12.5px var(--zh);fill:var(--ink2)}
+.tw svg text.fv.hit{font-weight:800;fill:var(--vio2)}
+.tw svg text.tk{font:700 12px var(--mono);fill:var(--ink2)}
+.tw svg text.sl{font:600 11.5px var(--zh);fill:var(--vio2)}
+.tw svg text.wv{font:800 12.5px var(--zh);fill:var(--vio2)}
+article .tw-head{margin:0 0 10px;font:500 14.5px/1.7 var(--zh)}
+.tw-head b{font-family:var(--mono)}
+article .tw-rows{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+article .tw-rows li{margin:0;display:grid;grid-template-columns:6.2em minmax(0,1fr) 7.6em;gap:4px 10px;align-items:center;background:var(--card);border-radius:12px;padding:8px 10px;border:1.5px solid var(--line);font-size:14px;line-height:1.4}
+.tw-rows li.hit{border-color:var(--vio2)}
+.tw-rows .rn{font:800 14px var(--zh)}
+.tw-rows small{display:block;font:500 11.5px var(--zh);color:var(--ink2)}
+.tw-rows .rb{height:10px;border-radius:5px;background:var(--bg);overflow:hidden}
+.tw-rows .rb i{display:block;height:100%;background:var(--vio)}
+.tw-rows .rv{font:700 14px var(--mono);text-align:right}
+.tw-rows li:not(.hit) .rv{font:600 13.5px var(--zh);color:var(--ink2)}
+article .tw-sum{margin:10px 0 0;padding:8px 12px;border-radius:10px;border-left:5px solid var(--ink);background:var(--card);font:600 14px/1.6 var(--zh)}
+.tw-sum b{font-family:var(--mono)}
+
+/* 模式二：分布 */
+.ds-act{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 12px}
+.ds-act button{background:var(--bg)}
+.ds-chart svg{display:block;width:100%;height:auto}
+.ds svg text{font:600 12px var(--zh);fill:var(--ink2)}
+.ds .zone{fill:var(--pale)}
+.ds .bar.eq{fill:var(--ink3)}
+.ds .bar.mz{fill:var(--ink)}
+.ds .bar.sn{fill:var(--vio2)}
+.ds .ax{stroke:var(--ink);stroke-width:1.5}
+.ds .tk{stroke:var(--ink)}
+.ds svg text.tl{font:600 11.5px var(--mono)}
+.ds svg text.mx{font:600 11.5px var(--zh);fill:var(--ink3)}
+.ds .cut{stroke:var(--ink2);stroke-width:1.2;stroke-dasharray:4 3}
+.ds svg text.cl{font:700 12px var(--zh);fill:var(--ink)}
+.ds .dot{fill:var(--ink2);fill-opacity:.45}
+.ds .dot.hit{fill:var(--vio2);fill-opacity:.9}
+.ds .dr{stroke:var(--ink);stroke-width:2}
+.ds .drc{fill:var(--lime);stroke:var(--ink);stroke-width:2}
+.ds svg text.dl{font:800 12.5px var(--zh);fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+article .ds-draw{margin:8px 0 10px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px 12px;border-radius:12px;background:var(--lime);font:600 14px/1.6 var(--zh)}
+.ds-draw[hidden]{display:none!important}
+table.bs.ds-t{font-size:14px}
+table.bs.ds-t td{vertical-align:middle}
+table.bs.ds-t small{display:block;font:500 11.5px var(--mono);color:var(--ink2)}
+table.bs.ds-t tr.sn td:first-child{font-weight:800}
+.ds-pool{margin-top:8px}
+.ds .verdict b{font-family:var(--mono)}
+article .f3-back{margin:12px 0 0}
+
+/* ---------- 手机 ---------- */
+@media (max-width:760px){
+  .h94{padding:16px 14px 14px;gap:10px}
+  .h94-k{font-size:13px}
+  .h94-k span+span{font-size:12px}
+  .h94-io{grid-template-columns:1fr;gap:12px}
+  .h94-in{border-right:0;border-bottom:1px solid var(--line);padding:0 0 10px}
+  .h94-in ul{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
+  .h94-in li{grid-template-columns:1fr;gap:0}
+  .h94-in li b{font-size:16px}
+  .h94-in li span{font-size:12px}
+  .h94-n{font-size:58px}
+  .h94-n i{font-size:28px}
+  .h94-bar{margin:10px 0 6px}
+  .h94-q{font-size:15px}
+  .h94-src{font-size:11.5px}
+  .wf .seg button{padding:6px 10px}
+  article .tw-rows li{grid-template-columns:5.4em minmax(0,1fr) 7em;padding:7px 8px}
+  .tw-svg{margin:0 auto}
+}
+@media print{ .h94{break-inside:avoid} details.tbl summary{display:none} .ds-act,.ds-draw,.f3-mode{display:none!important} }
+@media (max-width:760px){
+  table.bs.ds-t th,table.bs.ds-t td{padding:7px 6px}
+  table.bs.ds-t th{white-space:normal;font-size:11.5px}
+  table.bs.ds-t td:first-child,table.bs.ds-t td:last-child{white-space:nowrap}
+  table.bs.ds-t td:last-child{font-size:13px}
+  table.bs.ds-t td.n{font-size:13.5px}
+  .ds-pool{grid-template-columns:1fr 1fr}
+}
+.f1-tip .tblw{margin:0}
+.f1-tip table.bs td:first-child{white-space:nowrap}
+@media (max-width:760px){ .f1-tip table.bs th,.f1-tip table.bs td{padding:5px 6px} .f1-tip table.bs th{white-space:normal} }
+.tw svg text.sl.sp-t{font-size:11px;font-weight:700}

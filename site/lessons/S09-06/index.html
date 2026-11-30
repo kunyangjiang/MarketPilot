@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>为什么金融机构之间的联系既能分散风险，也能传播危机？ · S09-06 · MarketPilot</title>
+<meta name="description" content="MarketPilot S09-06：甲、乙、丙三家机构，三种借法，甲少收 5 和少收 7 时谁会倒下。环形一级一级传、完全连接在冲击越过缓冲合计时突然翻转；这个「稳健而脆弱」的结论在什么假设下成立；真实同业网络的模拟发现了什么；不借钱也会被共同资产和融资挤兑拖下水；中央对手方把风险搬到了哪里。">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2212%22 fill=%22%23D4FF3A%22 stroke=%22%23111827%22 stroke-width=%227%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<a class="skip" href="#lesson-body">跳到正文</a>
+
+<header class="top"><div class="w">
+  <a class="logo" href="../../"><i></i>MarketPilot</a>
+  <nav class="mainnav" aria-label="主导航">
+    <a href="../../">首页</a>
+    <a href="../../#courses" aria-current="page">课程</a>
+    <a href="../../#stories">故事</a>
+  </nav>
+  <a class="sbtn" href="../../?search=" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>搜索</span></a>
+</div>
+<div class="rprog" aria-hidden="true"><i id="rprog"></i></div>
+</header>
+
+<main class="w" id="main">
+  <div class="crumb"><a href="../../#courses">课程</a><span>/</span><a href="../../#layer-3">第三层 互动、投机与危机</a><span>/</span><a href="../../#S09">S09 金融危机与系统性风险</a><span>/</span>第 6 课</div>
+
+  <section class="lhero" aria-labelledby="lesson-title">
+    <div class="card l">
+      <div class="lab">MarketPilot · S09 金融危机与系统性风险 · 第 6 课</div>
+      <h1 id="lesson-title">为什么金融机构之间的联系既能分散风险，也能传播危机？</h1>
+      <p class="q">关联结构在什么条件下吸收冲击，在什么条件下传播冲击？</p>
+      <p class="goal"><b>学习目标</b>能用三家机构的手算例子说明损失如何传递，并说明「小冲击时更稳、大冲击时更险」是特定模型在特定条件下的结果</p>
+    </div>
+    <figure class="tq" aria-labelledby="tq-t">
+      <div class="tq-hd"><span id="tq-t">先做一道题</span><span class="tq-k">数字为本课假设 · 亿美元</span></div>
+      <p class="tq-set">甲、乙、丙三家一样大，每家借出 9、借入 9，收支相抵后各剩 <b>2</b></p>
+      <ol class="tq-nets">
+        <li><b>环形</b><span><i class="nw">甲→乙→丙→甲</i><br>各 9</span></li>
+        <li><b>完全连接</b><span>每家欠另两家<br>各 4.5</span></li>
+        <li><b>互不往来</b><span>三家之间<br>没有借贷</span></li>
+      </ol>
+      <div class="tq-shock">
+        <p class="tq-l">甲的投资本该收回 12，只收回</p>
+        <div class="tq-alt">
+          <p class="tq-n"><b>7</b><small>少收 5</small></p>
+          <p class="tq-or">还是</p>
+          <p class="tq-n"><b>5</b><small>少收 7</small></p>
+        </div>
+      </div>
+      <p class="tq-q">哪一种借法下，倒下的机构最少？</p>
+    </figure>
+  </section>
+
+  <div class="card reader">
+    <nav class="ltoc" aria-label="本课章节">
+      <div class="lab">本课 9 节</div>
+      <ol id="toc">
+        <li><a href="#s1"><span class="n">01</span>三种借法，一道题</a></li>
+        <li><a href="#s2"><span class="n">02</span>三家的账</a></li>
+        <li><a href="#s3"><span class="n">03</span>少收 5：沿着链条走</a></li>
+        <li><a href="#s4"><span class="n">04</span>少收 7：一起付不齐</a></li>
+        <li><a href="#s5"><span class="n">05</span>这是一个定理，只在它的世界里成立</a></li>
+        <li><a href="#s6"><span class="n">06</span>拿真实数据算过吗</a></li>
+        <li><a href="#s7"><span class="n">07</span>没借过一分钱，也会被拖下水</a></li>
+        <li><a href="#s8"><span class="n">08</span>在中间放一个枢纽</a></li>
+        <li><a href="#s9"><span class="n">09</span>回到那道题</a></li>
+        <li><a href="#keys"><span class="n">··</span>本课要点</a></li>
+        <li><a href="#srcs"><span class="n">··</span>来源</a></li>
+      </ol>
+    </nav>
+
+    <article id="lesson-body" tabindex="-1">
+<section id="s1" aria-labelledby="h-s1"><h2 id="h-s1" tabindex="-1"><span class="hn">第 01 节</span>三种借法，一道题</h2>
+<p>先做一道题。</p>
+<p>有三家金融机构，叫它们甲、乙、丙。三家一样大，账也一样：每家都向另外的机构借了钱，也把钱借给了别人，借出和借入都是 9。不同的只是借给了谁。</p>
+<figure class="pf" id="fig1" aria-labelledby="fig1-t">
+  <figcaption class="pf-hd"><span class="flab">图 1</span><span id="fig1-t">三种借法</span><span class="kind model">简化例子</span></figcaption>
+  <p class="pf-desc">箭头从欠钱的一方指向被欠的一方，数字是欠款，单位亿美元</p>
+  <div class="pf-stage f1">
+    <div class="f1-net"><p class="f1-h">环形</p>
+      <svg viewBox="0 0 220 190" aria-hidden="true"><defs><marker id="f1n0-ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" class="ah"/></marker><marker id="f1n0-ahs" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" class="ah short"/></marker></defs><path class="ed " d="M123.1,55.3 Q148,96 170.8,133.3" marker-end="url(#f1n0-ah)"/><rect class="lb " x="149.7" y="80.7" width="15.4" height="18.6" rx="4"/><text class="el " x="157.4" y="94.6" text-anchor="middle">9</text><path class="ed " d="M161,158 Q110,158 63,158" marker-end="url(#f1n0-ah)"/><rect class="lb " x="102.3" y="159.4" width="15.4" height="18.6" rx="4"/><text class="el " x="110" y="173.3" text-anchor="middle">9</text><path class="ed " d="M47.1,136.7 Q72,96 94.8,58.7" marker-end="url(#f1n0-ah)"/><rect class="lb " x="54.9" y="80.7" width="15.4" height="18.6" rx="4"/><text class="el " x="62.6" y="94.6" text-anchor="middle">9</text><circle class="nd " cx="110" cy="34" r="22"/><text class="nn " x="110" y="39.3" text-anchor="middle">甲</text><circle class="nd " cx="186" cy="158" r="22"/><text class="nn " x="186" y="163.3" text-anchor="middle">乙</text><circle class="nd " cx="34" cy="158" r="22"/><text class="nn " x="34" y="163.3" text-anchor="middle">丙</text></svg></div>
+    <div class="f1-net"><p class="f1-h">完全连接</p>
+      <svg viewBox="0 0 220 190" aria-hidden="true"><defs><marker id="f1n1-ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" class="ah"/></marker><marker id="f1n1-ahs" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" class="ah short"/></marker></defs><path class="ed " d="M127.3,52.7 Q163.3,86.6 175.1,130.7" marker-end="url(#f1n1-ah)"/><rect class="lb " x="150" y="75.9" width="30.2" height="18.6" rx="4"/><text class="el " x="165.1" y="89.9" text-anchor="middle">4.5</text><path class="ed " d="M101.2,57.9 Q87.3,105.4 53.4,135.9" marker-end="url(#f1n1-ah)"/><rect class="lb " x="74" y="96.9" width="30.2" height="18.6" rx="4"/><text class="el " x="89.1" y="110.8" text-anchor="middle">4.5</text><path class="ed " d="M168.7,139.3 Q132.7,105.4 120.9,61.3" marker-end="url(#f1n1-ah)"/><rect class="lb " x="115.8" y="96.9" width="30.2" height="18.6" rx="4"/><text class="el " x="130.9" y="110.8" text-anchor="middle">4.5</text><path class="ed " d="M161,163 Q110,176 63,163" marker-end="url(#f1n1-ah)"/><rect class="lb " x="94.9" y="168.4" width="30.2" height="18.6" rx="4"/><text class="el " x="110" y="182.3" text-anchor="middle">4.5</text><path class="ed " d="M42.8,134.1 Q56.7,86.6 90.6,56.1" marker-end="url(#f1n1-ah)"/><rect class="lb " x="39.8" y="75.9" width="30.2" height="18.6" rx="4"/><text class="el " x="54.9" y="89.9" text-anchor="middle">4.5</text><path class="ed " d="M59,153.1 Q110,140 157,153.1" marker-end="url(#f1n1-ah)"/><rect class="lb " x="94.9" y="128.4" width="30.2" height="18.6" rx="4"/><text class="el " x="110" y="142.3" text-anchor="middle">4.5</text><circle class="nd " cx="110" cy="34" r="22"/><text class="nn " x="110" y="39.3" text-anchor="middle">甲</text><circle class="nd " cx="186" cy="158" r="22"/><text class="nn " x="186" y="163.3" text-anchor="middle">乙</text><circle class="nd " cx="34" cy="158" r="22"/><text class="nn " x="34" y="163.3" text-anchor="middle">丙</text></svg></div>
+    <div class="f1-net"><p class="f1-h">互不往来</p>
+      <svg viewBox="0 0 220 190" aria-hidden="true"><defs><marker id="f1n2-ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" class="ah"/></marker><marker id="f1n2-ahs" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" class="ah short"/></marker></defs><circle class="nd " cx="110" cy="34" r="22"/><text class="nn " x="110" y="39.3" text-anchor="middle">甲</text><circle class="nd " cx="186" cy="158" r="22"/><text class="nn " x="186" y="163.3" text-anchor="middle">乙</text><circle class="nd " cx="34" cy="158" r="22"/><text class="nn " x="34" y="163.3" text-anchor="middle">丙</text><text class="none" x="110" y="122" text-anchor="middle">没有借贷</text></svg></div>
+  </div>
+  <p class="f1-say">三家一样大；被冲击的只有甲</p>
+  <p class="sr">环形：甲欠乙 9，乙欠丙 9，丙欠甲 9。完全连接：每家欠另外两家各 4.5。互不往来：三家之间没有借贷</p>
+</figure>
+<p>现在甲出了事。它手里一笔投资今天到期，本该收回 12，只收回了 7，少了 5。哪一种借法下，倒下的机构最少？如果甲少收的不是 5，而是 7 呢？</p>
+<p>不妨先凭直觉答一下。很多人会选中间那张：借款分给两家，谁也不会被一家拖垮，这是讲分散投资时就熟悉的道理。少收 5 的时候，这个直觉没错。少收 7 的时候，中间那张会从最好的一档掉到最差的一档，三家全部付不齐欠款；而右边那张什么都不分担的，反而只倒下一家。</p>
+<p>同一种借法，冲击小时最稳，冲击大时最险。下面一笔一笔算出来，看它为什么会这样，再看这个结论能推多远。</p>
+</section>
+
+<section id="s2" aria-labelledby="h-s2"><h2 id="h-s2" tabindex="-1"><span class="hn">第 02 节</span>三家的账</h2>
+<p>先把账摊开。下面的数字都是为这一课设的假设，单位是亿美元。</p>
+<div class="tblw"><table class="bs"><thead><tr><th>每家机构（甲、乙、丙相同）</th><th>金额</th></tr></thead><tbody><tr><td>今天到期的投资收入（正常情况）</td><td class="n">12</td></tr><tr><td>别的机构今天要还给它的同业借款</td><td class="n">9</td></tr><tr><td>它今天要还给外部债权人的钱</td><td class="n">10</td></tr><tr><td>它今天要还给别的机构的同业借款</td><td class="n">9</td></tr><tr><td>收支相抵后的余量</td><td class="n">2</td></tr></tbody></table></div>
+<p>最后一行是这一课的主角：12 加 9，减去 10 和 9，剩下 2。它是每家机构的缓冲，亏损在 2 以内，这家机构自己就能吞下，照样把欠的钱一分不少地还清。超过 2，它就要少还别人，也就是违约。</p>
+<p>金融机构为什么要互相借钱？最普通的原因是时间对不上：今天这家手里有闲钱，那家正好缺钱，借一下，两边都省事。另一个原因正是分散。一家机构的闲钱如果只借给一个对象，对方出事它就要独自承担；分给几家，任何一家出事，它只亏一小块。一家机构在另一方身上可能亏掉的钱，叫<strong>敞口</strong>（exposure）。通俗地讲，就是「我在你身上押了多少」。借给同行的钱，是一种直接敞口。</p>
+<p>还要定两条规矩，因为后面每个数都取决于它们。</p>
+<p>第一条是先后。一家机构钱不够时，先付外部债权人的 10，剩下的再按欠款比例分给同业债权人。外部债权人可以想成机构的存款人或其他优先债权人，和证券化里的偿付顺序一个意思，排在前面的先拿。这是模型的设定，真实世界里同业欠款和其他债务谁先谁后，各国规矩不一样，后面会看到这一条有多要紧。</p>
+<p>第二条是同时。三家要在同一天把账结清，而甲能还多少，取决于丙还了它多少；丙能还多少，又取决于乙还了它多少。所以要找的不是谁先付谁后付，而是一组互相对得上的付款：每一家付出去的钱，正好是它在收到别人的付款之后付得起的那么多。这样一组付款，在下面要用的模型里叫<strong>支付均衡</strong>（payment equilibrium）。通俗地讲，就是三本账同时对平。</p>
+<p>这个例子并不是随手编的。它照着经济学家阿西莫格鲁、奥兹达格拉尔和塔赫巴兹-萨利希 2015 年发表的一个模型搭起来，只是把机构的数目缩到三家，把数字定成能心算的整数。他们的模型里，机构有一笔今天到期的投资收入，有一笔优先偿付的外部债务，彼此之间有同业借款，冲击打在其中一家的投资上。上面那张表就是这个结构。</p>
+</section>
+
+<section id="s3" aria-labelledby="h-s3"><h2 id="h-s3" tabindex="-1"><span class="hn">第 03 节</span>少收 5：沿着链条走</h2>
+<p>先算环形。甲欠乙，乙欠丙，丙欠甲，钱只往一个方向流。</p>
+<p>甲今天收回 7，丙还给它 9，一共 16。先付外部债权人 10，剩下 6，可它欠乙 9，只能还 6，差 3。甲违约，这在意料之中：它少收了 5，缓冲只有 2。</p>
+<p>乙本身一点问题都没有。它收回 12，甲还了 6，一共 18。付外部债权人 10，剩下 8，欠丙 9，差 1。乙也违约了。它被甲少还了 3，而它的缓冲只有 2，多出来的那 1 只能继续往下传。</p>
+<p>丙收回 12，乙还了 8，一共 20。付外部 10，还甲 9，还剩 1。丙挺住了，替乙吞下了最后那 1。最后核对一下：开头假设丙还了甲 9，它确实还得起，三本账对得上。</p>
+<p>这里的要害在于，甲的亏损一点也没有摊薄。它少还的 3 全压在唯一的债权人乙身上，乙吞不下，就把剩下的原样交给下一家。一家的损失沿着借贷关系传到另一家，研究文献里叫<strong>传染</strong>（contagion）。</p>
+<p>再算完全连接。每家欠另外两家各 4.5。</p>
+<p>甲收回 7，乙和丙各还它 4.5，一共 16。付外部 10，剩 6，要分给两个债权人，欠的一样多，就各还 3，各差 1.5。</p>
+<p>乙收回 12，丙还它 4.5，甲还它 3，一共 19.5；它要付外部 10，再还甲和丙各 4.5，合计 19，还剩 0.5。丙和乙对称，同样剩 0.5。只有甲一家违约。</p>
+<p>两种借法里，甲少还的都是 3。环形把这 3 交给一家，超过了它的缓冲；完全连接把它切成两个 1.5，每一块都在缓冲以内。这就是分散的好处，只是这一回，被分散的是别人的违约。</p>
+<p>右边那张互不往来的图，也只倒下甲一家。差别在甲的外部债权人身上：没有人替甲分担，它缺的 3 全由外部债权人承担；在完全连接里，乙和丙用各自的余量把这 3 接住了，甲的外部债权人一分不少。</p>
+<div class="quiz" id="q1" data-answer="2">
+  <p class="qq"><span class="qh">小题 1</span>还是环形，假设甲今天只少收 4.5，即收回 7.5，其他条件不变。这一天有几家机构违约？</p>
+  <ul class="opts"><li>没有</li><li>只有甲</li><li>甲和乙</li><li>三家都违约</li></ul>
+  <p class="qhint" hidden><b>提示：</b>按刚才的顺序走一遍：甲付完外部债权人之后，还能还乙多少？乙差的那一块，比它的缓冲 2 大还是小？</p>
+  <p class="qans" hidden><b>答案：</b>C。甲有 7.5 + 9 = 16.5，付外部 10 后只能还乙 6.5，差 2.5。乙有 12 + 6.5 = 18.5，付外部 10 后只能还丙 8.5，差 0.5，也违约。丙有 12 + 8.5 = 20.5，付完 19 还剩 1.5，挺住了。甲少还的 2.5 超过了乙的缓冲，所以传到了乙；到丙那里只剩 0.5，被吞下了。</p>
+</div>
+</section>
+
+<section id="s4" aria-labelledby="h-s4"><h2 id="h-s4" tabindex="-1"><span class="hn">第 04 节</span>少收 7：一起付不齐</h2>
+<p>现在让甲少收 7，只收回 5。</p>
+<p>先不急着一家一家算，先看全局。三家的缓冲加起来是 2 + 2 + 2 = 6。甲少收 7，就算三家把余量全部拿出来帮它，也还差 1。这 1 总得落在某个人头上，同业之间怎么转都消不掉，因为同业欠款只是三家之间互相欠，加总起来正负抵消。真正少了的钱，最后只能由外部债权人承担。</p>
+<p>问题是，在走到这一步的路上，谁会倒下。</p>
+<p>先看完全连接。甲收回 5，连外部的 10 都不够付；别人还给它的钱，要先拿去补外部的窟窿，剩下的才轮到同业债权人。就算乙和丙照常还钱，甲也只有 14，付完外部只能还出 4，乙和丙各少拿 2.5，已经超过各自的缓冲 2。于是它们也付不齐，又少还了彼此和甲；甲收到的更少，能还的也更少。</p>
+<p>要找到那组对得上的付款，可以先猜，再核对。猜：甲不还同业，乙和丙各还出 4，给另外两家各 2。核对乙：收回 12，丙还它 2，甲还它 0，一共 14；付外部 10，剩 4，正好按比例分给甲和丙各 2，对得上。丙与乙相同。核对甲：收回 5，乙和丙各还它 2，一共 9；外部欠 10，只能付 9，同业一分不剩，也对得上。</p>
+<p>三家全部违约，乙和丙各只还了欠款的九分之四。可是再看外部债权人：乙和丙的外部债权人拿全了，甲的外部债权人拿到 9，少了 1。整个体系真正丢掉的钱，就是全局里算出来的那 1。</p>
+<p>再看环形。甲同样还不了乙；乙只有自己的 12，付外部 10 后只能还丙 2；丙有 12 加 2，付外部 10 后还甲 4；甲有 5 加 4，付外部 9。核对下来同样对得上：三家全部违约，外部债权人一共少拿 1。</p>
+<p>互不往来时，甲只有 5，欠外部 10，少了 5；乙和丙安然无恙。只倒下一家，但甲的外部债权人少拿 5。</p>
+<p>把三种借法、几种冲击大小放在一起，看得最清楚。</p>
+<figure class="pf" id="fig2" aria-labelledby="fig2-t">
+  <figcaption class="pf-hd"><span class="flab">图 2</span><span id="fig2-t">在这个模型里，三家机构怎样付款</span><span class="kind model">教学模型</span></figcaption>
+  <p class="pf-desc">选借法、甲少收多少和外部债务的位置，看三家怎样付款，单位亿美元</p>
+  <p class="f2-as"><b>在这个模型中</b>三家一样大；冲击只打在甲的投资收入上；一天之内同时结清；没有甩卖，没有挤兑，没有人临时撤回借款</p>
+  <div class="ctl f2-ctl">
+    <div class="sg"><span class="sgl" id="fig2-net-l">借法</span><span class="seg" role="group" aria-labelledby="fig2-net-l" data-k="net"><button type="button" data-v="ring" aria-pressed="true">环形</button><button type="button" data-v="comp" aria-pressed="false">完全连接</button><button type="button" data-v="iso" aria-pressed="false">互不往来</button></span></div>
+    <div class="sg"><span class="sgl" id="fig2-e-l">甲少收</span><span class="seg" role="group" aria-labelledby="fig2-e-l" data-k="e"><button type="button" data-v="1" aria-pressed="false">1</button><button type="button" data-v="3" aria-pressed="false">3</button><button type="button" data-v="5" aria-pressed="true">5</button><button type="button" data-v="7" aria-pressed="false">7</button><button type="button" data-v="9" aria-pressed="false">9</button><button type="button" data-v="11" aria-pressed="false">11</button></span></div>
+    <div class="sg"><span class="sgl" id="fig2-s-l">外部债务</span><span class="seg" role="group" aria-labelledby="fig2-s-l" data-k="s"><button type="button" data-v="1" aria-pressed="true">优先于同业</button><button type="button" data-v="0" aria-pressed="false">与同业按比例分</button></span></div>
+  </div>
+  <div class="pf-stage f2">
+    <div class="f2-net"><svg id="fig2-net" viewBox="0 0 340 300" aria-hidden="true"></svg></div>
+    <div class="f2-st">
+      <p class="f2-h">违约家数随甲少收的变化</p>
+      <svg id="fig2-st" viewBox="0 0 340 236" aria-hidden="true"></svg>
+      <ul class="f2-lg" aria-hidden="true"><li><i class="lr"></i>环形</li><li><i class="lc"></i>完全连接</li><li><i class="lp"></i>当前选择</li></ul>
+    </div>
+  </div>
+  <dl class="outs">
+    <div><dt>违约家数</dt><dd id="fig2-d">—</dd></div>
+    <div><dt>外部债权人一共少拿</dt><dd id="fig2-l">—</dd></div>
+  </dl>
+  <p class="verdict" id="fig2-say" aria-live="polite"></p>
+  <details class="tbl"><summary>表格：外部债务优先于同业时</summary><div class="tblw"><table class="bs"><thead><tr><th>借法</th><th>甲少收</th><th>甲</th><th>乙</th><th>丙</th><th>违约</th><th>外部少拿</th></tr></thead><tbody>
+    <tr class="grp"><td>环形</td><td class="n">1</td><td class="n">9 / 10</td><td class="n">9 / 10</td><td class="n">9 / 10</td><td>无</td><td class="n">0</td></tr>
+    <tr><td></td><td class="n">3</td><td class="n">8 / 10</td><td class="n">9 / 10</td><td class="n">9 / 10</td><td>甲</td><td class="n">0</td></tr>
+    <tr><td></td><td class="n">5</td><td class="n">6 / 10</td><td class="n">8 / 10</td><td class="n">9 / 10</td><td>甲乙</td><td class="n">0</td></tr>
+    <tr><td></td><td class="n">7</td><td class="n">0 / 9</td><td class="n">2 / 10</td><td class="n">4 / 10</td><td>甲乙丙</td><td class="n">1</td></tr>
+    <tr><td></td><td class="n">9</td><td class="n">0 / 7</td><td class="n">2 / 10</td><td class="n">4 / 10</td><td>甲乙丙</td><td class="n">3</td></tr>
+    <tr><td></td><td class="n">11</td><td class="n">0 / 5</td><td class="n">2 / 10</td><td class="n">4 / 10</td><td>甲乙丙</td><td class="n">5</td></tr>
+    <tr class="grp"><td>完全连接</td><td class="n">1</td><td class="n">9 / 10</td><td class="n">9 / 10</td><td class="n">9 / 10</td><td>无</td><td class="n">0</td></tr>
+    <tr><td></td><td class="n">3</td><td class="n">8 / 10</td><td class="n">9 / 10</td><td class="n">9 / 10</td><td>甲</td><td class="n">0</td></tr>
+    <tr><td></td><td class="n">5</td><td class="n">6 / 10</td><td class="n">9 / 10</td><td class="n">9 / 10</td><td>甲</td><td class="n">0</td></tr>
+    <tr><td></td><td class="n">7</td><td class="n">0 / 9</td><td class="n">4 / 10</td><td class="n">4 / 10</td><td>甲乙丙</td><td class="n">1</td></tr>
+    <tr><td></td><td class="n">9</td><td class="n">0 / 7</td><td class="n">4 / 10</td><td class="n">4 / 10</td><td>甲乙丙</td><td class="n">3</td></tr>
+    <tr><td></td><td class="n">11</td><td class="n">0 / 5</td><td class="n">4 / 10</td><td class="n">4 / 10</td><td>甲乙丙</td><td class="n">5</td></tr>
+    <tr class="grp"><td>互不往来</td><td class="n">1</td><td class="n">0 / 10</td><td class="n">0 / 10</td><td class="n">0 / 10</td><td>无</td><td class="n">0</td></tr>
+    <tr><td></td><td class="n">3</td><td class="n">0 / 9</td><td class="n">0 / 10</td><td class="n">0 / 10</td><td>甲</td><td class="n">1</td></tr>
+    <tr><td></td><td class="n">5</td><td class="n">0 / 7</td><td class="n">0 / 10</td><td class="n">0 / 10</td><td>甲</td><td class="n">3</td></tr>
+    <tr><td></td><td class="n">7</td><td class="n">0 / 5</td><td class="n">0 / 10</td><td class="n">0 / 10</td><td>甲</td><td class="n">5</td></tr>
+    <tr><td></td><td class="n">9</td><td class="n">0 / 3</td><td class="n">0 / 10</td><td class="n">0 / 10</td><td>甲</td><td class="n">7</td></tr>
+    <tr><td></td><td class="n">11</td><td class="n">0 / 1</td><td class="n">0 / 10</td><td class="n">0 / 10</td><td>甲</td><td class="n">9</td></tr>
+  </tbody></table></div></details>
+  <details class="tbl"><summary>表格：外部债务与同业按比例分时</summary><div class="tblw"><table class="bs"><thead><tr><th>借法</th><th>甲少收</th><th>甲</th><th>乙</th><th>丙</th><th>违约</th><th>外部少拿</th></tr></thead><tbody>
+    <tr class="grp"><td>环形</td><td class="n">1</td><td class="n">9 / 10</td><td class="n">9 / 10</td><td class="n">9 / 10</td><td>无</td><td class="n">0</td></tr>
+    <tr><td></td><td class="n">3</td><td class="n">8.53 / 9.47</td><td class="n">9 / 10</td><td class="n">9 / 10</td><td>甲</td><td class="n">0.53</td></tr>
+    <tr><td></td><td class="n">5</td><td class="n">7.58 / 8.42</td><td class="n">9 / 10</td><td class="n">9 / 10</td><td>甲</td><td class="n">1.58</td></tr>
+    <tr><td></td><td class="n">7</td><td class="n">6.63 / 7.37</td><td class="n">8.83 / 9.81</td><td class="n">9 / 10</td><td>甲乙</td><td class="n">2.83</td></tr>
+    <tr><td></td><td class="n">9</td><td class="n">5.68 / 6.32</td><td class="n">8.38 / 9.31</td><td class="n">9 / 10</td><td>甲乙</td><td class="n">4.38</td></tr>
+    <tr><td></td><td class="n">11</td><td class="n">4.74 / 5.26</td><td class="n">7.93 / 8.81</td><td class="n">9 / 10</td><td>甲乙</td><td class="n">5.93</td></tr>
+    <tr class="grp"><td>完全连接</td><td class="n">1</td><td class="n">9 / 10</td><td class="n">9 / 10</td><td class="n">9 / 10</td><td>无</td><td class="n">0</td></tr>
+    <tr><td></td><td class="n">3</td><td class="n">8.53 / 9.47</td><td class="n">9 / 10</td><td class="n">9 / 10</td><td>甲</td><td class="n">0.53</td></tr>
+    <tr><td></td><td class="n">5</td><td class="n">7.58 / 8.42</td><td class="n">9 / 10</td><td class="n">9 / 10</td><td>甲</td><td class="n">1.58</td></tr>
+    <tr><td></td><td class="n">7</td><td class="n">6.63 / 7.37</td><td class="n">9 / 10</td><td class="n">9 / 10</td><td>甲</td><td class="n">2.63</td></tr>
+    <tr><td></td><td class="n">9</td><td class="n">5.68 / 6.32</td><td class="n">9 / 10</td><td class="n">9 / 10</td><td>甲</td><td class="n">3.68</td></tr>
+    <tr><td></td><td class="n">11</td><td class="n">4.69 / 5.21</td><td class="n">8.9 / 9.89</td><td class="n">8.9 / 9.89</td><td>甲乙丙</td><td class="n">5</td></tr>
+  </tbody></table></div></details>
+  <p class="pf-note">箭头上是同业欠款的「实付 / 应付」，圆点旁是外部债权人的「实付 / 应得 10」。表格里的格子是这家机构的「同业实付 / 外部实付」。互不往来没有同业债权人，两种规则结果相同，第二张表不重复</p>
+</figure>
+<p>按默认的设定（外部债务优先），违约家数是这样的：</p>
+<div class="tblw"><table class="bs"><thead><tr><th>甲少收</th><th>1</th><th>3</th><th>5</th><th>7</th><th>9</th><th>11</th></tr></thead><tbody><tr><td>环形</td><td class="n">0</td><td class="n">1</td><td class="n">2</td><td class="n">3</td><td class="n">3</td><td class="n">3</td></tr><tr><td>完全连接</td><td class="n">0</td><td class="n">1</td><td class="n">1</td><td class="n">3</td><td class="n">3</td><td class="n">3</td></tr><tr><td>互不往来</td><td class="n">0</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">1</td></tr></tbody></table></div>
+<p>环形是一级一级变坏的：少收超过 2，甲倒；超过 4，乙也倒；超过 6，丙也倒。完全连接却是突然翻转的：6 以内只有甲倒，一过 6，三家同时倒下。6 恰好是三家缓冲的总和。</p>
+<p>外部债权人少拿的钱，则是另一番模样：两种连接方式下，冲击在 6 以内时外部债权人一分不少，超过 6 才少拿超出的那部分；互不往来时，甲只要倒下，它缺多少，外部债权人就少拿多少。</p>
+<p>这两张表合在一起，就是这一课标题里的两面。联系把一家的亏损分给大家，所以小冲击被吞掉了，外部的人也少受损失；可正是同一条联系，在冲击大到大家合起来都吞不下时，把一家的违约变成了所有人的违约。</p>
+<p>时任英格兰银行负责金融稳定的执行董事霍尔丹，2009 年在一次演讲里用<strong>稳健而脆弱</strong>（robust-yet-fragile）来形容这种性质：在一定范围内，连接是减震器，整个体系像一份互助保险；越过某个点，连接变成放大器，体系成了他所说的「互相点火的装置」。那是一个猜想。阿西莫格鲁他们的论文，在上面这样的模型里把它证明了出来，并且算出了翻转点：冲击越过整个体系缓冲的总和，最密的连接就从最稳变成最险。在他们的论文里，这种在一个临界点上突然改变的现象叫<strong>相变</strong>（phase transition）。</p>
+</section>
+
+<section id="s5" aria-labelledby="h-s5"><h2 id="h-s5" tabindex="-1"><span class="hn">第 05 节</span>这是一个定理，只在它的世界里成立</h2>
+<p>上面那个翻转是算出来的，不是比喻，在模型的假设之下，它就是对的。但每一条假设都在出力。换掉其中一条，看会怎样。</p>
+<p>把第一条规矩改一下：甲钱不够时，外部债权人不再优先，而是和同业债权人一起按欠款比例分。少收 7 的时候，完全连接里的甲有 5 加 9 共 14，欠外部 10 加同业 9 共 19，每一块钱的欠款能还约 0.74。乙在甲身上少拿约 1.18，没有超过缓冲 2，挺住了。只有甲一家违约。翻转仍然会发生，但翻转点从 6 挪到了约 10.4。图 2 里切换「外部债务的位置」，就能看到这一点。</p>
+<p>为什么差这么多？外部债权人优先时，甲手里有一点钱就先填外部的窟窿，同业债权人最后才拿，亏损几乎全部压到同行身上；按比例分时，外部债权人和同行一起分担，传给同行的就少了。研究者把外部债权人看作模型里第二个减震器：连接越少，越多的亏损由被冲击机构自己的外部债权人吃下，其他机构反而得到保护。同业欠款和其他债务谁先谁后，各国规矩不一样；一份综述提到，德国的银行监管人员认为，在德国按比例分担比同业垫后更符合实际。这条看起来不起眼的设定，正是结论的支点之一。</p>
+<p>其他几条也一样。</p>
+<ul><li><strong>同业往来要够大。</strong> 假设每家只欠别人 1，甲再惨也最多少还 1，小于任何一家的缓冲，借法怎么摆都传不过去。论文里的结论，正是在同业借款超过某个门槛时才成立。</li><li><strong>大家一样大，冲击只打一家。</strong> 真实的金融体系里，有几家极大的机构和许多小机构，冲击也常常同时打到很多家。</li><li><strong>用违约家数来量损失。</strong> 少收 7 时，两种连接方式都是三家违约，外部只少拿 1；互不往来时一家违约，外部少拿 5。哪个更糟，取决于怎么量。模型选违约家数，有它的理由：违约的机构要提前了结长期项目，模型假设这样做几乎收不回什么，每多一家违约，就多毁掉一份价值。可换一把尺子，排名就可能不同。</li><li><strong>一天结清，没有别的反应。</strong> 没有人听到风声先抽走借款，没有人为了凑钱贱卖资产。这两件事，下面会看到有多重要。</li></ul>
+<details class="more"><summary>展开：那篇论文具体证明了什么</summary><p>模型里有 n 家机构，每家今天到期的投资收入正常是 a，被冲击时是 a 减 ε；要先付优先的外部债务 v；同业之间互欠，每家欠出的总额和被欠的总额都相同。本课取 n = 3、a = 12、v = 10、每家同业欠款 9，所以每家余量 a − v = 2，体系余量合计 n(a − v) = 6。</p><p>论文证明，只有一家被冲击时，如果 ε 小于 n(a − v)，并且同业借款足够大，那么环形是违约最多的结构，完全连接是违约最少的结构，介于两者之间的结构越接近完全连接越稳。如果 ε 大于这个数，完全连接和环形同为违约最多的结构；而那种分成几个小圈子、圈子之间往来很少的结构，比两者都稳。三家机构太少，画不出这种结构，所以图 2 用互不往来作参照，它不在论文的比较范围里，因为论文比较的是同业借款总额相同的结构。</p><p>论文把冲击推广到多家时，临界点随被冲击的家数增加而降低。论文还有另一半：机构在决定借给谁、借多少时，只顾及自己的直接债权人，不顾及债权人的债权人，所以它们自己选出来的借法，可能比整个社会希望的更容易连锁倒下。付款规则沿用并推广了更早的艾森伯格与诺伊的清算模型；不同的是，那个模型里所有债务不分先后。</p></details>
+<div class="quiz" id="q2" data-answer="1">
+  <p class="qq"><span class="qh">小题 2</span>判断：阿西莫格鲁等人证明了，在现实的金融体系里，冲击不大时，机构之间连得越密越稳定。</p>
+  <ul class="opts"><li class="add">对</li><li class="add">错</li></ul>
+  <p class="qhint" hidden><b>提示：</b>他们证明的是哪个世界里的事？外部债务的先后、同业借款的大小、机构是否一样大，这些条件在现实里都成立吗？</p>
+  <p class="qans" hidden><b>答案：</b>错。他们证明的是一个设定明确的模型：机构一样大，冲击只打在投资收入上，外部债务优先，同业借款超过门槛，用违约家数量损失。在这些条件下结论是定理；换掉一条，比如让外部债权人与同业按比例分担，翻转点就会移动。现实里的网络是否满足这些条件，要另外拿数据检验。</p>
+</div>
+</section>
+
+<section id="s6" aria-labelledby="h-s6"><h2 id="h-s6" tabindex="-1"><span class="hn">第 06 节</span>拿真实数据算过吗</h2>
+<p>自然的下一步，是拿真实的同业借款去算一算。难处在第一步：几乎没有人看得到完整的网络。一家银行借给另一家多少，属于商业秘密；监管者能看到一部分，也很少看到全貌，而且这些数字天天在变。格拉瑟曼与扬 2016 年的综述专门讨论过这个问题，并且指出，看不清网络本身就会加剧危机：大家不知道谁欠谁，就容易一起收手。</p>
+<p>这些钱并不小。国际清算银行的经济学家厄珀给过一组数字：2005 年 6 月底，借给其他银行的钱占瑞士银行总资产的 29%、德国银行的 25%；他统计的几个国家里，除了美国和加拿大可能是例外，银行借给同行的钱都超过了自己的账面资本。用前面的话说，「同业往来够大」这个条件，在不少国家是满足的。</p>
+<p>直接数历史上有多少银行被同行拖垮，也行不通：大银行多半在倒下之前就被救了，事后无从知道放手不管会拖倒多少家。于是从 1990 年代末起，不少国家的中央银行转而做一类反事实的模拟：假定某一家银行倒下，它欠的同业借款收不回一部分，看它的债权银行会不会因此资本耗尽，再看第二轮、第三轮。厄珀 2011 年发表的综述，汇总了这一批研究。他的总体结论是：仅仅因为同业借款而连锁违约，在这些模拟里不太可能发生，但在一些国家不能完全排除；而一旦发生，可能拖垮银行体系相当大的一部分。</p>
+<p>他同时提醒，这些模拟靠的是很强的假设。违约后能收回多少，大多是研究者直接给定的；很多国家没有逐笔的数据，只好假设每家银行把同业借款尽量平均地借给所有人，而这等于默认网络接近完全连接，前面刚看到这会抬高翻转点，也让一旦翻转时的后果更重。更根本的是，模拟里的银行几乎不作反应：不会提前抽回借款，也不会为了凑钱贱卖资产。</p>
+<details class="more"><summary>展开：这类模拟怎样算，还发现了什么</summary><p>最常用的是逐轮算法：先假定一家银行倒下；凡是对它的敞口乘以一个违约损失率后超过自身资本的银行，算第二轮倒下；再看有没有银行在前两轮的损失加起来后资本耗尽，依此类推，直到没有新的倒下。违约损失率对结果影响很大，研究者通常从低到高试一整排数值。有些研究不直接给定损失率，而是用前面那种「三本账同时对平」的清算办法算出来。</p><p>在这篇综述的工作论文版汇总的结果里，德国和荷兰的最坏情形一度显示可能波及约四分之三的银行资产，但细看都是实际上不会发生的情形：荷兰那家「触发银行」其实是把荷兰以外的整个欧洲银行体系合成的一家，德国则在考虑当时的安全网之后降到约 15%。比利时、意大利和英国的最坏情形在 16% 到 20% 之间；瑞典、匈牙利和瑞士的模拟只看到很小的连锁空间。</p><p>为什么不直接数历史：厄珀引用的一项研究考察了 104 起银行倒闭，多为大银行，其中将近四分之三有某种形式的救助，能拿来数的「放手不管」的例子太少。</p><p>厄珀还转述了奥地利的研究。那里的研究者把同业网络放进一个同时考虑市场风险和信用风险的模型，发现因同业连锁而倒下的情况，比因为对非银行客户的贷款亏损而直接倒下少得多；而且要估计整个体系一起出事的概率，银行资产价值之间的相关比同业敞口更重要。</p></details>
+<p>所以，就直接敞口这一个渠道而言，现有的模拟大多说它单独造成大面积连锁的机会不大。这句话要和它的边界一起读：这些模拟大多没有把挤兑和贱卖算进去。这两个渠道各占多大分量，格拉瑟曼与扬在综述结尾写得很明白，还需要更多实证研究来分开估计。</p>
+</section>
+
+<section id="s7" aria-labelledby="h-s7"><h2 id="h-s7" tabindex="-1"><span class="hn">第 07 节</span>没借过一分钱，也会被拖下水</h2>
+<p>回到甲、乙、丙，换一个设定。去掉三家之间的所有借款，只加一样东西：假设甲和丙手里都有同一种债券，丙持有 40，按当天的市价记账。</p>
+<p>甲遇到麻烦，要在一天之内凑现金，就卖出手里的这种债券。卖得急、卖得多，买家要压价，假设价格因此跌了 6%。丙一笔钱也没借给甲，却要按新的市价记账，40 乘以 6%，账面少了 2.4，比它的缓冲 2 还多。</p>
+<p>如果丙为了补回资本、或者为了应付自己的债权人，也只好卖出同一种债券，价格会再往下走，持有这种债券的其他机构接着受损。保证金追缴的螺旋也是这样，许多账户被同一个价格逼着卖；硅谷银行卖出证券、把账面亏损变成真的，就是这种螺旋的起点。这种不靠借贷关系、而靠持有同一类资产传过去的冲击，研究者叫它经由<strong>共同敞口</strong>（common exposure）的传染，甩卖是它最常见的推手。</p>
+<figure class="pf" id="fig3" aria-labelledby="fig3-t">
+  <figcaption class="pf-hd"><span class="flab">图 3</span><span id="fig3-t">两条不同的路</span><span class="kind model">示意</span></figcaption>
+  <p class="pf-desc">左边靠借贷传过去，右边靠拿着同样的东西传过去</p>
+  <div class="pf-stage f3">
+    <div class="f3-p">
+      <p class="f3-h">直接敞口</p>
+      <svg viewBox="0 0 300 170" aria-hidden="true"><defs><marker id="f3a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" class="ah"/></marker></defs>
+        <path class="ed" d="M84,70 L212,70" marker-end="url(#f3a)"/>
+        <text class="el" x="148" y="58" text-anchor="middle">借款</text>
+        <text class="el hurt" x="148" y="96" text-anchor="middle">甲少还</text>
+        <circle class="nd hit" cx="56" cy="70" r="24"/><text class="nn hit" x="56" y="76" text-anchor="middle">甲</text><circle class="nd hurt" cx="244" cy="70" r="24"/><text class="nn hurt" x="244" y="76" text-anchor="middle">乙</text>
+        <text class="ns" x="56" y="118" text-anchor="middle">出了事</text>
+        <text class="ns hurt" x="244" y="118" text-anchor="middle">账受损</text>
+      </svg>
+      <p class="f3-say">要有借贷，才传得过去</p>
+    </div>
+    <div class="f3-p">
+      <p class="f3-h">共同资产</p>
+      <svg viewBox="0 0 300 170" aria-hidden="true"><defs><marker id="f3b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" class="ah"/></marker></defs>
+        <path class="nolink" d="M80,40 L220,40"/>
+        <text class="ns" x="150" y="32" text-anchor="middle">没有借贷</text>
+        <path class="ed" d="M66,62 L112,108" marker-end="url(#f3b)"/>
+        <path class="ed hurt" d="M188,108 L234,62" marker-end="url(#f3b)"/>
+        <rect class="bx" x="80" y="112" width="140" height="50" rx="8"/>
+        <text class="bt" x="150" y="133" text-anchor="middle">同一种债券的市价</text>
+        <text class="bt hurt" x="150" y="152" text-anchor="middle">② 下跌</text>
+        <text class="st" x="76" y="132" text-anchor="end">① 甲卖出</text>
+        <text class="st hurt" x="224" y="132" text-anchor="start">③ 丙受损</text>
+        <circle class="nd hit" cx="48" cy="40" r="24"/><text class="nn hit" x="48" y="46" text-anchor="middle">甲</text><circle class="nd hurt" cx="252" cy="40" r="24"/><text class="nn hurt" x="252" y="46" text-anchor="middle">丙</text>
+      </svg>
+      <p class="f3-say">不用有借贷，只要拿着同样的东西</p>
+    </div>
+  </div>
+  <p class="sr">左栏直接敞口：甲借了乙的钱，甲少还，乙的账受损。右栏共同资产：甲和丙之间没有借贷，两家都持有同一种债券；甲卖出，市价下跌，丙按新价格记账，账受损</p>
+</figure>
+<p>格拉瑟曼与扬的综述把西富恩特斯、费鲁奇和申铉松 2005 年的模型当作这条路的代表：资本要求逼着银行在价格下跌时卖得更多，卖出又压低价格，可能形成螺旋，甚至让一些银行直接违约。综述也举了现实的例子：1980 年代美国的储贷危机里，大批储贷机构彼此之间几乎没有直接敞口，却一起倒下，原因是它们都暴露在同样的利率风险之下，许多又集中在同一个地区的房地产市场。</p>
+<p>还有一条路，上一课已经走过：短期资金的出借方不必和出事的机构有任何借贷，只要担心抵押品或借款人靠不住，就可以提高折扣率，或者干脆不再续借。雷曼破产那一周的货币基金就是例子：挤兑蔓延到了并没有雷曼敞口的基金。综述认为，那几天更像一场融资挤兑，而不是一串违约。</p>
+<p>三条路常常同时走。一家机构违约，债权人受损，这是直接敞口；它贱卖资产，同类资产的持有者受损，这是共同资产；旁人看不清谁受了损，先把钱抽回来，这是融资挤兑。前面那个三家的模型只画了第一条。它把第一条讲得很清楚，也正因为只画了这一条，它的结论不能直接拿来回答整场危机的问题。</p>
+</section>
+
+<section id="s8" aria-labelledby="h-s8"><h2 id="h-s8" tabindex="-1"><span class="hn">第 08 节</span>在中间放一个枢纽</h2>
+<p>还有一种改变网络的办法，不是改借给谁，而是在中间放一个所有人都对着它的机构。讲股票结算时说过中央对手方：它站到每笔交易的买卖双方之间，成为卖方的买家、买方的卖家，再把每个会员一天的往来做净额结算。从网络的角度看，它把一张谁都连着谁的网，换成了以它为中心的一颗星。霍尔丹在同一篇演讲里正是这样主张的：一张高维的网被压缩成每家与中心之间的一条线，交易对手是谁靠不靠得住的不确定性因此大为减少。</p>
+<div class="quiz" id="q3" data-answer="1">
+  <p class="qq"><span class="qh">小题 3</span>回到环形：甲欠乙 9，乙欠丙 9，丙欠甲 9。假设这些往来都是可以交给中央对手方清算的交易，而且做了多边净额结算。现在甲少收 7。这一天有几家机构违约？</p>
+  <ul class="opts"><li>没有</li><li>只有甲</li><li>甲和乙</li><li>三家都违约</li></ul>
+  <p class="qhint" hidden><b>提示：</b>净额结算之后，每家对中央对手方欠多少、被欠多少？甲还能把亏损传给谁？</p>
+  <p class="qans" hidden><b>答案：</b>B。每家欠出 9、被欠 9，轧差后对中央对手方的净额都是 0，同业之间实际上不再有要付的钱，局面变得和互不往来一样。甲只有 5，欠外部 10，违约；乙和丙不受影响。但甲的外部债权人要少拿 5，而在环形或完全连接里只少拿 1：传染的路被切断了，分担的路也一起切断了。</p>
+</div>
+<p>这道题故意选了一个最干净的情形：三家的往来正好互相抵消。现实里净额很少正好为零，剩下的净额由中央对手方担保：有会员违约时，它先动用违约会员自己交的保证金，再动用自有资金和其他会员共同出的钱。</p>
+<p>问题也正在这里。所有人都对着同一个中心，这个中心就成了网络里最不能倒的一点。霍尔丹说得很直接：这些好处，都以这个枢纽本身坚不可摧为前提。反过来，市场最紧张的时候，中央对手方要求的保证金会突然变多，这本身就是一股同时压向所有会员的力量。换成星形，并没有让风险消失，而是把它搬到了一个看得清、也必须守得住的地方。</p>
+</section>
+
+<section id="s9" aria-labelledby="h-s9"><h2 id="h-s9" tabindex="-1"><span class="hn">第 09 节</span>回到那道题</h2>
+<p>现在可以回答开头的问题了。少收 5，完全连接最好，因为它把甲少还的钱切成小块，每一块都在别人的缓冲以内；少收 7，它和环形一样糟，因为体系的缓冲合起来也不够，而它让每一家都站在甲的债权人位置上。互不往来在两种情形下都只倒一家，代价是甲的外部债权人独自承担全部亏损。</p>
+<p>更要紧的是这个结论的身份。「小冲击时更稳、大冲击时更险」，是一个设定清楚的模型里的定理：外部债务优先、同业往来够大、机构一样大、用违约家数量损失。挪动其中一条，翻转点就会挪动。它说明了连接为什么会有两面，却没有说现实里哪一面更常见；能用的那点真实数据，又大多只量了直接敞口这一条路。</p>
+<p>还有两个数字值得记住。少收 7 时，三家一起倒下，整个体系实际上只差 1。而只要在付款那一刻有人给甲送来 5，也就是它自己吞不下的那部分，三家都能把今天的账还清。谁有能力在那一刻出手、该借还是该给、出手之后又会怎样改变大家以后的做法，是后面讲危机救助和监管时要回答的问题。</p>
+</section>
+
+
+<section id="keys" class="keys" aria-labelledby="h-keys"><h2 id="h-keys" tabindex="-1">本课要点</h2>
+<ul><li>机构之间互相借钱，能把一家的亏损切成小块分给几家；冲击在大家的缓冲以内时，分得越开越稳</li><li>冲击大过整个体系的缓冲，最紧密的网反而让所有机构一起付不齐。这是一个设定清楚的模型里的结果，外部债务的先后一变，翻转点就跟着挪</li><li>真实的同业网络很难看全；现有的模拟多说单靠同业借款不容易引发大面积连锁，但大多没有算进挤兑和甩卖</li><li>不借钱也会被拖下水：拿着同样的资产、靠同样的短期资金，都能把冲击传过去。中央对手方切断了直接传染，也把风险集中到了自己身上</li></ul></section>
+
+<section class="srcs" id="srcs" aria-labelledby="h-srcs"><h2 id="h-srcs" tabindex="-1">来源</h2>
+<ul><li>Daron Acemoglu, Asuman Ozdaglar and Alireza Tahbaz-Salehi, "Systemic Risk and Stability in Financial Networks", <em>American Economic Review</em> 105(2), 2015, pp. 564–608（工作论文版：NBER Working Paper No. 18727, January 2013）.</li><li>Andrew G. Haldane, "Rethinking the Financial Network", speech at the Financial Student Association, Amsterdam, 28 April 2009, Bank of England.</li><li>Paul Glasserman and H. Peyton Young, "Contagion in Financial Networks", <em>Journal of Economic Literature</em> 54(3), 2016, pp. 779–831.</li><li>Christian Upper, "Simulation Methods to Assess the Danger of Contagion in Interbank Markets", <em>Journal of Financial Stability</em> 7(3), 2011, pp. 111–125（前身：BIS Working Paper No. 234, "Using Counterfactual Simulations to Assess the Danger of Contagion in Interbank Markets", August 2007）.</li></ul></section>
+    </article>
+
+    <aside class="notesR" aria-label="读图说明">
+      <div><b>读图</b><span class="sw" style="border-top:2.5px solid var(--ink)"></span>实线箭头：欠款付清<br><span class="sw" style="border-top:2.5px dashed var(--vio2)"></span>紫色虚线：少付<br><span class="sw" style="width:12px;height:12px;border-radius:50%;background:var(--vio)"></span>紫色圆点：违约</div>
+      <div><b>史实与模型</b>甲、乙、丙和所有数字都是本课假设，单位亿美元。图 2 照阿西莫格鲁、奥兹达格拉尔与塔赫巴兹-萨利希 2015 年的模型缩成三家，结论只在模型的假设下成立；互不往来是参照，不在论文的比较范围里。图 3 是示意，不对应具体事件</div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site"><div class="w">
+  <div class="row"><b style="color:var(--ink)">MarketPilot</b><span>S09-06</span></div>
+  <p class="credits"><b>图片来源</b> 开场与课内各图为原创排版与示意，没有使用照片或任何价格、指数序列；甲、乙、丙的账面与冲击都是本课的教学假设。</p>
+</div></footer>
+
+<button class="totop" id="totop" type="button" aria-label="回到顶部" title="回到顶部（长按可拖动，双击复位）">
+  <svg class="ring" viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="31" r="28"/></svg>
+  <svg class="ico-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  <svg class="ico-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg>
+</button>
+<div class="totop-tip" id="totop-tip" role="status" aria-live="polite"></div>
+
+<script src="../../assets/totop.js"></script>
+<script src="data.js"></script>
+<script src="steps.js"></script>
+<script src="lesson.js"></script>
+<script src="../S02-02/reader.js"></script>
+</body>
+</html>

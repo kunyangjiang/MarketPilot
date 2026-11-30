@@ -1,0 +1,120 @@
+/* ---------- 开场：形式 D，同一本账的两种结局 ---------- */
+.hb{margin:0;border-radius:24px;border:1.5px solid var(--ink);background:var(--card);padding:24px 28px 20px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.hb-hd{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;flex-wrap:wrap;border-bottom:2.5px solid var(--ink);padding-bottom:8px;font:900 22px/1.4 var(--serif)}
+.hb-k{font:700 11px var(--zh);border:1.5px dashed var(--vio2);color:var(--vio2);border-radius:999px;padding:2px 10px}
+.hb svg{display:block;width:100%;height:auto}
+.hb svg text{font:600 13px var(--zh);fill:var(--ink)}
+.hb rect.dep{fill:var(--card);stroke:var(--ink);stroke-width:2}
+.hb rect.cash{fill:var(--ink)}
+.hb rect.loan{fill:var(--pale);stroke:var(--ink);stroke-width:1.5}
+.hb rect.gone{fill:none;stroke:var(--vio2);stroke-width:2;stroke-dasharray:6 4}
+.hb svg text.sl{font:700 13px var(--zh)}
+.hb svg text.sv{font:700 12.5px var(--mono)}
+.hb svg text.cash{fill:#fff}
+.hb svg text.gone{fill:var(--vio2)}
+.hb svg text.rl{font:800 15px var(--zh)}
+.hb svg text.rs{font:600 12.5px var(--zh);fill:var(--ink2)}
+.hb .owe{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 4}
+.hbn{display:none!important}
+.hb-say{margin:2px 0 0;font:700 17px/1.7 var(--zh)}
+.hb-src{margin:0;align-self:flex-start;border:1.5px dashed var(--ink2);border-radius:8px;padding:5px 10px;font:500 12.5px/1.6 var(--zh);color:var(--ink2)}
+
+/* 表格视图 */
+details.tbl{margin:12px 0 0}
+details.tbl summary{cursor:pointer;font:700 13px var(--zh);color:var(--ink2);padding:4px 2px;width:max-content;max-width:100%}
+details.tbl summary:focus-visible{outline:3px solid var(--vio);outline-offset:2px;border-radius:6px}
+details.tbl .tblw{margin:8px 0 0}
+details.tbl table.bs{font-size:14px;margin:0 0 12px}
+details.tbl table.bs td.n{font-size:13.5px}
+
+/* ---------- 控件 ---------- */
+.nctl{align-items:flex-end}
+.nsl{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:2px}
+.nctl label.rng{flex:none}
+.nticks{display:flex;justify-content:space-between;font:600 11.5px var(--mono);color:var(--ink2)}
+.nctl .nbtn{display:inline-flex;gap:6px;margin-bottom:18px}
+.sg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.sgl{font:700 12.5px var(--zh);color:var(--ink2)}
+.seg{flex-wrap:wrap}
+
+/* ---------- 双线图（图 1、图 3） ---------- */
+.ch svg text{font:600 12px var(--zh);fill:var(--ink2)}
+.ch svg text.tk{font:600 11.5px var(--mono)}
+.ch .grid{stroke:var(--line);stroke-width:1}
+.ch .axis{stroke:var(--ink3);stroke-width:1.5}
+.ch .lt{fill:none;stroke:var(--ink);stroke-width:3}
+.ch .lw{fill:none;stroke:var(--vio2);stroke-width:3;stroke-dasharray:8 5}
+.ch .lr{fill:none;stroke:var(--ink3);stroke-width:1.5;stroke-dasharray:2 4}
+.ch .ins{fill:var(--pale)}
+.ch .thr{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:3 4}
+.ch svg text.thl{fill:var(--ink);font-weight:800}
+.ch .cur{fill:var(--lime)}
+.ch .dt{fill:var(--ink);stroke:var(--card);stroke-width:2}
+.ch .dw{fill:var(--card);stroke:var(--vio2);stroke-width:3}
+.ch svg text.ll{font-weight:800;fill:var(--ink)}
+.ch svg text.ll.w{fill:var(--vio2)}
+.ch svg text.ins{fill:var(--vio2);font-weight:700}
+.chn{display:none!important}
+.outs.big dd{font-size:24px}
+.outs .ow dd{color:var(--vio2)}
+.outs .ob dd{font-family:var(--zh)}
+.outs .op dd{font-size:20px}
+.outs.q4{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* ---------- 图 2 ---------- */
+.f2{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.f2-h{margin:0 0 8px;font:700 13px/1.6 var(--zh);color:var(--ink2)}
+.f2-trk{position:relative;height:30px;background:var(--bg);border-radius:6px;margin:22px 0 4px}
+.f2-trk i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);border-radius:6px;transition:width .2s}
+.f2-trk i.short{background:repeating-linear-gradient(135deg,var(--vio) 0 6px,var(--vio2) 6px 9px)}
+.f2-owe{position:absolute;top:-22px;bottom:-4px;border-left:2px dashed var(--ink)}
+.f2-owe em{position:absolute;right:6px;top:0;font:700 12px var(--zh);font-style:normal;white-space:nowrap;color:var(--ink)}
+.f2-grid{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px;max-width:560px}
+.f2-grid i{display:block;aspect-ratio:1;border-radius:3px;border:1.5px solid var(--ink3);background:var(--card)}
+.f2-grid i.nd{background:var(--ink);border-color:var(--ink)}
+.f2-grid i.fs{background:var(--vio);border-color:var(--vio2)}
+.f2-grid i.all{background:repeating-linear-gradient(135deg,var(--pale) 0 3px,var(--vio) 3px 5px);border-color:var(--vio2)}
+.f2-grid i.edge{box-shadow:4px 0 0 -1px var(--lime)}
+.f2-lg{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px;font:500 12.5px/1.6 var(--zh);color:var(--ink2)}
+.f2-lg li{margin:0;display:flex;align-items:center;gap:6px;font-size:12.5px}
+.f2-lg i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1.5px solid var(--ink3);background:var(--card)}
+.f2-lg i.nd{background:var(--ink);border-color:var(--ink)}
+.f2-lg i.fs{background:var(--vio);border-color:var(--vio2)}
+.f2-lg i.all{background:repeating-linear-gradient(135deg,var(--pale) 0 3px,var(--vio) 3px 5px);border-color:var(--vio2)}
+#fig2 .outs dd{font-size:16px}
+#fig2 #fig2-sol,#fig2 #fig2-first{font-family:var(--zh)}
+
+/* ---------- 图 3 的三张表 ---------- */
+.t3s{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.t3h{margin:0 0 4px;font:700 13px var(--zh)}
+.t3s table.bs th,.t3s table.bs td{padding:6px 7px}
+article .t3s table.bs td.n{font-size:13px}
+
+@media (prefers-reduced-motion:reduce){ .f2-trk i{transition:none} }
+
+/* ---------- 宽度 ---------- */
+@media (max-width:760px){
+  .hb{padding:14px 12px 12px;gap:8px}
+  .hb-hd{font-size:18px}
+  .hbw{display:none!important}
+  .hbn{display:block!important}
+  .hb svg text.rl{font-size:14px}
+  .hb svg text.sl{font-size:12px}
+  .hb svg text.sv{font-size:11px}
+  .hb-say{font-size:14.5px;line-height:1.6}
+  .hb-src{font-size:11.5px}
+  .chw{display:none!important}
+  .chn{display:block!important}
+  .outs.big,.outs.q4{grid-template-columns:1fr 1fr}
+  .outs.big dd{font-size:22px}
+  .f2-grid{gap:2px}
+  .nticks{font-size:10.5px}
+}
+@media print{ .hb{break-inside:avoid} details.tbl summary{display:none} }
+.sg .seg{border-radius:18px}
+.outs dd small{display:block;font:600 12px/1.5 var(--zh);color:var(--ink2)}
+@media (max-width:760px){
+  .outs.big:not(.q4){grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .outs.big:not(.q4) div{padding:8px 10px}
+  .outs.big:not(.q4) dd{font-size:20px}
+}

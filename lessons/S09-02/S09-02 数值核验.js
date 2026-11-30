@@ -123,6 +123,10 @@ const payout = n => Math.max(0, 1000 - waitPay(n)) * (D - n);
 const exp3 = { 20: 0, 30: 0, 40: 0, 50: 5000, 60: 10000, 70: 15000, 80: 20000 };
 for (const n in exp3) ok('图 3 赔付 n=' + n, near(payout(+n), exp3[n]));
 for (const s of ['5,000', '10,000', '15,000', '20,000']) inF(s);
+// 图 3「只保 90%」档的赔付（页面按同一公式显示）：(900 − w) × 留下的人
+const payout90 = n => Math.max(0, 900 - waitPay(n)) * (D - n);
+const exp90 = { 20: 0, 30: 0, 40: 0, 50: 0, 60: 6000, 70: 12000, 80: 18000 };
+for (const n in exp90) ok('图 3 只保 90% 赔付 n=' + n, near(payout90(+n), exp90[n]));
 
 // ---------- 四、图方案表 ----------
 for (const n of [20, 30, 40, 50, 60, 70, 80, 90, 100]) {
@@ -150,8 +154,9 @@ ok('小题 4 道', (lesson.match(/【小题 \d+】/g) || []).length === 4);
 ok('图 3 张', new Set((lesson.match(/【图 (\d+)】/g) || [])).size === 3);
 const ans = [...lesson.matchAll(/\*\*答案：\*\*\s*(\S+)/g)].map(m => m[1].replace(/[。.]$/, ''));
 ok('小题答案：D、B、B、错', ans.length === 4 && ans[0].startsWith('D') && ans[1].startsWith('B') && ans[2].startsWith('B') && ans[3].startsWith('错'), JSON.stringify(ans));
+ok('不含「本阶段最后一课」', !lesson.includes('本阶段最后一课')); ok('国民银行时代的数字在【展开】里', /【展开】国民银行时代的几组数字[\s\S]*?11\.9%/.test(lesson));
 ok('不含北岭银行', !lesson.includes('北岭银行')); ok('不含轧空', !lesson.includes('轧空'));
-ok('用河岸银行', lesson.includes('河岸银行'));
+ok('用桥头银行', lesson.includes('桥头银行')); ok('极简银行不叫河岸银行', !lesson.includes('河岸银行') && !figs.includes('河岸银行'));
 
 console.log(`通过 ${pass}，失败 ${fail}`);
 process.exit(fail ? 1 : 0);

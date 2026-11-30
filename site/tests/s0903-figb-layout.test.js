@@ -1,4 +1,4 @@
-/* 图 B 布局检查（宽、窄两套坐标 × 每一步）：节点框不重叠；连线不穿过无关节点框；
+/* 图 1（保护圈关系图）布局检查（宽、窄两套坐标 × 每一步）：节点框不重叠；连线不穿过无关节点框；
  * 会员在圈内、非会员在圈外；不出界；圈名 / 圈外说明 / 状态标记不压住节点。 */
 'use strict';
 const test = require('node:test');
@@ -42,7 +42,7 @@ const P = H.POS[lay], ring = P.ring;
   // 连线文字（清算代理线的"已宣布终止 / 实际停止时间未核实"）：不压住节点、状态标记，不出界
   const el = H.edgeLabelBoxes(lay, STEP);
   el.forEach(l => {
-    ids.forEach(id => { if (H.NODES[id].ghost && STEP < 11) return; if (inter(l, B[id], 1)) probs.push('连线文字 ' + l.t + ' 压住 ' + id); });
+    ids.forEach(id => { if (H.NODES[id].ghost && STEP < H.GHOST) return; if (inter(l, B[id], 1)) probs.push('连线文字 ' + l.t + ' 压住 ' + id); });
     labs.forEach(m => { if (inter(l, m, 1)) probs.push('连线文字 ' + l.t + ' 压住 ' + m.t); });
     if (l.x - l.w / 2 < 2 || l.x + l.w / 2 > P.w - 2 || l.y - l.h / 2 < (P.vy || 0) + 2 || l.y + l.h / 2 > P.h - 2) probs.push('连线文字出界 ' + l.t);
   });
@@ -51,7 +51,7 @@ const P = H.POS[lay], ring = P.ring;
   return probs;
 }
 for (const lay of ['wide', 'narrow']) {
-  test('图 B 布局（' + lay + '）：每一步都没有重叠和穿线', () => {
+  test('图 1 布局（' + lay + '）：每一步都没有重叠和穿线', () => {
     for (let st = 0; st < H.GSTEPS.length; st++) assert.deepEqual(check(lay, st), [], lay + ' 第 ' + (st + 1) + ' 步');
   });
 }

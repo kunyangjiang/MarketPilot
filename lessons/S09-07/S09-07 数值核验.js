@@ -175,11 +175,20 @@ ok('小题 4 道', quizzes === 4, String(quizzes));
 const figN = [...new Set((body.match(/【图 (\d+)】/g) || []))].length;
 ok('图 3 张', figN === 3, String(figN));
 ok('章节 9 个', (body.match(/^## /gm) || []).length === 9);
-ok('展开 1 个', (body.match(/【展开】/g) || []).length === 1);
+ok('展开 3 个', (body.match(/【展开】/g) || []).length === 3);
 ok('中国对照 1 个', (body.match(/【中国对照】/g) || []).length === 1);
 ok('不出现「北岭银行」与「轧空」', !/北岭银行|轧空/.test(body));
-const firstSys = body.indexOf('系统性风险');
-ok('「系统性风险」首次出现即带 systemic 与 systematic 的区分', firstSys > 0 && body.slice(firstSys, firstSys + 200).includes('systemic risk') && body.slice(firstSys, firstSys + 200).includes('systematic risk'));
+// v1.1：「系统性风险」只指金融体系的风险；分散投资那边只叫「市场风险」，正文不再拿两者对比
+ok('「系统性风险」首次出现带 systemic risk', body.slice(body.indexOf('系统性风险'), body.indexOf('系统性风险') + 40).includes('systemic risk'));
+ok('正文不出现 systematic risk', !/systematic/.test(body));
+ok('正文不出现「那一课」', !/那一课/.test(body.split('### 参考来源')[0]));
+// v1.1：资本购买计划与临时流动性担保计划的比例、费率只在【展开】里
+{
+  const main = body.split('\n').filter(l => !l.startsWith('>')).join('\n');
+  ['2,500 亿', '风险加权资产', '之后 9%', '0.75 个百分点', '2012 年 6 月 30 日'].forEach(t => ok('「' + t + '」不在正文主线', !main.includes(t)));
+  const pts = body.slice(body.indexOf('### 本课要点'), body.indexOf('### 参考来源'));
+  ok('要点不抄 7.476 / 7.776 / 0.64 / 163', !/7\.476|7\.776|0\.64|163/.test(pts));
+}
 ok('正文不出现课号式回指', !/本阶段第|第 ?\d+ ?阶段第|S0\d-\d\d/.test(body.split('### 参考来源')[0]));
 ok('「道德风险」不在正文展开定义', !/\*\*道德风险\*\*/.test(body));
 ok('小题都有提示与答案', (body.match(/\*\*提示：\*\*/g) || []).length === 4 && (body.match(/\*\*答案：\*\*/g) || []).length === 4);

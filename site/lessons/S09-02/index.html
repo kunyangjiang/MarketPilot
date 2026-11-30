@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>为什么每个人都想保护存款，却可能共同造成银行挤兑？ · S09-02 · MarketPilot</title>
+<meta name="description" content="MarketPilot S09-02：一家只有 100 位储户的桥头银行，账没有问题，为什么门口的队伍会让人人都想去排队。先到先得与贷款贱卖、40 人的门槛、平静与挤兑两个都稳的局面；挤兑来自恐慌还是坏消息；把两者合在一起的模型；存款保险与暂停兑付改变了什么。">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2212%22 fill=%22%23D4FF3A%22 stroke=%22%23111827%22 stroke-width=%227%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<a class="skip" href="#lesson-body">跳到正文</a>
+
+<header class="top"><div class="w">
+  <a class="logo" href="../../"><i></i>MarketPilot</a>
+  <nav class="mainnav" aria-label="主导航">
+    <a href="../../">首页</a>
+    <a href="../../#courses" aria-current="page">课程</a>
+    <a href="../../#stories">故事</a>
+  </nav>
+  <a class="sbtn" href="../../?search=" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>搜索</span></a>
+</div>
+<div class="rprog" aria-hidden="true"><i id="rprog"></i></div>
+</header>
+
+<main class="w" id="main">
+  <div class="crumb"><a href="../../#courses">课程</a><span>/</span><a href="../../#layer-3">第三层 互动、投机与危机</a><span>/</span><a href="../../#S09">S09 金融危机与系统性风险</a><span>/</span>第 2 课</div>
+
+  <section class="lhero" aria-labelledby="lesson-title">
+    <div class="card l">
+      <div class="lab">MarketPilot · S09 金融危机与系统性风险 · 第 2 课</div>
+      <h1 id="lesson-title">为什么每个人都想保护存款，却可能共同造成银行挤兑？</h1>
+      <p class="q">储户的决定为什么取决于其他储户？存款保险改变了什么？</p>
+      <p class="goal"><b>学习目标</b>能用收益表说明挤兑可以是一种自我实现的结果，并介绍认为挤兑主要由基本面驱动的对立观点</p>
+    </div>
+    <figure class="hb" aria-labelledby="hb-hd">
+      <div class="hb-hd"><span id="hb-hd">同一本账，两种结局</span><span class="hb-k">原创示意 · 数字为本课假设</span></div>
+      <svg class="hbw" viewBox="0 0 640 208" aria-hidden="true"><text class="rl" x="0" y="26"><tspan class="rk">欠储户</tspan></text><text class="rs" x="0" y="49">100 位 × $1,000</text><rect class="dep" x="160" y="10" width="400" height="46" rx="4"/><text class="sl dep" x="360" y="38" text-anchor="middle">存款 $100,000</text><text class="rl" x="0" y="98"><tspan class="rk">大家都等</tspan></text><text class="rs" x="0" y="121">一年后分出 $110,000</text><rect class="cash" x="160" y="82" width="80" height="46" rx="4"/><text class="sl cash" x="200" y="101" text-anchor="middle">现金</text><text class="sv cash" x="200" y="118" text-anchor="middle">$20,000</text><rect class="loan" x="240" y="82" width="360" height="46" rx="4"/><text class="sl loan" x="420" y="110" text-anchor="middle">贷款到期收回 $90,000</text><text class="rl" x="0" y="170"><tspan class="rk">大家都挤</tspan></text><text class="rs" x="0" y="193">今天只付得出 $80,000</text><rect class="cash" x="160" y="154" width="80" height="46" rx="4"/><text class="sl cash" x="200" y="173" text-anchor="middle">现金</text><text class="sv cash" x="200" y="190" text-anchor="middle">$20,000</text><rect class="loan" x="240" y="154" width="240" height="46" rx="4"/><text class="sl loan" x="360" y="182" text-anchor="middle">贷款七五折卖出 $60,000</text><rect class="gone" x="480" y="154" width="120" height="46" rx="4"/><text class="sl gone" x="520" y="173" text-anchor="middle">蒸发</text><text class="sv gone" x="520" y="190" text-anchor="middle">$30,000</text><line class="owe" x1="560" x2="560" y1="56" y2="206"/></svg>
+      <svg class="hbn" viewBox="0 0 340 248" aria-hidden="true"><text class="rl" x="0" y="20"><tspan class="rk">欠储户</tspan>　100 位 × $1,000</text><rect class="dep" x="0" y="30" width="283.3" height="46" rx="4"/><text class="sl dep" x="141.7" y="58" text-anchor="middle">存款 $100,000</text><text class="rl" x="0" y="102"><tspan class="rk">大家都等</tspan>　一年后分出 $110,000</text><rect class="cash" x="0" y="112" width="56.7" height="46" rx="4"/><text class="sl cash" x="28.3" y="131" text-anchor="middle">现金</text><text class="sv cash" x="28.3" y="148" text-anchor="middle">$20,000</text><rect class="loan" x="56.7" y="112" width="255" height="46" rx="4"/><text class="sl loan" x="184.2" y="140" text-anchor="middle">贷款到期 $90,000</text><text class="rl" x="0" y="184"><tspan class="rk">大家都挤</tspan>　今天只付得出 $80,000</text><rect class="cash" x="0" y="194" width="56.7" height="46" rx="4"/><text class="sl cash" x="28.3" y="213" text-anchor="middle">现金</text><text class="sv cash" x="28.3" y="230" text-anchor="middle">$20,000</text><rect class="loan" x="56.7" y="194" width="170" height="46" rx="4"/><text class="sl loan" x="141.7" y="222" text-anchor="middle">七五折卖出 $60,000</text><rect class="gone" x="226.7" y="194" width="85" height="46" rx="4"/><text class="sl gone" x="255" y="213" text-anchor="middle">蒸发</text><text class="sv gone" x="255" y="230" text-anchor="middle">$30,000</text><line class="owe" x1="283.3" x2="283.3" y1="76" y2="246"/></svg>
+      <p class="sr">示意图：桥头银行欠 100 位储户共 $100,000。大家都等，现金 $20,000 加贷款到期收回的 $90,000，一年后能分出 $110,000；大家今天都来取，贷款只能七五折卖出 $60,000，一共只付得出 $80,000，$30,000 蒸发了</p>
+      <p class="hb-say">账一点没变，变的只是大家对彼此的预期</p>
+      <p class="hb-src">桥头银行是本课虚构的极简银行，账面与七五折都是教学假设</p>
+    </figure>
+  </section>
+
+  <div class="card reader">
+    <nav class="ltoc" aria-label="本课章节">
+      <div class="lab">本课 9 节</div>
+      <ol id="toc">
+        <li><a href="#s1"><span class="n">01</span>星期二早上九点</a></li>
+        <li><a href="#s2"><span class="n">02</span>这家银行的账</a></li>
+        <li><a href="#s3"><span class="n">03</span>队伍里每多一个人</a></li>
+        <li><a href="#s4"><span class="n">04</span>四十个人的门槛</a></li>
+        <li><a href="#s5"><span class="n">05</span>谁先慌</a></li>
+        <li><a href="#s6"><span class="n">06</span>另一种看法：没有太阳黑子，只有坏消息</a></li>
+        <li><a href="#s7"><span class="n">07</span>能不能合在一起</a></li>
+        <li><a href="#s8"><span class="n">08</span>保险改变了什么</a></li>
+        <li><a href="#s9"><span class="n">09</span>回到门口</a></li>
+        <li><a href="#keys"><span class="n">··</span>本课要点</a></li>
+        <li><a href="#srcs"><span class="n">··</span>来源</a></li>
+      </ol>
+    </nav>
+
+    <article id="lesson-body" tabindex="-1">
+<section id="s1" aria-labelledby="h-s1"><h2 id="h-s1" tabindex="-1"><span class="hn">第 01 节</span>星期二早上九点</h2>
+<p>这个星期二，你路过桥头银行，门口站着十几个人。</p>
+<p>你在这家银行有 $1,000，随时可以取。你不缺钱，本来打算继续放着。这是一家只有 100 位储户的小银行，上个月公布的账没有问题，也没有谁说过它会出事。可队伍里有人在低声说话，柜员的抽屉一次又一次拉开。</p>
+<p>你要不要也去排队？</p>
+<p>直觉大概有两种。一种说：账没问题，我不动，慌什么。另一种说：万一别人都取了呢，先到先得。第二种听上去像是被吓着了，可它未必算错。把这家银行的账摊开，就能看出它什么时候是对的。</p>
+</section>
+
+<section id="s2" aria-labelledby="h-s2"><h2 id="h-s2" tabindex="-1"><span class="hn">第 02 节</span>这家银行的账</h2>
+<p>先摆账，数字都是假设。桥头银行有 100 位储户，每人存了 $1,000，一共欠储户 $100,000。它把其中 $20,000 留作现金，其余 $80,000 借了出去，是一年后到期的贷款。</p>
+<div class="tblw"><table class="bs"><thead><tr><th>桥头银行 · 资产</th><th>金额</th><th>桥头银行 · 负债</th><th>金额</th></tr></thead><tbody><tr><td>现金</td><td class="n">$20,000</td><td>存款（100 位储户，每人 $1,000）</td><td class="n">$100,000</td></tr><tr><td>贷款（一年后到期）</td><td class="n">$80,000</td><td></td><td></td></tr><tr class="tot"><td>合计</td><td class="n">$100,000</td><td>合计</td><td class="n">$100,000</td></tr></tbody></table></div>
+<p>账面上看不出两个数字，它们决定了后面的一切。</p>
+<p>第一个：这些贷款如果等到期，能收回 $90,000，比借出去的多 12.5%。可如果银行等不及，今天就要把贷款卖给别人，买家只肯按七五折付钱，$80,000 的贷款只能换回 $60,000。</p>
+<p>第二个：存款合同。储户可以随时来取，提前取一律只拿本金 $1,000。不取的人，等贷款到期，把银行剩下的钱平分；一切正常的话，每人能拿到 $1,125。银行按储户到柜台的先后付钱，一人 $1,000，付完为止，它不会先停下来重新分配。这个规则叫<strong>先到先得</strong>（sequential service）。</p>
+<p>再加一件平常事：任何一周里，总有人正好要用钱，买房、交学费、付医药费。假设这一周恰好有 20 位储户要用钱，他们不管怎样都会来取。20 个人取走 $20,000，正好用完银行的现金，一张贷款都不用卖，剩下 80 位储户在一年后每人拿 $90,000 ÷ 80 = $1,125。这是银行平静的一周。</p>
+<p>把账和合同放在一起看：存款随时可取，贷款一年才能收回，两头对不上。银行靠这种不匹配赚钱，也靠它给储户提供「随时能取」的方便。这就是上一课说的期限错配，它的危险在于，银行的资产可能并不差，只是要现在变成现金时，值不了账面上那么多。</p>
+<p>桥头银行正是这样。等到到期，它有 $20,000 现金加 $90,000 贷款，足以偿还 $100,000 的存款；可如果今天就要一次兑现，贷款只能卖到 $60,000，连同现金一共 $80,000，不够还。它没有资不抵债，只是流动性不足。</p>
+<p>这个模型出自戴蒙德和迪布维格 1983 年发表在《政治经济学期刊》（<em>Journal of Political Economy</em>）上的论文，是研究银行挤兑最常被引用的起点。上面的数字是为这一课改编的，不是原文的数字。按后来的研究者概括，原模型的结构是这样的：储户事先不知道自己会不会很快要用钱；银行的长期资产提前变现代价高昂；银行按先到先得的顺序付钱；银行的存款合同并不是一个糟糕的设计，它让可能要用钱的人也敢把钱放进收益更高的长期投资里。这些，下面的算例里都有。</p>
+</section>
+
+<section id="s3" aria-labelledby="h-s3"><h2 id="h-s3" tabindex="-1"><span class="hn">第 03 节</span>队伍里每多一个人</h2>
+<p>现在你站在队尾，要决定取不取。你不急着用钱，所以你只关心一件事：如果这一周一共有 n 位储户取走了钱，留下来的人到时候能拿到多少？</p>
+<p>先算 n = 50。50 位储户取走 $50,000：先用掉 $20,000 现金，还差 $30,000，只能把贷款卖掉；七五折，要卖出面值 $40,000 的贷款，才能换回 $30,000。银行手里还剩面值 $40,000 的贷款，一年后到期价值 $40,000 × 1.125 = $45,000，由没取的 50 位储户平分，每人 $900。</p>
+<p>留在队伍外的人，拿到的比平静时少了 $225，因为银行替取钱的人付了一笔折价的代价，这笔代价最后落在留下的人头上。</p>
+<figure class="pf" id="fig1" aria-labelledby="fig1-t">
+  <figcaption class="pf-hd"><span class="flab">图 1</span><span id="fig1-t">队伍里有多少人</span><span class="kind model">教学模型</span></figcaption>
+  <p class="pf-desc">拖动滑块，或点「上一档」「下一档」，选这一周一共有多少位储户取走了钱</p>
+  <div class="ctl nctl">
+    <div class="nsl"><label class="rng" for="fig1-r">这一周一共取走 <span class="val" id="fig1-rv">50 人</span><input type="range" id="fig1-r" min="0" max="8" step="1" value="3" aria-valuetext="50 人"></label>
+    <span class="nticks" aria-hidden="true"><span>20</span><span>30</span><span>40</span><span>50</span><span>60</span><span>70</span><span>80</span><span>90</span><span>100</span></span></div>
+    <span class="nbtn"><button type="button" data-d="-1" aria-controls="fig1-r">上一档</button><button type="button" data-d="1" aria-controls="fig1-r">下一档</button></span>
+  </div>
+  <div class="pf-stage ch">
+    <svg class="chw" id="fig1-cw" viewBox="0 0 720 300" aria-hidden="true"></svg>
+    <svg class="chn" id="fig1-cn" viewBox="0 0 320 300" aria-hidden="true"></svg>
+  </div>
+  <dl class="outs big">
+    <div class="ow"><dt>等的人最后拿到</dt><dd id="fig1-w">—</dd></div>
+    <div class="ot"><dt>取的人拿到</dt><dd id="fig1-t2">—</dd></div>
+    <div class="ob"><dt>哪边更好</dt><dd id="fig1-b">—</dd></div>
+  </dl>
+  <p class="verdict" id="fig1-say" aria-live="polite"></p>
+  <details class="tbl"><summary>表格：九档人数下两边各拿多少</summary><div class="tblw"><table class="bs"><thead><tr><th>取走总人数</th><th>等的人拿到</th><th>取的人拿到</th><th>哪边更好</th></tr></thead><tbody>
+    <tr><td class="n">20</td><td class="n">$1,125</td><td class="n">$1,000</td><td>等</td></tr>
+    <tr><td class="n">30</td><td class="n">$1,071</td><td class="n">$1,000</td><td>等</td></tr>
+    <tr><td class="n">40</td><td class="n">$1,000</td><td class="n">$1,000</td><td>一样</td></tr>
+    <tr><td class="n">50</td><td class="n">$900</td><td class="n">$1,000</td><td>取</td></tr>
+    <tr><td class="n">60</td><td class="n">$750</td><td class="n">$1,000</td><td>取</td></tr>
+    <tr><td class="n">70</td><td class="n">$500</td><td class="n">$1,000</td><td>取</td></tr>
+    <tr><td class="n">80</td><td class="n">$0</td><td class="n">$1,000</td><td>取</td></tr>
+    <tr><td class="n">90</td><td class="n">$0</td><td class="n">$889（期望）</td><td>取</td></tr>
+    <tr><td class="n">100</td><td class="n">$0</td><td class="n">$800（期望）</td><td>取</td></tr>
+  </tbody></table></div></details>
+  <p class="pf-note">取走总人数包括那 20 位本来就要用钱的储户。超过 80 人时，银行付完 80 个人就没钱了，取的人拿到多少看排第几，这里写的是位置随机时的期望</p>
+</figure>
+<div class="quiz" id="q1" data-answer="3">
+  <p class="qq"><span class="qh">小题 1</span>按上面的规则，如果这一周一共有 60 位储户取走了钱，没取的人一年后每人能拿到多少？</p>
+  <ul class="opts"><li>$1,125</li><li>$1,000</li><li>$900</li><li>$750</li></ul>
+  <p class="qhint" hidden><b>提示：</b>先算 60 位储户要取走多少，现金够不够；不够的部分要卖多少面值的贷款（七五折）；剩下的贷款到期值是面值乘 1.125，再除以留下的人数。</p>
+  <p class="qans" hidden><b>答案：</b>D。要付 $60,000，现金 $20,000，还差 $40,000，七五折要卖出面值约 $53,333 的贷款；剩下约 $26,667 的贷款，到期值 $30,000，由 40 位留下的储户平分，每人 $750。</p>
+</div>
+</section>
+
+<section id="s4" aria-labelledby="h-s4"><h2 id="h-s4" tabindex="-1"><span class="hn">第 04 节</span>四十个人的门槛</h2>
+<p>回到你的问题。你不急着用钱，要在「现在取」和「再等一等」之间选。</p>
+<p>取：只要你排在前 80 名，就能拿到 $1,000。等：拿到上面算的那个数，它随取钱的人数下降。把两边放在一起，答案由人数决定。如果这一周取钱的人数不超过 40（包括那 20 位本来就要用钱的），等的人至少能拿到 $1,000，等比取好；人数一旦超过 40，等的人就拿不到 $1,000 了，取比等好。40 就是门槛。换个说法：80 位本来不急的储户里，如果有超过 20 位也去取了，剩下的人最好也去。</p>
+<details class="more"><summary>展开：40 这个门槛是怎么算出来的</summary><p>设这一周共有 n 位储户取走（20 ≤ n ≤ 80）。要付 1,000n，现金 20,000，其余 1,000n − 20,000 靠卖贷款，按七五折要卖出面值（1,000n − 20,000）÷ 0.75；剩下贷款的面值是 80,000 减去它，到期值再乘 1.125，除以留下的 100 − n 人。化简后，留下的人每人拿 1,500 × (80 − n) ÷ (100 − n) 美元。令它等于 1,000，解出 n = 40。n = 20 时是 1,125，n = 80 时银行已无可分，是 0。</p><p>这是一个手算就能复核的教学公式，不是估计出来的参数。换一组折价率或收益率，门槛会移动，结构不变。</p></details>
+<p>这就带出了挤兑最反直觉的地方：<strong>你要不要取，取决于别人取不取。</strong>别人越多取，你越想取，这叫<strong>策略互补</strong>（strategic complementarity）。讲协调博弈时说过，人人想和别人选到一起时，可能有不止一个均衡。银行柜台前正是这样：</p>
+<p>一个均衡是人人安静。80 位不急的储户都等着，取钱的只有那 20 位，n = 20，等的人拿到 $1,125。此时谁单独改去排队，只拿到 $1,000，少了 $125，没有人想改。</p>
+<p>另一个均衡是人人挤兑。80 位不急的储户都来排队，n = 100，银行付完 80 个人的 $80,000 就没钱了。在先到先得之下，排在第 81 名以后的 20 个人什么也拿不到。你不知道自己排第几，随机一点来看，期望只有 $1,000 × 80 ÷ 100 = $800。可是如果你这时不排队呢？那你等到的是 0，因为银行已经付光了。取，期望 $800；不取，0。这时每个人单独看，都应当取，没有人想单独改。</p>
+<p>两个均衡都稳，选哪一个，不取决于银行的账，只取决于大家怎样预期彼此：每个人都预期别人会取，所以每个人都取，预期就成了真。预期靠自己的实现证明自己，这叫<strong>自我实现</strong>（self-fulfilling）。后一个局面就是<strong>挤兑</strong>（bank run）：大批储户在同一时间赶来取款。</p>
+<p>这两个均衡有好坏之分，而且坏的那个远远更糟。平静时银行最后分出去的钱是 20 × $1,000 + 80 × $1,125 = $110,000；挤兑时只付出了 $80,000。那 $30,000 的差额没有流到任何人手里，它是贷款被打折贱卖时蒸发掉的。每个人都在对自己合理地行动，没有人犯错，却合起来毁掉了 $30,000。</p>
+<p>还有一点值得单独说一句：银行没有变坏。账面一点没动，换的只是人们对彼此的预期。</p>
+</section>
+
+<section id="s5" aria-labelledby="h-s5"><h2 id="h-s5" tabindex="-1"><span class="hn">第 05 节</span>谁先慌</h2>
+<p>好，两个均衡都存在。可是什么让人们从一个走到另一个？</p>
+<p>戴蒙德和迪布维格没有回答。他们只是列举了几种可能的触发物：一份偶然的盈利报告，别家银行门口看到的一场挤兑，一份悲观的政府预测，甚至「太阳黑子」（sunspot），意思是任何与银行真实状况无关、但大家都看得见并且据此预期的东西。这个空白后来被人指了出来：模型没有说信念怎样形成，所以没法拿真实数据去检验它。卡洛米里斯和戈顿 1991 年的一篇综述转述了这个批评，后面还会用到这篇综述。</p>
+<p>真实世界里，慌是怎样传开的？有一项研究给了一幅罕见的近景。艾耶和普里拿到了印度古吉拉特邦一家合作银行 2001 年 3 月的储户逐笔取款记录，精确到分钟。当时当地一家大得多的合作银行因贷款欺诈倒闭，这家银行与它没有同业往来，也没有放款给它，论文称它是一家偿付没有问题的银行；但几天之内它同样遭到了挤兑。</p>
+<p>作者借用了研究疾病传播的方法，估算储户之间「传染」的概率。他们发现：同一街区、同一族群、由同一位介绍人引荐开户的储户，更容易一起取款；开户时间更长、在这家银行借过款的储户，更不容易跑。挤兑过去之后，跑掉的储户大多没有再回来：即使银行没出任何问题，这场挤兑留下的损失也不会自己消失。</p>
+<p>研究本身说的是：取款沿着社会关系传开，而这家银行与倒闭的那家并无基本面上的联系。至于排队为什么会让人更想排队，可以这样理解：队伍是一条信息。你看到别人在取，会想他们是不是知道了什么，而他们也可能在这样想你。这和前面讲过的信息瀑布是同一类机制，只是论文没有去检验这一层。</p>
+<details class="more"><summary>展开：这项研究具体做了什么</summary><p>作者用的是那家银行总行的两类账户：定期存款（4,574 位储户）和活期或储蓄账户（10,691 位储户），时间点是倒闭银行出事的 2001 年 3 月 13 日。他们把储户是否在 3 月 13 日到 15 日取走了定期存款，或取走了活期余额的 75% 以上，定为「跑」。街区、族群（按姓氏分为少数族群与其他）和开户介绍人三种关系，分别用来衡量社会联系；账户年龄和是否借款，用来衡量与银行关系的长短与深浅。论文借用流行病学的方法，利用分钟级的数据估计储户之间的传染概率。这里只引用与本课有关的几条结论，不展开计量方法。</p></details>
+</section>
+
+<section id="s6" aria-labelledby="h-s6"><h2 id="h-s6" tabindex="-1"><span class="hn">第 06 节</span>另一种看法：没有太阳黑子，只有坏消息</h2>
+<p>讲到这里，你可能会觉得：挤兑是一场集体情绪。可是研究银行恐慌的人里，有相当一部分不这么看。</p>
+<p>先回到桥头银行。刚才的结论有一个前提：贷款到期能收回 $90,000。假如事情不是这样，坏消息传来，借款人出了问题，贷款到期只能收回 $76,000，也就是每 $1 贷款只收回 95 美分，会怎么样？</p>
+<p>这时银行的账变了：到期现金加贷款共 $96,000，低于它欠储户的 $100,000，它已经资不抵债。留下的人，哪怕只有那 20 位真正用钱的人取走，等到贷款到期，每人也只能拿到 $76,000 ÷ 80 = $950，比现在取少 $50。不需要任何人协调，每一位储户单独算，都该取。这样的挤兑不是自我实现的，是账本本身逼出来的。</p>
+<figure class="pf" id="fig2" aria-labelledby="fig2-t">
+  <figcaption class="pf-hd"><span class="flab">图 2</span><span id="fig2-t">同一家银行，三种账面</span><span class="kind model">教学模型</span></figcaption>
+  <p class="pf-desc">选「贷款到期时每 $1 能收回多少」，看银行还够不够还，以及要有多少人先去取，剩下的人才该跟着取</p>
+  <div class="ctl">
+    <span class="sg"><span class="sgl" id="fig2-g-l">贷款到期时每 $1 收回</span><span class="seg" role="group" aria-labelledby="fig2-g-l"><button type="button" data-v="0.95" aria-pressed="false">0.95</button><button type="button" data-v="1" aria-pressed="false">1.00</button><button type="button" data-v="1.0625" aria-pressed="false">1.0625</button><button type="button" data-v="1.125" aria-pressed="true">1.125</button><button type="button" data-v="1.25" aria-pressed="false">1.25</button></span></span>
+  </div>
+  <div class="pf-stage f2">
+    <div class="f2-sol">
+      <p class="f2-h">到期时银行一共有多少，够不够还欠储户的 $100,000</p>
+      <div class="f2-trk" aria-hidden="true"><i id="fig2-bar"></i><span class="f2-owe" style="left:83.33%"><em>欠储户 $100,000</em></span></div>
+    </div>
+    <div class="f2-q">
+      <p class="f2-h">100 位储户：要有多少位不急的先去取</p>
+      <div class="f2-grid" id="fig2-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <ul class="f2-lg" aria-hidden="true"><li><i class="nd"></i>本来就要用钱的 20 位</li><li><i class="fs"></i>先行者：超过这么多人先取，其余的人就该跟着取</li><li><i class="all"></i>每个人单独算都该取</li><li><i></i>其余不急的储户</li></ul>
+    </div>
+  </div>
+  <dl class="outs q4">
+    <div><dt>到期总额</dt><dd id="fig2-tot">—</dd></div>
+    <div><dt>偿付能力</dt><dd id="fig2-sol">—</dd></div>
+    <div><dt>触发门槛（取走总人数）</dt><dd id="fig2-thr">—</dd></div>
+    <div><dt>不急的储户中先行者</dt><dd id="fig2-first">—</dd></div>
+  </dl>
+  <p class="verdict" id="fig2-say" aria-live="polite"></p>
+  <details class="tbl"><summary>表格：五种账面</summary><div class="tblw"><table class="bs"><thead><tr><th>到期收回（每 $1 面值）</th><th>到期总额</th><th>偿付能力</th><th>触发门槛（取走总人数）</th><th>不急的储户中先行者</th><th>结果</th></tr></thead><tbody>
+    <tr><td class="n">0.95</td><td class="n">$96,000</td><td>资不抵债</td><td>不适用</td><td>不需要</td><td>每个人单独算都该取，只有挤兑一个结果</td></tr>
+    <tr><td class="n">1.00</td><td class="n">$100,000</td><td>刚够还</td><td class="n">20</td><td>0</td><td>只要有人多取，其余的人就该跟</td></tr>
+    <tr><td class="n">1.0625</td><td class="n">$105,000</td><td>够还</td><td class="n">32</td><td>超过 12 位</td><td>两个局面都稳</td></tr>
+    <tr><td class="n">1.125</td><td class="n">$110,000</td><td>够还</td><td class="n">40</td><td>超过 20 位</td><td>两个局面都稳</td></tr>
+    <tr><td class="n">1.25</td><td class="n">$120,000</td><td>够还</td><td class="n">50</td><td>超过 30 位</td><td>两个局面都稳，门槛更高</td></tr>
+  </tbody></table></div></details>
+  <p class="pf-note">这是教学玩具，不是对真实银行的估计；真实的储户看不到准确的到期收回率。其余条件与图 1 相同：现金 $20,000，贷款面值 $80,000，提前卖按七五折</p>
+</figure>
+<p>图里的数字能读出几个意思。贷款到期收回得越多，银行越稳，触发挤兑需要的先行者也越多：1.0625 时，80 位不急的储户里超过 12 位先取，剩下的人就该跟着取；1.125 时是超过 20 位（就是上一节的 40 人门槛）；1.25 时要超过 30 位。收回恰好 $1 时，门槛是 0：只要有一位不急的储户取了，其余人就该跟。再往下，收回不足 $1，银行资不抵债，不需要先行者。</p>
+<p>在图里，你还能看到：这个玩具模型里，只要银行的资产提前变现会打折，坏均衡就一直存在，哪怕账很好。它只是需要更多人先慌。</p>
+<p>那么，真实的银行恐慌是哪一种？</p>
+<p>卡洛米里斯和戈顿那篇综述，专门检验这个问题，数据来自美国国民银行时代（1863—1913）的几次恐慌。他们比较了两种解释。第一种叫「随机取款」：恐慌源于储户的随机取款冲击，比如农忙季节乡下的现金需求，戴蒙德—迪布维格模型被他们归入这一类。第二种叫「信息不对称」：储户看不清每家银行的资产有多好，听到坏的宏观消息，就会担心银行要出事，因为不知道哪家银行受影响，他们就从所有银行取款。</p>
+<p>检验的结果偏向后一种。季节性的现金需求解释不了恐慌：恐慌之前的季节压力，并不比没有恐慌的年份更大。真正走在恐慌前面的，是坏消息，比如股价大跌、倒闭企业的负债猛增。</p>
+<details class="more"><summary>展开：国民银行时代的几组数字</summary><p>两位作者比较了恐慌年份与其他年份的取款和准备金变化，发现恐慌发生之前的季节压力并不更大。坏消息一边：在 23 个三个月内股价下跌超过 5% 的时段里，有 9 个出现在恐慌之前或与恐慌同时；恐慌前的五个时段，名义股价平均下跌 11.9%，扣除物价变化后平均下跌 11.4%。戈顿 1988 年的研究还称，每当企业倒闭的负债增长到某个临界值，美国就出现恐慌，没到这个值就没有。</p><p>两位作者也指出，那个时期恐慌之后，存款人的损失其实很小：最糟的一次，每 1 美元存款损失 2.1 美分。</p></details>
+<div class="quiz" id="q2" data-answer="1">
+  <p class="qq"><span class="qh">小题 2</span>一家银行在一阵传闻后遭到挤兑。事后审计发现，银行的资产其实完全良好。这能不能说明，这场挤兑是纯粹的自我实现？</p>
+  <ul class="opts"><li>能，资产好说明没有基本面的原因</li><li>不能，储户当时看不到审计的结果，事后才知道的好账，不等于当时他们有理由相信的账</li><li>能，因为只有自我实现的挤兑才会发生在好银行</li><li>不能，因为挤兑一定来自坏资产</li></ul>
+  <p class="qhint" hidden><b>提示：</b>想一想储户做决定的时候，手里有的是什么信息，审计结果是什么时候才出来的。</p>
+  <p class="qans" hidden><b>答案：</b>B。事后好账，和「挤兑与自我实现一致」是相容的，但不能单独证明它：储户当时看到的信息可能让他们合理地怀疑账面，而且他们没法逐家核实。A 把事后才知道的当成当时已知的；C 说反了，资产坏的银行也会被挤兑；D 把「可能」当成了「一定」。</p>
+</div>
+<p>要注意这些证据的范围：这是一个时期（1863—1913）、一个国家（美国）的银行体系，当时没有存款保险，银行大多只有一家营业所，没法靠分行分散风险。两位作者也说，大萧条时期的恐慌性质不同，不在这项检验之内。但它有一个很实用的含义：两种解释，对政策的建议不同。如果恐慌来自储户对现金的需求，多发一些现金就能压住；如果来自对银行会不会出事的担心，现金本身帮不上忙，要有办法让储户相信银行的资产没问题，比如以资产作抵押的贷款，或者直接保证存款。</p>
+</section>
+
+<section id="s7" aria-labelledby="h-s7"><h2 id="h-s7" tabindex="-1"><span class="hn">第 07 节</span>能不能合在一起</h2>
+<p>「基本面还是恐慌」，一定要二选一吗？</p>
+<p>回头看桥头银行的两种情形。账很好时，有两个都稳的局面，选哪个看预期；账很差时，只有一个局面，挤兑。这样分开看，有点生硬：真实的储户谁也看不到银行的真实收回率，大家只能看到一点模糊的线索，比如传闻、行业新闻、街坊的议论。每个人拿到的线索还不一样。</p>
+<p>高盛斯坦和保兹纳 2005 年发表在《金融学期刊》（<em>Journal of Finance</em>）上的论文，就是从这里出发的。他们在戴蒙德—迪布维格的框架里做了一个改动：假设每位储户都只能看到一个带噪声的、各不相同的私人信号，用来猜银行的基本面有多好。</p>
+<p>这个小改动的后果很大：两个均衡不再并存，只剩一个。银行的基本面低于某个门槛，每个人都挤兑；高于，没有人挤兑。更重要的是，这个门槛的位置，高于银行真正撑不下去的那个点。夹在两者之间，银行本来是能撑住的，但因为每个人担心别人的行动，挤兑还是发生了。作者称之为「恐慌引起的挤兑」（panic-based runs）。</p>
+<p>这样，基本面与恐慌就合在一个模型里：基本面决定挤兑会不会发生，而在一个区间里，发生的原因是担心别人的行动。因为门槛由基本面决定，模型还可以回答一个戴蒙德—迪布维格没法回答的问题：挤兑发生的可能性有多大，它又怎样随银行承诺的条件变化。据这篇论文的讲义，银行承诺的提前取款金额越高，门槛越高，挤兑发生的范围越大。</p>
+<p>讲多重均衡时提过一个提醒：只要稍微放松「人人对环境了解完全相同」这个假设，多重均衡往往站不住，只剩一个。高盛斯坦与保兹纳做的，正是这件事。要说清楚的是，这是一个理论模型，它说明两种看法可以共存，并没有判定真实的银行恐慌里哪一部分是基本面、哪一部分是恐慌。前面那两项经验研究，一项发现取款沿着社会关系传开，一项发现恐慌前有坏消息，各自只覆盖一种场景。本课读到的材料里，没有谁给出过一个公认的比例。</p>
+</section>
+
+<section id="s8" aria-labelledby="h-s8"><h2 id="h-s8" tabindex="-1"><span class="hn">第 08 节</span>保险改变了什么</h2>
+<p>2007 年 9 月，英国出现了一幅很多人记得的画面：北岩银行（Northern Rock）的营业厅外，储户排起长队。英格兰银行副行长坎利夫十年后回顾说，这是英国自 1866 年奥弗伦德—格尼银行（Overend Gurney）倒闭以来的第一场大规模银行挤兑。事情的起因是，市场得知这家银行从英格兰银行获得了紧急流动性支持。</p>
+<p>那时英国也有存款保护制度，但它实行「共同承担」（co-insurance）：储户只有头 2,000 英镑是全额保护的。坎利夫的说法是，存款超过这个数的人有很强的动机去挤兑，而他们也确实这么做了。2007 年 9 月 17 日，财政大臣宣布保证北岩银行的全部存款。</p>
+<p>先看这个故事在桥头银行的账上是什么样子。</p>
+<p>假设有一家保险机构，向每一位没取款、等到期的储户保证：至少拿回 $1,000 本金。这时你再做选择：取，$1,000；等，至少 $1,000，运气好是 $1,125。等永远不会比取差，没有任何理由提前赶去排队，坏均衡消失了。更妙的是，既然没人去挤，保险机构一分钱也不用赔。按后来的概括，戴蒙德和迪布维格的论证思路正是这样：保险的力量来自它让挤兑不再值得；而挤兑不发生，它就不用赔。</p>
+<figure class="pf" id="fig3" aria-labelledby="fig3-t">
+  <figcaption class="pf-hd"><span class="flab">图 3</span><span id="fig3-t">保险开关</span><span class="kind model">教学模型</span></figcaption>
+  <p class="pf-desc">这里假设挤兑仍然发生，保险只对没取的人兜底；真正有了保险，没人去挤，也就不用赔</p>
+  <div class="ctl">
+    <span class="sg"><span class="sgl" id="fig3-c-l">保险</span><span class="seg" role="group" aria-labelledby="fig3-c-l"><button type="button" data-v="0" aria-pressed="false">没有保险</button><button type="button" data-v="1000" aria-pressed="true">保证本金 $1,000</button><button type="button" data-v="900" aria-pressed="false">只保 90%（$900）</button></span></span>
+  </div>
+  <div class="ctl nctl">
+    <div class="nsl"><label class="rng" for="fig3-r">这一周一共取走 <span class="val" id="fig3-rv">60 人</span><input type="range" id="fig3-r" min="0" max="6" step="1" value="4" aria-valuetext="60 人"></label>
+    <span class="nticks" aria-hidden="true"><span>20</span><span>30</span><span>40</span><span>50</span><span>60</span><span>70</span><span>80</span></span></div>
+    <span class="nbtn"><button type="button" data-d="-1" aria-controls="fig3-r">上一档</button><button type="button" data-d="1" aria-controls="fig3-r">下一档</button></span>
+  </div>
+  <div class="pf-stage ch">
+    <svg class="chw" id="fig3-cw" viewBox="0 0 720 300" aria-hidden="true"></svg>
+    <svg class="chn" id="fig3-cn" viewBox="0 0 320 300" aria-hidden="true"></svg>
+  </div>
+  <dl class="outs big q4">
+    <div class="ow"><dt>等的人最少拿到</dt><dd id="fig3-w">—</dd></div>
+    <div class="ot"><dt>取的人</dt><dd id="fig3-t2">—</dd></div>
+    <div class="ob"><dt>哪边更好</dt><dd id="fig3-b">—</dd></div>
+    <div class="op"><dt>保险机构要赔</dt><dd id="fig3-p">—</dd></div>
+  </dl>
+  <p class="verdict" id="fig3-say" aria-live="polite"></p>
+  <details class="tbl"><summary>表格：三种保险下的七档人数</summary><div class="tblw"><div class="t3s">
+  <div class="t3"><p class="t3h">没有保险</p><table class="bs"><thead><tr><th>取走</th><th>等的人最少拿到</th><th>更好</th><th>保险机构赔</th></tr></thead><tbody>
+    <tr><td class="n">20</td><td class="n">$1,125</td><td>等</td><td class="n">—</td></tr><tr><td class="n">30</td><td class="n">$1,071</td><td>等</td><td class="n">—</td></tr><tr><td class="n">40</td><td class="n">$1,000</td><td>一样</td><td class="n">—</td></tr><tr><td class="n">50</td><td class="n">$900</td><td>取</td><td class="n">—</td></tr><tr><td class="n">60</td><td class="n">$750</td><td>取</td><td class="n">—</td></tr><tr><td class="n">70</td><td class="n">$500</td><td>取</td><td class="n">—</td></tr><tr><td class="n">80</td><td class="n">$0</td><td>取</td><td class="n">—</td></tr>
+  </tbody></table></div>
+  <div class="t3"><p class="t3h">保证本金 $1,000</p><table class="bs"><thead><tr><th>取走</th><th>等的人最少拿到</th><th>更好</th><th>保险机构赔</th></tr></thead><tbody>
+    <tr><td class="n">20</td><td class="n">$1,125</td><td>等</td><td class="n">$0</td></tr><tr><td class="n">30</td><td class="n">$1,071</td><td>等</td><td class="n">$0</td></tr><tr><td class="n">40</td><td class="n">$1,000</td><td>一样</td><td class="n">$0</td></tr><tr><td class="n">50</td><td class="n">$1,000</td><td>一样</td><td class="n">$5,000</td></tr><tr><td class="n">60</td><td class="n">$1,000</td><td>一样</td><td class="n">$10,000</td></tr><tr><td class="n">70</td><td class="n">$1,000</td><td>一样</td><td class="n">$15,000</td></tr><tr><td class="n">80</td><td class="n">$1,000</td><td>一样</td><td class="n">$20,000</td></tr>
+  </tbody></table></div>
+  <div class="t3"><p class="t3h">只保 90%（$900）</p><table class="bs"><thead><tr><th>取走</th><th>等的人最少拿到</th><th>更好</th><th>保险机构赔</th></tr></thead><tbody>
+    <tr><td class="n">20</td><td class="n">$1,125</td><td>等</td><td class="n">$0</td></tr><tr><td class="n">30</td><td class="n">$1,071</td><td>等</td><td class="n">$0</td></tr><tr><td class="n">40</td><td class="n">$1,000</td><td>一样</td><td class="n">$0</td></tr><tr><td class="n">50</td><td class="n">$900</td><td>取</td><td class="n">$0</td></tr><tr><td class="n">60</td><td class="n">$900</td><td>取</td><td class="n">$6,000</td></tr><tr><td class="n">70</td><td class="n">$900</td><td>取</td><td class="n">$12,000</td></tr><tr><td class="n">80</td><td class="n">$900</td><td>取</td><td class="n">$18,000</td></tr>
+  </tbody></table></div>
+  </div></div></details>
+  <p class="pf-note">取走 80 人以内，取的人每人都拿 $1,000。保险机构赔 = 保证额减去等的人本来能拿到的数，再乘以留下的人数。超过 80 人时，早到的人也要靠先到先得，保险的覆盖范围另说，图中不画</p>
+</figure>
+<p>可是，如果保证只有 90%，也就是等的人至少拿到 $900 呢？</p>
+<div class="quiz" id="q3" data-answer="1">
+  <p class="qq"><span class="qh">小题 3</span>桥头银行有一家保险机构，保证没取款、等到期的储户至少拿回 $900（本金的 90%）。你前面已经有 60 位储户取走了钱。你要在「现在取」和「再等」之间选。</p>
+  <ul class="opts"><li>等，因为有保证</li><li>取，$1,000 比保证的 $900 多</li><li>两个一样</li><li>取，因为等的话只能拿 $750</li></ul>
+  <p class="qhint" hidden><b>提示：</b>这时等的人，没有保险只拿 $750，有保险至少拿 $900；取的人拿多少？</p>
+  <p class="qans" hidden><b>答案：</b>B。你排第 61 位，前 80 位都能拿到 $1,000。等的话，没有保险只有 $750，有保险兜底到 $900，仍然比取少 $100。D 说的是没有保险的情形。保证不到 100%，在取钱的人数超过 40 之后，抢先仍然更划算：挤兑的动机没有消失，只是等待者的最坏结果从 0 变成了 $900。</p>
+</div>
+<p>这就是北岩银行那一幕的道理：保证要大到让「等」不比「取」差，才能消除抢先的动机。保护不到位的部分，恰恰留给了最有钱、也最有理由跑的人。</p>
+<p>现实里也是这样。美国联邦存款保险公司（FDIC）的保额是每位存款人、每家投保银行、每一种账户所有权类别 25 万美元；FDIC 自 1933 年成立以来，没有任何储户损失过受保存款一分钱。可是额度之外的存款不受保，持有大额存款的人仍然有理由抢先。</p>
+<p>艾耶和普里的印度数据也说明了这一点：保险只是部分地有效；账户余额超过保险额度的储户更可能取款，即使在额度之内，余额越大的也越可能取款。作者还提到，那里的理赔常常有延迟。顺着这一点想：对一个储户来说，保险的价值不只在额度，还在赔得有多快，因为延迟本身就是让「等」变得更差的理由。</p>
+<aside class="cn" aria-label="中国对照"><b>中国对照 · 存款保险的额度与时限</b><p>中国的《存款保险条例》自 2015 年 5 月 1 日起施行，最高偿付限额为人民币 50 万元（第五条）：同一存款人在同一家投保机构的被保险存款，本金和利息合并计算，超出部分依法从清算财产中受偿。美国的 25 万美元是按「每一种账户所有权类别」分别计算的，而中国的 50 万元是同一存款人在同一家投保机构的合并额度，两国的规则不是同一种算法，不能简单比较大小。</p><p>条例还写明了偿付的时限：存款保险基金管理机构应当在规定情形发生之日起 7 个工作日内足额偿付存款（第十九条第二款）。被保险的存款包括人民币存款和外币存款，但金融机构的同业存款、投保机构高级管理人员在本机构的存款不在其内（第四条）。用本课的算式读：额度之内、又赔得及时的存款，等待者不吃亏；额度之外和不受保的部分，决定权又回到储户对别人的预期上。</p></aside>
+<p>保险不是没有代价。回到贷款只收回 $76,000 的那种坏账面：80 位等着的储户，本来每人只能拿到 $950，现在保险保证 $1,000，保险机构要补上 80 × $50 = $4,000。</p>
+<p>还有一层，模型里没有算。在没有保险的世界里，储户一窝蜂地离开，本身就是对一家有问题的银行的惩罚；有了保险，储户不再关心银行好坏，银行可能更敢冒险，后果由保险机构承担。经济学家把这叫作道德风险，留到讲救助之后的代价时再说。这里先记住：保险消除了挤兑，同时也拿走了一种约束。</p>
+<div class="quiz" id="q4" data-answer="1">
+  <p class="qq"><span class="qh">小题 4</span>判断：桥头银行的贷款到期只能收回 $76,000，其余条件不变。这时，即使除了那 20 位真要用钱的人之外谁都不慌，不急的储户也应当取钱。这样的挤兑属于自我实现。</p>
+  <ul class="opts"><li class="add">对</li><li class="add">错</li></ul>
+  <p class="qhint" hidden><b>提示：</b>先算一算，如果只有那 20 位真要用钱的人取走，等到贷款到期，留下的人每人拿多少？比 $1,000 多还是少？</p>
+  <p class="qans" hidden><b>答案：</b>错。不需要别人先动，每位储户单独算，等都比取差，这是银行的账本逼出来的挤兑。自我实现的挤兑要求：如果大家保持冷静，银行本来是能撑住的。</p>
+</div>
+<p>另一条路是让银行自己停下来。戴蒙德和迪布维格的模型里也有一条出路，叫<strong>暂停兑付</strong>（suspension of convertibility）：银行宣布，这一周只付前 20 位。在桥头银行的账上，这立刻改变了选择：排在第 21 位以后的人，取不到钱，可以安心等到贷款到期拿 $1,125，没有人再有理由去抢。历史上，卡洛米里斯和戈顿统计的美国国民银行时代恐慌里，1873、1893、1907 和 1914 年都以银行暂停兑付收场。</p>
+<p>但这个办法有一个前提：银行要事先知道，究竟有多少人是真的急着用钱。如果这周其实有 25 个人急需，另外 5 位就会被挡在门外，而银行并不知道谁急谁不急。按后来的讲义概括，一旦需要用钱的人数不确定，这类安排就达不到最好的结果。</p>
+</section>
+
+<section id="s9" aria-labelledby="h-s9"><h2 id="h-s9" tabindex="-1"><span class="hn">第 09 节</span>回到门口</h2>
+<p>现在可以回答星期二早上的问题了。</p>
+<p>你要不要排队，取决于三件事：这家银行的账到底有多好，你有没有被保险兜底，以及你相信别人会怎么做。如果你的存款全在保险额度之内，赔得又快，那么门口有没有人，对你的结果几乎没有影响，你可以不动。如果你的存款超出了额度，或者你不相信保险会及时兑现，那么队伍里的每一个人都在改变你的算式：你并不是被谣言吓到了，你是在做一道对自己完全合理的计算。</p>
+<p>挤兑不要求储户愚蠢，也不要求银行一定出了事。它只要三样东西：银行的资产不能马上变成现金，付钱按先到先得的顺序，以及每个人都在猜别人会怎么做。</p>
+<p>这一课只回答了「为什么会这样」，没有回答「怎样才能止住」。谁来保证、保证多少、什么时候该提供现金、什么时候该注入资本，这些问题各有各的适用场景，后面会一件件讲。</p>
+</section>
+
+
+<section id="keys" class="keys" aria-labelledby="h-keys"><h2 id="h-keys" tabindex="-1">本课要点</h2>
+<ul><li>先到先得、资产提前变现要打折时，储户要不要取，取决于别人取不取。同一家银行可以有平静和挤兑两个都稳的局面，挤兑是自我实现的。</li><li>挤兑毁掉的是贷款被贱卖时蒸发的价值；银行的账本身可以一点没变。</li><li>挤兑是恐慌还是坏消息逼出来的，至今没有定论：历史上恐慌前有坏消息，也有没问题的银行遭到沿社会关系传开的挤兑；有的模型把两者放进同一个框架。</li><li>存款保险让「等」不比「取」差，就能消除抢先的动机；保得不足或赔得慢，动机还在，而储户也不再盯着银行。</li><li>暂停兑付是另一条路，前提是银行知道多少人真的急着用钱。</li></ul></section>
+
+<section class="srcs" id="srcs" aria-labelledby="h-srcs"><h2 id="h-srcs" tabindex="-1">来源</h2>
+<ul><li>Douglas W. Diamond and Philip H. Dybvig, "Bank Runs, Deposit Insurance, and Liquidity", <em>Journal of Political Economy</em> 91(3), 1983, pp. 401–419（复刊于 <em>Federal Reserve Bank of Minneapolis Quarterly Review</em> 24(1), Winter 2000, pp. 14–23）.</li><li>Charles W. Calomiris and Gary Gorton, "The Origins of Banking Panics: Models, Facts, and Bank Regulation", in R. Glenn Hubbard (ed.), <em>Financial Markets and Financial Crises</em>, University of Chicago Press for NBER, 1991, pp. 109–174.</li><li>Gary Gorton, "Banking Panics and Business Cycles", <em>Oxford Economic Papers</em> 40(4), 1988, pp. 751–781.</li><li>Itay Goldstein and Ady Pauzner, "Demand-Deposit Contracts and the Probability of Bank Runs", <em>Journal of Finance</em> 60(3), 2005, pp. 1293–1327.</li><li>Rajkamal Iyer and Manju Puri, "Understanding Bank Runs: The Importance of Depositor-Bank Relationships and Networks", <em>American Economic Review</em> 102(4), 2012, pp. 1414–1445（本课读 NBER Working Paper 14280, August 2008）.</li><li>Sir Jon Cunliffe, "Ten years on: Lessons from Northern Rock", speech at the Single Resolution Board Annual Conference, Brussels, Bank of England, 29 September 2017.</li><li>Federal Deposit Insurance Corporation, <em>Understanding Deposit Insurance</em>; <em>When a Bank Fails – Facts for Depositors, Creditors, and Borrowers</em>.</li><li>《存款保险条例》（国务院令第 660 号），2015 年 2 月 17 日签署，2015 年 3 月 31 日公布，2015 年 5 月 1 日起施行。</li><li>本课的桥头银行账面、七五折、收回率、取钱人数与保险保证额，都是教学假设。</li></ul></section>
+    </article>
+
+    <aside class="notesR" aria-label="读图说明">
+      <div><b>读图</b><span class="sw" style="border-top:3px solid var(--ink)"></span>实线：取的人<br><span class="sw" style="border-top:3px dashed var(--vio2)"></span>虚线：等到贷款到期的人<br><span class="sw" style="border-top:8px solid var(--lime)"></span>荧光：选中的这一档<br><span class="sw" style="border-top:8px solid var(--pale)"></span>浅紫：保险补上的部分</div>
+      <div><b>史实与模型</b>开场和三张图都是同一家虚构的桥头银行，账面、七五折、到期收回率和保险保证额都是假设。结构参照戴蒙德与迪布维格 1983 年的模型改编，数字不是原文的，也不是对真实银行的估计</div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site"><div class="w">
+  <div class="row"><b style="color:var(--ink)">MarketPilot</b><span>S09-02</span></div>
+  <p class="credits"><b>图片来源</b> 开场与课内各图为原创示意；桥头银行的账面、七五折、到期收回率、取钱人数与保险保证额都是本课的教学假设。</p>
+</div></footer>
+
+<button class="totop" id="totop" type="button" aria-label="回到顶部" title="回到顶部（长按可拖动，双击复位）">
+  <svg class="ring" viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="31" r="28"/></svg>
+  <svg class="ico-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  <svg class="ico-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg>
+</button>
+<div class="totop-tip" id="totop-tip" role="status" aria-live="polite"></div>
+
+<script src="../../assets/totop.js"></script>
+<script src="data.js"></script>
+<script src="steps.js"></script>
+<script src="lesson.js"></script>
+<script src="../S02-02/reader.js"></script>
+</body>
+</html>

@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一批高风险房贷，为什么能被打包成 AAA 级证券？ · S09-04 · MarketPilot</title>
+<meta name="description" content="MarketPilot S09-04：一批月供即将跳升的次级房贷，装进信托之后，79.35% 换到了 AAA。用一个 $1 亿的教学池子看资产池、分层、偿付顺序和信用增级，再用单因子模型看相关性假设一变，高级层的安全从哪里松动，以及 CDO 怎样把这个误差再放大一次。">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2212%22 fill=%22%23D4FF3A%22 stroke=%22%23111827%22 stroke-width=%227%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<a class="skip" href="#lesson-body">跳到正文</a>
+
+<header class="top"><div class="w">
+  <a class="logo" href="../../"><i></i>MarketPilot</a>
+  <nav class="mainnav" aria-label="主导航">
+    <a href="../../">首页</a>
+    <a href="../../#courses" aria-current="page">课程</a>
+    <a href="../../#stories">故事</a>
+  </nav>
+  <a class="sbtn" href="../../?search=" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>搜索</span></a>
+</div>
+<div class="rprog" aria-hidden="true"><i id="rprog"></i></div>
+</header>
+
+<main class="w" id="main">
+  <div class="crumb"><a href="../../#courses">课程</a><span>/</span><a href="../../#layer-3">第三层 互动、投机与危机</a><span>/</span><a href="../../#S09">S09 金融危机与系统性风险</a><span>/</span>第 4 课</div>
+
+  <section class="lhero" aria-labelledby="lesson-title">
+    <div class="card l">
+      <div class="lab">MarketPilot · S09 金融危机与系统性风险 · 第 4 课</div>
+      <h1 id="lesson-title">一批高风险房贷，为什么能被打包成 AAA 级证券？</h1>
+      <p class="q">资产池、分层和偿付顺序怎样重新分配风险？评级依赖的假设在哪里失效？</p>
+      <p class="goal"><b>学习目标</b>能用一个资产池的数字例子说明分层、偿付顺序与信用增级，区分高级分层的评级与底层贷款本身的信用质量，并指出违约相关性假设出错的后果</p>
+    </div>
+    <figure class="h94 card" aria-labelledby="h94-cap">
+      <p class="h94-k"><span>GSAMP Trust 2006-NC2</span><span>2006 年第二季度发行</span></p>
+      <div class="h94-io">
+        <div class="h94-in">
+          <p class="h94-l">装进信托的房贷</p>
+          <ul>
+            <li><b>3,949</b><span>笔次级房贷</span></li>
+            <li><b>$8.81 亿</b><span>本金合计</span></li>
+            <li><b>2/28</b><span>一半以上的金额：头两年固定，之后每半年重设</span></li>
+            <li><b>0</b><span>笔带抵押贷款保险</span></li>
+          </ul>
+        </div>
+        <div class="h94-out">
+          <p class="h94-l">换回的债券里，评为 AAA 的</p>
+          <p class="h94-n">79.35<i>%</i></p>
+          <div class="h94-bar" aria-hidden="true"><span style="width:79.35%"></span></div>
+          <p class="h94-s">五档高级债券。标准普尔与穆迪的评级完全一致</p>
+        </div>
+      </div>
+      <p class="h94-q" id="h94-cap">一批月供即将跳升的次级房贷，近八成的钱换到了最高评级</p>
+      <p class="h94-src">数字取自这笔交易向美国证券交易委员会备案的招股说明书</p>
+    </figure>
+  </section>
+
+  <div class="card reader">
+    <nav class="ltoc" aria-label="本课章节">
+      <div class="lab">本课 9 节</div>
+      <ol id="toc">
+        <li><a href="#s1"><span class="n">01</span>评级栏里的 79.35%</a></li>
+        <li><a href="#s2"><span class="n">02</span>一千笔房贷，一个比例</a></li>
+        <li><a href="#s3"><span class="n">03</span>一栋楼，水从地下室往上涨</a></li>
+        <li><a href="#s4"><span class="n">04</span>AAA 下面垫着什么</a></li>
+        <li><a href="#s5"><span class="n">05</span>评级评的是哪一层</a></li>
+        <li><a href="#s6"><span class="n">06</span>同一场暴雨</a></li>
+        <li><a href="#s7"><span class="n">07</span>要垫多厚，取决于你相信什么</a></li>
+        <li><a href="#s8"><span class="n">08</span>同样的逻辑，再套一次</a></li>
+        <li><a href="#s9"><span class="n">09</span>回到那张评级栏</a></li>
+        <li><a href="#keys"><span class="n">··</span>本课要点</a></li>
+        <li><a href="#srcs"><span class="n">··</span>来源</a></li>
+      </ol>
+    </nav>
+
+    <article id="lesson-body" tabindex="-1">
+<section id="s1" aria-labelledby="h-s1"><h2 id="h-s1" tabindex="-1"><span class="hn">第 01 节</span>评级栏里的 79.35%</h2>
+<p>2006 年第二季度，加利福尼亚的新世纪金融（New Century Financial）放出了一批次级房贷。这家公司在 2004 到 2006 年每年都是美国第二大的次级房贷放款人，仅 2006 年就放出约 $516 亿。其中 3,949 笔、本金合计约 $8.81 亿，被高盛的一家子公司买下，转手装进一个专门设立的信托，名字叫 GSAMP Trust 2006-NC2。信托靠发行债券凑钱，向美国证券交易委员会备案的招股说明书里，把每一档债券的金额和评级列得清清楚楚。</p>
+<p>纽约联邦储备银行的两位研究者阿什克拉夫特和舒尔曼在 2008 年拿这一笔做过解剖，房贷和债券两头的样子都摊在那里。</p>
+<p>先看房贷。一半以上的金额是所谓「2/28」可调利率贷款：头两年利率固定，之后每半年随市场利率重设。按他们的算例，就算市场利率一动不动，一笔典型的这类贷款到第三年也要连涨两次月供，借款人的月供占收入之比从约 40% 升到 50% 左右。整批贷款没有一笔带抵押贷款保险。论文的判断是，放款人多半指望借款人在月供重设之前就去再融资。</p>
+<p>再看债券。标准普尔和穆迪给出的评级完全一致：五档高级债券合计占本金的 79.35%，评级都是最高的 AAA（穆迪记作 Aaa）。</p>
+<p>一批月供即将跳升、没有保险的次级房贷，装进信托之后，近八成的钱换到了最高评级。是评级机构看走了眼，还是这个 AAA 评的根本不是房贷？</p>
+<figure class="pf" id="fig1" aria-labelledby="fig1-t">
+  <figcaption class="pf-hd"><span class="flab">图 1</span><span id="fig1-t">同一份招股说明书里的资本结构</span><span class="kind">真实交易</span></figcaption>
+  <p class="pf-desc">自下而上：最先亏钱的在最下面。指向或点一段，看它由哪几档组成</p>
+  <div class="pf-stage f1">
+    <svg class="f1w" viewBox="0 0 640 498"><text class="hd" x="226" y="22" text-anchor="end">下面垫着</text><text class="hd" x="404" y="22">评级 · 档数 · 占池子</text><g class="g1" data-g="0" tabindex="0" role="button" aria-label="超额抵押，无评级，占池子 1.40%，下面垫着 0"><rect class="tr" x="262" y="477.8" width="104" height="6.2"/><rect class="gb" x="262" y="477.8" width="104" height="6.2"/><path class="ld" d="M231 476.9L250 476.9L260 480.9"/><path class="ld" d="M368 480.9L378 476.9L399 476.9"/><text class="lv" x="226" y="480.9" text-anchor="end">0</text><text class="rv" x="404" y="480.9">超额抵押 · 无评级 <tspan class="pc">1.40%</tspan></text></g><g class="g1" data-g="1" tabindex="0" role="button" aria-label="BB，两档，占池子 1.70%，下面垫着 1.40%"><rect class="tr" x="262" y="474.8" width="104" height="3.1"/><rect class="tr" x="262" y="470.4" width="104" height="4.4"/><rect class="gb" x="262" y="470.4" width="104" height="7.5"/><path class="ld" d="M231 450.9L250 450.9L260 474.1"/><path class="ld" d="M368 474.1L378 450.9L399 450.9"/><text class="lv" x="226" y="454.9" text-anchor="end">1.40%</text><text class="rv" x="404" y="454.9">BB · 两档 <tspan class="pc">1.70%</tspan></text></g><g class="g1" data-g="2" tabindex="0" role="button" aria-label="BBB，三档，占池子 3.45%，下面垫着 3.10%"><rect class="tr" x="262" y="464.2" width="104" height="6.2"/><rect class="tr" x="262" y="458.7" width="104" height="5.5"/><rect class="tr" x="262" y="455.2" width="104" height="3.5"/><rect class="gb" x="262" y="455.2" width="104" height="15.2"/><path class="ld" d="M231 424.9L250 424.9L260 462.8"/><path class="ld" d="M368 462.8L378 424.9L399 424.9"/><text class="lv" x="226" y="428.9" text-anchor="end">3.10%</text><text class="rv" x="404" y="428.9">BBB · 三档 <tspan class="pc">3.45%</tspan></text></g><g class="g1" data-g="3" tabindex="0" role="button" aria-label="A，三档，占池子 4.90%，下面垫着 6.55%"><rect class="tr" x="262" y="447.7" width="104" height="7.5"/><rect class="tr" x="262" y="440.4" width="104" height="7.3"/><rect class="tr" x="262" y="433.6" width="104" height="6.8"/><rect class="gb" x="262" y="433.6" width="104" height="21.6"/><path class="ld" d="M231 398.9L250 398.9L260 444.4"/><path class="ld" d="M368 444.4L378 398.9L399 398.9"/><text class="lv" x="226" y="402.9" text-anchor="end">6.55%</text><text class="rv" x="404" y="402.9">A · 三档 <tspan class="pc">4.90%</tspan></text></g><g class="g1" data-g="4" tabindex="0" role="button" aria-label="AA，三档，占池子 9.20%，下面垫着 11.45%"><rect class="tr" x="262" y="415.8" width="104" height="17.8"/><rect class="tr" x="262" y="401.5" width="104" height="14.3"/><rect class="tr" x="262" y="393.1" width="104" height="8.4"/><rect class="gb" x="262" y="393.1" width="104" height="40.5"/><path class="ld" d="M231 372.9L250 372.9L260 413.4"/><path class="ld" d="M368 413.4L378 372.9L399 372.9"/><text class="lv" x="226" y="376.9" text-anchor="end">11.45%</text><text class="rv" x="404" y="376.9">AA · 三档 <tspan class="pc">9.20%</tspan></text></g><g class="g1 on" data-g="5" tabindex="0" role="button" aria-label="AAA，五档，占池子 79.35%，下面垫着 20.65%"><rect class="tr" x="262" y="273.5" width="104" height="119.6"/><rect class="tr" x="262" y="166.7" width="104" height="106.9"/><rect class="tr" x="262" y="115.3" width="104" height="51.3"/><rect class="tr" x="262" y="65.5" width="104" height="49.9"/><rect class="tr" x="262" y="44.0" width="104" height="21.5"/><rect class="gb" x="262" y="44.0" width="104" height="349.1"/><path class="ld" d="M231 214.6L250 214.6L260 218.6"/><path class="ld" d="M368 218.6L378 214.6L399 214.6"/><text class="lv big" x="226" y="220.6" text-anchor="end">20.65%</text><text class="rv big" x="404" y="220.6">AAA · 五档 <tspan class="pc">79.35%</tspan></text><text class="in" x="314" y="70.0" text-anchor="middle">A-1</text><text class="in" x="314" y="381.1" text-anchor="middle">A-2D</text></g><line class="base" x1="246" x2="382" y1="484" y2="484"/><path class="br" d="M240 393.1h-6V484h6"/></svg>
+    <svg class="f1n" viewBox="0 0 340 438"><text class="hd" x="112" y="22" text-anchor="end">下面垫着</text><text class="hd" x="218" y="22">评级 · 占池子</text><g class="g1" data-g="0" tabindex="0" role="button" aria-label="超额抵押，无评级，占池子 1.40%，下面垫着 0"><rect class="tr" x="128" y="418.7" width="74" height="5.3"/><rect class="gb" x="128" y="418.7" width="74" height="5.3"/><path class="ld" d="M117 417.3L116 417.3L126 421.3"/><path class="ld" d="M204 421.3L214 417.3L213 417.3"/><text class="lv" x="112" y="421.3" text-anchor="end">0</text><text class="rv" x="218" y="421.3">超额抵押 <tspan class="pc">1.40%</tspan></text></g><g class="g1" data-g="1" tabindex="0" role="button" aria-label="BB，两档，占池子 1.70%，下面垫着 1.40%"><rect class="tr" x="128" y="416.0" width="74" height="2.7"/><rect class="tr" x="128" y="412.2" width="74" height="3.8"/><rect class="gb" x="128" y="412.2" width="74" height="6.5"/><path class="ld" d="M117 392.3L116 392.3L126 415.5"/><path class="ld" d="M204 415.5L214 392.3L213 392.3"/><text class="lv" x="112" y="396.3" text-anchor="end">1.40%</text><text class="rv" x="218" y="396.3">BB <tspan class="pc">1.70%</tspan></text></g><g class="g1" data-g="2" tabindex="0" role="button" aria-label="BBB，三档，占池子 3.45%，下面垫着 3.10%"><rect class="tr" x="128" y="406.9" width="74" height="5.3"/><rect class="tr" x="128" y="402.1" width="74" height="4.8"/><rect class="tr" x="128" y="399.1" width="74" height="3.0"/><rect class="gb" x="128" y="399.1" width="74" height="13.1"/><path class="ld" d="M117 367.3L116 367.3L126 405.7"/><path class="ld" d="M204 405.7L214 367.3L213 367.3"/><text class="lv" x="112" y="371.3" text-anchor="end">3.10%</text><text class="rv" x="218" y="371.3">BBB <tspan class="pc">3.45%</tspan></text></g><g class="g1" data-g="3" tabindex="0" role="button" aria-label="A，三档，占池子 4.90%，下面垫着 6.55%"><rect class="tr" x="128" y="392.6" width="74" height="6.5"/><rect class="tr" x="128" y="386.4" width="74" height="6.3"/><rect class="tr" x="128" y="380.5" width="74" height="5.9"/><rect class="gb" x="128" y="380.5" width="74" height="18.6"/><path class="ld" d="M117 342.3L116 342.3L126 389.8"/><path class="ld" d="M204 389.8L214 342.3L213 342.3"/><text class="lv" x="112" y="346.3" text-anchor="end">6.55%</text><text class="rv" x="218" y="346.3">A <tspan class="pc">4.90%</tspan></text></g><g class="g1" data-g="4" tabindex="0" role="button" aria-label="AA，三档，占池子 9.20%，下面垫着 11.45%"><rect class="tr" x="128" y="365.1" width="74" height="15.4"/><rect class="tr" x="128" y="352.8" width="74" height="12.4"/><rect class="tr" x="128" y="345.5" width="74" height="7.2"/><rect class="gb" x="128" y="345.5" width="74" height="35.0"/><path class="ld" d="M117 317.3L116 317.3L126 363.0"/><path class="ld" d="M204 363.0L214 317.3L213 317.3"/><text class="lv" x="112" y="321.3" text-anchor="end">11.45%</text><text class="rv" x="218" y="321.3">AA <tspan class="pc">9.20%</tspan></text></g><g class="g1 on" data-g="5" tabindex="0" role="button" aria-label="AAA，五档，占池子 79.35%，下面垫着 20.65%"><rect class="tr" x="128" y="242.2" width="74" height="103.3"/><rect class="tr" x="128" y="149.9" width="74" height="92.3"/><rect class="tr" x="128" y="105.6" width="74" height="44.3"/><rect class="tr" x="128" y="62.5" width="74" height="43.1"/><rect class="tr" x="128" y="44.0" width="74" height="18.5"/><rect class="gb" x="128" y="44.0" width="74" height="301.5"/><path class="ld" d="M117 190.8L116 190.8L126 194.8"/><path class="ld" d="M204 194.8L214 190.8L213 190.8"/><text class="lv big" x="112" y="196.8" text-anchor="end">20.65%</text><text class="rv big" x="218" y="196.8">AAA <tspan class="pc">79.35%</tspan></text><text class="in" x="165" y="70.0" text-anchor="middle">A-1</text><text class="in" x="165" y="333.5" text-anchor="middle">A-2D</text></g><line class="base" x1="112" x2="218" y1="424" y2="424"/><path class="br" d="M106 345.5h-6V424h6"/></svg>
+    <div class="f1-tip" id="fig1-tip" aria-live="polite"></div>
+  </div>
+  <details class="tbl"><summary>表格：十七档的金额、评级与票面差额</summary><div class="tblw"><table class="bs"><thead><tr><th>档</th><th>评级</th><th>金额</th><th>占池子</th><th>票面差额（相对一个月 LIBOR，百分点）</th></tr></thead><tbody>
+    <tr><td>A-1</td><td>AAA（穆迪记作 Aaa）</td><td class="n">$239,618,000</td><td class="n">27.18%</td><td class="n">+0.15</td></tr><tr><td>A-2A</td><td>AAA（穆迪记作 Aaa）</td><td class="n">$214,090,000</td><td class="n">24.29%</td><td class="n">+0.07</td></tr><tr><td>A-2B</td><td>AAA（穆迪记作 Aaa）</td><td class="n">$102,864,000</td><td class="n">11.67%</td><td class="n">+0.09</td></tr><tr><td>A-2C</td><td>AAA（穆迪记作 Aaa）</td><td class="n">$99,900,000</td><td class="n">11.33%</td><td class="n">+0.15</td></tr><tr><td>A-2D</td><td>AAA（穆迪记作 Aaa）</td><td class="n">$42,998,000</td><td class="n">4.88%</td><td class="n">+0.24</td></tr>
+    <tr><td>M-1</td><td>AA+ 至 AA−</td><td class="n">$35,700,000</td><td class="n">4.05%</td><td class="n">+0.30</td></tr><tr><td>M-2</td><td>AA+ 至 AA−</td><td class="n">$28,649,000</td><td class="n">3.25%</td><td class="n">+0.31</td></tr><tr><td>M-3</td><td>AA+ 至 AA−</td><td class="n">$16,748,000</td><td class="n">1.90%</td><td class="n">+0.32</td></tr>
+    <tr><td>M-4</td><td>A+ 至 A−</td><td class="n">$14,986,000</td><td class="n">1.70%</td><td class="n">+0.35</td></tr><tr><td>M-5</td><td>A+ 至 A−</td><td class="n">$14,545,000</td><td class="n">1.65%</td><td class="n">+0.37</td></tr><tr><td>M-6</td><td>A+ 至 A−</td><td class="n">$13,663,000</td><td class="n">1.55%</td><td class="n">+0.46</td></tr>
+    <tr><td>M-7</td><td>BBB+ 至 BBB−</td><td class="n">$12,341,000</td><td class="n">1.40%</td><td class="n">+0.90</td></tr><tr><td>M-8</td><td>BBB+ 至 BBB−</td><td class="n">$11,019,000</td><td class="n">1.25%</td><td class="n">+1.00</td></tr><tr><td>M-9</td><td>BBB+ 至 BBB−</td><td class="n">$7,052,000</td><td class="n">0.80%</td><td class="n">+2.05</td></tr>
+    <tr><td>B-1</td><td>BB+、BB</td><td class="n">$6,170,000</td><td class="n">0.70%</td><td class="n">+2.50</td></tr><tr><td>B-2</td><td>BB+、BB</td><td class="n">$8,815,000</td><td class="n">1.00%</td><td class="n">+2.50</td></tr>
+    <tr><td>X</td><td>无评级</td><td class="n">$12,340,995</td><td class="n">1.40%</td><td class="n">无票面利率</td></tr>
+    <tr class="tot"><td>合计</td><td></td><td class="n">$881,498,995</td><td class="n">100.00%</td><td></td></tr>
+  </tbody></table></div></details>
+  <p class="pf-note">2006 年第二季度发行，池子 3,949 笔、约 $8.81 亿；标准普尔与穆迪对每一档的评级一致。数字取自该交易的招股说明书</p>
+</figure>
+</section>
+
+<section id="s2" aria-labelledby="h-s2"><h2 id="h-s2" tabindex="-1"><span class="hn">第 02 节</span>一千笔房贷，一个比例</h2>
+<p>先把那家信托的真实数字放一放，换一个好算的池子。<strong>假设</strong>池子里有 1,000 笔房贷，每笔本金 $100,000，合计 $1 亿。每笔房贷在整个存续期里违约的概率是 15%；违约后房子被处置，收不回来的部分是本金的 40%，也就是 $40,000。纽约联储那篇文章对新世纪这个池子的估算是累计违约约 23%、损失程度约 37%，这里的两个数同一量级，只是更整齐、也更温和一些。</p>
+<p>对持有人来说，单笔房贷是一场赌：大多数时候相安无事，违约时一笔 $40,000 的损失砸下来。把 1,000 笔放进同一个<strong>资产池</strong>（asset pool），眼前就不再是一笔笔的赌，而是一个比例，也就是池子的损失率：亏掉的钱占池子本金的几成。平均而言，1,000 笔里有 150 笔违约，每笔亏 $40,000，一共亏 $600 万，损失率 6%。</p>
+<p>如果各笔房贷各走各的，这个比例会稳得出奇。违约笔数的波动只有 11 笔上下（标准差约 11.3），换成损失率，大约 95% 的情形落在 5.1% 到 6.9% 之间。互不相干的风险放在一起相互抵消，剩下一个可以预料的平均数，这正是分散投资的道理。</p>
+<p>不过池子并没有让任何一笔房贷变好。单笔违约的概率还是 15%，池子的平均损失还是 6%。如果把收上来的钱原样按份额分给投资者（这种结构叫转手证券，pass-through），每个人承担的就是这个平均水平，没有哪一份比池子整体更安全；按后面要用的评级标尺，这样一份东西只够投机级。要让池子的一部分变得安全，还得再做一步。</p>
+<p>在这一步之前，先说池子装在哪里。放款人把房贷卖给安排人（arranger），安排人再把房贷转进一个专门设立的壳，叫<strong>特殊目的载体</strong>（special purpose vehicle，SPV）。通俗地讲，就是一家只做这一件事、与放款人隔开的公司：放款人倒闭，这批房贷不会被拖进它的破产程序。GSAMP Trust 2006-NC2 就是这样一个信托。新世纪后来在 2007 年 4 月 2 日申请破产保护，那时这批房贷早已归信托所有。</p>
+<p>隔开之后，一个老问题还在：放款人比买债券的人更清楚借款人是什么样子。招股说明书的对策，是让放款人对这批贷款作出 26 项陈述与保证，比如池子里没有拖欠、贷款合乎各级法律。这些话由放款人自己说，买债券的人只能相信，或者去核对。</p>
+</section>
+
+<section id="s3" aria-labelledby="h-s3"><h2 id="h-s3" tabindex="-1"><span class="hn">第 03 节</span>一栋楼，水从地下室往上涨</h2>
+<p>池子有了，现在把它切开。</p>
+<p>做法是对着同一个池子发行好几档债券，规定它们拿钱和亏钱的顺序，每一档叫一个<strong>分层</strong>（tranche），法语里「一片」的意思。通俗地讲，就是把一栋楼的楼层卖给不同的人。</p>
+<p>规则只有两条，方向正好相反。收到的钱，先付给最上面一层，付够了再付下一层，一层层往下流，这套顺序叫<strong>偿付顺序</strong>（payment waterfall，也译作现金流瀑布）。亏掉的钱则相反，从最下面一层开始承担，吃光了才轮到上面一层，像水从地下室往上涨，淹满一层才淹到下一层。这个比喻只在顺序上准确：洪水是连续上涨的，池子的亏损却是一笔笔违约累积出来的。</p>
+<p>本课的池子取三层，<strong>也是假设</strong>：</p>
+<div class="tblw"><table class="bs"><thead><tr><th>层</th><th>占池子</th><th>金额</th><th>吃亏的顺序</th></tr></thead><tbody><tr><td>高级层（senior）</td><td class="n">80%</td><td>$8,000 万</td><td>最后</td></tr><tr><td>中间层（mezzanine）</td><td class="n">12%</td><td>$1,200 万</td><td>第二</td></tr><tr><td>次级层（也叫第一损失层，equity 或 first-loss）</td><td class="n">8%</td><td>$800 万</td><td>最先</td></tr></tbody></table></div>
+<p>次级层是地下室，最先被淹；高级层是顶楼。池子亏多少，由房贷违约的情况决定，分层决定的只是这些亏损落在谁头上。</p>
+<p>用三个数试一下。池子损失率 6%，就是前面算出的平均水平，亏 $600 万，全部落在次级层，它有 $800 万，亏掉四分之三，中间层和高级层分文不少。损失率 12%，亏 $1,200 万：次级层的 $800 万先吃光，剩下 $400 万落在中间层，占它的三分之一。损失率 22%，亏 $2,200 万：次级层、中间层先后吃光，还剩 $200 万，才轮到高级层，占它 2.5%。</p>
+<p>三层亏的钱加起来，永远等于池子亏的钱。分层没有让任何一块钱的损失消失，只是决定了谁先承担。后面所有的内容，都建在这一点上。</p>
+<figure class="pf" id="fig2" aria-labelledby="fig2-t">
+  <figcaption class="pf-hd"><span class="flab">图 2</span><span id="fig2-t">证券化分层瀑布图 · 给定损失情景</span><span class="kind model">教学模型</span></figcaption>
+  <p class="pf-desc">拖动滑块（或用左右方向键）设定池子亏了多少，看水位从地下室往上涨</p>
+  <div class="pf-stage wf">
+    <div class="tw" id="fig2-w">
+    <p class="mode"><b>给定损失情景</b>这里只回答：如果池子已经亏了这么多，各层各亏多少。亏多少的可能有多大，是下一种模式的问题</p>
+    <div class="ctl tw-ctl">
+      <label class="rng" for="fig2-w-L">池子已实现的损失率 <span class="val" id="fig2-w-Lv">12%</span><input type="range" id="fig2-w-L" min="0" max="40" step="1" value="12"></label>
+      <span class="sg"><span class="sg-l" id="fig2-w-A-l">高级层以下的垫层</span><span class="seg" role="group" aria-labelledby="fig2-w-A-l" data-k="A"><button type="button" data-v="0.15" aria-pressed="false">15%</button><button type="button" data-v="0.2" aria-pressed="true">20%</button><button type="button" data-v="0.25" aria-pressed="false">25%</button><button type="button" data-v="0.3" aria-pressed="false">30%</button></span></span>
+      <span class="sg"><span class="sg-l" id="fig2-w-s-l">超额利差先吸收</span><span class="seg" role="group" aria-labelledby="fig2-w-s-l" data-k="s"><button type="button" data-v="0" aria-pressed="true">0</button><button type="button" data-v="0.02" aria-pressed="false">2%</button><button type="button" data-v="0.04" aria-pressed="false">4%</button></span></span>
+      <button type="button" class="tw-reset" data-a="reset">重置</button>
+    </div>
+    <div class="tw-body">
+      <svg class="tw-svg" viewBox="0 0 300 392" aria-hidden="true"></svg>
+      <div class="tw-out">
+        <p class="tw-head"></p>
+        <ul class="tw-rows"></ul>
+        <p class="tw-sum"></p>
+      </div>
+    </div>
+    <p class="sr" aria-live="polite"></p>
+  </div>
+  </div>
+  <details class="tbl"><summary>表格：垫层 20%、没有超额利差时，各层亏多少</summary><div class="tblw"><table class="bs"><thead><tr><th>池子损失率</th><th>次级层（$800 万）</th><th>中间层（$1,200 万）</th><th>高级层（$8,000 万）</th><th>三层合计</th></tr></thead><tbody>
+    <tr><td class="n">0%</td><td class="n">$0 万（0.0%）</td><td class="n">$0 万（0.0%）</td><td class="n">$0 万（0.0%）</td><td class="n">$0 万</td></tr>
+    <tr><td class="n">2%</td><td class="n">$200 万（25.0%）</td><td class="n">$0 万（0.0%）</td><td class="n">$0 万（0.0%）</td><td class="n">$200 万</td></tr>
+    <tr><td class="n">4%</td><td class="n">$400 万（50.0%）</td><td class="n">$0 万（0.0%）</td><td class="n">$0 万（0.0%）</td><td class="n">$400 万</td></tr>
+    <tr><td class="n">6%</td><td class="n">$600 万（75.0%）</td><td class="n">$0 万（0.0%）</td><td class="n">$0 万（0.0%）</td><td class="n">$600 万</td></tr>
+    <tr><td class="n">8%</td><td class="n">$800 万（100%）</td><td class="n">$0 万（0.0%）</td><td class="n">$0 万（0.0%）</td><td class="n">$800 万</td></tr>
+    <tr><td class="n">10%</td><td class="n">$800 万（100%）</td><td class="n">$200 万（16.7%）</td><td class="n">$0 万（0.0%）</td><td class="n">$1,000 万</td></tr>
+    <tr><td class="n">12%</td><td class="n">$800 万（100%）</td><td class="n">$400 万（33.3%）</td><td class="n">$0 万（0.0%）</td><td class="n">$1,200 万</td></tr>
+    <tr><td class="n">14%</td><td class="n">$800 万（100%）</td><td class="n">$600 万（50.0%）</td><td class="n">$0 万（0.0%）</td><td class="n">$1,400 万</td></tr>
+    <tr><td class="n">16%</td><td class="n">$800 万（100%）</td><td class="n">$800 万（66.7%）</td><td class="n">$0 万（0.0%）</td><td class="n">$1,600 万</td></tr>
+    <tr><td class="n">18%</td><td class="n">$800 万（100%）</td><td class="n">$1,000 万（83.3%）</td><td class="n">$0 万（0.0%）</td><td class="n">$1,800 万</td></tr>
+    <tr><td class="n">20%</td><td class="n">$800 万（100%）</td><td class="n">$1,200 万（100%）</td><td class="n">$0 万（0.0%）</td><td class="n">$2,000 万</td></tr>
+    <tr><td class="n">22%</td><td class="n">$800 万（100%）</td><td class="n">$1,200 万（100%）</td><td class="n">$200 万（2.5%）</td><td class="n">$2,200 万</td></tr>
+    <tr><td class="n">24%</td><td class="n">$800 万（100%）</td><td class="n">$1,200 万（100%）</td><td class="n">$400 万（5.0%）</td><td class="n">$2,400 万</td></tr>
+    <tr><td class="n">26%</td><td class="n">$800 万（100%）</td><td class="n">$1,200 万（100%）</td><td class="n">$600 万（7.5%）</td><td class="n">$2,600 万</td></tr>
+    <tr><td class="n">28%</td><td class="n">$800 万（100%）</td><td class="n">$1,200 万（100%）</td><td class="n">$800 万（10.0%）</td><td class="n">$2,800 万</td></tr>
+    <tr><td class="n">30%</td><td class="n">$800 万（100%）</td><td class="n">$1,200 万（100%）</td><td class="n">$1,000 万（12.5%）</td><td class="n">$3,000 万</td></tr>
+    <tr><td class="n">32%</td><td class="n">$800 万（100%）</td><td class="n">$1,200 万（100%）</td><td class="n">$1,200 万（15.0%）</td><td class="n">$3,200 万</td></tr>
+    <tr><td class="n">34%</td><td class="n">$800 万（100%）</td><td class="n">$1,200 万（100%）</td><td class="n">$1,400 万（17.5%）</td><td class="n">$3,400 万</td></tr>
+    <tr><td class="n">36%</td><td class="n">$800 万（100%）</td><td class="n">$1,200 万（100%）</td><td class="n">$1,600 万（20.0%）</td><td class="n">$3,600 万</td></tr>
+    <tr><td class="n">38%</td><td class="n">$800 万（100%）</td><td class="n">$1,200 万（100%）</td><td class="n">$1,800 万（22.5%）</td><td class="n">$3,800 万</td></tr>
+    <tr><td class="n">40%</td><td class="n">$800 万（100%）</td><td class="n">$1,200 万（100%）</td><td class="n">$2,000 万（25.0%）</td><td class="n">$4,000 万</td></tr>
+    <tr><td>12%，超额利差 2%</td><td class="n">$800 万（100%）</td><td class="n">$200 万（16.7%）</td><td class="n">$0 万（0.0%）</td><td class="n">$1,000 万</td></tr>
+  </tbody></table></div></details>
+  <p class="pf-note">教学模型，池子、分层与金额均为假设。池子 $1 亿；次级层 0–8%，中间层 8% 到垫层厚度，高级层在垫层之上；超额利差先吸收的部分不落到本金上</p>
+</figure>
+<div class="quiz" id="q1" data-answer="0">
+  <p class="qq"><span class="qh">小题 1</span>池子（$1 亿）的损失率是 15%，三层结构同上表。次级层、中间层和高级层各亏多少？</p>
+  <ul class="opts"><li>次级层 $800 万，中间层 $700 万，高级层 0</li><li>三层都亏本层金额的 15%，高级层亏 $1,200 万</li><li>次级层 $1,500 万，其余两层 0</li></ul>
+  <p class="qhint" hidden><b>提示：</b>亏损从最下面一层开始，吃光一层才轮到上一层。次级层最多只能亏它自己的 $800 万。</p>
+  <p class="qans" hidden><b>答案：</b>A。池子亏 $1,500 万：次级层先吃光 $800 万，剩下的 $700 万落在中间层（它有 $1,200 万，占 58.3%），还没到高级层。B 把亏损按份额平摊了，那是转手证券的做法，不是分层。C 忘了次级层只有 $800 万。</p>
+</div>
+<p>楼层不同，价钱也不同。越往下，亏钱的可能越大，要的利率越高：GSAMP 发行时，AAA 各档只比基准利率高零点几个百分点，最下面的 BB 两档要高 2.50 个百分点。</p>
+</section>
+
+<section id="s4" aria-labelledby="h-s4"><h2 id="h-s4" tabindex="-1"><span class="hn">第 04 节</span>AAA 下面垫着什么</h2>
+<p>教学池子的高级层下面垫着 20%。GSAMP 的 AAA 下面垫着什么，可以跟着一笔亏损往下走一遍。</p>
+<p>假设池子里有一笔房贷违约，房子卖掉之后还差一截。这笔亏损最先碰到的，不是哪一层债券的本金，而是当期的利息。池子收的是次级房贷的利率，平均 8.30%；付给债券的平均只有 5.55% 左右，再扣掉服务商和受托人的费用、一笔利率互换的支出，每年还剩约 2 个百分点。这块余额叫<strong>超额利差</strong>（excess spread）。通俗地讲，就是池子的利息收入付完各项开支后多出来的那一截。结构里一般把它留住头三到五年，有亏损先拿它填，填不够才动本金。</p>
+<p>利差填不满，亏损就落到本金上。这时先碰到的，是图 1 最底下那块没有评级的 1.40%：池子的本金比发行出去的债券本金多出这么一块，叫<strong>超额抵押</strong>（overcollateralization）。它由安排人垫出，部分来自卖债券时拿到的溢价。它没有票面利率，平时拿的是其余各层付完之后剩下的现金，亏损来了也最先被吃掉。</p>
+<p>再往上，才轮到一层层的债券：两档 BB、三档 BBB、三档 A、三档 AA，合计 19.25%。这就是楼层规则在真实交易里的样子，下面各层的厚度替上面一层挡住亏损，这种保护叫<strong>次级化</strong>（subordination）。走到这里，AAA 下面已经垫了 1.40% + 19.25% = 20.65%，此外还有每年那约 2 个百分点的利差。</p>
+<p>这几样东西合起来，叫<strong>信用增级</strong>（credit enhancement）：一切让高级债券在池子亏钱时仍不受损的安排。纽约联储的文章还列了别的保护，上面三样是最基本的。</p>
+<p>三样里最容易被小看的是利差。交易商的估计里，有了它，较低的投资级档能多扛将近一倍的池子损失。可它也最娇气，因为它是按年来的：违约慢慢冒出来，它年年都填得上；违约挤在一两年里集中爆发，一年的利差填不了一下子冒出来的窟窿。</p>
+<p>在图 2 里，把超额利差设成 2%，同样 12% 的池子损失，等于只有 10% 落到本金上：次级层吃光 $800 万，中间层只亏 $200 万，是前面的一半。</p>
+<details class="more"><summary>展开：GSAMP 的利差是怎么算出来的</summary><p>各档债券按一个月 LIBOR 加一个差额付息，发行时 LIBOR 是 5.32%。差额从上到下拉开：AAA 五档 0.07 到 0.24 个百分点，AA 三档 0.30 到 0.32，A 三档 0.35 到 0.46，BBB 三档 0.90 到 2.05，BB 两档 2.50。按金额加权，债券的平均差额约 0.23 个百分点，平均利率就是 5.32% + 0.23% = 5.55%。</p><p>池子的平均利率是 8.30%，服务商和受托人收费合计 0.51%，付给利率互换交易方 0.13%。8.30% − 5.55% − 0.51% − 0.13% = 2.11%，这是发行时每年的超额利差。纽约联储的文章说，2006 年这类交易平均约 2.5%。</p><p>「多扛将近一倍」来自同一篇文章转述的交易商估计：评级为 BBB− 的一档，本身下面只垫着 4.5% 的次级化，池子损失率要到约 9% 它才第一次亏本金。</p></details>
+<p>垫子有多厚，现在清楚了。够不够，要看池子可能亏到多少。</p>
+</section>
+
+<section id="s5" aria-labelledby="h-s5"><h2 id="h-s5" tabindex="-1"><span class="hn">第 05 节</span>评级评的是哪一层</h2>
+<p>评级机构怎样决定一层债券配得上 AAA？纽约联储的文章把这个过程拆成两步：先估计池子损失的分布，也就是未来池子的损失率有多大概率落在哪里；再模拟现金流，看这一层在各种情形下会不会受损。有了分布，就能反过来算出要拿到某个评级，下面得垫多厚：让「池子损失超过这块垫子」的概率，正好等于这个评级允许的违约概率。垫得越厚，这个概率越低，评级越高。</p>
+<p>所以评级回答的是一个关于债券的问题：在给定的损失分布下，这一层受损的可能有多大。它没有回答房贷好不好。</p>
+<p>要把概率读成字母，还需要一把标尺。本课借用惠誉的公司债历史数据，科瓦尔等人的文章引用过：十年内违约的概率，AAA 为 0.19%，AA− 为 1.15%，A− 为 2.44%，BBB− 为 7.26%。把这四个数当作各字母等级的上限，就是一把<strong>教学标尺</strong>：高级层的受损概率不超过 0.19% 记作 AAA，不超过 1.15% 记作 AA，不超过 2.44% 记作 A，不超过 7.26% 记作 BBB，再高就低于投资级。真实的评级方法复杂得多，标准普尔看违约的可能，穆迪还要算上违约后能收回多少；这把标尺只用来读结果。</p>
+<p>还缺一个损失分布。它从哪里来，是下一节的事；这里先用其中一个，假设房贷违约里只有一小部分是一起发生的（后面记作 ρ = 0.10）。在这个分布下，池子损失超过 20%、吃穿高级层垫子的概率是 0.05%；超过 8%、吃穿中间层垫子的概率是 22.6%。按标尺，高级层是 AAA，中间层只是投机级，次级层几乎注定亏钱。同一个池子，80% 的钱换到了 AAA。</p>
+<p>风险并没有消失，是被<strong>集中</strong>到了下面几层。池子里的借款人还是那些借款人：美联储的研究者统计过，2/28 这类短期混合型次级贷款，借款人的平均信用分只有 612 分，贷款加上其他抵押贷款平均占到房价的 89%。拿到 AAA 的是楼上那几层债券，不是他们。高级层的安全靠两样东西：垫子的厚度，以及「垫子被吃穿的可能很小」这个判断，而后者来自一个模型。</p>
+<div class="quiz" id="q2" data-answer="1">
+  <p class="qq"><span class="qh">小题 2</span>判断：一档债券被评为 AAA，说明它背后的房贷借款人信用都很好。</p>
+  <ul class="opts"><li class="add">对</li><li class="add">错</li></ul>
+  <p class="qhint" hidden><b>提示：</b>AAA 是给哪个对象的？高级层下面垫着什么？</p>
+  <p class="qans" hidden><b>答案：</b>错。AAA 评的是高级层在给定损失分布下受损的可能性，靠的是下面几层的缓冲。池子里的房贷可以是高风险的次级贷款，池子的平均损失仍然很高。</p>
+</div>
+<p>做这个判断的人，处境也有一处别扭，纽约联储的文章列过：评级的费用由安排人支付，而不是由投资者支付；结论又部分来自模型，而模型的内部，评级机构比投资者清楚得多。</p>
+<aside class="cn" aria-label="中国对照"><b>中国对照 · 分层在中国，以及谁留着最底下那一层</b><p>中国的信贷资产证券化从 2005 年开始试点。银监会令 2005 年第 3 号《金融机构信贷资产证券化监督管理办法》，2005 年 11 月 7 日公布，12 月 1 日起施行。办法第 86 条写明了分层的逻辑：在分层结构中，较高档次的证券比较低档次的证券在本息支付上享有优先权，因此具有较高的信用评级。同一部办法的第 52 条规定，发起机构不得投资由其发起的资产支持证券，但持有最低档次的除外。也就是说，允许发起机构把最先亏损的那一层留在自己手里。</p><p>美国的做法，是在危机之后才把「谁留着这一层」写成硬性要求。《多德–弗兰克法》第 941 条要求证券化的发起人保留一部分信用风险；六家联邦机构 2014 年 12 月 24 日在《联邦公报》公布的最终规则，要求保留不低于 5%，可以持有「垂直」的各层各一份，或持有「水平」的最低层，或两者混合；完全由合格住房抵押贷款支持的证券化可以豁免，住房抵押贷款证券化须自 2015 年 12 月 24 日起遵守。两套规则的出发点相近：最先亏损的那一层，应当有人愿意自己持有。美国规则的目的，是让发起人自己也承担一部分风险；中国 2005 年的办法则是允许发起机构持有最低档次。各自的实际效果，本课不作评价。</p></aside>
+</section>
+
+<section id="s6" aria-labelledby="h-s6"><h2 id="h-s6" tabindex="-1"><span class="hn">第 06 节</span>同一场暴雨</h2>
+<p>前面的 0.05% 和 22.6%，都出自一个损失分布。现在把它打开，看里面最要紧的那个假设。</p>
+<p>先从一个小到能手算的例子开始。三笔贷款，每笔违约概率 10%，违约就全亏。分三层：第一笔违约先亏第一层，第二笔违约再亏第二层，三笔都违约才亏第三层。如果三笔各走各的，第一层受损的概率是 1 − 0.9³ = 27.1%，第二层要两笔以上违约，是 2.8%，第三层要三笔全违约，只有 0.1%。顶层的受损概率只有每笔贷款的百分之一。科瓦尔等人用过这个例子，它是证券化最基本的魔术。</p>
+<p>魔术的前提，是三笔各走各的。如果三笔其实是同一个原因的三个结果，一个违约就是三个违约，三层的受损概率就全是 10%，顶层和每笔贷款一样危险，分层毫无用处。真实的池子在这两个极端之间，在哪里，决定顶层有多安全。</p>
+<p>讲分散投资时，一只股票的涨跌被拆成共同的一部分和自己的一部分。房贷借款人也可以这样看：一个人的还款能力，一部分来自自己的事，丢了工作、生了病；一部分来自共同的事，房价、就业、利率。共同的那一部分就是同一场暴雨，它淹的不止一个地下室。共同部分占多大，用一个相关性数 ρ 表示：ρ 等于 0，借款人互不相干；ρ 越大，大家越容易同时出问题。只用一个共同因素的设定，叫<strong>单因子模型</strong>（one-factor model）。</p>
+<p>本课的模型就是这一套，核心只有三个数：单笔违约概率 p（15%），违约后损失程度（40%），相关性 ρ。给定这三个数和一个「当年的天气」（共同因素的取值），池子的损失率就定下来了；天气好坏随机，就得到一个损失率的分布。分布里每一种具体的天气，都对应一个池子损失率，也就是图 2 里的一次瀑布分配。</p>
+<p>模型的关键性质是：<strong>ρ 不改变平均损失。</strong>不管 ρ 是多少，池子的平均损失率都是 15% × 40% = 6%。ρ 改变的是形状：ρ 小的时候，损失率总挤在 6% 附近；ρ 大了，好天气时损失很小，坏天气时池子大面积同时违约，损失率冲得很高。</p>
+<figure class="pf" id="fig3" aria-labelledby="fig3-t">
+  <figcaption class="pf-hd"><span class="flab">图 3</span><span id="fig3-t">证券化分层瀑布图 · 损失分布</span><span class="kind model">教学模型</span></figcaption>
+  <p class="pf-desc">改违约概率和相关性，看池子损失的分布和每一层受损的可能。抽到的情景可以送进瀑布，看它怎样逐层分配</p>
+  <div class="ctl f3-mode"><span class="seg" role="group" aria-label="图的模式" id="fig3-mode"><button type="button" data-m="ds" aria-pressed="true">损失分布</button><button type="button" data-m="tw" aria-pressed="false">给定损失情景</button></span></div>
+  <div class="pf-stage wf">
+    <div class="ds" id="fig3-d">
+    <p class="mode"><b>损失分布</b>模型中的相关性是简化参数（单因子模型），不代表评级机构当年使用的具体方法</p>
+    <div class="ctl ds-ctl">
+      <span class="sg"><span class="sg-l" id="fig3-d-p-l">单笔违约概率</span><span class="seg" role="group" aria-labelledby="fig3-d-p-l" data-k="p"><button type="button" data-v="0.1" aria-pressed="false">10%</button><button type="button" data-v="0.15" aria-pressed="true">15%</button><button type="button" data-v="0.2" aria-pressed="false">20%</button></span></span>
+      <label class="rng" for="fig3-d-r">相关性 ρ <span class="val" id="fig3-d-rv">0.10</span><input type="range" id="fig3-d-r" min="0" max="12" step="1" value="2" aria-valuetext="0.10"></label>
+      <span class="sg"><span class="sg-l" id="fig3-d-A-l">高级层以下的垫层</span><span class="seg" role="group" aria-labelledby="fig3-d-A-l" data-k="A"><button type="button" data-v="0.15" aria-pressed="false">15%</button><button type="button" data-v="0.2" aria-pressed="true">20%</button><button type="button" data-v="0.25" aria-pressed="false">25%</button><button type="button" data-v="0.3" aria-pressed="false">30%</button></span></span>
+      <span class="sg"><span class="sg-l" id="fig3-d-s-l">超额利差先吸收</span><span class="seg" role="group" aria-labelledby="fig3-d-s-l" data-k="s"><button type="button" data-v="0" aria-pressed="true">0</button><button type="button" data-v="0.02" aria-pressed="false">2%</button><button type="button" data-v="0.04" aria-pressed="false">4%</button></span></span>
+      <span class="sg"><span class="sg-l">违约后损失程度</span><span class="fix">40%（固定）</span></span>
+    </div>
+    <div class="ds-act"><button type="button" class="pri" data-a="one">抽一个情景</button><button type="button" data-a="hundred">抽 100 个</button><button type="button" data-a="reset">重置</button></div>
+    <div class="ds-chart"><svg class="ds-svg" aria-hidden="true"></svg></div>
+    <p class="ds-draw" hidden><span class="ds-dt"></span><button type="button" class="pri" data-a="send">送进瀑布</button></p>
+    <div class="tblw"><table class="bs ds-t"><thead><tr><th>层</th><th>受损概率</th><th>预期损失（占本层）</th><th>教学标尺</th></tr></thead><tbody></tbody></table></div>
+    <dl class="outs ds-pool"></dl>
+    <p class="verdict ds-req"></p>
+    <p class="sr" aria-live="polite"></p>
+  </div>
+    <div class="f3-tw" hidden>
+      <div class="tw" id="fig3-w">
+    <p class="mode"><b>给定损失情景</b>这里只回答：如果池子已经亏了这么多，各层各亏多少。亏多少的可能有多大，是下一种模式的问题</p>
+    <div class="ctl tw-ctl">
+      <label class="rng" for="fig3-w-L">池子已实现的损失率 <span class="val" id="fig3-w-Lv">12%</span><input type="range" id="fig3-w-L" min="0" max="40" step="1" value="12"></label>
+      <span class="sg"><span class="sg-l" id="fig3-w-A-l">高级层以下的垫层</span><span class="seg" role="group" aria-labelledby="fig3-w-A-l" data-k="A"><button type="button" data-v="0.15" aria-pressed="false">15%</button><button type="button" data-v="0.2" aria-pressed="true">20%</button><button type="button" data-v="0.25" aria-pressed="false">25%</button><button type="button" data-v="0.3" aria-pressed="false">30%</button></span></span>
+      <span class="sg"><span class="sg-l" id="fig3-w-s-l">超额利差先吸收</span><span class="seg" role="group" aria-labelledby="fig3-w-s-l" data-k="s"><button type="button" data-v="0" aria-pressed="true">0</button><button type="button" data-v="0.02" aria-pressed="false">2%</button><button type="button" data-v="0.04" aria-pressed="false">4%</button></span></span>
+      <button type="button" class="tw-reset" data-a="reset">重置</button>
+    </div>
+    <div class="tw-body">
+      <svg class="tw-svg" viewBox="0 0 300 392" aria-hidden="true"></svg>
+      <div class="tw-out">
+        <p class="tw-head"></p>
+        <ul class="tw-rows"></ul>
+        <p class="tw-sum"></p>
+      </div>
+    </div>
+    <p class="sr" aria-live="polite"></p>
+  </div>
+      <p class="f3-back"><button type="button" data-a="back">回到损失分布</button></p>
+    </div>
+  </div>
+  <details class="tbl"><summary>表格：违约概率 15%、垫层 20%、没有超额利差时，相关性逐档的结果</summary><div class="tblw"><table class="bs"><thead><tr><th>ρ</th><th>池子平均损失</th><th>最坏 1% 的情景，损失至少</th><th>中间层受损概率</th><th>高级层受损概率</th><th>教学标尺下的高级层</th><th>次级层预期损失</th><th>中间层预期损失</th><th>高级层预期损失</th><th>AAA 需要的垫层</th></tr></thead><tbody>
+    <tr><td class="n">0.00</td><td class="n">6.0%</td><td class="n">6.0%</td><td class="n">0</td><td class="n">0</td><td>AAA</td><td class="n">75.0%</td><td class="n">0</td><td class="n">0</td><td class="n">6.0%</td></tr>
+    <tr><td class="n">0.05</td><td class="n">6.0%</td><td class="n">11.9%</td><td class="n">16.69%</td><td class="n">不到 0.005%</td><td>AAA</td><td class="n">71.9%</td><td class="n">2.1%</td><td class="n">不到 0.001%</td><td class="n">13.8%</td></tr>
+    <tr><td class="n">0.10</td><td class="n">6.0%</td><td class="n">15.0%</td><td class="n">22.58%</td><td class="n">0.05%</td><td>AAA</td><td class="n">68.1%</td><td class="n">4.6%</td><td class="n">0.001%</td><td class="n">18.0%</td></tr>
+    <tr><td class="n">0.15</td><td class="n">6.0%</td><td class="n">17.7%</td><td class="n">25.06%</td><td class="n">0.37%</td><td>AA</td><td class="n">64.9%</td><td class="n">6.7%</td><td class="n">0.009%</td><td class="n">21.5%</td></tr>
+    <tr><td class="n">0.20</td><td class="n">6.0%</td><td class="n">20.1%</td><td class="n">26.29%</td><td class="n">1.02%</td><td>AA</td><td class="n">61.9%</td><td class="n">8.5%</td><td class="n">0.034%</td><td class="n">24.5%</td></tr>
+    <tr><td class="n">0.25</td><td class="n">6.0%</td><td class="n">22.3%</td><td class="n">26.92%</td><td class="n">1.91%</td><td>A</td><td class="n">59.1%</td><td class="n">10.1%</td><td class="n">0.078%</td><td class="n">27.3%</td></tr>
+    <tr><td class="n">0.30</td><td class="n">6.0%</td><td class="n">24.5%</td><td class="n">27.20%</td><td class="n">2.92%</td><td>BBB</td><td class="n">56.5%</td><td class="n">11.4%</td><td class="n">0.141%</td><td class="n">29.8%</td></tr>
+    <tr><td class="n">0.35</td><td class="n">6.0%</td><td class="n">26.5%</td><td class="n">27.26%</td><td class="n">3.99%</td><td>BBB</td><td class="n">54.0%</td><td class="n">12.5%</td><td class="n">0.222%</td><td class="n">32.0%</td></tr>
+    <tr><td class="n">0.40</td><td class="n">6.0%</td><td class="n">28.5%</td><td class="n">27.16%</td><td class="n">5.06%</td><td>BBB</td><td class="n">51.6%</td><td class="n">13.4%</td><td class="n">0.320%</td><td class="n">33.9%</td></tr>
+    <tr><td class="n">0.45</td><td class="n">6.0%</td><td class="n">30.4%</td><td class="n">26.94%</td><td class="n">6.12%</td><td>BBB</td><td class="n">49.3%</td><td class="n">14.2%</td><td class="n">0.434%</td><td class="n">35.6%</td></tr>
+    <tr><td class="n">0.50</td><td class="n">6.0%</td><td class="n">32.2%</td><td class="n">26.63%</td><td class="n">7.14%</td><td>BBB</td><td class="n">47.0%</td><td class="n">14.9%</td><td class="n">0.563%</td><td class="n">36.9%</td></tr>
+    <tr><td class="n">0.55</td><td class="n">6.0%</td><td class="n">33.9%</td><td class="n">26.23%</td><td class="n">8.11%</td><td>低于投资级</td><td class="n">44.7%</td><td class="n">15.5%</td><td class="n">0.706%</td><td class="n">38.0%</td></tr>
+    <tr><td class="n">0.60</td><td class="n">6.0%</td><td class="n">35.5%</td><td class="n">25.76%</td><td class="n">9.04%</td><td>低于投资级</td><td class="n">42.4%</td><td class="n">16.0%</td><td class="n">0.864%</td><td class="n">38.9%</td></tr>
+  </tbody></table></div></details>
+  <p class="pf-note">教学模型：所有房贷同质，池子大到可以忽略个别随机性，只有一个共同因素。教学标尺：高级层受损概率不超过 0.19% 记 AAA，不超过 1.15% 记 AA，不超过 2.44% 记 A，不超过 7.26% 记 BBB，否则低于投资级；取自惠誉公司债十年违约概率，只用来读结果，不是评级机构的方法</p>
+</figure>
+<p>用默认的三层结构，ρ 取三个值：</p>
+<div class="tblw"><table class="bs"><thead><tr><th>ρ</th><th>池子平均损失</th><th>最坏 1% 的情景里，池子损失至少</th><th>高级层受损概率（池子亏超 20%）</th><th>教学标尺下的高级层</th></tr></thead><tbody><tr><td class="n">0.10</td><td class="n">6.0%</td><td class="n">15.0%</td><td class="n">0.05%</td><td>AAA</td></tr><tr><td class="n">0.20</td><td class="n">6.0%</td><td class="n">20.1%</td><td class="n">1.02%</td><td>AA</td></tr><tr><td class="n">0.30</td><td class="n">6.0%</td><td class="n">24.5%</td><td class="n">2.92%</td><td>BBB</td></tr></tbody></table></div>
+<p>池子的平均损失一动没动，三行都是 6.0%。如果只看平均，三行没有区别，评级也没有理由变。变的是尾巴：ρ 从 0.10 到 0.30，最坏 1% 的情景里，损失从至少 15.0% 变成至少 24.5%，已经越过了 20% 那条线。</p>
+<p>高级层的评级随之从 AAA 降到 BBB，而池子里每一笔房贷的违约概率始终是 15%。ρ = 0 是另一个极端，就是前面那个稳得出奇的池子：损失率恒为 6%，高级层永远不受损。</p>
+<p>亏损也在<strong>搬家</strong>。ρ 从 0.10 到 0.30，次级层的预期损失（占本层的比例）从约 68% 降到约 57%，高级层的预期损失却在上升。各走各的时候，亏损基本都堆在最底下；一起走的时候，上面几层也得分担。</p>
+<div class="quiz" id="q3" data-answer="1">
+  <p class="qq"><span class="qh">小题 3</span>池子的违约概率、损失程度和分层结构都不变，只把相关性 ρ 从 0.10 调到 0.30。下面哪一项符合模型？</p>
+  <ul class="opts"><li>池子的平均损失上升，高级层受损概率下降</li><li>池子的平均损失基本不变，大额损失的情景变多，高级层受损概率明显上升</li><li>池子的平均损失和高级层受损概率都不变，只是各层的价格不同</li></ul>
+  <p class="qhint" hidden><b>提示：</b>回想表里的第一列和最后一列：哪一列没动，哪一列动了？</p>
+  <p class="qans" hidden><b>答案：</b>B。在这个模型里，平均损失由违约概率和损失程度决定，与 ρ 无关；ρ 改变的是联合违约的可能，也就是尾部。高级层只在池子大面积违约时才受损，所以它对 ρ 最敏感。</p>
+</div>
+<details class="more"><summary>展开：这个模型的算法，以及两种「相关」</summary><p>单因子模型把第 i 笔房贷的「财务状况」写成 √ρ 乘以共同因素 Z，加上 √(1 − ρ) 乘以自己的一份 εᵢ，Z 和每个 εᵢ 都是标准正态分布。状况低于一个门槛就违约，门槛选成让违约概率正好是 p，即 Φ⁻¹(p)，Φ 是标准正态的累积分布函数。给定 Z，每笔违约的概率是 Φ((Φ⁻¹(p) − √ρ·Z)/√(1 − ρ))。池子大到可以忽略个别随机性时，违约的比例就等于这个概率，池子损失率 L 等于损失程度 40% 乘以它。</p><p>由此，L 超过某个值 x 的概率有闭式：P(L &gt; x) = Φ((Φ⁻¹(p) − √(1 − ρ)·Φ⁻¹(x/40%))/√ρ)。各层受损的概率就是它的起点处的这个值；预期损失是对这个概率在该层范围上积分。本课表里的数都由这些公式算出，并用固定随机种子、逐笔模拟 1,000 笔房贷的池子对照过。</p><p>ρ 是「状况」之间的相关，不是违约事件之间的相关。本课模型里 p = 15%，ρ = 0.10 时，两笔房贷是否违约的相关系数只有约 0.045；ρ = 0.30 时约 0.149。ρ 看起来不大，因为违约本来就是少数人的事，要同时违约，两个人都得落在尾部。</p></details>
+</section>
+
+<section id="s7" aria-labelledby="h-s7"><h2 id="h-s7" tabindex="-1"><span class="hn">第 07 节</span>要垫多厚，取决于你相信什么</h2>
+<p>评级机构的算法反过来用：垫子要多厚，由损失分布和 AAA 的门槛共同决定。在本课模型里，把 AAA 的门槛设成 0.19%，算一算垫子至少要多厚：</p>
+<div class="tblw"><table class="bs"><thead><tr><th>评级时假设的 ρ</th><th>0.05</th><th>0.10</th><th>0.15</th><th>0.20</th><th>0.30</th><th>0.40</th></tr></thead><tbody><tr><td>AAA 需要的垫层</td><td class="n">13.8%</td><td class="n">18.0%</td><td class="n">21.5%</td><td class="n">24.5%</td><td class="n">29.8%</td><td class="n">33.9%</td></tr><tr><td>可以评为 AAA 的高级层占比</td><td class="n">86.2%</td><td class="n">82.0%</td><td class="n">78.5%</td><td class="n">75.5%</td><td class="n">70.2%</td><td class="n">66.1%</td></tr></tbody></table></div>
+<p>同一个池子，假设「各走各的」的程度不同，能做成 AAA 的份额就从 86% 到 66% 不等。GSAMP 实际的 79.35% 落在中间，但这只是量级上的相似，说明不了评级机构当年用的是这个模型里的哪个 ρ。</p>
+<p>科瓦尔等人把这叫作评级的<strong>脆弱</strong>：结构化产品的评级，对违约概率和相关性这两个估计的小误差异常敏感。他们用模拟说明，参数估计里一点不精确，就足以让一档被评为 AAA 的证券有不小的可能违约。而且高级层只在大家一起出问题时才受损，它输的时候，多半正是整体经济最差、别的资产也在输的时候。</p>
+<p>公司债的违约，更多是各家公司各自的事。所以同样写着 AAA，结构化产品和公司债未必是一种东西，尽管标准普尔的说法是两者应当有同样的信用质量。按惠誉 2007 年的数字，全球结构化产品里约 60% 是 AAA，公司债里不到 1%。纽约联储也提到一条线索：同样评级的结构化债券，市场要的收益率比公司债高。</p>
+<p>出错的方向有迹可循。纽约联储的文章写到，评级机构的做法是估计各笔贷款的损失对当地经济的敏感度，再模拟未来当地经济的路径；文章把主要的不确定性放在借款人能否再融资上。房价一旦停涨，再融资的路对许多借款人会同时断掉，这是本课的推论，不是文章的原话。美联储研究者的统计是，次级房贷的严重拖欠率从 2005 年年中的约 5.6%，到 2008 年 7 月升到 21% 以上。</p>
+<p>纽约联储的文章对评级机构的评价是：房市下行并没有让他们意外，他们已经提醒过一段时间；但他们似乎没有准确衡量损失对经济活动的敏感度，也没有料到下行有多严重。</p>
+<p>金融危机调查委员会的三位委员在异议书里，对市场当时的想法有一个概括：投资者假设房价大幅下跌的可能很低，而且各地房价大体互不相关，内华达的泡沫破灭不会和佛罗里达同时发生。全国房价一起下跌，就是 ρ 一下子变大。本课的模型，把这件事缩成了一个旋钮。</p>
+</section>
+
+<section id="s8" aria-labelledby="h-s8"><h2 id="h-s8" tabindex="-1"><span class="hn">第 08 节</span>同样的逻辑，再套一次</h2>
+<p>池子切成层之后，评级不高的中间几层成了现成的原料：把许多个池子的中间层收集起来，装进一个新的池子，再切成层，这叫<strong>担保债务凭证</strong>（collateralized debt obligation，CDO）。金融危机调查委员会的术语表把它概括为，通常由风险较高的几层抵押贷款支持证券组成。该委员会剖析过另一笔同样来自新世纪房贷的交易，那笔交易里，CDO 的创造者买走了大部分评级低于 AAA 的夹层，以及几乎全部评级低于 AA 的夹层。把 CDO 的几层再拿去装一次，叫 CDO 的平方。</p>
+<p>逻辑和前面一样，只是对象从房贷变成了债券的一层。科瓦尔等人用两笔贷款的例子做过算术：两笔贷款，各自违约概率 10%，互不相关，最底层受损概率是 1 − 0.9² = 19%。再取两个这样的最底层，各来自一个独立的池子，装进新池子，新池子的顶层要两个最底层都受损才亏，概率 0.19² ≈ 3.6%。单笔 10% 的风险，一层层加工，顶层只剩 3.6%。</p>
+<p>但这个 3.6%，建立在两个池子互不相关之上。如果两个池子都靠同一个全国的房价，这个数就回到 19%。与此同时，CDO 的评级往往拿底下那些债券已有的评级当输入，不再回到房贷本身。金融危机调查委员会的报告写到，穆迪给 CDO 评级时，估计底层债券的违约概率几乎完全靠自己此前给这些债券的评级，从未向下穿透到房贷。</p>
+<p>违约相关性更难估。缺乏足够的违约数据，前穆迪 CDO 部门的董事总经理威特对委员会说，他们没有好的模型来估计债券之间的相关性，相关性是「编出来」的。报告还指出，相关性假设越低，越能做出更大、更好卖的 AAA 层。后来穆迪换掉了核心假设，新的资产相关性假设比危机前高出两到三倍。这类 AAA 层后来大批被下调，有的直接降到了垃圾级。</p>
+<details class="more"><summary>展开：CDO 评级后来的两组数字</summary><p>科瓦尔等人引用过两组数字。2007 年，穆迪下调了它所评的资产支持证券 CDO 里 31% 的层级，其中最初评为 AAA 的有 14%。美林在 2007 年承销的资产支持 CDO 中，30 层里有 27 层的 AAA 评级被降到垃圾级。一手出处见他们文章的注释，本课经他们转引。</p></details>
+<div class="quiz open" id="q4">
+  <p class="qq"><span class="qh">小题 4 · 想一想</span>想一想：把全国各地一千个池子的中间层再打包成一个 CDO，在评级模型里，这个 CDO 的最高层受损概率可以做得很低。为什么这个结论比单个池子的结论更依赖相关性假设？</p>
+  <p class="qhint" hidden><b>提示：</b>想想这些中间层的亏损，各自取决于什么。再想想中间层是受损概率本来就高的一层。</p>
+  <p class="qans" hidden><b>参考答案：</b>各池子的中间层都对同一件事敏感：全国的房价与就业。池子之间的相关性只要比假设的稍高，各中间层就会在同样的坏年景一起受损，新池子的顶层就失去了「别人受损、我不受损」的缓冲。何况中间层本身就挨着垫层的边缘，池子损失稍有变动，它受损与否就不同，第一轮的误差先被放大，第二轮在此基础上再被放大一次。</p>
+</div>
+</section>
+
+<section id="s9" aria-labelledby="h-s9"><h2 id="h-s9" tabindex="-1"><span class="hn">第 09 节</span>回到那张评级栏</h2>
+<p>新世纪破产三个月后，2007 年 7 月第二周，评级机构大规模下调了 2006 年发行的第一顺位房屋净值资产支持证券，涉及这类交易的近一半。GSAMP 2006-NC2 的次级债券也在其中。</p>
+<p>那张评级栏上的 AAA，说的始终是一件很窄的事：在某个损失分布里，这一层下面的垫子不太可能被吃穿。遇到任何一个 AAA，都可以顺着这一课走过的路问回去：下面垫着什么，垫多厚；那个损失分布用了什么数据，假设借款人在多大程度上各走各的；还有最容易被忘的一问，它最坏的时候出现在哪种年景，那时我手里别的东西是不是也在一起亏。</p>
+<p>这些评级最高的债券卖给了谁，又怎样被拿去当抵押、借短期的钱，是下一课的事。</p>
+</section>
+
+
+<section id="keys" class="keys" aria-labelledby="h-keys"><h2 id="h-keys" tabindex="-1">本课要点</h2>
+<ul><li>资产池把一笔笔房贷的违约变成一个损失率，但池子本身并不比单笔房贷更安全</li><li>分层和偿付顺序不消灭损失，只决定谁先承担；超额利差、超额抵押和下面各层的厚度，依次挡在高级层前面</li><li>AAA 评的是高级层在给定损失分布下受损的可能，不是借款人的信用</li><li>平均损失不变，违约一起发生的程度一高，高级层的安全最先松动；把中间层再打包成 CDO，这个假设的误差会被再放大一次</li></ul></section>
+
+<section class="srcs" id="srcs" aria-labelledby="h-srcs"><h2 id="h-srcs" tabindex="-1">来源</h2>
+<ul><li>Adam B. Ashcraft and Til Schuermann, "Understanding the Securitization of Subprime Mortgage Credit", Federal Reserve Bank of New York Staff Report No. 318, March 2008.</li><li>Joshua Coval, Jakub Jurek, and Erik Stafford, "The Economics of Structured Finance", <em>Journal of Economic Perspectives</em> 23(1), Winter 2009, pp. 3–25.</li><li>Financial Crisis Inquiry Commission, <em>The Financial Crisis Inquiry Report</em>, January 2011（第 7、8 章；附录 A 术语表；三位委员的异议书）.</li><li>Christopher Mayer, Karen Pence, and Shane M. Sherlund, "The Rise in Mortgage Defaults", Federal Reserve Board FEDS 2008-59（后刊 <em>Journal of Economic Perspectives</em> 23(1), 2009）.</li><li>Office of the Comptroller of the Currency, Board of Governors of the Federal Reserve System, FDIC, SEC, FHFA, and HUD, "Credit Risk Retention", final rule, <em>Federal Register</em> 79(247), December 24, 2014, pp. 77602 ff.</li><li>中国银行业监督管理委员会：《金融机构信贷资产证券化监督管理办法》（银监会令 2005 年第 3 号），2005 年 11 月 7 日公布，2005 年 12 月 1 日施行（第 52、86 条）.</li><li>本课的池子、分层、损失程度与评级标尺均为教学设定。</li></ul></section>
+    </article>
+
+    <aside class="notesR" aria-label="读图说明">
+      <div><b>读图</b><span class="sw" style="background:var(--ink)"></span>墨黑：评级高的一段、受损概率<br><span class="sw" style="background:var(--pale);border:1.5px solid var(--vio2)"></span>紫色：水位、亏掉的钱、高级层受损的区域<br><span class="sw" style="border-top:2px dashed var(--ink2);border-radius:0;height:0"></span>虚线：每一层的起点<br><span class="sw" style="background:var(--lime)"></span>荧光：抽到的这一个情景</div>
+      <div><b>史实与模型</b>开场与图 1 是真实交易：GSAMP Trust 2006-NC2 的资本结构，数字取自招股说明书。图 2、图 3 是教学模型，$1 亿的池子、三层结构、15% 的违约概率、40% 的损失程度和评级标尺都是假设；相关性 ρ 是单因子模型里的简化参数，不代表评级机构当年使用的方法，模型结果也不能拿来推算那笔交易的评级</div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site"><div class="w">
+  <div class="row"><b style="color:var(--ink)">MarketPilot</b><span>S09-04</span></div>
+  <p class="credits"><b>图片来源</b> 开场与课内各图均为原创。开场与图 1 的数字取自 GSAMP Trust 2006-NC2 向美国证券交易委员会备案的招股说明书，经纽约联邦储备银行 2008 年的工作论文整理；图 2、图 3 的池子、分层、损失程度、相关性与评级标尺都是本课的教学假设，没有画出任何价格或指数的走势</p>
+</div></footer>
+
+<button class="totop" id="totop" type="button" aria-label="回到顶部" title="回到顶部（长按可拖动，双击复位）">
+  <svg class="ring" viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="31" r="28"/></svg>
+  <svg class="ico-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  <svg class="ico-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg>
+</button>
+<div class="totop-tip" id="totop-tip" role="status" aria-live="polite"></div>
+
+<script src="../../assets/totop.js"></script>
+<script src="data.js"></script>
+<script src="steps.js"></script>
+<script src="lesson.js"></script>
+<script src="../S02-02/reader.js"></script>
+</body>
+</html>

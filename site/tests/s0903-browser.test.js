@@ -61,7 +61,7 @@ async function viewport(w, h, mobile) { await cdp('Emulation.setDeviceMetricsOve
 async function load(url) {
   events.length = 0;
   await cdp('Page.navigate', { url: base + (url || PAGE) });
-  for (let i = 0; i < 100; i++) { await sleep(150); const ok = await evaluate('return document.readyState==="complete" && !!document.querySelector("#figB .pf-stage svg")').catch(() => false); if (ok) break; }
+  for (let i = 0; i < 100; i++) { await sleep(150); const ok = await evaluate('return document.readyState==="complete" && !!document.querySelector("#fig1 .pf-stage svg")').catch(() => false); if (ok) break; }
   await evaluate('await document.fonts.ready; return 1');
   await evaluate('document.documentElement.style.scrollBehavior="auto"; return 1');
   await sleep(250);
@@ -80,9 +80,9 @@ async function shotOf(sel, name, pad) {
   const r = await cdp('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: Math.max(0, box.x - pad), y: Math.max(0, box.y - pad), width: box.w + pad * 2, height: box.h + pad * 2, scale: 1 } });
   fs.writeFileSync(path.join(SHOTS, name + '.png'), Buffer.from(r.data, 'base64'));
 }
-// 放大截取图 B 代理线（尼克博克—国民商业银行）及其文字附近
+// 放大截取图 1 代理线（尼克博克—国民商业银行）及其文字附近
 async function zoomAgency(name, n) {
-  const box = await evaluate(FIG + `await to('figB',${n}); const g=[...fig('figB').querySelectorAll('g.e.agency')].find(x=>/尼克博克经国民商业银行/.test(x.querySelector('title').textContent));
+  const box = await evaluate(FIG + `await to('fig1',${n}); const g=[...fig('fig1').querySelectorAll('g.e.agency')].find(x=>/尼克博克由国民商业银行/.test(x.querySelector('title').textContent));
     g.scrollIntoView({block:'center'}); await wait(200); const rs=[g.getBoundingClientRect(), ...[...g.querySelectorAll('text')].map(t=>t.getBoundingClientRect())];
     const x0=Math.min(...rs.map(r=>r.left)), y0=Math.min(...rs.map(r=>r.top)), x1=Math.max(...rs.map(r=>r.right)), y1=Math.max(...rs.map(r=>r.bottom));
     return {x:x0+scrollX-40, y:y0+scrollY-40, w:x1-x0+80, h:y1-y0+80}`);
@@ -96,6 +96,7 @@ async function key(k, code, vk, text) {
 const errorsSeen = () => events.filter(e => e.method === 'Runtime.exceptionThrown' || (e.method === 'Runtime.consoleAPICalled' && e.params.type === 'error') || (e.method === 'Log.entryAdded' && e.params.entry.level === 'error'))
   .map(e => JSON.stringify(e.params).slice(0, 300));
 
+
 const FIG = `
   const wait=ms=>new Promise(r=>setTimeout(r,ms));
   const fig=id=>document.getElementById(id);
@@ -103,47 +104,50 @@ const FIG = `
   const to=async(id,n)=>{await go(id,'again'); for(let i=1;i<n;i++) await go(id,'next');};
   const now=id=>fig(id).querySelector('.pf-now').textContent;
 `;
-/* 沙盘：只通过界面元素操作 */
+/* 沙盘（图 2 = M5，图 3 = M6）：只通过界面元素操作 */
 const SB = `
-  const R=document.getElementById('sim-model');
-  const q=s=>R.querySelector(s);
   const wait=ms=>new Promise(r=>setTimeout(r,ms));
-  const pick=async id=>{const s=q('#sb-scn');s.value=id;s.dispatchEvent(new Event('change',{bubbles:true}));await wait(20);};
+  let F=null, R=null; const q=s=>R.querySelector(s);
+  const use=id=>{F=document.getElementById(id); R=F.querySelector('.sim');};
   const radio=async(name,v)=>{const r=q('input[name='+name+'][value="'+v+'"]');r.click();await wait(20);};
-  const noPred=async()=>{const c=q('#sb-predon'); if(c.checked){c.click();} await wait(10);};
-  const run=async()=>{q('#sb-go').click();await wait(30);};
-  const end=async()=>{q('#sb-end').click();await wait(30);};
-  const reads=()=>[...R.querySelectorAll('.sheet')].map(s=>({nw:(s.querySelectorAll('.read .big')[1]||{}).textContent,cash:(s.querySelectorAll('.read .big')[0]||{}).textContent,lbl:(s.querySelector('.lbl')||{}).textContent||'',gap:(s.querySelector('.gap')||{}).textContent||''}));
+  const noPred=async()=>{const c=q('[data-sb=predon]'); if(c&&c.checked){c.click();} await wait(10);};
+  const run=async()=>{q('[data-sb=go]').click();await wait(30);};
+  const end=async()=>{q('[data-sb=end]').click();await wait(30);};
+  const reads=()=>[...R.querySelectorAll('.sheet:not(.wait)')].map(s=>({nw:(s.querySelectorAll('.read .big')[1]||{}).textContent,cash:(s.querySelectorAll('.read .big')[0]||{}).textContent,lbl:(s.querySelector('.lbl')||{}).textContent||''}));
+  const gap=()=>(R.querySelector('.sb-out .gap')||{}).textContent||'';
 `;
 
 test.before(async () => { await startServer(); await startChrome(); });
 test.after(() => { try { ws.close(); } catch (e) {} try { chrome.kill(); } catch (e) {} server.close(); });
 
-test('桌面 1280：加载无报错、无横向滚动；图都停在第 1 步，等待 3 秒后仍不自动前进', async () => {
+test('桌面 1280：加载无报错、无横向滚动；分步图都停在第 1 步，等待 3 秒后仍不自动前进；每张图有类型标签', async () => {
   await viewport(1280, 900);
   await load();
   const r = await evaluate(`return {figs:[...document.querySelectorAll('.pf[data-step]')].map(f=>[f.id,f.dataset.step]),
     over:document.documentElement.scrollWidth-innerWidth, h1:document.querySelector('h1').textContent,
     imgs:document.images.length, steps:[...document.querySelectorAll('.pf-steps')].map(e=>getComputedStyle(e).display),
-    toc:[...document.querySelectorAll('#toc a')].map(a=>a.getAttribute('href')), reader:[...document.scripts].map(s=>s.getAttribute('src'))}`);
+    toc:[...document.querySelectorAll('#toc a')].map(a=>a.getAttribute('href')), reader:[...document.scripts].map(s=>s.getAttribute('src')),
+    kinds:[...document.querySelectorAll('article .pf')].map(f=>f.id+':'+(f.querySelector('.kind')||{}).textContent),
+    tbl:[...document.querySelectorAll('article .pf')].filter(f=>!f.querySelector('details.tbl')).map(f=>f.id)}`);
   assert.deepEqual(errorsSeen(), []);
-  assert.deepEqual(r.figs.map(x => x[0]), ['figA', 'figB', 'fig2', 'fig3']);
+  assert.deepEqual(r.figs.map(x => x[0]), ['fig1', 'fig5']);
   r.figs.forEach(([id, s]) => assert.equal(s, '1', id + ' 初始应在第 1 步'));
   assert.ok(r.over <= 0, '横向滚动 ' + r.over);
   assert.equal(r.h1, '1907 年，一场失败的铜矿股逼空，为什么让纽约的信托公司门前排起长队？');
   assert.equal(r.imgs, 1, '页面应只有开场这一张照片');
   assert.ok(r.steps.every(d => d === 'none'));
-  assert.deepEqual(r.toc, ['#pre', '#s1', '#s2', '#s3', '#s4', '#s5', '#lab', '#s6', '#s7', '#s8', '#s9', '#s10', '#keys', '#srcs']);
+  assert.deepEqual(r.toc, ['#s1', '#s2', '#s3', '#s4', '#s5', '#s6', '#s7', '#s8', '#s9', '#s10', '#keys', '#srcs']);
   assert.ok(r.reader.includes('../S02-02/reader.js'));
+  assert.deepEqual(r.kinds, ['fig1:史实', 'fig2:模型 · 示意数字', 'fig3:模型 · 示意数字', 'fig4:史实', 'fig5:示意', 'fig6:史实']);
+  assert.deepEqual(r.tbl, ['fig4', 'fig5'], '图 4（文字链，打印时另有文字版）和图 5（文字说明逐步给出）之外，每张图都有表格视图');
   await shot('S09-03-desktop-hero', false);
   await shot('S09-03-desktop-full', true);
   const still = await evaluate(`for (const f of document.querySelectorAll('.pf[data-step]')) f.scrollIntoView({block:'center'});
     await new Promise(r=>setTimeout(r,3000)); return [...document.querySelectorAll('.pf[data-step]')].map(f=>f.dataset.step)`);
-  assert.deepEqual(still, ['1', '1', '1', '1']);
+  assert.deepEqual(still, ['1', '1']);
 });
 
 test('reader.js 未修改，且在本页工作：目录高亮、进度条前进、点目录后焦点落在标题', async () => {
-  // 与 S02-02 原文件逐字节相同（本页引用的就是那一份）
   const a = fs.readFileSync(path.join(ROOT, 'site/lessons/S02-02/reader.js'));
   assert.ok(!fs.existsSync(path.join(ROOT, 'site/lessons/S09-03/reader.js')), '不应复制一份 reader.js');
   assert.ok(a.length > 0);
@@ -157,77 +161,75 @@ test('reader.js 未修改，且在本页工作：目录高亮、进度条前进�
   assert.equal(r.focus, 'h-s4');
 });
 
-test('图 A：14 步；10-21"宣布"与 10-22 停业在不同步；利率只有三个有记载的点；存款只有两个时点', async () => {
+test('图 1：圈只表示直接会员；10-21 只标"已宣布终止"、10-22 才变灰虚线；美国信托 / 林肯 / 布鲁克林的未知关系不画线', async () => {
   const r = await evaluate(FIG + `
-    const out=[]; await to('figA',1);
-    for(let i=1;i<=14;i++){ out.push({i, shown:[...fig('figA').querySelectorAll('.ev')].filter(e=>e.getClientRects().length>0).length, cur:[...fig('figA').querySelectorAll('.ev.cur')].map(e=>e.textContent), now:now('figA'), rates:[...fig('figA').querySelectorAll('.rt.on')].map(e=>e.dataset.d), depVis:fig('figA').querySelector('.dep').getClientRects().length>0, late:[...fig('figA').querySelectorAll('.ev')].filter(e=>e.getClientRects().length>0&&+e.dataset.step>i-1).length}); if(i<14) await go('figA','next'); }
-    return {out, cnt:fig('figA').querySelector('.cnt').textContent, dep:fig('figA').querySelector('.dep').textContent, nrt:fig('figA').querySelectorAll('.rt').length}`);
-  assert.equal(r.cnt, '14 / 14');
-  // 按时间顺序披露：每一步只看得到不晚于这一步的事件；存款（终点 12-19）只在最后一步出现
-  r.out.forEach(o => { assert.equal(o.late, 0, '第 ' + o.i + ' 步看得到后面的事件'); assert.equal(o.depVis, o.i === 14, '第 ' + o.i + ' 步的存款行'); });
-  const s7 = r.out[6], s8 = r.out[7];
-  assert.ok(s7.cur.some(t => /宣布不再担任尼克博克的清算代理/.test(t)), '第 7 步（10-21）应有"宣布"');
-  assert.ok(!s7.cur.some(t => /暂停营业/.test(t)), '10-21 这一步不应出现停业');
-  assert.ok(s8.cur.some(t => /中午刚过暂停营业/.test(t)), '第 8 步（10-22）是停业');
-  assert.match(s7.now, /宣布与第二天的停业是两件事/);
-  assert.ok(!/\d{1,2}:\d{2}|\d+ 点/.test(r.out.map(o => o.cur.join('')).join('')), '不应出现精确时刻');
-  assert.deepEqual(r.out[6].rates, []); assert.deepEqual(r.out[7].rates, ['10-22']); assert.deepEqual(r.out[9].rates, ['10-22', '10-24']); assert.deepEqual(r.out[13].rates, ['10-22', '10-24', '10-25']);
-  assert.equal(r.nrt, 3);
-  assert.match(r.dep, /只有两个时点的记载/);
-  for (let i = 1; i < 14; i++) assert.ok(r.out[i].shown >= r.out[i - 1].shown, '时间线只增不减');
-  assert.equal(r.out[0].shown, 4, '第 1 步只应看到背景四条'); assert.ok(r.out[7].shown < r.out[13].shown, '10-22 这一步不应看到之后的事件');
-  await evaluate(FIG + `await to('figA',8); return 1`);
-  await shotOf('#figA', 'S09-03-desktop-figA-1022');
-});
-
-test('图 A：分类开关只改变突出显示，不删除条目', async () => {
-  const r = await evaluate(FIG + `await to('figA',14); const b=fig('figA').querySelector('.cats [data-cat=trust]'); b.click(); await wait(20);
-    const res={pressed:b.getAttribute('aria-pressed'), hit:fig('figA').querySelectorAll('.ev.hit').length, all:fig('figA').querySelectorAll('.ev:not([hidden])').length, filtered:fig('figA').classList.contains('filtered')};
-    b.click(); await wait(20); res.off=fig('figA').classList.contains('filtered'); return res`);
-  assert.equal(r.pressed, 'true'); assert.ok(r.hit > 0 && r.hit < r.all); assert.equal(r.filtered, true); assert.equal(r.off, false);
-});
-
-test('图 B：圈只表示直接会员；10-21 只标"已宣布终止"、10-22 才变灰虚线；美国信托 / 林肯 / 布鲁克林的未知关系不画线', async () => {
-  const r = await evaluate(FIG + `
-    const ag=()=>{const g=[...fig('figB').querySelectorAll('g.e.agency')].find(x=>/尼克博克经国民商业银行/.test(x.querySelector('title').textContent)); return g?{cls:g.getAttribute('class'), lab:[...g.querySelectorAll('text')].map(t=>t.textContent).join(''), dash:getComputedStyle(g.querySelector('polyline')).strokeDasharray}:null;};
-    const st={}; for(const n of [1,6,7,8]){ await to('figB',n); st[n]={ag:ag(), marks:[...fig('figB').querySelectorAll('.mk text')].map(t=>t.textContent), now:now('figB')}; }
-    await to('figB',13);
-    const lines=[...fig('figB').querySelectorAll('g.e title')].map(t=>t.textContent).join('|');
-    const nodes=n=>{const g=fig('figB').querySelector('g.n[data-id='+n+']'); return [...g.querySelectorAll('text')].map(t=>t.textContent).join('');};
-    return {st, lines, TCA:nodes('TCA'), LIN:nodes('LIN'), BRK:nodes('BRK'), KNI:fig('figB').querySelector('g.n[data-id=KNI]').getAttribute('class'),
-      eq:fig('figB').querySelector('.legend .eq').textContent, lg:fig('figB').querySelector('.legend').textContent, tv:fig('figB').querySelector('.tv').textContent, vb:fig('figB').querySelector('.pf-stage svg').getAttribute('viewBox')}`);
-  assert.equal(r.eq, '直接会员 ≠ 清算代理 ≠ 紧急援助 ≠ 未知');
+    const ag=()=>{const g=[...fig('fig1').querySelectorAll('g.e.agency')].find(x=>/尼克博克由国民商业银行/.test(x.querySelector('title').textContent)); return g?{cls:g.getAttribute('class'), lab:[...g.querySelectorAll('text')].map(t=>t.textContent).join(''), dash:getComputedStyle(g.querySelector('polyline')).strokeDasharray}:null;};
+    const st={}; for(const n of [1,5,6,10]){ await to('fig1',n); st[n]={ag:ag(), marks:[...fig('fig1').querySelectorAll('.mk text')].map(t=>t.textContent), now:now('fig1'), ghost:!!fig('fig1').querySelector('g.n.ghost')}; }
+    const lines=[...fig('fig1').querySelectorAll('g.e title')].map(t=>t.textContent).join('|');
+    const nodes=n=>{const g=fig('fig1').querySelector('g.n[data-id='+n+']'); return [...g.querySelectorAll('text')].map(t=>t.textContent).join('');};
+    return {st, lines, TCA:nodes('TCA'), LIN:nodes('LIN'), BRK:nodes('BRK'), KNI:fig('fig1').querySelector('g.n[data-id=KNI]').getAttribute('class'), cnt:fig('fig1').querySelector('.cnt').textContent,
+      eq:fig('fig1').querySelector('.legend .eq').textContent, lg:fig('fig1').querySelector('.legend').textContent, tv:fig('fig1').querySelector('.tv').textContent, vb:fig('fig1').querySelector('.pf-stage svg').getAttribute('viewBox')}`);
+  assert.equal(r.cnt, '10 / 10');
+  assert.equal(r.eq, '直接会员 ≠ 清算代理 ≠ 紧急援助');
   assert.equal(r.st[1].ag.lab, '清算代理'); assert.equal(r.st[1].ag.dash, 'none');
-  assert.equal(r.st[7].ag.lab, '清算代理10-21 已宣布终止'); assert.equal(r.st[7].ag.dash, 'none', '10-21 不画切断');
-  assert.ok(r.st[7].marks.includes('✕ 清算所拒绝援助'));
-  assert.match(r.st[8].ag.cls, /ended/); assert.equal(r.st[8].ag.lab, '已宣布终止（10-21）实际停止时间未核实', '10-22 的虚线要注明实际停止时间未核实');
-  assert.match(r.st[8].now, /实际停止时间未核实/); assert.match(r.st[8].now, /不表示代理服务在哪一刻真正停止/);
-  assert.ok(!/实际停止/.test(r.st[7].ag.lab), '10-21 只标"已宣布"');
+  assert.equal(r.st[5].ag.lab, '清算代理10-21 已宣布终止'); assert.equal(r.st[5].ag.dash, 'none', '10-21 不画切断');
+  assert.ok(r.st[5].marks.includes('✕ 清算所拒绝援助'));
+  assert.match(r.st[6].ag.cls, /ended/); assert.equal(r.st[6].ag.lab, '已宣布终止（10-21）实际停止时间未核实', '10-22 的虚线要注明实际停止时间未核实');
+  assert.match(r.st[6].now, /实际停止时间未核实/); assert.match(r.st[6].now, /不表示代理服务在哪一刻真正停止/);
+  assert.ok(!/实际停止/.test(r.st[5].ag.lab), '10-21 只标"已宣布"');
   assert.match(r.lg, /灰虚线：已宣布终止（实际停止时间未核实）/);
-  assert.match(r.tv, /服务实际停止的时间未核实/); assert.notEqual(r.st[8].ag.dash, 'none');
-  assert.ok(r.st[8].marks.includes('暂停营业'));
-  assert.ok(!r.st[8].marks.includes('✕ 清算所拒绝援助'), '"被拒"标记只在 10-21 这一步');
+  assert.match(r.tv, /服务实际停止的时间未核实/); assert.notEqual(r.st[6].ag.dash, 'none');
+  assert.ok(r.st[6].marks.includes('暂停营业'));
+  assert.ok(!r.st[6].marks.includes('✕ 清算所拒绝援助'), '"被拒"标记只在 10-21 这一步');
+  assert.equal(r.st[1].ghost, false); assert.equal(r.st[10].ghost, true, '两家布鲁克林信托公司在后面的步骤才出现');
   assert.match(r.KNI, /m-non/, '尼克博克不在圈内');
   assert.match(r.TCA, /清算代理关系未确立/); assert.match(r.LIN, /清算代理关系未确立/); assert.match(r.BRK, /纽约清算所会员身份：本课未核实/);
-  assert.ok(!/美国信托公司经|林肯信托经/.test(r.lines), '不应为美国信托 / 林肯画清算代理线');
+  assert.ok(!/美国信托公司由|林肯信托由/.test(r.lines), '不应为美国信托 / 林肯画清算代理线');
   assert.match(r.tv, /清算代理关系未确立/);
   assert.equal(r.vb, '0 70 700 630');
-  for (const n of [1, 7, 8, 13]) { await evaluate(FIG + `await to('figB',${n}); return 1`); await shotOf('#figB', 'S09-03-desktop-figB-step' + String(n).padStart(2, '0')); }
-  // 每一步都截图（宽版），并放大代理线附近（10-21、10-22）
-  for (let n = 1; n <= 13; n++) { await evaluate(FIG + `await to('figB',${n}); return 1`); await shotOf('#figB .pf-stage', 'S09-03-desktop-figB-all-' + String(n).padStart(2, '0'), 0); }
-  for (const n of [7, 8]) await zoomAgency('S09-03-desktop-figB-agency-zoom-' + String(n).padStart(2, '0'), n);
+  for (let n = 1; n <= 10; n++) { await evaluate(FIG + `await to('fig1',${n}); return 1`); await shotOf('#fig1 .pf-stage', 'S09-03-desktop-fig1-step' + String(n).padStart(2, '0'), 0); }
+  for (const n of [5, 6]) await zoomAgency('S09-03-desktop-fig1-agency-zoom-' + String(n).padStart(2, '0'), n);
 });
 
-test('沙盘 M5：四个分支都能通过界面复现（+6、−9、+7.5、−7.5）；揭晓前只给区间；有固定的历史对照句', async () => {
+test('图 5：四步；没有凭证时现金付出、有凭证时现金留下', async () => {
+  const r = await evaluate(FIG + `const o=[]; await to('fig5',1); for(let i=1;i<=4;i++){ o.push({v:fig('fig5').querySelector('.pf-stage').dataset.v, note:fig('fig5').querySelector('.vnote').textContent}); if(i<4) await go('fig5','next'); }
+    return {o, cnt:fig('fig5').querySelector('.cnt').textContent}`);
+  assert.equal(r.cnt, '4 / 4');
+  assert.deepEqual(r.o.map(x => x.v), ['full', 'out', 'kept', 'kept']);
+  assert.match(r.o[1].note, /付出 75 万/); assert.match(r.o[2].note, /75 万现金留在金库/);
+});
+
+test('图 6：利率只有三个有记载的点；存款只有两个时点；分类开关只改变突出显示；点一条记载显示来源与核验状态', async () => {
+  const r = await evaluate(`const f=document.getElementById('fig6'); const w=f.querySelector('svg.f6w');
+    const rates=[...w.querySelectorAll('.rt text')].map(t=>t.textContent), dep=w.querySelector('.dep').textContent, deps=w.querySelectorAll('.dep rect').length;
+    const all=w.querySelectorAll('g.nd').length;
+    const b=f.querySelector('.cats [data-cat=trust]'); b.click(); await new Promise(r=>setTimeout(r,20));
+    const res={rates, dep, deps, all, pressed:b.getAttribute('aria-pressed'), hit:w.querySelectorAll('g.nd.hit').length, filtered:f.classList.contains('filtered'),
+      dim:getComputedStyle(w.querySelector('g.nd:not(.hit)')).opacity};
+    b.click(); await new Promise(r=>setTimeout(r,20)); res.off=f.classList.contains('filtered'); res.after=w.querySelectorAll('g.nd').length;
+    const half=[...w.querySelectorAll('g.nd')].find(g=>g.classList.contains('half')); half.dispatchEvent(new MouseEvent('click',{bubbles:true}));
+    res.det=f.querySelector('.f6-det').textContent; res.key=f.querySelector('.f6-key').textContent;
+    return res`);
+  assert.deepEqual(r.rates, ['70%', '100%', '约 50%']);
+  assert.equal(r.deps, 2); assert.match(r.dep, /只有两个时点/);
+  assert.equal(r.pressed, 'true'); assert.ok(r.hit > 0 && r.hit < r.all); assert.equal(r.filtered, true); assert.ok(+r.dim < 1, '其他记载变淡');
+  assert.equal(r.off, false); assert.equal(r.after, r.all, '分类开关不删除条目');
+  assert.match(r.det, /不同来源的说法/);
+  assert.match(r.key, /触发事实清楚/); assert.match(r.key, /哪一项最关键仍有争论/);
+  await shotOf('#fig6', 'S09-03-desktop-fig6');
+});
+
+test('沙盘 M5（图 2）：四个分支都能通过界面复现（+6、−9、+7.5、−7.5）；揭晓前只给区间；历史对照句在沙盘外', async () => {
   const out = {};
   for (const basis of [25, 40]) {
-    out[basis] = await evaluate(SB + `await pick('M5'); await noPred(); await radio('sb-basis',${basis}); await run(); await end();
-      const before=reads()[0]; const rv=q('#sb-reveal'); const hidden=rv.hidden;
+    out[basis] = await evaluate(SB + `use('fig2'); await radio('fig2-basis',${basis}); await run(); await end();
+      const before=reads()[0]; const rv=q('.sb-reveal'); const hidden=rv.hidden; const histHidden=F.querySelector('.sb-hist').hidden;
       rv.querySelector('[data-rv=rand]').click(); await wait(30);
-      const k1=+rv.querySelector('b').textContent; const r1=reads()[0];
+      const k1=+rv.querySelector('b').textContent; const r1=Object.assign(reads()[0],{gap:gap()});
       rv.querySelector('[data-rv=other]').click(); await wait(30);
-      const k2=+rv.querySelector('b').textContent; const r2=reads()[0];
-      return {before, hidden, k1, r1, k2, r2, line:rv.querySelector('.hist-line').textContent, hist:document.getElementById('sim-hist').textContent}`);
+      const k2=+rv.querySelector('b').textContent; const r2=Object.assign(reads()[0],{gap:gap()});
+      const h=F.querySelector('.sb-hist');
+      return {before, hidden, histHidden, k1, r1, k2, r2, hist:h.textContent, histVis:!h.hidden, histIn:!!h.closest('.sim')}`);
   }
   const at = (o, k) => (o.k1 === k ? o.r1 : o.r2);
   for (const b of [25, 40]) { assert.equal(out[b].hidden, false); assert.deepEqual([out[b].k1, out[b].k2].sort(), [25, 40]); }
@@ -240,66 +242,22 @@ test('沙盘 M5：四个分支都能通过界面复现（+6、−9、+7.5、−7
   assert.equal(at(out[40], 25).nw, '−7.5'); assert.match(at(out[40], 25).gap, /抵押品覆盖缺口 5（借款 30 − 抵押品 25）/);
   assert.match(at(out[40], 25).gap, /不等于出借人的实际信用损失/);
   assert.equal(at(out[40], 40).gap, ''); assert.equal(at(out[25], 25).gap, '');
-  assert.equal(out[25].line, '在模型里你可以揭晓答案。1907 年 10 月 21 日夜里，没有人能。');
-  assert.match(out[25].hist, /斯特朗在有限时间内无法判断尼克博克的偿付能力/);
-  await evaluate(SB + `await pick('M5'); await noPred(); await radio('sb-basis',40); await run(); await end(); window.__sandbox.reveal(25); return 1`);
-  await shotOf('#lab', 'S09-03-desktop-sandbox-M5-40-25');
+  assert.equal(out[25].histHidden, true, '揭晓前不显示历史对照句');
+  assert.equal(out[25].hist, '在模型里你可以揭晓答案。1907 年 10 月 21 日夜里，没有人能。');
+  assert.equal(out[25].histVis, true); assert.equal(out[25].histIn, false, '历史对照句不在沙盘区域里');
+  await evaluate(SB + `use('fig2'); await radio('fig2-basis',40); await run(); await end(); F.__sandbox.reveal(25); return 1`);
+  await shotOf('#fig2', 'S09-03-desktop-sandbox-M5-40-25');
 });
 
-test('沙盘 M1–M4、M6：读数与手算一致；每一步都有"发生了什么 / 为什么 / 要看出什么"', async () => {
-  const r = await evaluate(SB + `const o={};
-    for (const id of ['M1','M2','M3','M4']) { await pick(id); await noPred(); await run(); const n=q('#sb-cnt').textContent; const first=q('#sb-now').textContent; await end(); o[id]={n, first, r:reads()[0]}; }
-    for (const p of [1,2,3]) { await pick('M6'); await radio('sb-path',p); await noPred(); await run(); await end(); o['M6-'+p]=reads(); }
+test('沙盘 M6（图 3）：三条路径的读数与手算一致；每一步都有"发生了什么 / 为什么 / 要看出什么"', async () => {
+  const r = await evaluate(SB + `use('fig3'); const o={};
+    for (const p of [1,2,3]) { await radio('fig3-path',p); await noPred(); await run(); const first=q('.sb-now').textContent; await end(); o[p]={r:reads(), first}; }
     return o`);
-  assert.equal(r.M1.r.nw, '10'); assert.match(r.M1.r.lbl, /当日可支付全部提款/);
-  assert.equal(r.M2.r.cash, '51'); assert.equal(r.M2.r.nw, '6'); assert.match(r.M2.r.lbl, /净资产仍为正，但当日可支付现金不足/);
-  assert.equal(r.M3.r.nw, '9.375');
-  assert.equal(r.M4.r.nw, '−6.5625'); assert.match(r.M4.r.lbl, /抵押贷款减值 15（40 → 25）＋ 甩卖损失 1.5625（通知贷款 1、证券 0.5625），超过了原有资本 10，差额为 6.5625/);
-  for (const id of ['M1', 'M2', 'M3', 'M4']) assert.match(r[id].first, /发生了什么.*为什么.*要看出什么/);
-  assert.equal(r['M6-1'][1].nw, '4.5'); assert.match(r['M6-1'][1].lbl, /当日可支付现金不足/);
-  assert.equal(r['M6-2'][1].nw, '9.375'); assert.match(r['M6-2'][1].lbl, /当日可支付全部提款/);
-  assert.equal(r['M6-3'][1].nw, '≈9.792');
-  await shotOf('#lab', 'S09-03-desktop-sandbox-M6-1');
-});
-
-test('沙盘：预设场景隐藏可编辑参数、只给只读摘要；自由实验显示全部可编辑参数；切换不改变预设结果', async () => {
-  const r = await evaluate(SB + `const vis=e=>e.getClientRects().length>0;
-    const free=()=>[...R.querySelectorAll('.free-only')].map(n=>({v:vis(n), off:[...n.querySelectorAll('input')].some(i=>i.disabled)}));
-    const st=id=>({sum:vis(q('#sb-sum'))?q('#sb-sum').textContent:null, free:free(), m5:vis(q('.m5-only')), m6:vis(q('.m6-only')), go:vis(q('#sb-go')), pred:vis(q('#sb-predon'))});
-    const o={}; for (const id of ['M1','M2','M3','M4','M5','M6','FREE']) { await pick(id); o[id]=st(id); }
-    // M4 → 自由实验：参数沿用 M4，结果相同
-    await pick('M4'); await noPred(); await run(); await end(); const m4=reads()[0].nw;
-    await pick('FREE'); await run(); await end(); const f4=reads()[0].nw;
-    // 自由实验里改参数，回到 M4 结果不变
-    const w=q('#sb-w'); w.value=20; w.dispatchEvent(new Event('input',{bubbles:true})); await run(); await end(); const f20=reads()[0].nw;
-    await pick('M4'); await run(); await end(); const m4b=reads()[0].nw;
-    // 自由实验的约束：没有借款渠道时评估值不可调
-    await pick('FREE'); await radio('sb-ch','n'); const apOffNo=q('#sb-ap').disabled; await radio('sb-ch','y'); const apOffYes=q('#sb-ap').disabled;
-    // M5：揭晓后摘要不变，仍不给真实值
-    await pick('M5'); await run(); await end(); const s5a=q('#sb-sum').textContent; window.__sandbox.reveal(25); const s5b=q('#sb-sum').textContent;
-    return {o, m4, f4, f20, m4b, apOffNo, apOffYes, s5a, s5b}`);
-  for (const id of ['M1', 'M2', 'M3', 'M4', 'M5', 'M6']) {
-    const s = r.o[id];
-    assert.ok(s.free.every(x => !x.v), id + '：预设下不应显示自由实验的控件');
-    assert.ok(s.sum && /本场景的参数（固定）/.test(s.sum), id + '：应有只读摘要');
-    assert.ok(s.go && s.pred, id + '：开始与预测控件保留');
-    assert.equal(s.m5, id === 'M5'); assert.equal(s.m6, id === 'M6');
-  }
-  assert.match(r.o.M1.sum, /当天提款需求 W8.*市场状态平静.*紧急借款渠道没有/);
-  assert.match(r.o.M2.sum, /当天提款需求 W60.*市场状态恐慌.*紧急借款渠道没有/);
-  assert.match(r.o.M3.sum, /出借人的评估值40.*抵押贷款的真实价值40/);
-  assert.match(r.o.M4.sum, /出借人的评估值25.*抵押贷款的真实价值25/);
-  assert.match(r.o.M5.sum, /当天提款需求 W75.*由你在下方选择.*揭晓前不显示/);
-  assert.match(r.o.M6.sum, /甲第 1 天 75/);
-  assert.equal(r.o.FREE.sum, null, '自由实验不显示摘要');
-  assert.ok(r.o.FREE.free.every(x => x.v), '自由实验显示全部参数控件');
-  assert.equal(r.o.FREE.m5, false); assert.equal(r.o.FREE.m6, false);
-  assert.equal(r.m4, '−6.5625'); assert.equal(r.f4, '−6.5625', '从 M4 切到自由实验，参数沿用，结果相同');
-  assert.notEqual(r.f20, r.m4); assert.equal(r.m4b, '−6.5625', '自由实验改参数后，M4 的结果不变');
-  assert.equal(r.apOffNo, true); assert.equal(r.apOffYes, false);
-  assert.equal(r.s5a, r.s5b); assert.ok(!/真实价值25|真实价值40/.test(r.s5b.replace(/\s/g, '')));
-  await evaluate(SB + `await pick('M4'); return 1`); await shotOf('#lab .ctl', 'S09-03-desktop-sandbox-preset-M4');
-  await evaluate(SB + `await pick('FREE'); return 1`); await shotOf('#lab .ctl', 'S09-03-desktop-sandbox-free');
+  assert.equal(r[1].r[1].nw, '4.5'); assert.match(r[1].r[1].lbl, /当日可支付现金不足/);
+  assert.equal(r[2].r[1].nw, '9.375'); assert.match(r[2].r[1].lbl, /当日可支付全部提款/);
+  assert.equal(r[3].r[1].nw, '≈9.792');
+  for (const p of [1, 2, 3]) assert.match(r[p].first, /发生了什么.*为什么.*要看出什么/);
+  await shotOf('#fig3', 'S09-03-desktop-sandbox-M6-1');
 });
 
 /* 开场：照片铺底，日期、三个数字和来源说明压在暗部，照片说明在底部遮幅里；桌面和手机都检查可读性与遮挡 */
@@ -329,60 +287,68 @@ test('开场照片：照片铺满开场、文字压在上层、照片说明在�
   await load();
 });
 
-test('沙盘：分步由读者推进；预测提示可以关闭；模型界面不出现真实机构名和被禁止的措辞', async () => {
-  const r = await evaluate(SB + `await pick('M2'); const c=q('#sb-predon'); if(!c.checked) c.click(); await run();
-    const vis=e=>e.getClientRects().length>0; await pick('M5'); const m5=[vis(q('.m5-only')),vis(q('.m6-only'))]; await pick('M2'); const c2=q('#sb-predon'); if(!c2.checked) c2.click(); await run();
-    const pred=!q('#sb-pred').hidden; const opts=[...q('#sb-pred').querySelectorAll('button')].map(b=>b.textContent);
-    q('#sb-pred button[data-p="0"]').click(); await wait(30);
-    const s1=q('#sb-cnt').textContent; await new Promise(r=>setTimeout(r,1500)); const s1b=q('#sb-cnt').textContent;
-    await end(); const res=q('#sb-predres').textContent;
-    const all=[]; for (const id of ['M1','M2','M3','M4','M5','M6','FREE']) { await pick(id); await noPred(); await run(); await end(); const rv=q('#sb-reveal .hist-line'); all.push(R.textContent.replace(rv?rv.textContent:'@@','')); }
-    return {m5, pred, opts, s1, s1b, res, text:all.join('|')}`);
-  assert.deepEqual(r.m5, [true, false], 'M5 只显示 M5 的选项');
-  assert.equal(r.pred, true); assert.deepEqual(r.opts, ['撑得过', '撑不过']);
+test('沙盘：分步由读者推进；预测可以关闭；M5 没选估价不能开始；模型界面不出现真实机构名和被禁止的措辞', async () => {
+  await load();
+  const r = await evaluate(SB + `
+    use('fig2'); const r0=R.querySelectorAll('input[name=fig2-basis]:checked').length; const goOff=q('[data-sb=go]').disabled;
+    use('fig3'); await radio('fig3-path',1); const c=q('[data-sb=predon]'); if(!c.checked) c.click(); await run();
+    const pred=!q('.sb-pred').hidden; const opts=[...q('.sb-pred').querySelectorAll('button')].map(b=>b.textContent);
+    q('.sb-pred button[data-p="0"]').click(); await wait(30);
+    const s1=q('.sb-bar .cnt').textContent; await new Promise(r=>setTimeout(r,1500)); const s1b=q('.sb-bar .cnt').textContent;
+    await end(); const res=q('.sb-predres').textContent;
+    const all=[];
+    use('fig2'); for (const b of [25,40]) { await radio('fig2-basis',b); await run(); await end(); q('[data-rv=rand]').click(); await wait(20); all.push(R.textContent); }
+    use('fig3'); for (const p of [1,2,3]) { await radio('fig3-path',p); await noPred(); await run(); await end(); all.push(R.textContent); }
+    return {r0, goOff, pred, opts, s1, s1b, res, text:all.join('|')}`);
+  assert.equal(r.r0, 0, 'M5 不预选估价'); assert.equal(r.goOff, true, '没选估价时不能开始');
+  assert.equal(r.pred, true); assert.deepEqual(r.opts, ['乙撑得过', '乙也撑不过']);
   assert.equal(r.s1, r.s1b, '不自动前进'); assert.match(r.s1, /^1 \//);
-  assert.match(r.res, /你的预测：撑得过.*模型的结果是：撑不过/);
+  assert.match(r.res, /你的预测：乙撑得过.*模型的结果是：乙也撑不过/);
   for (const bad of ['尼克博克', '摩根', '斯特朗', '商业国民银行', '国民商业银行', '美国信托', '林肯', '纽约', '1907', '无清算安排', '出借人损失', '资不抵债', '没有一家信托公司是会员'])
     assert.ok(!r.text.includes(bad), '模型界面出现了"' + bad + '"');
 });
 
-test('键盘：只用键盘就能推进图 A 和沙盘；焦点可见', async () => {
-  await evaluate(FIG + `await to('figA',1); fig('figA').querySelector('[data-a=next]').focus(); return 1`);
+test('键盘：只用键盘就能推进图 1 和沙盘；图 6 的记载可用键盘打开；焦点可见', async () => {
+  await evaluate(FIG + `await to('fig1',1); fig('fig1').querySelector('[data-a=next]').focus(); return 1`);
   await key('Enter', 'Enter', 13, '\r');
-  const a = await evaluate(`return {step:document.getElementById('figA').dataset.step, ring:getComputedStyle(document.activeElement).outlineStyle}`);
-  assert.equal(a.step, '2');
-  await evaluate(`const s=document.getElementById('sb-scn'); s.value='M1'; s.dispatchEvent(new Event('change',{bubbles:true})); document.getElementById('sb-predon').checked=false; document.getElementById('sb-go').focus(); return 1`);
+  const a = await evaluate(`return document.getElementById('fig1').dataset.step`);
+  assert.equal(a, '2');
+  await evaluate(`const R=document.querySelector('#fig2 .sim'); R.querySelector('input[name=fig2-basis][value="25"]').click(); R.querySelector('[data-sb=go]').focus(); return 1`);
   await key('Enter', 'Enter', 13, '\r');
-  const f = await evaluate(`return document.activeElement.id`);
-  await evaluate(`document.getElementById('sb-next').focus(); return 1`);
+  const f = await evaluate(`return document.activeElement.dataset.sb`);
+  assert.equal(f, 'next', '开始后焦点落在「下一步」');
   await key(' ', 'Space', 32, ' ');
-  const b = await evaluate(`return document.getElementById('sb-cnt').textContent`);
+  const b = await evaluate(`return document.querySelector('#fig2 .sb-bar .cnt').textContent`);
   assert.match(b, /^2 \//);
-  assert.ok(f !== undefined);
   await key('Tab', 'Tab', 9);
-  const ring = await evaluate(`return getComputedStyle(document.activeElement).outlineStyle+'|'+document.activeElement.id`);
+  const ring = await evaluate(`return getComputedStyle(document.activeElement).outlineStyle`);
   assert.match(ring, /^solid/);
+  await evaluate(`document.querySelector('#fig6 svg.f6w g.nd').focus(); return 1`);
+  await key('Enter', 'Enter', 13, '\r');
+  const d = await evaluate(`return document.querySelector('#fig6 .f6-det').textContent`);
+  assert.ok(!/点图上的一个点/.test(d), '键盘打开记载');
 });
 
-test('减少动态效果：全部图直接显示全部步骤；页面上没有「改看静态版」按钮；关闭后回到分步版', async () => {
+test('减少动态效果：分步图直接显示最后一步和全部步骤；表格展开；页面上没有「改看静态版」按钮；关闭后回到分步版', async () => {
   await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
   await load();
   const r = await evaluate(`return {body:document.body.classList.contains('static'), figs:[...document.querySelectorAll('.pf[data-step]')].map(f=>f.dataset.step),
-    lists:[...document.querySelectorAll('.pf-steps')].map(e=>[getComputedStyle(e).display, e.children.length]), ctrl:getComputedStyle(document.querySelector('#figA .pf-ctrl')).display,
-    hiddenEv:document.querySelectorAll('#figA .ev[hidden]').length, btn:!!document.getElementById('modebtn')}`);
-  assert.equal(r.body, true); assert.deepEqual(r.figs, ['static', 'static', 'static', 'static']);
-  assert.ok(r.lists.every(([d, n]) => d === 'flex' && n > 0)); assert.equal(r.ctrl, 'none'); assert.equal(r.hiddenEv, 0);
+    lists:[...document.querySelectorAll('.pf-steps')].map(e=>[getComputedStyle(e).display, e.children.length]), ctrl:getComputedStyle(document.querySelector('#fig1 .pf-ctrl')).display,
+    open:[...document.querySelectorAll('details.tbl')].every(d=>d.open), ghost:!!document.querySelector('#fig1 g.n.ghost'), v:document.querySelector('#fig5 .pf-stage').dataset.v, btn:!!document.getElementById('modebtn')}`);
+  assert.equal(r.body, true); assert.deepEqual(r.figs, ['static', 'static']);
+  assert.ok(r.lists.every(([d, n]) => d === 'flex' && n > 0)); assert.equal(r.ctrl, 'none');
+  assert.equal(r.open, true, '静态版的表格展开'); assert.equal(r.ghost, true, '图 1 显示最后一步'); assert.equal(r.v, 'kept', '图 5 显示最后一步');
   assert.equal(r.btn, false, '页面上不应再有静态版切换按钮');
-  await shotOf('#figB', 'S09-03-reduced-figB');
+  await shotOf('#fig1', 'S09-03-reduced-fig1');
   await cdp('Emulation.setEmulatedMedia', { features: [] });
-  const back = await evaluate(`await new Promise(r=>setTimeout(r,100)); return [document.getElementById('figA').dataset.step, document.body.classList.contains('static')]`);
+  const back = await evaluate(`await new Promise(r=>setTimeout(r,100)); return [document.getElementById('fig1').dataset.step, document.body.classList.contains('static')]`);
   assert.deepEqual(back, ['1', false]);
 });
 
 test('打印：静态版；导出 PDF', async () => {
   await load();
   await cdp('Emulation.setEmulatedMedia', { media: 'print' });
-  const r = await evaluate(`return {ctrl:getComputedStyle(document.querySelector('#figB .pf-ctrl')).display, steps:getComputedStyle(document.querySelector('#figB .pf-steps')).display, toc:getComputedStyle(document.querySelector('.ltoc')).display}`);
+  const r = await evaluate(`return {ctrl:getComputedStyle(document.querySelector('#fig1 .pf-ctrl')).display, steps:getComputedStyle(document.querySelector('#fig1 .pf-steps')).display, toc:getComputedStyle(document.querySelector('.ltoc')).display}`);
   assert.equal(r.ctrl, 'none'); assert.equal(r.steps, 'flex'); assert.equal(r.toc, 'none');
   await cdp('Emulation.setEmulatedMedia', { media: '' });
   const pdf = await cdp('Page.printToPDF', { printBackground: true });
@@ -390,31 +356,34 @@ test('打印：静态版；导出 PDF', async () => {
   assert.ok(Buffer.from(pdf.data, 'base64').length > 50000);
 });
 
-test('来源可见：图中每个来源代号都能跳到文末书目；书目九条', async () => {
+test('来源可见：图中每个来源代号都能跳到文末来源区；书目十条', async () => {
   const r = await evaluate(`const codes=[...new Set([...document.querySelectorAll('.srcs-in a')].map(a=>a.getAttribute('href')))];
-    return {codes, missing:codes.filter(h=>!document.querySelector(h)), n:document.querySelectorAll('#srcs li').length, vis:getComputedStyle(document.getElementById('srcs')).display}`);
-  assert.deepEqual(r.missing, []); assert.ok(r.codes.length >= 8); assert.equal(r.n, 9); assert.notEqual(r.vis, 'none');
+    return {codes, missing:codes.filter(h=>!document.querySelector(h)), n:document.querySelectorAll('#srcs li:not([id^=src-])').length, keys:document.querySelectorAll('#srcs li[id^=src-]').length, vis:getComputedStyle(document.getElementById('srcs')).display}`);
+  assert.deepEqual(r.missing, []); assert.ok(r.codes.length >= 8); assert.equal(r.n, 10); assert.ok(r.keys >= 8); assert.notEqual(r.vis, 'none');
   await shotOf('#srcs', 'S09-03-desktop-sources');
 });
 
-test('手机 390：无横向滚动；图 B 换成竖排布局；沙盘可用', async () => {
+test('手机 390：无横向滚动；标题在首屏；图 1、图 6 换成竖排；沙盘可用', async () => {
   await viewport(390, 844, true);
   await load();
   const r = await evaluate(`const over=[];document.querySelectorAll('main *').forEach(e=>{const b=e.getBoundingClientRect(); if(b.width&&b.right>innerWidth+1&&!e.closest('.tblw')) over.push(e.tagName+'.'+e.className)});
-    return {sw:document.documentElement.scrollWidth-innerWidth, over:over.slice(0,8), vb:document.querySelector('#figB .pf-stage svg').getAttribute('viewBox')}`);
+    const h=document.querySelector('h1').getBoundingClientRect();
+    return {sw:document.documentElement.scrollWidth-innerWidth, over:over.slice(0,8), h1:h.top>=0&&h.bottom<=innerHeight, vb:document.querySelector('#fig1 .pf-stage svg').getAttribute('viewBox'),
+      f6:[getComputedStyle(document.querySelector('#fig6 .f6w')).display, getComputedStyle(document.querySelector('#fig6 .f6n')).display]}`);
   assert.ok(r.sw <= 0, '横向滚动 ' + r.sw); assert.deepEqual(r.over, []);
+  assert.ok(r.h1, '标题不在首屏');
   assert.equal(r.vb, '0 0 380 990');
+  assert.deepEqual(r.f6, ['none', 'block']);
   assert.deepEqual(errorsSeen(), []);
   const hero = await evaluate(HERO);
   assert.ok(hero.loaded && hero.fills && hero.capIn && hero.capBelowSub && hero.textOnTop, '手机开场照片布局：' + JSON.stringify(hero));
   await shot('S09-03-mobile-hero', false);
   await shot('S09-03-mobile-full', true);
-  await evaluate(FIG + `await to('figB',8); return 1`);
-  await shotOf('#figB', 'S09-03-mobile-figB-step08', 0);
-  for (let n = 1; n <= 13; n++) { await evaluate(FIG + `await to('figB',${n}); return 1`); await shotOf('#figB .pf-stage', 'S09-03-mobile-figB-all-' + String(n).padStart(2, '0'), 0); }
-  for (const n of [7, 8]) await zoomAgency('S09-03-mobile-figB-agency-zoom-' + String(n).padStart(2, '0'), n);
-  await evaluate(SB + `await pick('M5'); await noPred(); await radio('sb-basis',25); await run(); await end(); window.__sandbox.reveal(25); return 1`);
-  await shotOf('#lab', 'S09-03-mobile-sandbox-M5', 0);
-  await shotOf('#figA', 'S09-03-mobile-figA', 0);
+  for (let n = 1; n <= 10; n++) { await evaluate(FIG + `await to('fig1',${n}); return 1`); await shotOf('#fig1 .pf-stage', 'S09-03-mobile-fig1-step' + String(n).padStart(2, '0'), 0); }
+  for (const n of [5, 6]) await zoomAgency('S09-03-mobile-fig1-agency-zoom-' + String(n).padStart(2, '0'), n);
+  const m = await evaluate(SB + `use('fig2'); await radio('fig2-basis',25); await run(); await end(); F.__sandbox.reveal(25); return reads()[0].nw`);
+  assert.equal(m, '−9');
+  await shotOf('#fig2', 'S09-03-mobile-sandbox-M5', 0);
+  await shotOf('#fig6', 'S09-03-mobile-fig6', 0);
   await viewport(1280, 900);
 });
