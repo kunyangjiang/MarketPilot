@@ -126,6 +126,6 @@ module.exports = {
   hero: hero(),
   credits: `  <p class="credits"><b>图片来源</b> 开场与课内各图均为原创示意。罐子的设计取自安德森与霍尔特（1997）的实验；三组球、股票值 $${D.HI} 与 $${D.LO}、价格路径都是本课的教学假设。</p>`,
   notes: `      <div><b>读图</b><i class="ball lt nb"></i>空心：浅色球<br><i class="ball dk nb"></i>实心：深色球<br><span class="sw" style="border-top:3px solid var(--ink)"></span>墨黑：买<br><span class="sw" style="border-top:3px solid var(--vio)"></span>紫色：卖<br><span class="sw" style="border-top:8px solid var(--lime)"></span>荧光：当前这一位<br><s style="color:var(--ink3)">灰色删除线</s>：不算数</div>
-      <div><b>史实与模型</b>班纳吉的餐馆、安德森与霍尔特的实验、西普里亚尼与瓜里诺的实验数字来自论文。三张图都是教学模型：三组球是事先定好的假设，股票值 $${D.HI} 与 $${D.LO} 沿用第 6 阶段第 3 课的设定，价格路径按论文的模型结构计算，不是任何真实股票的价格</div>`,
+      <div><b>史实与模型</b>班纳吉的餐馆、安德森与霍尔特的实验、西普里亚尼与瓜里诺的实验数字来自论文。三张图都是教学模型：三组球是事先定好的假设，股票值 $${D.HI} 与 $${D.LO} 沿用讲做市商时的设定，价格路径按论文的模型结构计算，不是任何真实股票的价格</div>`,
   figs: { 1: fig1, 2: fig2, 3: fig3 }
 };

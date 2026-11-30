@@ -54,7 +54,7 @@ const fig1 = `<figure class="pf" id="fig1" aria-labelledby="fig1-t">
     <tr><td>B 段</td><td class="n">${fmt(sB.k)}</td><td class="n">${sB.t4} 天</td><td class="n">${fmt(sB.a[10])}</td></tr>
     <tr><td>正态分布</td><td class="n">0</td><td class="n">约 ${NORMAL4} 天</td><td class="n">0</td></tr>
   </tbody></table></div></details>
-  <p class="pf-note">哪一段的哪一个设定不同，见第 3、6 节</p>
+  <p class="pf-note">两段只差一个设定，下文说明</p>
 </figure>`;
 
 /* ---------- 图 2：模型里的一天 ---------- */
