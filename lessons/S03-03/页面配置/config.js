@@ -122,7 +122,7 @@ module.exports = {
   hero,
   credits: `  <p class="credits"><b>数据</b> 图 2：Elton、Gruber、Agrawal 和 Mann 工作论文（1999 年 9 月 24 日修订版）的表 I、表 VI、表 VII，经推算 · 开场与课内各图均为原创示意；东川电力、北岭电池是虚构的，国债收益率、违约概率、违约损失率与市场价格都是假设。</p>`,
   notes: `      <div><b>读图</b><span class="sw" style="border-top:3px solid var(--ink)"></span>墨黑：只补偿平均损失的部分<br><span class="sw" style="border-top:3px solid var(--vio)"></span>紫色斜纹：市场利差、州税<br><span class="sw" style="border-top:8px solid var(--lime)"></span>荧光：差额、当前读数<br><span class="sw" style="border-top:2px dashed var(--ink2)"></span>虚线：其他或隐含的部分</div>
-      <div><b>史实与模型</b>东川电力、北岭电池是虚构的；图 1 和开场的价格、违约概率、违约损失率、国债收益率 4.00% 都是假设。图 2 是一项真实研究（工作论文）在特定样本和税率假设下的分法，不是所有公司债的通用分法。图 3 对照的是各项研究的结论，没有数据</div>`,
+      <div><b>史实与模型</b>东川电力、北岭电池是虚构的；图 1 和开场的价格、违约概率、违约损失率、国债收益率 4.00% 都是假设。图 2 是一项真实研究（工作论文）在特定样本和税率假设下的分法，不是所有公司债的通用分法</div>`,
   figs: {
     1: `<figure class="pf" id="fig1" aria-labelledby="fig1-t">
   <figcaption class="pf-hd"><span class="flab">图 1</span><span id="fig1-t">两张借条：精算价与市场价</span><span class="kind model">假设 · 教学模型</span></figcaption>
@@ -154,18 +154,8 @@ module.exports = {
   <figcaption class="pf-hd"><span class="flab">图 2</span><span id="fig2-t">一项研究怎样拆 10 年期公司债利差</span><span class="kind">研究数字 · 工作论文</span></figcaption>
   <p class="pf-desc">10 年期工业公司债，1987–1996 年平均，单位：个百分点</p>
   <div class="pf-stage f2">${fig2Wide()}${fig2Tall()}${key2}</div>
-  <p class="pf-note">这是一项研究在特定样本和税率假设下的分法；作者说明他们用的是买入报价，利差大约被高估 0.10 个百分点；换一项研究、换一种方法，分法会不同。来源：Elton、Gruber、Agrawal 和 Mann，工作论文，1999</p>
+  <p class="pf-note">这是一项研究（工作论文，1999）在它的样本和税率假设下的分法，换一项研究，分法会不同</p>
   <details class="tbl"><summary>表格：A 级与 BBB 级的分法</summary><div class="tblw"><table class="bs"><thead><tr><th>评级</th><th>实际利差</th><th>预期违约损失</th><th>州税（4% 有效州税率）</th><th>其余部分</th></tr></thead><tbody>${f2rows}</tbody></table></div></details>
-</figure>`,
-    3: `<figure class="pf" id="fig3" aria-labelledby="fig3-t">
-  <figcaption class="pf-hd"><span class="flab">图 3</span><span id="fig3-t">同一个问题，两种回答</span><span class="kind">研究综述</span></figcaption>
-  <p class="pf-desc">投资级公司债的利差，违约能不能解释</p>
-  <div class="pf-stage f3">
-    <div class="f3-c l"><p class="f3-h">投资级利差明显大于违约所能解释的</p><ul><li>Elton 等（工作论文，1999）</li><li>Huang 和 Huang（工作论文，2002 起）</li><li>Chen 等（据旧金山联储 2010 年文章介绍）</li><li>Bai 等（2020）</li><li>Huang 等（2025）</li></ul></div>
-    <div class="f3-c r"><p class="f3-h">用更长的违约历史后，投资级没有明显差距</p><ul><li>Feldhütter 和 Schaefer（2018）</li></ul></div>
-    <div class="f3-d"><p class="f3-h">分歧在哪里</p><ul><li>用什么当基准</li><li>违约率取哪段历史</li><li>模型按账面还是市值校准</li></ul></div>
-    <div class="f3-a"><p class="f3-h">两边都同意</p><p>对国债的利差里，有不属于违约的成分</p></div>
-  </div>
 </figure>`
   }
 };

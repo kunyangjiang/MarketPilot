@@ -48,7 +48,7 @@ module.exports = {
     </figure>`,
   credits: `  <p class="credits">开场与课内各图均为原创示意，所有价格都是课文假设的数；北岭电池、小林是虚构的。</p>`,
   notes: `      <div><b>读图</b><span class="sw" style="border-top:3px solid var(--ink)"></span>墨黑：买方的盈亏线<br><span class="sw" style="border-top:3px solid var(--vio)"></span>紫色：卖方的盈亏线<br><span class="sw" style="border-top:8px solid var(--lime)"></span>荧光：当前价位、盈亏平衡点<br><span class="sw" style="border-top:2px dashed var(--ink2)"></span>虚线：行权价、到期收益、对照</div>
-      <div><b>史实与模型</b>本课没有任何真实价格。北岭电池、小林和所有价格，权利金 $3.00、$2.75、$0.90，都是为了说明形状假设的数；权利金到底怎样算，要等第 5 阶段。图 1 至图 3 都是教学模型，只看到期那一天，不计钱的时间价值和手续费</div>`,
+      <div><b>史实与模型</b>本课没有任何真实价格。北岭电池、小林和所有价格，权利金 $3.00、$2.75、$0.90，都是为了说明形状假设的数；权利金到底怎样算，要等后面讲衍生品定价时。图 1 至图 3 都是教学模型，只看到期那一天，不计钱的时间价值和手续费</div>`,
   figs: {
     1: `<figure class="pf" id="fig1" aria-labelledby="fig1-t">
   <figcaption class="pf-hd"><span class="flab">图 1</span><span id="fig1-t">画出一条盈亏线</span><span class="kind model">教学模型</span></figcaption>

@@ -1,4 +1,5 @@
 // S03-04 数值核验（生产阶段）：node "lessons/S03-04/S03-04 数值核验.js"
+// 2026-11-29 随 v1.1 改写更新：研究者改用中文译名或不点名；「49 只」至多出现两次；新增 HMM 年均回报约 4%
 // 读取《S03-04 课文 v1 候选.md》与《S03-04 图与交互方案 v1 候选.md》，
 // 对课文与图中出现的每个关键数字：先重算，再断言它确实以课文里的写法出现。
 // 不依赖网络与临时目录；官方数字（SEC、BIS、论文、上交所）以常量写在下面，出处编号见《S03-04 核验记录》。
@@ -7,6 +8,8 @@ const fs = require('fs');
 const path = require('path');
 
 const LESSON = fs.readFileSync(path.join(__dirname, 'S03-04 课文 v1 候选.md'), 'utf8').replace(/\r/g, '');
+const BODY = LESSON.split('### 参考来源')[0];
+const AFTER_OPEN = BODY.split('## $25.00 和 $25.10')[1] || '';
 const FIG = fs.readFileSync(path.join(__dirname, 'S03-04 图与交互方案 v1 候选.md'), 'utf8').replace(/\r/g, '');
 
 let pass = 0, fail = 0;
@@ -175,7 +178,11 @@ notL('F5 不写深交所', '深交所'); notL('F5b', '深圳证券交易所');
 ['LQD', 'HYG', 'IHYG'].forEach((s, i) => notF('G2.' + i, s));
 notL('G3 不写 3.4%', '3.4%'); notL('G4 不写 LQD 单日 5.08%', '5.08%');
 notL('G5 不把工作论文称期刊', 'Pan 和 Zeng 发表');
-inL('G6 Pan & Zeng 写工作论文', 'Pan 和 Zeng 的工作论文');
+inL('G6 Pan & Zeng 写工作论文（正文不点名）', '一篇研究 ETF 套利的工作论文');
+['Haddad', 'Moreira', 'Muir', 'Pan', 'Zeng', 'Koont', 'Pástor', 'Aramonte', 'Todorov'].forEach((s, i) => ok('G7.' + i + ' 正文不写外文人名', !BODY.includes(s), '正文（参考来源之前）出现「' + s + '」'));
+inL('G8 中文译名', '哈达德、莫雷拉和缪尔');
+ok('G9 开场之后「49 只」只回指一次', (AFTER_OPEN.split('49 只').length - 1) === 1, '开场之后「49 只」出现 ' + (AFTER_OPEN.split('49 只').length - 1) + ' 次');
+inL('G10 HMM 年均回报约 4%', '年平均回报约 4%');
 
 console.log(`通过 ${pass}，失败 ${fail}`);
 if (fail) process.exit(1);

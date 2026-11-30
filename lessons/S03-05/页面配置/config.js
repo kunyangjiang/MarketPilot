@@ -7,36 +7,10 @@ const D = box.window.S0305Data, pct = D.pct;
 
 const ctrl = '<div class="pf-ctrl"><button type="button" data-a="prev">上一步</button><button type="button" class="pri" data-a="next">下一步</button><button type="button" data-a="again">重来</button><span class="cnt"></span></div>';
 
-/* 图 1：静态示意。宽屏画连线（SVG），窄屏改成每行末尾的文字标签 */
-const LEFT = ['产生现金流', '被消费或用于生产', '被当作保值手段持有'];
-function fig1Wide() {
-  const T = 34, g = [];
-  g.push(`<text class="h" x="10" y="20">为什么值钱</text><text class="h" x="410" y="20">持有者怎样拿到钱</text>`);
-  const ly = [0, 70, 140].map(v => v + T), lc = ly.map(v => v + 25);
-  LEFT.forEach((t, i) => g.push(`<rect class="bx" x="10" y="${ly[i]}" width="220" height="50" rx="10"/><text class="bt" x="24" y="${lc[i] + 5}">${t}</text>`));
-  g.push(`<rect class="bx" x="410" y="${T}" width="220" height="50" rx="10"/><text class="bt" x="424" y="${T + 30}">持有期间收到的现金流</text>`);
-  g.push(`<rect class="bx" x="410" y="${T + 85}" width="220" height="100" rx="10"/><text class="bt" x="424" y="${T + 112}">买卖之间的价格变动</text>`);
-  g.push(`<text class="sm" x="424" y="${T + 140}">通过期货持有时，</text><text class="sm" x="424" y="${T + 158}">还要看换月时的展期损益</text>`);
-  const py = T + 135;
-  g.push(`<line class="ln" x1="230" y1="${lc[0]}" x2="410" y2="${lc[0]}"/><path class="ah" d="M410 ${lc[0]}l-9 -5v10z"/><text class="lb" x="320" y="${lc[0] - 8}" text-anchor="middle">直接到手</text>`);
-  lc.forEach(y => g.push(`<line class="ld" x1="230" y1="${y}" x2="285" y2="${py}"/>`));
-  g.push(`<rect class="px" x="285" y="${py - 22}" width="70" height="44" rx="10"/><text class="pt" x="320" y="${py + 6}" text-anchor="middle">价格</text>`);
-  g.push(`<line class="ld" x1="355" y1="${py}" x2="410" y2="${py}"/><path class="ah" d="M410 ${py}l-9 -5v10z"/><text class="lb" x="320" y="${py + 40}" text-anchor="middle">先变成价格</text>`);
-  return `<svg class="f1w" viewBox="0 0 640 250" role="img" aria-label="左栏三行：产生现金流；被消费或用于生产；被当作保值手段持有。右栏两行：持有期间收到的现金流；买卖之间的价格变动，通过期货持有时还要看换月时的展期损益。实线：产生现金流直接连到持有期间收到的现金流。三条虚线：三种来源都汇到价格，再由价格连到买卖之间的价格变动。">${g.join('')}</svg>`;
-}
-function fig1Tall() {
-  const li = (t, tag, cls) => `<li class="${cls}"><span>${t}</span><em>${tag}</em></li>`;
-  return `<div class="f1t">
-    <p class="f1t-h">为什么值钱</p>
-    <ul>${li(LEFT[0], '→ 直接到手', 'dir')}${li(LEFT[1], '→ 先变成价格', 'via')}${li(LEFT[2], '→ 先变成价格', 'via')}</ul>
-    <p class="f1t-h">持有者怎样拿到钱</p>
-    <ul><li class="dir"><span>持有期间收到的现金流</span><em>直接到手</em></li><li class="via"><span>买卖之间的价格变动<small>通过期货持有时，还要看换月时的展期损益</small></span><em>先变成价格</em></li></ul>
-  </div>`;
-}
 
 /* 图 2 */
 const fig2 = `<figure class="pf" id="fig2" aria-labelledby="fig2-t">
-  <figcaption class="pf-hd"><span class="flab">图 2</span><span id="fig2-t">一桶原油去了哪里</span><span class="kind model">简化例子</span></figcaption>
+  <figcaption class="pf-hd"><span class="flab">图 1</span><span id="fig2-t">一桶原油去了哪里</span><span class="kind model">简化例子</span></figcaption>
   <p class="pf-desc">炼油创造的价值归谁，消费需求怎样作用到持有者</p>
   <div class="pf-stage f2">
     <div class="f2-grid">
@@ -59,7 +33,7 @@ const fig2 = `<figure class="pf" id="fig2" aria-labelledby="fig2-t">
   <p class="pf-note">油价 $60、$63 是为了好算取的假设数，不是哪一天的报价</p>
 </figure>`;
 
-/* 图 3 的表格视图 */
+/* 图 2 的表格视图 */
 const cellT = v => v === null ? '没有这一项' : pct(v);
 const rows3 = [];
 for (const k in D.modes) D.modes[k].scen.forEach(s => rows3.push(`<tr><td>${D.modes[k].name}：${s.name}</td>${D.SEG.map(([f]) => `<td class="n">${f === 'cf' && k === 'oil' ? '不显示' : cellT(s.seg[f])}</td>`).join('')}<td class="n">${pct(D.total(s.seg), false)}</td></tr>`));
@@ -69,7 +43,7 @@ module.exports = {
   n: 5,
   q: '一种资产为什么有价值？持有它的投资者又是通过什么方式获得回报的？',
   goal: '能区分资产具有经济价值的原因与投资者实际获得回报的方式，并说明消费需求会影响价格，但不会直接成为持有者的回报',
-  desc: 'MarketPilot S03-05：黄金不付息、不分红，价格从哪里来。先分开两个问题：为什么值钱，和持有者怎样拿到回报；再看实物持有、期货换月与 1934 年金元重新定义。',
+  desc: 'MarketPilot S03-05：黄金不付息、不分红，持有还要付保管费，价格从哪里来。看金子的去向、一桶原油、实物与期货的一年账，以及 1934 年金元重新定义。',
   scripts: ['data.js'],
   hero: `    <figure class="vt" aria-labelledby="vt-cap">
       <div class="vt-hd">
@@ -83,17 +57,12 @@ module.exports = {
       <figcaption id="vt-cap">$4,000 是为了好算取的整数，不是哪一天的真实报价</figcaption>
     </figure>`,
   credits: `  <p class="credits"><b>说明</b> 开场与各图均为原创排版。黄金消费构成：美国地质调查局《矿产品摘要》（数据来自世界黄金协会），只在正文中引用 · 课内的金额、油价与回报都是假设的教学数字，不是任何一天的报价</p>`,
-  notes: `      <div><b>读图</b><span class="sw" style="border-top:3px solid var(--ink)"></span>实线：直接到手<br><span class="sw" style="border-top:3px dashed var(--ink)"></span>虚线：先变成价格<br><span class="sw" style="border-top:8px solid var(--lime)"></span>荧光：这一步、收到的钱<br><span class="sw" style="border-top:8px solid var(--vio)"></span>紫色：付出的、亏掉的</div>
-      <div><b>史实与模型</b>开场的金条、图 2 的油价、图 3 的租金与金价都是假设的整数，只为看清结构，不是哪一天的真实报价。正文里 1933 至 1934 年的数字、美国地质调查局的消费构成和外汇局的储备数字是真实记录，图里不出现</div>`,
+  notes: `      <div><b>读图</b><span class="sw" style="border-top:8px solid var(--lime)"></span>荧光：这一步、收到的钱<br><span class="sw" style="border-top:8px solid var(--vio)"></span>紫色：付出的、亏掉的</div>
+      <div><b>史实与模型</b>开场的金条、图 1 的油价、图 2 的租金与金价都是假设的整数，只为看清结构，不是哪一天的真实报价。正文里 1933 至 1934 年的数字、美国地质调查局的消费构成和外汇局的储备数字是真实记录，图里不出现</div>`,
   figs: {
-    1: `<figure class="pf" id="fig1" aria-labelledby="fig1-t">
-  <figcaption class="pf-hd"><span class="flab">图 1</span><span id="fig1-t">两个问题，两张清单</span><span class="kind">概念图</span></figcaption>
-  <div class="pf-stage f1s">${fig1Wide()}${fig1Tall()}</div>
-  <p class="pf-note">只有现金流能直接流到持有者手里，其余的价值都要先变成价格</p>
-</figure>`,
-    2: fig2,
-    3: `<figure class="pf" id="fig3" aria-labelledby="fig3-t">
-  <figcaption class="pf-hd"><span class="flab">图 3</span><span id="fig3-t">同一笔 $${D.COST.toLocaleString('en-US')}，走哪几条路</span><span class="kind model">简化例子</span></figcaption>
+    1: fig2,
+    2: `<figure class="pf" id="fig3" aria-labelledby="fig3-t">
+  <figcaption class="pf-hd"><span class="flab">图 2</span><span id="fig3-t">同一笔 $${D.COST.toLocaleString('en-US')}，走哪几条路</span><span class="kind model">简化例子</span></figcaption>
   <p class="pf-desc">选一种持有方式，看一年的回报由哪几段组成</p>
   <div class="ctl"><span class="seg" role="group" aria-label="持有方式" id="fig3-mode">${Object.keys(D.modes).map((k, i) => `<button type="button" data-m="${k}" aria-pressed="${i === 0}">${D.modes[k].name}</button>`).join('')}</span><span class="seg" role="group" aria-label="情景" id="fig3-scen"></span></div>
   <p class="f3-note" id="fig3-note"></p>

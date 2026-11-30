@@ -64,7 +64,7 @@ module.exports = {
   hero,
   credits: `  <p class="credits">开场图与课内各图均为原创示意；北岭电池和小林都是虚构的，清算、特别股息、回购与增发都是假设的例子。</p>`,
   notes: `      <div><b>读图</b><span class="sw" style="border-top:3px solid var(--ink)"></span>墨黑：股东的部分<br><span class="sw" style="border-top:6px solid var(--vio)"></span>紫色斜纹：债权人的部分<br><span class="sw" style="border-top:8px solid var(--lime)"></span>荧光：这一步、当前位置<br><span class="sw" style="border-top:2px dashed var(--ink2)"></span>虚线：离开公司的钱、买回的股票</div>
-      <div><b>史实与模型</b>北岭电池和小林是虚构的。图 1 的清算、图 2 的特别股息与回购、图 3 的增发和股权激励都是假设，北岭电池实际上没有这样做；每股价值是模型算出的数，不是交易软件上的股价。第 2 节表格里的法律规定是真实的，以特拉华州为例</div>`,
+      <div><b>史实与模型</b>北岭电池和小林是虚构的。图 1 的清算、图 2 的特别股息与回购、图 3 的增发和股权激励都是假设，北岭电池实际上没有这样做；每股价值是模型算出的数，不是交易软件上的股价。课文引用的法律规定是真实的，以特拉华州为例</div>`,
   figs: {
     1: `<figure class="pf" id="fig1" aria-labelledby="fig1-t">
   <figcaption class="pf-hd"><span class="flab">图 1</span><span id="fig1-t">公司价值怎样切</span><span class="kind model">假设 · 清算</span></figcaption>

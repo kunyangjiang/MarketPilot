@@ -1,5 +1,5 @@
 /* S03-05 的图。数字在 data.js；不自动播放。
- * 图 1 是静态图（在 config 里生成）；图 2：分步图，四步；图 3：三种持有方式、五个预设情景的分段条 */
+ * 图 1：分步图，四步；图 2：三种持有方式、五个预设情景的分段条（元素 id 仍为 fig2、fig3） */
 (function () {
   'use strict';
   const D = window.S0305Data, pct = D.pct;
@@ -13,7 +13,7 @@
     st(isStatic()); onMode(st);
   }
 
-  /* ---------- 图 2：一桶原油去了哪里 ---------- */
+  /* ---------- 图 1：一桶原油去了哪里 ---------- */
   (function () {
     const el = $('fig2'); if (!el) return;
     const O0 = '$' + D.OIL0, O1 = '$' + D.OIL1, G = '$' + D.oilGain;
@@ -52,7 +52,7 @@
     tables(el);
   })();
 
-  /* ---------- 图 3：同一笔 $4,000，走哪几条路 ---------- */
+  /* ---------- 图 2：同一笔 $4,000，走哪几条路 ---------- */
   (function () {
     const fig = $('fig3'); if (!fig) return;
     let mode = 'rent', k = 0;

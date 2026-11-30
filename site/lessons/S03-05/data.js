@@ -4,7 +4,7 @@
   const r2 = x => Math.round(x * 100) / 100;
   const D = { COST: 4000, OIL0: 60, OIL1: 63, ROLL: 0.30, MONTHS: 12 };
   D.oilGain = D.OIL1 - D.OIL0;                                       // 3
-  /* 图 3 的五种情景。null 表示「没有这一项」；单位：占 $4,000 的百分点 */
+  /* 图 2 的五种情景。null 表示「没有这一项」；单位：占 $4,000 的百分点 */
   const rent = { cf: r2(160 / D.COST * 100), price: r2(80 / D.COST * 100), cost: null, roll: null };
   const goldUp = { cf: null, price: r2(200 / D.COST * 100), cost: r2(-20 / D.COST * 100), roll: null };
   const goldFlat = { cf: null, price: 0, cost: r2(-20 / D.COST * 100), roll: null };

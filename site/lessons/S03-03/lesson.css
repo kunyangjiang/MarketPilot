@@ -230,18 +230,6 @@ details.tbl table.bs td.n{font-size:13.5px}
 .calc-o dd.na{font:600 13px var(--zh);color:var(--ink2)}
 
 /* ---------- 图 3：两栏对照 ---------- */
-.f3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.f3-c,.f3-d,.f3-a{border-radius:14px;padding:12px 14px;background:var(--card)}
-.f3-c.l{border:2px solid var(--ink)}
-.f3-c.r{border:2px dashed var(--ink)}
-.f3-d{grid-column:1/-1;background:var(--pale)}
-.f3-a{grid-column:1/-1;background:var(--lime)}
-.f3-h{margin:0 0 6px;font:800 14.5px/1.5 var(--zh)}
-.f3 ul{margin:0;padding-left:1.2em}
-.f3 li{font:500 14px/1.7 var(--zh);margin:2px 0}
-.f3-a p:not(.f3-h){margin:0;font:600 14.5px/1.7 var(--zh)}
-.f3-d ul{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;padding:0}
-.f3-d li{padding-left:0}
 
 /* ---------- 窄屏 ---------- */
 @media (max-width:1100px) and (min-width:761px){ .iou-v dd{font-size:22px} }
@@ -259,6 +247,5 @@ details.tbl table.bs td.n{font-size:13.5px}
   .iou-s{font-size:12px}
   .iou-s b{font-size:15px}
   .iou-f{font-size:13.5px}
-  .f3{grid-template-columns:1fr}
 }
 @media print{ .iouf{break-inside:avoid;min-height:0} details.tbl summary{display:none} }
