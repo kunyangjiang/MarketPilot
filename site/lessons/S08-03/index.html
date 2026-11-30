@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>如果聪明人知道泡沫存在，为什么不提前做空？ · S08-03 · MarketPilot</title>
+<meta name="description" content="MarketPilot S08-03：聪明人看出泡沫，为什么不提前做空？从 3Com 与 Palm 的「部分比整体贵」讲借券的难处，用一个假设的卖空例子算路径风险与借券费，再讲客户撤资、职业风险、同步风险，以及对冲基金在科技股泡沫里的真实持仓。">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2212%22 fill=%22%23D4FF3A%22 stroke=%22%23111827%22 stroke-width=%227%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<a class="skip" href="#lesson-body">跳到正文</a>
+
+<header class="top"><div class="w">
+  <a class="logo" href="../../"><i></i>MarketPilot</a>
+  <nav class="mainnav" aria-label="主导航">
+    <a href="../../">首页</a>
+    <a href="../../#courses" aria-current="page">课程</a>
+    <a href="../../#stories">故事</a>
+  </nav>
+  <a class="sbtn" href="../../?search=" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>搜索</span></a>
+</div>
+<div class="rprog" aria-hidden="true"><i id="rprog"></i></div>
+</header>
+
+<main class="w" id="main">
+  <div class="crumb"><a href="../../#courses">课程</a><span>/</span><a href="../../#layer-3">第三层 互动、投机与危机</a><span>/</span><a href="../../#S08">S08 投机、杠杆与泡沫</a><span>/</span>第 3 课</div>
+
+  <section class="lhero" aria-labelledby="lesson-title">
+    <div class="card l">
+      <div class="lab">MarketPilot · S08 投机、杠杆与泡沫 · 第 3 课</div>
+      <h1 id="lesson-title">如果聪明人知道泡沫存在，为什么不提前做空？</h1>
+      <p class="q">纠正错误价格有哪些成本和风险？</p>
+      <p class="goal"><b>学习目标</b>能用借券、路径、别人的钱和同步四道限制，解释明显的错价为什么能持续，并说出对冲基金在科技股泡沫里实际做了什么</p>
+    </div>
+    <figure class="h83" aria-labelledby="h83-hd">
+      <div class="h83-hd"><span id="h83-hd">看对了结局，却先退场</span><span class="h83-k">原创示意 · 日期为史实</span></div>
+      <svg class="h83w" viewBox="0 0 640 348" aria-hidden="true"><polygon class="wd" points="60.0,200 560.0,70 560.0,200"/><line class="wde" x1="60.0" y1="200" x2="560.0" y2="70"/><text class="wl" x="550.0" y="188" text-anchor="end">科技股一路猛涨（示意，不是真实指数）</text><line class="vl" x1="560.0" x2="560.0" y1="44" y2="272"/><circle class="pk" cx="560.0" cy="70" r="6"/><text class="pkl" x="548.0" y="60" text-anchor="end">见顶，开始掉头</text><text class="ln" x="60.0" y="220">老虎基金：不肯买科技股</text><rect class="bd" x="60.0" y="230" width="300.0" height="22" rx="4"/><text class="bdl" x="68.0" y="245.5">第四季度撤资：美洲豹基金约四分之一的资产</text><line class="lane" x1="60.0" x2="560.0" y1="272" y2="272"/><circle class="ev" cx="60.0" cy="272" r="6"/><text class="evl" x="60.0" y="296">赎回通知 3 → 6 个月</text><circle class="end" cx="560.0" cy="272" r="9"/><text class="endl" x="560.0" y="298" text-anchor="end">清盘</text><line class="ax" x1="60.0" x2="560.0" y1="322" y2="322"/><line class="tk" x1="60.0" x2="60.0" y1="318" y2="326"/><text class="tl" x="60.0" y="340" text-anchor="start">1999.10</text><line class="tk" x1="160.0" x2="160.0" y1="318" y2="326"/><text class="tl" x="160.0" y="340" text-anchor="middle">1999.11</text><line class="tk" x1="260.0" x2="260.0" y1="318" y2="326"/><text class="tl" x="260.0" y="340" text-anchor="middle">1999.12</text><line class="tk" x1="360.0" x2="360.0" y1="318" y2="326"/><text class="tl" x="360.0" y="340" text-anchor="middle">2000.1</text><line class="tk" x1="460.0" x2="460.0" y1="318" y2="326"/><text class="tl" x="460.0" y="340" text-anchor="middle">2000.2</text><line class="tk" x1="560.0" x2="560.0" y1="318" y2="326"/><text class="tl" x="560.0" y="340" text-anchor="end">2000.3</text></svg>
+      <svg class="h83n" viewBox="0 0 340 314" aria-hidden="true"><polygon class="wd" points="22.0,172 300.0,64 300.0,172"/><line class="wde" x1="22.0" y1="172" x2="300.0" y2="64"/><text class="wl" x="290.0" y="160" text-anchor="end">科技股猛涨（示意）</text><line class="vl" x1="300.0" x2="300.0" y1="38" y2="242"/><circle class="pk" cx="300.0" cy="64" r="6"/><text class="pkl" x="288.0" y="54" text-anchor="end">见顶，开始掉头</text><text class="ln" x="22.0" y="192">老虎基金：不肯买科技股</text><rect class="bd" x="22.0" y="202" width="166.8" height="22" rx="4"/><text class="bdl" x="30.0" y="217.5">撤资约四分之一资产</text><line class="lane" x1="22.0" x2="300.0" y1="242" y2="242"/><circle class="ev" cx="22.0" cy="242" r="6"/><text class="evl" x="22.0" y="266">赎回通知 3 → 6 个月</text><circle class="end" cx="300.0" cy="242" r="9"/><text class="endl" x="300.0" y="268" text-anchor="end">清盘</text><line class="ax" x1="22.0" x2="300.0" y1="288" y2="288"/><line class="tk" x1="22.0" x2="22.0" y1="284" y2="292"/><text class="tl" x="22.0" y="306" text-anchor="start">1999.10</text><line class="tk" x1="188.8" x2="188.8" y1="284" y2="292"/><text class="tl" x="188.8" y="306" text-anchor="middle">2000.1</text><line class="tk" x1="300.0" x2="300.0" y1="284" y2="292"/><text class="tl" x="300.0" y="306" text-anchor="end">2000.3</text></svg>
+      <p class="sr">示意图：1999 年 10 月，老虎基金把赎回提前通知从 3 个月延长到 6 个月；1999 年第四季度，撤资带走美洲豹基金约四分之一的资产；2000 年 3 月，罗伯逊宣布清盘，正是科技股开始掉头的时候</p>
+      <p class="h83-say">它不肯买科技股，后来证明看对了结局；可清盘恰好落在见顶的时候</p>
+      <p class="h83-src">日期与撤资比例为史实，撤资比例据布伦纳迈尔与纳格尔 2004 年的论文；涨势只是示意</p>
+    </figure>
+  </section>
+
+  <div class="card reader">
+    <nav class="ltoc" aria-label="本课章节">
+      <div class="lab">本课 7 节</div>
+      <ol id="toc">
+        <li><a href="#s1"><span class="n">01</span>离见顶只差一点，他先退场了</a></li>
+        <li><a href="#s2"><span class="n">02</span>一股 3Com 里装着什么</a></li>
+        <li><a href="#s3"><span class="n">03</span>看对了终点，还是亏了</a></li>
+        <li><a href="#s4"><span class="n">04</span>钱是别人的</a></li>
+        <li><a href="#s5"><span class="n">05</span>谁先走</a></li>
+        <li><a href="#s6"><span class="n">06</span>聪明钱实际做了什么</a></li>
+        <li><a href="#s7"><span class="n">07</span>那 −$63 后来怎样了</a></li>
+        <li><a href="#keys"><span class="n">··</span>本课要点</a></li>
+        <li><a href="#srcs"><span class="n">··</span>来源</a></li>
+      </ol>
+    </nav>
+
+    <article id="lesson-body" tabindex="-1">
+<section id="s1" aria-labelledby="h-s1"><h2 id="h-s1" tabindex="-1"><span class="hn">第 01 节</span>离见顶只差一点，他先退场了</h2>
+<p>1999 年 10 月，美国一家有名的对冲基金公司老虎基金管理公司改了一条规矩：投资者要把钱撤走，提前通知的赎回周期从 3 个月延长到 6 个月。<strong>对冲基金</strong>（hedge fund）通俗地讲，是只向少数符合条件的投资者募钱、可以借钱和卖空的基金。把赎回周期拉长，是因为想撤的人太多了。</p>
+<p>老虎基金的掌舵人罗伯逊一向按价值投资。当时科技股一路猛涨，他不肯买。结果是业绩落后，客户离开。据后来两位研究者的计算，仅 1999 年第四季度，撤资就带走了它旗下美洲豹基金约四分之一的资产。2000 年 3 月，罗伯逊宣布清盘。</p>
+<p>那正是科技股开始掉头的时候。</p>
+<p>这两位研究者是普林斯顿大学的布伦纳迈尔和当时在斯坦福的纳格尔。他们写道，在大型对冲基金经理里，站在泡沫对面最坚决的那一位，偏偏在见顶之前就不得不清盘了。</p>
+<p>罗伯逊只是不肯买，就已经撑不到结局。那些更进一步、认定价格太高的人，为什么不直接卖空，把价格压回去？上一课结尾留下的正是这个问题。南海泡沫时伦敦的霍尔银行也一样：早就对股价不放心，照样买进、持有、再卖出。</p>
+<p>教科书的回答本来很干脆：价格高得离谱，就是现成的套利机会，聪明钱会蜂拥而上去卖空，价格应声回落。讲行为金融时说过，个人的错误要留在价格里，除了大家错在同一个方向，还要套利受到限制。可那时只说了有限制，没说是什么限制。</p>
+<p>先看一个错得最明白的价格。判断它错了，连估值都不用做，加减法就够了。</p>
+</section>
+
+<section id="s2" aria-labelledby="h-s2"><h2 id="h-s2" tabindex="-1"><span class="hn">第 02 节</span>一股 3Com 里装着什么</h2>
+<p>2000 年 3 月 2 日，电脑网络设备公司 3Com 让旗下做掌上电脑的子公司 Palm 单独上市，先卖出大约 5% 的股份，其余约 95% 仍在自己手里。3Com 同时宣布，打算在年内把剩下的 Palm 股票分给自己的股东，每 1 股 3Com 大约能分到 1.5 股 Palm。</p>
+<p>于是，想持有 Palm 有两条路。一条是直接买 Palm。另一条是买 3Com：以后能分到约 1.5 股 Palm，另外还白搭上 3Com 自己的全部业务和现金。股票是有限责任的，价值最低是零，所以道理上很简单：<strong>1 股 3Com 至少应该值 1.5 股 Palm 那么多钱。</strong></p>
+<p>上市首日，Palm 收在 $95.06。按更精确的比例 1.525 计算，1 股 3Com 至少该值约 $145。实际上 3Com 当天收在 $81.81，比前一天的 $104.13 还跌了。把 3Com 的价格减去它名下那份 Palm 的市值，剩下的部分大约是 <strong>−$63</strong>。市场仿佛在说，3Com 其余的一切加起来是个很大的负数。</p>
+<figure class="pf" id="fig1" aria-labelledby="fig1-t">
+  <figcaption class="pf-hd"><span class="flab">图 1</span><span id="fig1-t">一股 3Com 里装着什么</span><span class="kind">史实 · 2000 年 3 月 2 日收盘</span></figcaption>
+  <p class="pf-desc">点「下一步」，把一股 3Com 拆开来看</p>
+  <div class="pf-stage f1">
+    <div class="f1-box">
+      <div class="f1-top"><span class="f1-name">1 股 3Com</span><span class="f1-price" data-s="3"><small>当天收盘</small><b>$81.81</b><small>前一天 $104.13</small></span></div>
+      <div class="f1-cells">
+        <div class="f1-c ca"><span class="k">约 1.5 股 Palm</span><span class="qm" data-q="2">？</span><span class="v" data-s="2"><small>$95.06 × 1.525</small><b>≈ $145</b></span></div>
+        <div class="f1-c cb" data-s="4"><span class="k">3Com 其余业务与现金</span><span class="qm" data-q="4">？</span><span class="v"><small>$81.81 − $145</small><b>≈ −$63</b></span><span class="f1-warn">股票最低只值 0，这一格不该是负数（应为非负）</span></div>
+      </div>
+    </div>
+    <div class="f1-trade" data-s="5">
+      <div class="leg"><small>一条腿</small><b>买 1 股 3Com</b></div>
+      <div class="leg lk"><svg class="f1-lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.6" r="1.4"/></svg><small>另一条腿</small><b>卖空约 1.5 股 Palm</b><span>要先借到 Palm</span></div>
+    </div>
+  </div>
+  <div class="pf-now" aria-live="polite"></div>
+  <div class="pf-ctrl"><button type="button" data-a="prev">上一步</button><button type="button" class="pri" data-a="next">下一步</button><button type="button" data-a="again">重来</button><span class="cnt"></span></div>
+  <ol class="pf-steps"></ol>
+  <details class="tbl"><summary>表格：一股 3Com 拆开的数字</summary><div class="tblw"><table class="bs"><thead><tr><th>项目</th><th>数字</th></tr></thead><tbody>
+    <tr><td>Palm 上市首日收盘</td><td class="n">$95.06</td></tr>
+    <tr><td>每股 3Com 能分到的 Palm</td><td class="n">1.525 股</td></tr>
+    <tr><td>第一格：约 1.5 股 Palm 的市值</td><td class="n">约 $145</td></tr>
+    <tr><td>3Com 当天收盘（前一天 $104.13）</td><td class="n">$81.81</td></tr>
+    <tr><td>第二格：3Com 其余部分</td><td class="n">约 −$63</td></tr>
+  </tbody></table></div></details>
+  <p class="pf-note">价格与比例取自拉蒙特与塞勒的论文，只用当天的几个收盘数字，不画价格走势</p>
+</figure>
+<p>这和识别泡沫的那些难题完全不同。这里不用估增长，不用选折现率，也不受联合假设问题的拖累：一个数是另一个数的一部分，部分却比整体贵。芝加哥大学的拉蒙特和塞勒研究了这类案例，指出首日之后报纸就在大谈这个怪事，价格关系却持续了好几个月。</p>
+<p>套利的办法也一目了然：买 1 股 3Com，卖空约 1.5 股 Palm。等 Palm 分到手，拿它还掉借来的股票。风险看上去很小，因为两边最后会合到一处，还有大致的日期。</p>
+<p>难就难在借。</p>
+<p>卖空要先借到股票，借来要付借券费，出借方还能随时召回。所以这笔交易的第一步不在判断，而在能不能借到、借得起、借得住。</p>
+<p>美国的借券市场没有一个集中挂牌的地方，想借的人要自己找到愿意出借的持有人。出借主要来自基金、资产管理公司这类机构，而新上市的 Palm 股票很多在个人投资者手里。借得到的人要付高价：拉蒙特和塞勒引用另一项研究的记录，2000 年 7 月借 Palm 的费用最高到年化 35%。卖空的人还是越来越多，最多时 Palm 的空头股数达到流通股数的 147.6%。超过 100% 并不奇怪：同一股可以被借出、卖掉，买到它的人再把它借出去，再被卖掉。只是这样一轮一轮地周转需要时间。</p>
+<p>期权市场给出了另一把尺子。买一份看跌期权、卖一份行权价相同的看涨期权，到期时不论股价高低，这一对合起来的价值都等于行权价减去当时的股价，和在行权价上卖空一股一样，只是不用借股票。再配上相应的借贷，就能从期权价格倒推出一个「不用借券的 Palm 价格」。2000 年 3 月 17 日，这个合成出来的价格约 $39.12，而 Palm 股票本身是 $55.25，低了大约 29%。同样一份东西，不需要借券的人能以多低的价格看空它，和股票价格差出这么大一截，说明卖空股票这条路有多贵、多挤。</p>
+<p>还有一层风险：借到了也未必借得住。出借人卖掉自己的股票，就会把借出的那份要回去。如果那时价格正高，又找不到别人接着借，卖空者只能在高处买回。</p>
+<p>套利者既然做不够量，价格就由愿意出高价的买方决定。拉蒙特和塞勒强调，这件事需要两样东西同时在场：一批不肯去买更便宜的替代品、偏要买 Palm 的投资者；加上让别人无法充分卖空的成本。缺一样，都不会出现。</p>
+<div class="quiz" id="q1" data-answer="1">
+  <p class="qq"><span class="qh">小题 1</span>判断：既然 Palm 的价格明显过高，当时任何一个看出这一点的投资者，都能靠「买 3Com、卖空 Palm」稳稳赚钱。</p>
+  <ul class="opts"><li class="add">对</li><li class="add">错</li></ul>
+  <p class="qhint" hidden><b>提示：</b>这笔交易有两条腿。哪一条腿要先从别人手里借到东西？借到之后，出借人还能做什么？</p>
+  <p class="qans" hidden><b>答案：</b>错。看出价格不对，和能把交易做出来、做得下去，是两回事。很多人借不到 Palm；借得到的人要付很高的费用；出借人还可能中途召回。价格关系在纸面上很清楚，正是借券的这些困难让它能够持续。</p>
+</div>
+<p>Palm 的例子清楚，却也特殊。整个科技股板块是不是也卡在借券上？研究互联网股票的经济学家奥费克和理查森发现，泡沫那几年，这些股票被卖空的比例比别的股票高，借起来也更贵一些。他们认为多数互联网股票能卖空的量已近上限，悲观的人挤不进来，价格主要反映乐观者的看法。</p>
+<p>他们还注意到一件事。新股上市后，内部人在一段时间里不能卖股票，这段时间叫<strong>锁定期</strong>（lock-up period）。2000 年春天起，有异常多的锁定期到期，大批新卖家进场，和泡沫破裂的时间对得上。</p>
+<p>拉蒙特和塞勒读同一组数字，结论更保守：板块里借券贵得离谱的只是少数，更常见的情形可能是，不少人觉得价格太高，却不愿意去卖空。借券这道关在个别股票上极其坚固，放到整个板块能解释多少，并无定论。</p>
+<details class="more"><summary>展开：互联网股票到底有多难借</summary><p>奥费克和理查森查的是 1998 年 1 月到 2000 年 11 月的美国互联网股票。2000 年 2 月，这些股票被卖空的股数平均占总股数的 2.8%，其他股票是 1.8%；它们的回扣利率平均低约 1.08 个百分点，也就是借起来更贵一些。</p><p>拉蒙特和塞勒据此指出，两类股票的借券成本平均每年只差约 1 个百分点。差距是有的，但不大，借券贵到 Palm 那种程度的股票只是少数。</p></details>
+<p>借得到的股票，为什么也少有人大举做空？</p>
+</section>
+
+<section id="s3" aria-labelledby="h-s3"><h2 id="h-s3" tabindex="-1"><span class="hn">第 03 节</span>看对了终点，还是亏了</h2>
+<p>现在假设股票好借，费用也低。还有什么能挡住一个看对了的人？</p>
+<p>用一个<strong>假设</strong>的例子，主角是你。一只股票，你有充分理由认为它只值 $50，现在价格是 $100。你卖空 100 股，卖得 $10,000，自己另交 $5,000。账户里一共 $15,000 现金，欠 100 股。按讲卖空时那条维持保证金要求，权益要保持在空头市值的 30% 以上，于是价格超过约 $115.38，你就会被追缴。</p>
+<p>再假设你最后是对的：这只股票终究跌到了 $50。可在跌下来之前，它先涨了一段。假设价格一步跳到某个高点，你拿不出新钱，券商替你买回刚好够达标的股数，剩下的仓位一直留到 $50。先不算借券费和股息，结果是这样：</p>
+<div class="tblw"><table class="bs"><thead><tr><th>中途最高价</th><th>被迫买回的股数</th><th>最后账户里</th><th>盈亏</th></tr></thead><tbody><tr><td class="n">$110</td><td>0 股</td><td class="n">$10,000</td><td class="n">+$5,000</td></tr><tr><td class="n">$130</td><td>49 股</td><td class="n">$6,080</td><td class="n">+$1,080</td></tr><tr><td class="n">$140</td><td>77 股</td><td class="n">$3,070</td><td class="n">−$1,930</td></tr><tr><td class="n">$150</td><td>100 股</td><td class="n">$0</td><td class="n">−$5,000</td></tr></tbody></table></div>
+<p>起点相同，终点相同，判断也相同。只因为中途的高点不同，结果从赚一倍到赔光。$140 那一行最值得看：你看对了方向，也看对了终点，还是亏了钱。大部分仓位在最贵的时候被买了回去，等价格真的跌下来，手里只剩 23 股。</p>
+<figure class="pf" id="fig2" aria-labelledby="fig2-t">
+  <figcaption class="pf-hd"><span class="flab">图 2</span><span id="fig2-t">看对了终点，结果取决于路径</span><span class="kind model">假设的例子</span></figcaption>
+  <p class="pf-desc">假设的例子：价格一步跳到高点；没有新资金；买回凑整股</p>
+  <div class="ctl f2-ctl">
+    <div class="cg"><span class="cl" id="fig2-h-l">中途最高价</span><span class="seg" role="group" aria-labelledby="fig2-h-l" id="fig2-h"><button type="button" data-v="110" aria-pressed="false">$110</button><button type="button" data-v="130" aria-pressed="false">$130</button><button type="button" data-v="140" aria-pressed="true">$140</button><button type="button" data-v="150" aria-pressed="false">$150</button></span></div>
+    <div class="cg"><span class="cl" id="fig2-m-l">自己交的钱</span><span class="seg" role="group" aria-labelledby="fig2-m-l" id="fig2-m"><button type="button" data-v="5000" aria-pressed="true">$5,000</button><button type="button" data-v="10000" aria-pressed="false">$10,000</button></span></div>
+  </div>
+  <div class="pf-stage f2">
+    <svg class="f2w" id="fig2-w" viewBox="0 0 600 260" aria-hidden="true"></svg>
+    <svg class="f2n" id="fig2-n" viewBox="0 0 340 260" aria-hidden="true"></svg>
+    <dl class="outs f2-outs"><div><dt>被迫买回</dt><dd id="fig2-k">—</dd></div><div><dt>剩下的空头</dt><dd id="fig2-left">—</dd></div><div><dt>最后账户里</dt><dd id="fig2-fin">—</dd></div><div class="pl"><dt>盈亏</dt><dd id="fig2-pnl">—</dd></div></dl>
+    <p class="verdict" id="fig2-say" aria-live="polite"></p>
+  </div>
+  <div class="f2-fee">
+    <p class="f2-fh">时间也要花钱：借券费<small>按卖空时的市值 $10,000 粗算</small></p>
+    <div class="ctl">
+      <div class="cg"><span class="cl" id="fig2-rate-l">年费率</span><span class="seg" role="group" aria-labelledby="fig2-rate-l" id="fig2-rate"><button type="button" data-v="0.03" aria-pressed="false">3%</button><button type="button" data-v="0.35" aria-pressed="true">35%</button></span></div>
+      <div class="cg"><span class="cl" id="fig2-mon-l">等待时间</span><span class="seg" role="group" aria-labelledby="fig2-mon-l" id="fig2-mon"><button type="button" data-v="6" aria-pressed="false">6 个月</button><button type="button" data-v="12" aria-pressed="false">12 个月</button><button type="button" data-v="18" aria-pressed="true">18 个月</button></span></div>
+    </div>
+    <div class="f2-bar" aria-hidden="true"><i id="fig2-bar"></i><span class="gm" style="left:95.24%"><em>全部毛利 $5,000</em></span></div>
+    <p class="f2-fo" id="fig2-fee" aria-live="polite"></p>
+  </div>
+  <details class="tbl"><summary>表格：八种组合与借券费</summary><div class="tblw"><table class="bs"><caption>价格最后都到 $50</caption><thead><tr><th>自己交的钱</th><th>中途最高价</th><th>被迫买回</th><th>最后账户里</th><th>盈亏</th></tr></thead><tbody>
+    <tr><td class="n">$5,000</td><td class="n">$110</td><td class="n">0 股</td><td class="n">$10,000</td><td class="n">+$5,000</td></tr>
+    <tr><td class="n">$5,000</td><td class="n">$130</td><td class="n">49 股</td><td class="n">$6,080</td><td class="n">+$1,080</td></tr>
+    <tr><td class="n">$5,000</td><td class="n">$140</td><td class="n">77 股</td><td class="n">$3,070</td><td class="n">−$1,930</td></tr>
+    <tr><td class="n">$5,000</td><td class="n">$150</td><td class="n">100 股</td><td class="n">$0</td><td class="n">−$5,000</td></tr>
+    <tr><td class="n">$10,000</td><td class="n">$110</td><td class="n">0 股</td><td class="n">$15,000</td><td class="n">+$5,000</td></tr>
+    <tr><td class="n">$10,000</td><td class="n">$130</td><td class="n">0 股</td><td class="n">$15,000</td><td class="n">+$5,000</td></tr>
+    <tr><td class="n">$10,000</td><td class="n">$140</td><td class="n">0 股</td><td class="n">$15,000</td><td class="n">+$5,000</td></tr>
+    <tr><td class="n">$10,000</td><td class="n">$150</td><td class="n">0 股</td><td class="n">$15,000</td><td class="n">+$5,000</td></tr>
+  </tbody></table><table class="bs"><caption>借券费</caption><thead><tr><th>年费率</th><th>6 个月</th><th>12 个月</th><th>18 个月</th></tr></thead><tbody>
+    <tr><td class="n">3%</td><td class="n">$150</td><td class="n">$300</td><td class="n">$450</td></tr>
+    <tr><td class="n">35%</td><td class="n">$1,750</td><td class="n">$3,500</td><td class="n">$5,250</td></tr>
+  </tbody></table></div></details>
+  <p class="pf-note">全部为假设：卖空 100 股 @$100，卖得 $10,000；维持要求是空头市值的 30%；追缴价 = 账户现金 ÷ 130。路径表不计借券费、股息和利息</p>
+</figure>
+<div class="quiz" id="q2" data-answer="1">
+  <p class="qq"><span class="qh">小题 2</span>沿用这个例子：卖空 100 股 @$100，自己交 $5,000。价格一步涨到 $120，你不补钱。要让账户重新达到 30% 的要求，券商大约要买回多少股？</p>
+  <ul class="opts"><li>6 股</li><li>17 股</li><li>83 股</li><li>100 股</li></ul>
+  <p class="qhint" hidden><b>提示：</b>先算权益和要求之间差多少钱。买回股票不改变权益，只让要求按买回金额的 30% 下降。</p>
+  <p class="qans" hidden><b>答案：</b>B。权益是 $15,000 − $12,000 = $3,000，要求是 $12,000 × 30% = $3,600，差 $600。要买回约 $600 ÷ 30% = $2,000，即 16.7 股，凑整是 17 股。A 的买回金额只有约 $720，要求只降约 $216，不够；C 是买回后剩下的股数。即使最后跌到 $50，你也只能赚 $3,810，而不是 $5,000。</p>
+</div>
+<p>能不能多留点钱防身？可以。如果你一开始自己交 $10,000，追缴价抬到约 $153.85，上面四条路径都撑得过去，最后都赚 $5,000。代价是同样的 $5,000 利润，要用两倍的本钱去换，回报率从 100% 降到 50%。而且高点并不会提前告诉你：防得住 $150，防不住 $200。仓位做得越安全，对价格的压力就越小。</p>
+<p>时间本身也要花钱。借券费按年收。仍按卖空时的 $10,000 市值粗算，年费率 3% 时，等一年半要付 $450，不伤筋骨；如果是 35%，一年半要付 $5,250，比全部毛利 $5,000 还多。大约等到 17 个月，费用就把利润吃光了。看对了「会跌」，没看对「多久跌」，照样白做。</p>
+<p>把这件事说得一般一点。让价格偏离价值的那些投资者，叫<strong>噪声交易者</strong>（noise trader），通俗地讲，就是按和资产价值无关的信号买卖的人。他们今天太乐观，明天完全可能更乐观。套利者因此承担的风险，叫<strong>噪声交易者风险</strong>（noise trader risk）：在价格回归之前，偏离先进一步扩大。</p>
+<p>德朗、施莱弗、萨默斯和瓦尔德曼 1990 年用模型证明，只要套利者怕风险、又只能撑有限的时间，单是这种风险就足以让他们不敢下重注，价格于是可以长期远离价值，哪怕资产本身带来的钱毫无不确定性。他们还指出，要紧的是成片出现、分散不掉的情绪；如果每个人的错各自为政，又只涉及无数小资产中的一个，套利者靠分散持有就能化解。开头说的两个条件在这里对上了：错误要彼此相关，套利要受到限制。</p>
+<p>现实中还要再加一种风险。3Com 和 Palm 有血缘关系，一多一空可以互相抵掉大部分意外。要做空整个科技板块，却找不到一样几乎相同、价格又合理的东西来对冲。如果这些公司后来真的赚到了超乎想象的钱，卖空者亏的就不是时间，而是本金。这叫<strong>基本面风险</strong>（fundamental risk）。上一课那 40 次行业大涨里，有将近一半没有崩；后来崩掉的那些，从被识别出来到见顶，价格平均还涨了约 30%。</p>
+<aside class="cn hist" aria-label="历史补充"><b>历史补充 · 那句「凯恩斯名言」</b><p>谈到这里，常有人引一句话：市场保持非理性的时间，可以长过你保持不破产的时间。它通常记在经济学家凯恩斯名下。考证引语出处的网站 Quote Investigator 查到的最早书面记录，是 1986 年美国一家地方报纸报道的金融顾问希林的讲话；把它归给凯恩斯的最早例子晚至 1999 年，那时凯恩斯已去世 53 年。目前没有证据表明凯恩斯说过这句话。</p><p>凯恩斯确实写过意思相近的内容。1936 年的《通论》第 12 章说，想靠长期判断投资的人，要冒的风险比那些只想猜中大众下一步行为的人更大。引他，引这一处才有据可查。</p></aside>
+</section>
+
+<section id="s4" aria-labelledby="h-s4"><h2 id="h-s4" tabindex="-1"><span class="hn">第 04 节</span>钱是别人的</h2>
+<p>上面的例子里，你用的是自己的钱。做大笔套利的，多半是替别人管钱的专业机构。施莱弗和维什尼 1997 年论证过：出钱的人看不清经理在做什么，只看得到亏损，可能就此撤资。讲市场里各种交易规矩时提过这个论证，这里把它算一遍。</p>
+<p><strong>假设</strong>一只基金有客户的钱 1 亿美元，卖空了市值 1 亿美元的一组高估股票；它认为这组股票只值 5,000 万。价格先涨了 20%。空头市值变成 1.2 亿，基金亏 2,000 万，本金剩 8,000 万。按它自己的判断，高估部分从 5,000 万扩大到 7,000 万，机会比原来更好。</p>
+<p>可客户这时撤走 2,000 万。本金只剩 6,000 万。假设基金的风控要求空头市值不超过本金，它必须买回 6,000 万的股票，也就是一半仓位，正好在更贵的时候。之后价格即使跌回合理水平，剩下的一半能赚 3,500 万，扣掉先前亏的 2,000 万，整笔只赚 1,500 万；如果一股没减，本来能赚 5,000 万。</p>
+<p>施莱弗和维什尼把这种情形叫<strong>基于业绩的套利</strong>（performance-based arbitrage）：套利者手里能用的钱，跟着他过去的业绩走。它造成一个很别扭的结果。教科书里，偏离越大，套利的人下手越重；在这个模型里，偏离大到一定程度，套利者已经满仓，再扩大一点，他们反而要撤。价格离价值最远的时候，纠正的力量最弱。</p>
+<p>经理也不必等客户真的撤资。预见到这一点，他从一开始就会把仓位做小；亏损出现后，可能主动先减。这就是<strong>职业风险</strong>（career risk）：就算判断最终正确，只要正确得太晚，经理可能已经丢了客户、奖金或工作。凯恩斯在《通论》同一章里有一句话说到了根上：世俗的智慧告诉人们，就名声而言，循规蹈矩地失败，胜过标新立异地成功。</p>
+<p>老虎基金就是这样退场的。罗伯逊不进场的代价，和卖空的代价相似：别人在赚钱，自己没赚，客户用脚投票。布伦纳迈尔和纳格尔的收益回归还显示，美洲豹基金在 1999 年初到 2000 年 3 月间对科技股很可能持有空头。</p>
+</section>
+
+<section id="s5" aria-labelledby="h-s5"><h2 id="h-s5" tabindex="-1"><span class="hn">第 05 节</span>谁先走</h2>
+<p>还漏了一件事。一只大盘子股票或者整个板块，单靠一个套利者是压不下去的。要让价格掉下来，需要足够多的人差不多同时卖。</p>
+<p>阿布鲁和布伦纳迈尔 2003 年发表的模型抓住了这一点。把它通俗地说成一个<strong>假设</strong>的场景：市场上有十位聪明的投资者，每人手里的钱有限，至少要四位一起撤，价格才会垮。价格已经偏高，还在涨。每个人都知道它高估了，但他们是在不同的时候发现的，也不知道自己是发现得早的，还是晚的。</p>
+<p>现在你是其中一位。立刻离场？如果别人还没动，价格继续涨，你把后面的涨幅全让给了别人。一直不走？等第四个人先撤，你就留在了塌下来的那一边。最划算的是比崩盘早走一步。于是每个人都想再等一等，而「大家都在等」本身让价格撑得更久。</p>
+<p>这叫<strong>同步风险</strong>（synchronization risk）：纠正价格需要很多人一起行动，可谁也不知道别人什么时候行动。在他们的模型里，套利者人人理性，知道泡沫终会破裂，仍然选择先<strong>骑在泡沫上</strong>（riding the bubble），通俗地讲，就是明知价高还拿着，赚一段再说。只要大家发现的时间足够分散，泡沫就能长很久。模型也说套利最终会起作用，只是可能很长时间不起作用。</p>
+<p>它还有一个推论：一条本身分量不大的公开消息，可能引发很大的下跌。消息的用处不在内容，而在于让所有人同时看到同一个信号，并且知道别人也看到了。讲选美比赛时的道理又出现了：决定一个人行动的，不只是他认为股票值多少，还有他认为别人会怎么做。</p>
+<p>讲价格反馈循环时提过一个更主动的版本：如果有一批按「涨了就买」行事的交易者，理性的投机者抢在他们前面买进，可能反而有利可图。这样一来，聪明钱不但没有抵消错误，还给它添了一把力。</p>
+<p>索罗斯的基金公司当时的首席投资官德鲁肯米勒，提供了一个现实中的注脚。据布伦纳迈尔和纳格尔转引《华尔街日报》1999 年的报道，他承认自家在 1999 年早些时候断言互联网泡沫要破，为时过早。后来他转身重仓科技股。</p>
+<p>据阿布鲁和布伦纳迈尔转述《纽约时报》2000 年 4 月的报道，被问到为什么明知高估却不早点出来，德鲁肯米勒打了个比方：以为比赛到了第八局，其实已经是第九局。那个月，他辞去了量子基金经理的职务。</p>
+<p>太早看空，输；跟着上车走得太晚，也输。</p>
+</section>
+
+<section id="s6" aria-labelledby="h-s6"><h2 id="h-s6" tabindex="-1"><span class="hn">第 06 节</span>聪明钱实际做了什么</h2>
+<p>前面这些解释的都是「为什么不敢重仓做空」。可对冲基金在科技股上实际做了什么？这是能查的。</p>
+<p>美国证监会要求管理规模超过一定门槛的机构，每季度用 13F 表格报告持有的美国股票。布伦纳迈尔和纳格尔从中找出 53 家对冲基金管理公司在 1998 到 2000 年的持仓。他们用<strong>市销率</strong>（price-to-sales ratio），也就是市值除以销售收入，圈定最可能高估的一批股票：纳斯达克市场上市销率最高的五分之一。这一组股票到 2000 年 3 月的大约两年里价值翻了两番，到 2000 年底又把涨幅吐回了一半以上。</p>
+<p>结果和「聪明钱做空泡沫」的想象正相反。</p>
+<figure class="pf" id="fig3" aria-labelledby="fig3-t">
+  <figcaption class="pf-hd"><span class="flab">图 3</span><span id="fig3-t">对冲基金持仓里科技股的比重</span><span class="kind">真实数据 · 论文统计</span></figcaption>
+  <p class="pf-desc">同一批高估的科技股，在对冲基金的股票持仓里占多少，在全市场里占多少</p>
+  <div class="pf-stage f3">
+    <p class="f3-key" aria-hidden="true"><span class="k-hf"></span>对冲基金股票持仓中的比重<span class="k-mk"></span>全市场中的比重</p>
+    <svg class="f3w" viewBox="0 0 600 270" aria-hidden="true"><line class="g" x1="52" x2="584" y1="175.4" y2="175.4"/><text class="ax" x="44" y="179.4" text-anchor="end">10%</text><line class="g" x1="52" x2="584" y1="114.9" y2="114.9"/><text class="ax" x="44" y="118.9" text-anchor="end">20%</text><line class="g" x1="52" x2="584" y1="54.3" y2="54.3"/><text class="ax" x="44" y="58.3" text-anchor="end">30%</text><line class="base" x1="52" x2="584" y1="236" y2="236"/><rect class="hf" x="82.7" y="139.1" width="54" height="96.9" rx="3"/><text class="v" x="109.7" y="131.1" text-anchor="middle">16%</text><rect class="mk" x="144.7" y="151.2" width="54" height="84.8" rx="3"/><text class="v" x="171.7" y="143.2" text-anchor="middle">14%</text><text class="lb" x="140.7" y="258" text-anchor="middle">1999 年 6 月末</text><rect class="hf" x="260.0" y="60.3" width="54" height="175.7" rx="3"/><text class="v" x="287.0" y="52.3" text-anchor="middle">29%</text><rect class="mk" x="322.0" y="133.0" width="54" height="103.0" rx="3"/><text class="v" x="349.0" y="125.0" text-anchor="middle">17%</text><text class="lb" x="318.0" y="258" text-anchor="middle">1999 年 9 月末</text><rect class="hf" x="437.3" y="48.2" width="54" height="187.8" rx="3"/><text class="v" x="464.3" y="40.2" text-anchor="middle">31%</text><rect class="mk" x="499.3" y="108.8" width="54" height="127.2" rx="3"/><text class="v" x="526.3" y="100.8" text-anchor="middle">21%</text><text class="lb" x="495.3" y="258" text-anchor="middle">2000 年 3 月末</text></svg>
+    <svg class="f3n" viewBox="0 0 340 262" aria-hidden="true"><text class="lb" x="8" y="18">1999 年 6 月末</text><rect class="hf" x="8" y="26" width="130.7" height="20" rx="3"/><text class="v" x="144.7" y="41">16%</text><rect class="mk" x="8" y="52" width="114.4" height="20" rx="3"/><text class="v" x="128.4" y="67">14%</text><text class="lb" x="8" y="104">1999 年 9 月末</text><rect class="hf" x="8" y="112" width="237.0" height="20" rx="3"/><text class="v" x="251.0" y="127">29%</text><rect class="mk" x="8" y="138" width="138.9" height="20" rx="3"/><text class="v" x="152.9" y="153">17%</text><text class="lb" x="8" y="190">2000 年 3 月末</text><rect class="hf" x="8" y="198" width="253.3" height="20" rx="3"/><text class="v" x="267.3" y="213">31%</text><rect class="mk" x="8" y="224" width="171.6" height="20" rx="3"/><text class="v" x="185.6" y="239">21%</text></svg>
+    <p class="sr">1999 年 6 月末：对冲基金持仓中 16%，全市场中 14%；1999 年 9 月末：对冲基金持仓中 29%，全市场中 17%；2000 年 3 月末：对冲基金持仓中 31%，全市场中 21%</p>
+  </div>
+  <details class="tbl"><summary>表格：三个时点的比重</summary><div class="tblw"><table class="bs"><thead><tr><th>时点</th><th>对冲基金持仓中的比重</th><th>全市场中的比重</th></tr></thead><tbody>
+    <tr><td>1999 年 6 月末</td><td class="n">16%</td><td class="n">14%</td></tr>
+    <tr><td>1999 年 9 月末</td><td class="n">29%</td><td class="n">17%</td></tr>
+    <tr><td>2000 年 3 月末</td><td class="n">31%</td><td class="n">21%</td></tr>
+  </tbody></table></div></details>
+  <p class="pf-note">53 家管理公司的 13F 申报，只含多头持仓；「科技股」指纳斯达克市销率最高的五分之一；取自布伦纳迈尔与纳格尔 2004 年的论文</p>
+</figure>
+<p>1999 年第三季度，这些基金把科技股的比重从 16% 猛提到 29%，同期市场里这批股票的比重只从 14% 升到 17%。接下来到 2000 年 2 月，这批股票又涨了将近一倍。市场在 2000 年 3 月见顶时，对冲基金的比重是 31%，市场是 21%。它们不是在攻击泡沫，而是超配了它。</p>
+<p>13F 只报多头，会不会这些基金暗地里做了大量空头？两位作者用基金收益倒推实际敞口，发现整体上仍然明显偏向科技股；不少基金确实卖空，但主要用来抵消大盘风险，而不是针对科技股。</p>
+<p>它们是不是根本没看出价格高？逐只股票去看，对冲基金的持股平均在股价见顶前的那个季度最多，见顶时已经在减，之后继续减。它们常常在一只股票垮下来之前，换到另一只还在涨的股票上。这不像一无所知，更像在猜别人的热情还能持续多久。</p>
+<p>两位大玩家走了两条路。索罗斯的公司在 1999 年第三季度把这类股票的比重从不到 20% 提到约 60%，旗下量子基金一度吸引到新资金，后来在下跌中又遇到撤资，但公司活了下来。老虎基金躲开了科技股，没能等到结局。</p>
+<p>这些发现要按它的分量来读：样本小，空头要靠推算，研究描述的是这些基金<strong>怎样交易</strong>，没有说它们推动了多少价格。但有一点说得清楚：卖空的限制和风险可以解释专业投资者为什么不愿卖空，却解释不了他们为什么买。要解释后者，需要同步风险那一类道理：当别人的热情多少可以预料时，跟一段可能比对抗它更划算。</p>
+<details class="more"><summary>展开：这组持仓数据能说明多少</summary><p>逐只股票看，对冲基金对一只股票的持股比例，在它价格见顶的前一个季度平均最高，约占该公司股份的 0.54%，到见顶那个季度末降到约 0.40%。照着它们每季度末的持仓做一个模拟组合，在这批股票里，下一个季度比特征相近的股票多赚约 4.5 个百分点，统计上只算勉强显著。</p><p>局限也要看清。13F 只是每季度末的快照；53 家管理公司一共只持有全部股票市值的约 0.3%。作者自己称之为一项解剖个案式的研究。「提前离场」是平均意义上的相对成功，不等于每一家都躲过了下跌。</p></details>
+<div class="quiz" id="q3" data-answer="1">
+  <p class="qq"><span class="qh">小题 3</span>下面哪一项发现，最难单用「借券贵、卖空有风险」来解释？</p>
+  <ul class="opts"><li>很少有人大量卖空 Palm</li><li>对冲基金在 1999 年第三季度大幅增持高市销率的科技股</li><li>一些做空的人因为价格继续上涨而被迫买回</li><li>互联网股票的回扣利率比其他股票低</li></ul>
+  <p class="qhint" hidden><b>提示：</b>分清两个问题：为什么不卖空，和为什么反而去买。</p>
+  <p class="qans" hidden><b>答案：</b>B。借券成本和风险能让人少卖空、甚至不卖空，但不需要卖空的人也可以只是不碰这些股票。主动加仓说明还有别的考虑，例如预期别人会继续买、价格还会再涨一段。A、C、D 都是卖空的成本和风险本身直接能说明的现象。</p>
+</div>
+</section>
+
+<section id="s7" aria-labelledby="h-s7"><h2 id="h-s7" tabindex="-1"><span class="hn">第 07 节</span>那 −$63 后来怎样了</h2>
+<p>3Com 和 Palm 之间的怪价差并没有一夜消失，它是慢慢收窄的。研究者把收窄同可借的 Palm 股票逐渐增多联系起来。到税务部门批准、分配日期公布的那一天，3Com「其余部分」的价值由负转正。错价最后被纠正了，却不是在有人看出它的那一天，而是在借券的限制松开之后。</p>
+<p>这也回答了讲行为金融时留下的后半个问题：套利的限制能留下多少偏离？没有一个通用的数字。可借的股票变多、新的卖家进场、一件让所有人同时注意到的事发生，限制都会松动，偏离随之收窄；在那之前，它可以留很久。</p>
+<p>也别把结论推得太远。这一课没有证明所有高价都是泡沫，也没有说卖空总是徒劳。Palm 能被确认定错价，靠的是一个罕见的对照物；大多数时候没有这样的尺子，识别泡沫的难题依旧在：你以为的高估，可能是你估错了。「没人纠正」不能证明价格错了，「有人在买」也不能证明价格对了。</p>
+<p>这一课里的被迫退场，大多是一个账户、一只基金的事。如果很多人都借了钱，价格一跌，一批人同时被追缴、被迫卖出，卖出又把价格压得更低，会发生什么？这是下一课的问题。</p>
+</section>
+
+
+<section id="keys" class="keys" aria-labelledby="h-keys"><h2 id="h-keys" tabindex="-1">本课要点</h2>
+<ul><li>看得出价格错了，和能靠纠正它赚到钱，是两回事。</li><li>借券：Palm 的「部分比整体贵」错得毫无争议，借券稀缺又昂贵，错价仍持续了几个月；放到整个互联网板块，借券能解释多少还有分歧。</li><li>路径：价格可能先涨得更高，借券费按时间累积。看对了终点，也可能因为中途被追缴而亏钱；多备本钱撑得住，回报率随之下降。</li><li>别人的钱：亏损引来撤资，套利者可能在机会最好的时候被迫减仓；职业风险让经理事先就不敢做大。</li><li>同步：一个人压不下一个市场，人人都想比崩盘早走一步，结果可能是明知高估仍然持有。</li><li>持仓证据显示，对冲基金在科技股泡沫中超配高估股票，平均在见顶前开始减持；卖空的限制解释得了不卖，解释不了买。</li><li>「市场保持非理性的时间，可以长过你保持不破产的时间」这句话，目前没有凯恩斯说过的证据。</li></ul></section>
+
+<section class="srcs" id="srcs" aria-labelledby="h-srcs"><h2 id="h-srcs" tabindex="-1">来源</h2>
+<ul><li>Markus K. Brunnermeier and Stefan Nagel, "Hedge Funds and the Technology Bubble", <em>Journal of Finance</em> 59(5), 2004, pp. 2013–2040.</li><li>Dilip Abreu and Markus K. Brunnermeier, "Bubbles and Crashes", LSE Financial Markets Group Discussion Paper 401, February 2002（后刊于 <em>Econometrica</em> 71(1), 2003, pp. 173–204）.</li><li>Owen A. Lamont and Richard H. Thaler, "Can the Market Add and Subtract? Mispricing in Tech Stock Carve-Outs", NBER Working Paper 8302, May 2001（后刊于 <em>Journal of Political Economy</em> 111(2), 2003）.</li><li>Eli Ofek and Matthew Richardson, "DotCom Mania: The Rise and Fall of Internet Stock Prices", NBER Working Paper 8630, December 2001（后刊于 <em>Journal of Finance</em> 58(3), 2003）.</li><li>J. Bradford De Long, Andrei Shleifer, Lawrence H. Summers and Robert J. Waldmann, "Noise Trader Risk in Financial Markets", <em>Journal of Political Economy</em> 98(4), 1990, pp. 703–738.</li><li>Andrei Shleifer and Robert W. Vishny, "The Limits of Arbitrage", <em>Journal of Finance</em> 52(1), 1997, pp. 35–55.</li><li>John Maynard Keynes, <em>The General Theory of Employment, Interest and Money</em>, 1936, chapter 12.</li><li>Quote Investigator, "The Market Can Remain Irrational Longer Than You Can Remain Solvent", August 9, 2011.</li></ul></section>
+    </article>
+
+    <aside class="notesR" aria-label="读图说明">
+      <div><b>读图</b><span class="sw" style="border-top:8px solid var(--ink)"></span>墨黑：事实、价格路径、对冲基金的比重<br><span class="sw" style="height:8px;border:2px solid var(--ink);vertical-align:1px"></span>空心：全市场的比重<br><span class="sw" style="border-top:3px solid var(--vio)"></span>紫色：不该出现的负数、被追缴的那一段<br><span class="sw" style="border-top:8px solid var(--lime)"></span>荧光：当前这一步<br><span class="sw" style="border-top:2px dashed var(--vio2)"></span>虚线：追缴价</div>
+      <div><b>史实与模型</b>开场的日期与撤资比例是史实，那道上涨的楔形只是示意。图 1、图 3 是史实：图 1 是 2000 年 3 月 2 日的几个收盘数字，图 3 是论文报告的持仓比重。图 2 全部是假设：股票、价格路径、本钱和借券费率都只为这一课设，价格一步跳到高点也是简化。「谁先走」一节的十位投资者同样是假设的场景</div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site"><div class="w">
+  <div class="row"><b style="color:var(--ink)">MarketPilot</b><span>S08-03</span></div>
+  <p class="credits"><b>图片来源</b> 开场示意图与课内各图均为原创，没有使用照片或任何价格序列；开场的涨势只是示意。图 1 的收盘价与比例转述自拉蒙特与塞勒的论文，开场的撤资比例与图 3 的六个比重转述自布伦纳迈尔与纳格尔 2004 年的论文，只用论文正文报告的数字，不复制原图。</p>
+</div></footer>
+
+<button class="totop" id="totop" type="button" aria-label="回到顶部" title="回到顶部（长按可拖动，双击复位）">
+  <svg class="ring" viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="31" r="28"/></svg>
+  <svg class="ico-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  <svg class="ico-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg>
+</button>
+<div class="totop-tip" id="totop-tip" role="status" aria-live="polite"></div>
+
+<script src="../../assets/totop.js"></script>
+<script src="data.js"></script>
+<script src="steps.js"></script>
+<script src="lesson.js"></script>
+<script src="../S02-02/reader.js"></script>
+</body>
+</html>

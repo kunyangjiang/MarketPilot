@@ -86,6 +86,11 @@ ok('基准：强制 90,000 是起因三倍', base.total === 90000 && base.total 
 ok('基准：整户成交即使按轮末价仍够还债', base.rows.every(r => r.sold.every(([id]) => { const d = GROUPS.find(g => g[0] === id)[2]; return r.after * 1000 >= d; })));
 const dE = 1000 * 38 - 27000;
 ok('丁批在 $38 权益 11,000、约 28.9%', dE === 11000 && (dE / 38000 * 100).toFixed(1) === '28.9');
+// 逐轮跌幅之比（按 S07-04 循环增益的读法：上一轮跌幅 → 本轮引出的跌幅）
+const drops = [base.start === 47 ? 3 : NaN, ...base.rows.map((r, i) => (i ? base.rows[i - 1].after : base.start) - r.after)];
+ok('基准逐轮跌幅 3 / 2 / 3 / 4', drops.map(x => +x.toFixed(6)).join() === '3,2,3,4');
+ok('第二、三轮比值 1.5 与约 1.33', near(drops[2] / drops[1], 1.5) && (drops[3] / drops[2]).toFixed(2) === '1.33');
+['最初的 $3 引出甲批的 $2', '甲批的 $2 引出乙批的 $3', '乙批的 $3 引出丙批的 $4', '1.5 和约 1.33'].forEach(inL);
 ['价格再跌 $2，到 $45', '价格跌 $3，到 $42', '价格跌 $4，到 $38', '强制卖出合计 90,000 股，跌 $9', '$11,000', '28.9%', '只是因为差了 $2'].forEach(inL);
 
 const alt = run({ groups: [GROUPS[0], GROUPS[1], ['丙', 40, 30750], GROUPS[3]] });
@@ -110,6 +115,10 @@ ok('只卖到线：再卖 153、18 股', part.rows[1].tot === 153 && part.rows[2
 ok('只卖到线：停约 46.85，合计 1,451', part.end.toFixed(2) === '46.85' && part.total === 1451);
 ok('只卖到线：只有甲批被卖', part.rows.every(r => r.sold.every(s => s[0] === '甲')));
 ['1,277 股', '$46.87', '153 股', '18 股', '$46.85', '1,451 股'].forEach(inL);
+const pd = part.rows.map((r, i) => (i ? part.rows[i - 1].after : part.start) - r.after);
+ok('只卖到线：$3 引出约 13 美分', Math.round(pd[0] * 100) === 13);
+ok('只卖到线：下一圈约为 13 美分的一成多（0.10–0.13）', pd[1] / pd[0] > 0.10 && pd[1] / pd[0] < 0.13);
+['只引出约 13 美分', '一成多'].forEach(inL);
 
 // 提高维持要求
 const l30 = GROUPS.map(g => line(g[2], 0.30).toFixed(2));

@@ -1,0 +1,139 @@
+/* ---------- 开场：形式 D，原创教学图 ---------- */
+.h83{margin:0;border-radius:24px;border:1.5px solid var(--ink);background:var(--card);padding:24px 28px 20px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.h83-hd{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;flex-wrap:wrap;border-bottom:2.5px solid var(--ink);padding-bottom:8px;font:900 22px/1.4 var(--serif)}
+.h83-k{font:700 11px var(--zh);border:1.5px dashed var(--vio2);color:var(--vio2);border-radius:999px;padding:2px 10px}
+.h83 svg{display:block;width:100%;height:auto}
+.h83 svg text{font:600 13px var(--zh);fill:var(--ink2)}
+.h83 .wd{fill:var(--pale)}
+.h83 .wde{stroke:var(--vio);stroke-width:2;stroke-dasharray:6 5}
+.h83 svg text.wl{fill:var(--vio2);font-weight:700}
+.h83 .vl{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 4}
+.h83 .pk{fill:var(--card);stroke:var(--vio2);stroke-width:2.5}
+.h83 svg text.pkl{fill:var(--ink);font-weight:800;font-size:14px}
+.h83 svg text.ln{fill:var(--ink);font-weight:800;font-size:14px}
+.h83 .bd{fill:var(--vio2)}
+.h83 svg text.bdl{fill:#fff;font-weight:700;font-size:12.5px}
+.h83 .lane{stroke:var(--ink);stroke-width:5;stroke-linecap:round}
+.h83 .ev{fill:var(--card);stroke:var(--ink);stroke-width:2.5}
+.h83 svg text.evl{fill:var(--ink);font-weight:600}
+.h83 .end{fill:var(--lime);stroke:var(--ink);stroke-width:2.5}
+.h83 svg text.endl{fill:var(--ink);font:900 17px var(--serif)}
+.h83 .ax,.h83 .tk{stroke:var(--ink3);stroke-width:1.5}
+.h83 svg text.tl{font:600 12px var(--mono)}
+.h83n{display:none!important}
+.h83-say{margin:2px 0 0;font:700 16px/1.7 var(--zh)}
+.h83-src{margin:0;align-self:flex-start;border:1.5px dashed var(--ink2);border-radius:8px;padding:5px 10px;font:500 12.5px/1.6 var(--zh);color:var(--ink2)}
+
+/* 表格视图、选读 */
+details.tbl{margin:12px 0 0}
+details.tbl summary{cursor:pointer;font:700 13px var(--zh);color:var(--ink2);padding:4px 2px;width:max-content;max-width:100%}
+details.tbl summary:focus-visible{outline:3px solid var(--vio);outline-offset:2px;border-radius:6px}
+details.tbl .tblw{margin:8px 0 0}
+details.tbl table.bs{font-size:14px;margin:0 0 12px}
+details.tbl table.bs td.n{font-size:13.5px}
+details.tbl caption{text-align:left;font:700 13px var(--zh);color:var(--ink);padding:4px 2px 6px}
+.more{margin:18px 0;padding:12px 16px;border:1.5px dashed var(--ink2);border-radius:10px;font-size:15px;line-height:1.85}
+.more summary{cursor:pointer;font-weight:700;min-height:28px}
+.more summary:focus-visible{outline:3px solid var(--vio);outline-offset:2px;border-radius:6px}
+.more p{margin:10px 0 0}
+
+/* ---------- 图 1：一股 3Com ---------- */
+.f1{display:flex;flex-direction:column;gap:16px;padding:18px}
+.f1-box{border:2.5px solid var(--ink);border-radius:16px;padding:12px 14px 14px;background:var(--card)}
+.f1-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.f1-name{font:900 20px/1.4 var(--serif)}
+.f1-price{display:flex;flex-direction:column;align-items:flex-end;padding:4px 12px;border-radius:12px;background:var(--bg)}
+.f1-price small{font:600 11.5px var(--zh);color:var(--ink2)}
+.f1-price b{font:700 24px/1.3 var(--mono)}
+.f1-cells{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f1-c{border:2px solid var(--ink);border-radius:12px;padding:10px 12px 12px;min-height:118px;display:flex;flex-direction:column;gap:6px;background:#FBFFE9;min-width:0}
+.f1-c .k{font:700 13px var(--zh);color:var(--ink2)}
+.f1-c .qm{font:700 26px/1.3 var(--mono);color:var(--ink3)}
+.f1-c .v{display:flex;flex-direction:column;color:var(--ink);align-self:flex-start}
+.f1-c .v small{font:600 14px/1.5 var(--mono);color:var(--ink2);white-space:nowrap}
+.f1-c .v b{font:700 26px/1.3 var(--mono);white-space:nowrap}
+.f1-c.cb{background:var(--bg);border-style:dashed;border-color:var(--ink3)}
+.f1-c.cb.off .v,.f1-c.cb.off .f1-warn{display:none}
+.f1-c.cb:not(.off){border:3px solid var(--vio2);background:var(--pale)}
+.f1-c.cb:not(.off) .v b{color:var(--vio2)}
+.f1-warn{font:700 13.5px/1.6 var(--zh);color:var(--vio2)}
+.f1 .v.off{display:none}
+.f1-price.off{visibility:hidden}
+.f1-trade{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f1-trade.off{visibility:hidden}
+.f1-trade .leg{position:relative;border-radius:12px;padding:10px 12px;background:var(--card);border:1.5px solid var(--ink);display:flex;flex-direction:column;gap:2px}
+.f1-trade .leg small{font:600 11.5px var(--zh);color:var(--ink2)}
+.f1-trade .leg b{font:800 16px/1.5 var(--zh)}
+.f1-trade .lk{padding-left:52px}
+.f1-trade .lk span{font:700 13.5px var(--zh);color:var(--vio2)}
+.f1 .f1-lock{position:absolute;left:12px;top:50%;margin-top:-15px;width:30px;height:30px;fill:none;stroke:var(--vio2);stroke-width:2;stroke-linejoin:round}
+.f1 .f1-lock circle{fill:var(--vio2);stroke:none}
+.f1 .cur:not(.f1-c.cb){box-shadow:0 0 0 3px var(--lime)}
+.f1 .v.cur{box-shadow:none;background:var(--lime);border-radius:6px;padding:0 6px;align-self:flex-start}
+.f1-trade.cur{box-shadow:none}
+.f1-trade.cur .lk{box-shadow:0 0 0 3px var(--lime)}
+
+/* ---------- 图 2：路径 ---------- */
+.f2-ctl{gap:10px 22px}
+.cg{display:flex;flex-direction:column;gap:4px}
+.cg .cl{font:700 12.5px var(--zh);color:var(--ink2)}
+.f2 svg text{font:600 12.5px var(--mono);fill:var(--ink2)}
+.f2 .g{stroke:var(--line);stroke-width:1}
+.f2 .cl{stroke:var(--vio2);stroke-width:2;stroke-dasharray:7 5}
+.f2 svg text.clt{font:700 12.5px var(--zh);fill:var(--vio2)}
+.f2 .pl{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.f2 .hot{fill:none;stroke:var(--vio);stroke-width:6;stroke-linejoin:round;stroke-linecap:round;opacity:.85}
+.f2 .pt{fill:var(--ink);stroke:var(--card);stroke-width:2}
+.f2 .pt.hi{stroke:var(--lime);stroke-width:4}
+.f2 svg text.pv{font:700 13px var(--zh);fill:var(--ink)}
+.f2 svg text.kt{font:700 13px var(--zh);fill:var(--vio2)}
+.f2 svg text.kt.ok{fill:var(--ink2)}
+.f2n{display:none!important}
+@media (max-width:560px){ .f2w{display:none!important} .f2n{display:block!important} }
+.f2-outs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.f2-outs div{background:var(--bg)}
+.f2 .verdict{background:var(--bg);font-size:14.5px}
+.f2-fee{margin-top:14px;background:var(--card);border-radius:16px;padding:14px}
+.f2-fh{margin:0 0 10px;font:800 15px var(--zh)}
+.f2-fh small{display:block;font:500 12.5px var(--zh);color:var(--ink2)}
+.f2-fee .ctl{margin-bottom:10px}
+.f2-fee .seg{background:var(--bg)}
+.f2-bar{position:relative;height:16px;border-radius:999px;background:var(--bg);margin:26px 0 6px}
+.f2-bar i{display:block;height:100%;border-radius:999px;background:var(--ink);width:0}
+.f2-bar i.over{background:var(--vio2)}
+.f2-bar .gm{position:absolute;top:-24px;bottom:-4px;border-left:2px dashed var(--ink2)}
+.f2-bar .gm em{position:absolute;right:6px;top:0;white-space:nowrap;font:600 12px var(--zh);font-style:normal;color:var(--ink2)}
+.f2-fo{margin:8px 0 0;font:700 14.5px/1.7 var(--zh)}
+
+/* ---------- 图 3：柱状 ---------- */
+.f3 svg text{font:600 12.5px var(--mono);fill:var(--ink2)}
+.f3 .g{stroke:var(--line);stroke-width:1}
+.f3 .base{stroke:var(--ink);stroke-width:1.5}
+.f3 .hf{fill:var(--ink)}
+.f3 .mk{fill:var(--card);stroke:var(--ink);stroke-width:2}
+.f3 svg text.v{font:700 14px var(--mono);fill:var(--ink)}
+.f3 svg text.lb{font:700 13px var(--zh);fill:var(--ink)}
+.f3n{display:none!important}
+@media (max-width:560px){ .f3w{display:none!important} .f3n{display:block!important} }
+.f3-key{margin:0 0 8px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font:600 12.5px var(--zh);color:var(--ink2)}
+.f3-key span{display:inline-block;width:16px;height:12px;border-radius:3px;margin-left:10px}
+.f3-key span:first-child{margin-left:0}
+.f3-key .k-hf{background:var(--ink)}
+.f3-key .k-mk{border:2px solid var(--ink);background:var(--card)}
+
+/* ---------- 手机 ---------- */
+@media (max-width:760px){
+  .h83{padding:14px 12px 12px;gap:8px}
+  .h83-hd{font-size:18px}
+  .h83w{display:none!important}
+  .h83n{display:block!important}
+  .h83-say{font-size:14px;line-height:1.6}
+  .h83-src{font-size:11.5px}
+  .f1{padding:12px;gap:12px}
+  .f1-cells,.f1-trade{grid-template-columns:1fr}
+  .f1-c{min-height:0}
+  .f1-trade.off{display:none}
+  .f1-c .v b{font-size:22px}
+  .f2-outs{grid-template-columns:1fr 1fr}
+}
+@media print{ .h83{break-inside:avoid} details.tbl summary{display:none} }
