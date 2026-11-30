@@ -17,7 +17,7 @@ const RINGS = [
 ];
 const ring = (i) => {
   const r = RINGS[i];
-  const head = `<div class="ring-h" data-s="${r.k}"><span class="rn">${r.n}</span><b>${r.t}</b><small>${r.s}</small><em class="ring-j" data-s="4">法马 1970 年的判断：${r.j}</em></div>`;
+  const head = `<div class="ring-h" data-s="${r.k}"><span class="rn">${r.n}</span><b>${r.t}</b><small>${r.s}</small><em class="ring-j" data-s="4">法玛 1970 年的判断：${r.j}</em></div>`;
   return `<div class="ring r${r.k}">${head}${i < RINGS.length - 1 ? ring(i + 1) : ''}</div>`;
 };
 
@@ -42,7 +42,7 @@ module.exports = {
   scripts: ['data.js'],
   q: '市场能有多有效？如果完全有效，谁还愿意花成本去找信息？',
   goal: '能说明有效市场假说的三种形式与信息成本悖论，并解释为什么「难以预测」不等于「价格一定正确」',
-  desc: 'MarketPilot S06-02：有效市场假说的三种形式，联合假设问题，信息成本悖论，以及「难以预测」为什么不等于「价格一定正确」。从 2013 年诺贝尔经济学奖的两句话讲起，到 2014 年哈里伯顿案。',
+  desc: 'MarketPilot S06-02：有效市场假说的三种形式，联合假设问题，信息成本悖论，以及「难以预测」为什么不等于「价格一定正确」。从一间基金研究部为什么还在花钱讲起，到 2014 年哈里伯顿案。',
   hero: `    <figure class="two" aria-labelledby="two-t">
       <p class="two-k" id="two-t">2013 年 10 月 14 日 · 诺贝尔经济学奖</p>
       <p class="two-h">同一份获奖说明里，有两句乍听矛盾的话</p>
@@ -56,10 +56,10 @@ module.exports = {
     </figure>`,
   credits: `  <p class="credits"><b>来源</b> 开场：瑞典皇家科学院 2013 年 10 月 14 日诺贝尔经济学奖新闻稿，只转述大意 · 图 1 的判断出自 Fama（1970）· 图 2 至图 4 为原创教学模型，数字均为假设 · 开场与图均为原创排版</p>`,
   notes: `      <div><b>读图</b><span class="sw" style="border-top:3px solid var(--ink)"></span>墨黑：实际的回报、随机的部分<br><span class="sw" style="border-top:3px solid var(--vio)"></span>紫色：价值部分、异常回报为负<br><span class="sw" style="border-top:3px dashed var(--ink2)"></span>斜纹：可以预测的部分<br><span class="sw" style="border-top:8px solid var(--lime)"></span>荧光：这一步</div>
-      <div><b>史实与模型</b>开场只转述新闻稿的大意，三层信息的判断是法马 1970 年的结论。图 2、图 3、图 4 都是教学模型：参数是假设的，不是格罗斯曼与斯蒂格利茨的模型，也不是任何真实基金或股票的数据</div>`,
+      <div><b>史实与模型</b>开场只转述新闻稿的大意，三层信息的判断是法玛 1970 年的结论。图 2、图 3、图 4 都是教学模型：参数是假设的，不是格罗斯曼与斯蒂格利茨的模型，也不是任何真实基金或股票的数据</div>`,
   figs: {
     1: `<figure class="pf" id="fig1" aria-labelledby="fig1-t">
-  <figcaption class="pf-hd"><span class="flab">图 1</span><span id="fig1-t">三层信息，一层套一层</span><span class="kind">史实 · 法马的判断</span></figcaption>
+  <figcaption class="pf-hd"><span class="flab">图 1</span><span id="fig1-t">三层信息，一层套一层</span><span class="kind">史实 · 法玛的判断</span></figcaption>
   <p class="pf-desc">三种形式只差在「可得的信息」有多大</p>
   <div class="pf-stage f1">${ring(0)}</div>
   ${stepParts}

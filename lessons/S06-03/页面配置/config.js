@@ -29,7 +29,7 @@ module.exports = {
   scripts: ['data.js'],
   q: '交易双方信息不对等时，价格和流动性会怎样？',
   goal: '能用逆向选择解释买卖价差的一部分来源，并说明信息不对称严重时市场为何可能消失',
-  desc: 'MarketPilot S06-03：做市商分不清来成交的是知情者还是流动性交易者，只能对所有人多收一点。阿克洛夫的二手车市场，逆向选择，一百个来客的计数模型，价差里的三笔账，以及知情者多到一定程度时市场为何会消失。',
+  desc: 'MarketPilot S06-03：做市商分不清来成交的是知情者还是流动性交易者，只能对所有人多收一点。阿克洛夫的二手车市场，逆向选择，一百个来客的计数模型，价差里哪些会回去、哪些不会，以及知情者多到一定程度时市场为何会消失。',
   hero: `    <figure class="shot lot" style="margin:0" aria-labelledby="lot-cap">
       <img src="${IMG}" width="640" height="452"
            alt="一处二手车行，两名男子站在一辆打开引擎盖的旧车旁察看，招牌上写着 We buy and sell used cars">

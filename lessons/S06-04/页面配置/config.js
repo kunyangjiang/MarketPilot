@@ -135,7 +135,7 @@ ${D.groups.map(d => `      <tr><td>${d.label}</td><td class="n">${f3(d.pgr)}</td
     </div>
   </div>
   <p class="verdict" id="fig2-st" aria-live="polite"></p>
-  <p class="f2-arbnote" id="fig2-an" hidden>现实中套利会受限制，留下多少，第 8 阶段第 3 课再讲</p>
+  <p class="f2-arbnote" id="fig2-an" hidden>现实中套利会受限制，受什么限制、能留下多少，后面再讲</p>
   <details class="tbl"><summary>表格：几种情形下的价格偏离</summary><div class="tblw">
     <table class="bs"><caption>1 万人</caption><thead><tr><th>误差之间的相关系数</th><th>价格偏离的典型幅度</th></tr></thead><tbody>
 ${D.RHOS.map(r => `      <tr><td class="n">${r}</td><td class="n">${D.pct(D.dev(10000, r))}</td></tr>`).join('\n')}

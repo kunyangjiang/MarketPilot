@@ -40,7 +40,7 @@ module.exports = {
       </dl>
       <p class="cuts-src">FOMC 声明；股市为伯南克与库特纳（2004）报告的市值加权指数一日回报</p>
     </figure>`,
-  credits: `  <p class="credits"><b>数据</b> 利率目标：联邦公开市场委员会 2001 年 1 月 3 日、1 月 31 日、3 月 20 日声明 · 国债收益率：美国财政部每日平价收益率曲线 · 股市一日回报：Bernanke 与 Kuttner（2004）报告的统计量 · 图 2 的读数：Ball 与 Brown（1968）· 开场与图均为原创排版</p>`,
+  credits: `  <p class="credits"><b>数据</b> 利率目标：联邦公开市场委员会 2001 年 1 月 3 日、1 月 31 日、3 月 20 日声明 · 国债收益率：美国财政部每日平价收益率曲线 · 股市一日回报：伯南克与库特纳（2004）报告的统计量 · 图 2 的读数：鲍尔与布朗（1968）· 开场与图均为原创排版</p>`,
   notes: `      <div><b>读图</b><span class="sw" style="border-top:3px solid var(--ink)"></span>墨黑：好消息组、价格<br><span class="sw" style="border-top:3px dashed var(--vio)"></span>紫色虚线：坏消息组、下跌<br><span class="sw" style="border-top:2px dashed var(--ink2)"></span>灰色虚线：起点、基准<br><span class="sw" style="border-top:8px solid var(--lime)"></span>荧光：这一步</div>
       <div><b>史实与模型</b>开场和图 1 是 2001 年的真实记录：利率目标来自 FOMC 声明，国债收益率来自美国财政部，股市的两个数是伯南克与库特纳论文报告的统计量。图 2 只有第 0 个月的两个读数来自鲍尔与布朗的论文，线的形状是示意。图 3 和三家公司甲、乙、丙都是假设的教学例子</div>`,
   figs: {
