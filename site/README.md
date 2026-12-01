@@ -90,6 +90,8 @@
 
 S01-01 至 S01-06、S02-01、S02-03 至 S11-04 的页面由课文稿生成，不要直接改 `index.html`：改课文稿（`lessons/<课号>/` 下）或课程页配置（`lessons/<课号>/页面配置/`）后，运行 `node site/tools/lesson-build/assemble.js <课号>`，再重新生成搜索索引。面包屑和课程页顶部的阶段名从 `assets/catalog.js` 读取。`tests/lesson-build.test.js` 检查这些课能从仓库内的文件重新生成，并与已验收页面逐字节一致。S02-02 的页面是手写的。S09-03 的页面另带 `history.js`（保护圈图，依据 `lessons/S09-03/S09-03 史实时间线.md`）和 `liquidity.js`（沙盘模型，页面只用 M5、M6）。S07-05 的页面带一份可复用的模型（`site/lessons/S07-05/model.js`），泡沫实验室与它必须使用同一个模型。
 
+泡沫实验室在 `lab/bubble/`（`index.html`、`lab.js`、`lab.css`），直接读取 `../../lessons/S07-05/model.js` 和 `plot.js`，不另存模型。它不是一节课，不在 `catalog.js` 里；唯一的入口是 S07-05 图 4 后面的链接（`lessons/S07-05/页面配置/config.js`），发布目录也是顺着这个链接收进它的。测试是 `tests/bubble-lab.test.js`。
+
 课文标题前的课号和标题里的英文直引号，组装工具会自动处理（课号去掉，引号换成「」）。
 
 ## 搜索索引

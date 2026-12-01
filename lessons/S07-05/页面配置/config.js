@@ -205,6 +205,10 @@ const fig4 = `<figure class="pf" id="fig4" aria-labelledby="fig4-t" data-kmax="$
   </div></details>
 </figure>`;
 
+/* 图 4 之后：去泡沫实验室（site/lab/bubble/，同一个模型，读者自己调参数）的唯一入口 */
+const labLink = `
+<p class="lab-go"><a href="../../lab/bubble/">在泡沫实验室里自己调参数 →</a></p>`;
+
 module.exports = {
   md: path.join(__dirname, '..', 'S07-05 课文 v1 候选.md'),
   n: 5,
@@ -226,5 +230,5 @@ module.exports = {
   credits: `  <p class="credits"><b>图</b> 开场与课内各图均为原创。图中的每一天都由本页的模型代码按固定的随机种子算出，模型与原文参数取自 Franke 与 Westerhoff，BERG Working Paper No. 78（2011），没有使用任何市场的价格数据</p>`,
   notes: `      <div><b>读图</b><span class="sw" style="border-top:3px solid var(--ink)"></span>墨黑竖线：每天的回报<br><span class="sw" style="border-top:3px solid var(--vio)"></span>紫色：趋势型的比例<br><span class="sw" style="border-top:8px solid var(--pale)"></span>浅紫斜纹：趋势型过半的日子<br><span class="sw" style="border-top:2px solid var(--ink)"></span>图 4 实线框：两样都有<br><span class="sw" style="border-top:2px dashed var(--ink)"></span>图 4 虚线框：微弱</div>
       <div><b>史实与模型</b>本课的回报、人数比例和参数地图都是模型模拟，不是任何真实市场的数据。规则和原文参数取自弗兰克与韦斯特霍夫的论文，图 1 的 A 段、图 4 里横轴纵轴的其他取值是本课改动的教学参数。正文里标普 500 和日元的几个数是引用的统计量，没有画成图</div>`,
-  figs: { 1: fig1, 2: fig2, 3: fig3, 4: fig4 }
+  figs: { 1: fig1, 2: fig2, 3: fig3, 4: fig4 + labLink }
 };

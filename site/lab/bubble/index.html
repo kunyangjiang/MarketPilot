@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>泡沫实验室 · MarketPilot</title>
+<meta name="description" content="MarketPilot 泡沫实验室：用 S07-05 的同一个交易者模型自己调参数，看肥尾、波动聚集和价格长时间偏离基本价值在哪些参数下出现、在哪些参数下不出现。">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2212%22 fill=%22%23D4FF3A%22 stroke=%22%23111827%22 stroke-width=%227%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<a class="skip" href="#run">跳到实验</a>
+
+<header class="top"><div class="w">
+  <a class="logo" href="../../"><i></i>MarketPilot</a>
+  <nav class="mainnav" aria-label="主导航">
+    <a href="../../">首页</a>
+    <a href="../../#courses" aria-current="page">课程</a>
+    <a href="../../#stories">故事</a>
+  </nav>
+  <a class="sbtn" href="../../?search=" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>搜索</span></a>
+</div></header>
+
+<main class="w" id="main">
+  <div class="crumb"><a href="../../">首页</a><span>/</span><a href="../../#courses">课程</a><span>/</span><a href="../../#S07">S07 投资者如何相互影响</a><span>/</span><a href="../../lessons/S07-05/">S07-05</a><span>/</span>泡沫实验室</div>
+
+  <section class="lx-hero card" aria-labelledby="lab-title">
+    <div class="lab">MarketPilot · S07-05 的延伸 · 模型模拟</div>
+    <h1 id="lab-title">泡沫实验室</h1>
+    <p class="q">同一个交易者模型，参数交给你：肥尾、波动聚集和价格对价值的长时间偏离，在哪里出现，在哪里不出现</p>
+    <div class="lx-claim"><b>能说明什么</b>这个机制足以产生这些特征；不能说明真实市场的这些特征就是它造成的</div>
+    <nav class="lx-jump" aria-label="本页三部分"><a href="#run"><i>1</i>一次运行</a><a href="#map"><i>2</i>参数地图</a><a href="#seeds"><i>3</i>换 100 个种子</a></nav>
+  </section>
+
+  <noscript><p class="lx-nojs">这一页的模型在浏览器里现场计算，需要打开 JavaScript</p></noscript>
+
+  <!-- 一次运行 -->
+  <section class="lx-box card" id="run" aria-labelledby="run-t" data-state="idle">
+    <div class="lx-hd"><span class="flab">1</span><h2 id="run-t">一次运行</h2><span class="kind">模拟 · 一万天</span></div>
+    <div class="lx-run">
+      <div class="lx-panel" id="panel">
+        <p class="lx-mini" id="mini" aria-hidden="true"></p>
+        <div class="lx-pre">
+          <span class="lx-pl" id="pre-l">从这里开始</span>
+          <span class="seg" role="group" aria-labelledby="pre-l" id="presets">
+            <button type="button" data-p="orig" aria-pressed="true">原文参数</button>
+            <button type="button" data-p="fixed" aria-pressed="false">比例固定</button>
+            <button type="button" data-p="noherd" aria-pressed="false">不从众</button>
+          </span>
+        </div>
+        <fieldset class="lx-fs"><legend>两类交易者怎样下单</legend><div id="g-order"></div></fieldset>
+        <fieldset class="lx-fs"><legend>收盘后怎样换组</legend>
+          <div class="lx-fix">
+            <label class="lx-chk"><input type="checkbox" id="fx-on"><span><b>比例固定</b>关掉换组，两类人各占多少始终不变</span></label>
+            <div class="prm" id="fx-prm" hidden></div>
+          </div>
+          <div id="g-switch"></div>
+          <p class="lx-off" id="sw-off" hidden>比例固定时，偏好、从众、偏离回归都不起作用</p>
+        </fieldset>
+        <fieldset class="lx-fs"><legend>随机数</legend>
+          <div class="lx-seed">
+            <label for="seed"><b>随机种子</b><small>随机数的起始编号：编号相同，算出的一万天一模一样</small></label>
+            <div class="lx-seedrow"><input type="number" id="seed" min="1" max="100" step="1" value="1" inputmode="numeric"><button type="button" id="seed-next">换一个种子</button></div>
+          </div>
+        </fieldset>
+        <button type="button" class="lx-reset" id="reset">回到原文参数</button>
+        <p class="lx-fixed">固定不变：做市商调价系数 0.01、选择强度 1、基本面型的噪声 0.758、基本价值（对数）0</p>
+      </div>
+
+      <div class="lx-out">
+        <p class="lx-now" id="run-now"></p>
+        <div class="lx-verdict" id="verdict" data-cl=""><span class="v-t" id="verdict-t"></span><span class="v-d">按 S07-05 的教学约定分类：超额峰度 ≥ 0.5 且绝对回报在五个滞后上的自相关都 &gt; 0.05 算「两样都有」；超额峰度和这五个自相关都接近 0 算「两样都没有」；其余为「微弱」</span></div>
+        <p class="sr" id="run-live" aria-live="polite"></p>
+
+        <dl class="lx-outs" id="outs">
+          <div class="k"><dt>超额峰度<small>正态分布为 0；越大，极端的日子越多</small></dt><dd data-v="k">··</dd></div>
+          <div><dt>超出 3 个标准差的天数<small id="n3"></small></dt><dd data-v="t3">··</dd></div>
+          <div><dt>超出 4 个标准差的天数<small id="n4"></small></dt><dd data-v="t4">··</dd></div>
+        </dl>
+        <div class="lx-acf">
+          <p class="lx-sub">绝对回报的自相关<small>大小有没有记忆：大的日子后面是否常跟着大的日子</small></p>
+          <dl class="lx-lags" id="lags"></dl>
+        </div>
+
+        <figure class="lx-fig" aria-labelledby="c-dev-t">
+          <figcaption><span id="c-dev-t">价格比基本价值高或低多少</span>
+            <span class="lx-tl"><span class="lx-tlab" aria-hidden="true">虚线</span><span class="seg sm" role="group" aria-label="偏离的参照线" id="thr"><button type="button" data-t="0.1" aria-pressed="false">10%</button><button type="button" data-t="0.2" aria-pressed="true">20%</button><button type="button" data-t="0.5" aria-pressed="false">50%</button></span></span></figcaption>
+          <div class="lx-plot" id="c-dev"></div>
+          <dl class="lx-dev" id="dev"></dl>
+          <p class="lx-note">基本价值在模型里固定不变（图中标「价值」的线），虚线是你选的参照幅度。偏离多大才算泡沫，这里不下判断：<a href="../../lessons/S08-02/">S08-02 泡沫能在破裂之前被认出来吗？</a>专门讨论这个问题，<a href="../../lessons/S08-01/">S08-01</a> 讲的是一个历史上的泡沫</p>
+        </figure>
+        <figure class="lx-fig" aria-labelledby="c-r-t">
+          <figcaption><span id="c-r-t">每天的回报</span></figcaption>
+          <div class="lx-plot" id="c-r"></div>
+        </figure>
+        <figure class="lx-fig" aria-labelledby="c-nc-t">
+          <figcaption><span id="c-nc-t">趋势型所占的比例</span></figcaption>
+          <div class="lx-plot" id="c-nc"></div>
+        </figure>
+        <figure class="lx-fig" aria-labelledby="c-h-t">
+          <figcaption><span id="c-h-t">回报的分布，与同样标准差的正态分布</span>
+            <span class="seg sm" role="group" aria-label="分布图的纵轴" id="hscale"><button type="button" data-s="lin" aria-pressed="true">普通刻度</button><button type="button" data-s="log" aria-pressed="false">对数刻度</button></span></figcaption>
+          <div class="lx-plot" id="c-h"></div>
+          <p class="lx-note" id="h-note">柱：一万天里落在各段的天数；线：同样平均值和标准差的正态分布预期的天数。换成对数刻度，两边的尾巴看得更清楚</p>
+        </figure>
+        <p class="lx-note">一万天画不下一万根线：每一列合并相邻的几天，画出其中最低到最高。每次运行算 11,000 天，丢掉前 1,000 天，只看后面的一万天</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 参数地图 -->
+  <section class="lx-box card" id="map" aria-labelledby="map-t" data-state="idle">
+    <div class="lx-hd"><span class="flab">2</span><h2 id="map-t">参数地图</h2><span class="kind">模拟 · 每格 5 个种子</span></div>
+    <p class="lx-desc">任选两个参数做横轴和纵轴，其余参数保持你在上面设的值。点任何一格，上面的一次运行就换成这一组参数</p>
+    <div class="lx-mctl">
+      <label class="lx-sel"><span>横轴</span><select id="ax-x"></select></label>
+      <label class="lx-sel"><span>纵轴</span><select id="ax-y"></select></label>
+      <span class="seg" role="group" aria-label="格子里显示哪一个数" id="metric"><button type="button" data-m="k" aria-pressed="true">超额峰度</button><button type="button" data-m="a" aria-pressed="false">滞后 10 天的自相关</button></span>
+    </div>
+    <div class="lx-prog" id="map-prog" hidden><progress id="map-bar" max="1" value="0" aria-label="参数地图的计算进度"></progress><span id="map-pt"></span></div>
+    <p class="sr" id="map-live" aria-live="polite"></p>
+    <div class="lx-map" id="map-wrap">
+      <p class="lx-xl" id="map-xl" aria-hidden="true"></p>
+      <table class="lx-g" role="grid" id="map-grid"></table>
+      <table class="lx-g lx-gf" role="grid" id="map-fixed"></table>
+      <div class="lx-key" aria-hidden="true">
+        <span class="ramp"><i id="ramp"></i><em>0</em><em id="ramp-hi">5 以上</em></span>
+        <span><b class="k yes"></b>两样都有</span><span><b class="k weak"></b>微弱</span><span><b class="k no"></b>两样都没有</span><span><b class="k orig"></b>原文参数</span><span><b class="k cur"></b>当前参数</span>
+      </div>
+    </div>
+    <p class="lx-note" id="map-note"></p>
+    <details class="tbl" id="map-tbl"><summary>表格：地图的数字</summary><div class="tblw" id="map-tbls"></div></details>
+  </section>
+
+  <!-- 换 100 个种子 -->
+  <section class="lx-box card" id="seeds" aria-labelledby="seeds-t" data-state="idle">
+    <div class="lx-hd"><span class="flab">3</span><h2 id="seeds-t">换 100 个种子</h2><span class="kind">模拟 · 一百次运行</span></div>
+    <p class="lx-desc">一次运行也可能是碰巧。用你现在的参数，把种子 1 到 100 各算一次，看结果有多稳</p>
+    <div class="lx-sgo"><button type="button" class="pri" id="seeds-go">用当前参数跑种子 1 到 100</button><span class="lx-prog" id="seeds-prog" hidden><progress id="seeds-bar" max="100" value="0" aria-label="一百个种子的计算进度"></progress><span id="seeds-pt"></span></span></div>
+    <p class="sr" id="seeds-live" aria-live="polite"></p>
+    <div id="seeds-out" hidden>
+      <p class="lx-now" id="seeds-now"></p>
+      <dl class="lx-outs" id="seeds-st"></dl>
+      <figure class="lx-fig" aria-labelledby="c-s-t">
+        <figcaption><span id="c-s-t">一百次运行的超额峰度</span></figcaption>
+        <div class="lx-plot" id="c-s"></div>
+        <p class="lx-note">每个点是一个种子；实心 = 两样都有，空心 = 微弱，浅色方块 = 两样都没有（单次运行按同样的教学约定分类）。竖线是中位数</p>
+      </figure>
+      <details class="tbl"><summary>表格：一百个种子</summary><div class="tblw" id="seeds-tbl"></div></details>
+    </div>
+  </section>
+
+  <!-- 说明 -->
+  <section class="lx-box lx-about card" id="about" aria-labelledby="about-t">
+    <div class="lx-hd"><span class="flab">i</span><h2 id="about-t">这个模型，和这一页能说明什么</h2></div>
+    <div class="lx-cols">
+      <div>
+        <h3>每天的四步</h3>
+        <ol class="lx-rules">
+          <li><b>基本面型下单</b>订单 = 反应强度 φ ×（基本价值 − 价格）+ 噪声</li>
+          <li><b>趋势型下单</b>订单 = 反应强度 χ ×（今天的价格 − 昨天的价格）+ 噪声</li>
+          <li><b>做市商定价</b>两类订单按人数比例加总，价格调整 = 0.01 × 买卖之差</li>
+          <li><b>收盘后换组</b>吸引力 = 偏好 + 从众 × 两组比例之差 + 偏离回归 × 偏离的平方；吸引力越高，第二天基本面型越多</li>
+        </ol>
+        <p>规则和原文参数取自弗兰克与韦斯特霍夫的工作论文（2011）里表现最好的那种写法，和 <a href="../../lessons/S07-05/">S07-05</a> 用的是同一份模型代码：方程、随机数和统计量的算法一处没改，所以原文参数、种子 1 在这里算出的数字与课文一致</p>
+      </div>
+      <div>
+        <h3>读结果时记住三点</h3>
+        <ul class="lx-pts">
+          <li><b>复现不等于解释</b>某组参数长出了肥尾和波动聚集，说明这个机制足以产生它们；别的机制也能产生同样的特征，真实市场是不是这样，要到模型之外去找证据</li>
+          <li><b>有、微弱、无是教学约定</b>0.5 和 0.05 这两条线是 S07-05 为了教学定的，不是论文的标准；地图上的格子之间没有截然的界线</li>
+          <li><b>偏离不等于泡沫</b>模型能算出价格离基本价值多远、离开多久，但没有「泡沫探测器」。什么样的偏离算泡沫、能不能在当时认出来，留给 <a href="../../lessons/S08-02/">S08-02</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site"><div class="w">
+  <div class="row"><b style="color:var(--ink)">MarketPilot</b><span>泡沫实验室</span><a href="../../lessons/S07-05/">回到 S07-05</a></div>
+  <p class="credits"><b>图</b> 本页所有图和数字都由浏览器按固定的随机种子现场算出，模型与原文参数取自弗兰克与韦斯特霍夫的工作论文（2011），没有使用任何市场的价格数据</p>
+</div></footer>
+
+<button class="totop" id="totop" type="button" aria-label="回到顶部" title="回到顶部（长按可拖动，双击复位）">
+  <svg class="ring" viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="31" r="28"/></svg>
+  <svg class="ico-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  <svg class="ico-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg>
+</button>
+<div class="totop-tip" id="totop-tip" role="status" aria-live="polite"></div>
+
+<script src="../../assets/totop.js"></script>
+<script src="../../lessons/S07-05/model.js"></script>
+<script src="../../lessons/S07-05/plot.js"></script>
+<script src="lab.js"></script>
+</body>
+</html>

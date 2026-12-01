@@ -307,6 +307,11 @@ body.static .f3 [data-s].off{opacity:1}
   .f4g tbody th{padding-right:3px;font-size:11px}
   .f4g thead th:first-child{font-size:10px;padding-right:3px}
 }
+/* 图 4 之后去泡沫实验室的入口 */
+article p.lab-go{margin:-8px 0 1.4em}
+.lab-go a{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;background:var(--ink);color:var(--lime);font:700 15px var(--zh);text-decoration:none}
+.lab-go a:hover{background:var(--vio2);color:#fff}
+.lab-go a:focus-visible{outline:3px solid var(--vio);outline-offset:3px}
 
 /* ---------- 手机 ---------- */
 @media (max-width:760px){
