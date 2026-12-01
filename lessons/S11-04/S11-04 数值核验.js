@@ -164,11 +164,18 @@ function sim(L, s0, phi, k, backstop = false) {
   inL('300 到 400 个基点', '升到 7%', '至少约 250 个基点：约 80 个基点应付平常的波动，约 170 个基点', '市场压力缓冲至少 250 个基点');
   ok('80 + 170 = 250', 80 + 170 === 250);
   inL('2025 年 1 月 28 日', '超过 20 亿英镑', '2022 年 11 月 29 日到 2023 年 1 月 12 日，用 12 个交易日卖完');
+  // 拍卖细节只在【展开】里
+  const auction = body.split('【展开】怎样只接住')[1] || '';
+  ok('104 亿对 37 亿只在展开里', auction.split('\n\n')[0].includes('市场报来 104 亿，它只买了 37 亿') && (main.match(/104 亿/g) || []).length === 1);
   // 课文把基金甲与新标准对照
   ok('基金甲原有缓冲 250 = 新标准下限；升 160 后剩约 132 > 80', near(1e4 / 40, 250) && 132 > 80);
   inL('它原本正好有 250 个基点，九月那 160 个基点之后还剩约 132 个', '基金乙那样只有约 167 个基点的，就不够了');
-  // 要点
-  inL('130 到 160 个基点（按不同起止日）', '净值从 100 降到 36，要么补 32 的现金，要么卖 64 的债券', '升 170 个基点就资不抵债', '193 亿英镑（普通 121 亿、通胀挂钩 72 亿）');
+  // 要点：3–5 条，不抄正文数字
+  const pts = (body.split('### 本课要点')[1] || '').split('### 参考来源')[0];
+  const items = pts.split('\n').filter(l => /^- /.test(l));
+  ok('要点 3–5 条', items.length >= 3 && items.length <= 5, String(items.length));
+  ok('要点不含数字', items.every(l => !/\d/.test(l)));
+  inL('都打破了前面说的那个单日纪录');
 }
 
 // ---------- 七、结构与禁用 ----------
@@ -178,13 +185,16 @@ function sim(L, s0, phi, k, backstop = false) {
   ok('每道小题都有提示与答案', (body.match(/> \*\*提示：\*\*/g) || []).length === 3 && (body.match(/> \*\*答案：\*\*/g) || []).length === 3);
   const figN = [...new Set((body.match(/【图 (\d)】/g) || []))];
   ok('3 张图，且图方案都有', figN.length === 3 && ['## 图 1', '## 图 2', '## 图 3'].every(s => figs.includes(s)));
-  ok('9 节', (main.match(/^## /gm) || []).length === 9);
-  ok('1 个展开', (body.match(/【展开】/g) || []).length === 1);
+  ok('8 节', (main.match(/^## /gm) || []).length === 8);
+  ok('2 个展开', (body.match(/【展开】/g) || []).length === 2);
+  ok('不设独立的「四个问题」框架节、不按四问命名小节', !/^## (四个问题|谁持有什么|用什么钱持有|谁被迫行动|谁出手干预)/m.test(main));
+  ok('不以「按顺序问几件事」收束', !/按顺序问/.test(body));
   ok('不设中国对照', !/【中国对照】/.test(body));
   ok('无课号式回指', !/S\d\d-\d\d|第 ?[\d一二三四五六七八九十]+ ?阶段第|本阶段第/.test(main));
   ok('无北岭银行、轧空、行话', !/北岭银行|轧空|盘口|扫货|吃单/.test(body));
   ok('不出现第三方数据名', !/Bloomberg|彭博|MSCI|标普|CRSP/.test(main));
-  ok('正文人名只用中文（康利夫、白芝浩）', !/Cunliffe|Bagehot|Hauser|Pinter/.test(main));
+  ok('正文人名只用中文（坎利夫、白芝浩）', !/Cunliffe|Bagehot|Hauser|Pinter/.test(main) && main.includes('坎利夫'));
+  ok('译名统一为坎利夫（课文与图方案都不出现康利夫）', !/康利夫/.test(lesson) && !/康利夫/.test(figs));
 }
 
 console.log(`通过 ${pass}，失败 ${fail}`);

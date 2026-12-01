@@ -1,0 +1,161 @@
+/* ---------- 开场：形式 D，两条钟形曲线 ---------- */
+.hd3{margin:0;border-radius:24px;background:var(--card);border:1.5px solid var(--ink);padding:22px 26px 18px;display:flex;flex-direction:column;justify-content:center;gap:8px;overflow:hidden}
+.hd3-hd{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;flex-wrap:wrap;font:900 24px/1.35 var(--serif)}
+.hd3-k{font:700 11px var(--zh);border:1.5px dashed var(--vio2);color:var(--vio2);border-radius:999px;padding:2px 10px}
+.hd3 svg{display:block;width:100%;height:auto}
+.hd3 svg text{font:600 12.5px var(--zh);fill:var(--ink2)}
+.hd3 svg text.tk{font:600 12px var(--mono)}
+.hd3 .a0{fill:var(--vio);opacity:.22}
+.hd3 .a2{fill:var(--ink);opacity:.1}
+.hd3 .c0{fill:none;stroke:var(--vio2);stroke-width:3;stroke-linejoin:round}
+.hd3 .c2{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.hd3 .mu{stroke:var(--ink3);stroke-width:1.3;stroke-dasharray:4 4}
+.hd3 .br{fill:none;stroke:var(--ink);stroke-width:1.6}
+.hd3 svg text.bt{font:800 14px var(--zh);fill:var(--ink)}
+.hd3 svg text.n0{font:800 15px var(--zh);fill:var(--vio2)}
+.hd3 svg text.s0{font:600 12.5px var(--zh);fill:var(--vio2)}
+.hd3 svg text.n2{font:800 15px var(--zh);fill:var(--ink)}
+.hd3 svg text.s2{font:600 12.5px var(--zh);fill:var(--ink)}
+.hd3 .base{stroke:var(--ink);stroke-width:1.5}
+.hdn{display:none!important}
+.hd3-ax{margin:-4px 0 0;text-align:center;font:600 12.5px/1.5 var(--zh);color:var(--ink2)}
+.hd3-say{margin:4px 0 0;padding:10px 14px;border-radius:14px;background:var(--ink);color:#fff;font:700 15.5px/1.6 var(--zh)}
+.hd3-src{margin:0;font:500 12.5px/1.6 var(--zh);color:var(--ink2)}
+
+/* ---------- 正文里的算式 ---------- */
+.fml{margin:6px 0 1.2em;padding:12px 16px;border-radius:14px;background:var(--bg)}
+article .fml p{margin:0;font:500 15px/1.85 var(--zh)}
+article .fml .fml-h{font-weight:700;font-size:15.5px}
+article .fml .fml-c{padding-left:5.6em}
+article .fml .fml-c b{font-weight:800;color:var(--vio2)}
+.fml p span{display:inline-block;margin-right:.6em;font:600 14px var(--zh);color:var(--ink2)}
+
+/* ---------- 选读 ---------- */
+.more{margin:18px 0;padding:12px 16px;border:1.5px dashed var(--ink2);border-radius:10px;font-size:15px;line-height:1.85}
+.more summary{cursor:pointer;font-weight:700;min-height:28px}
+.more summary:focus-visible{outline:3px solid var(--vio);outline-offset:2px;border-radius:6px}
+.more p{margin:10px 0 0}
+
+/* 表格视图 */
+details.tbl{margin:12px 0 0}
+details.tbl summary{cursor:pointer;font:700 13px var(--zh);color:var(--ink2);padding:4px 2px;width:max-content;max-width:100%}
+details.tbl summary:focus-visible{outline:3px solid var(--vio);outline-offset:2px;border-radius:6px}
+details.tbl .tblw{margin:8px 0 0}
+details.tbl table.bs{font-size:14px;margin:0 0 12px}
+details.tbl table.bs td.n{font-size:13.5px}
+details.tbl table.bs caption{text-align:left;font:700 13px var(--zh);padding:6px 2px}
+.outs dd small{display:block;font:600 12px/1.5 var(--zh);color:var(--ink2)}
+
+/* ---------- 图 1 ---------- */
+.f1 svg text{font:600 12.5px var(--zh);fill:var(--ink2)}
+.f1 svg text.tk{font:600 11.5px var(--mono)}
+.f1 svg text.bh{font:800 14px var(--zh);fill:var(--ink)}
+.f1 .grid{stroke:var(--line);stroke-width:1}
+.f1 .zero{stroke:var(--ink);stroke-width:1.6}
+.f1 rect.rf{fill:var(--bg);stroke:var(--ink3);stroke-width:1}
+.f1 .fund.in{stroke:#fff;stroke-width:2}
+.f1 rect.ex{fill:var(--ink)}
+.f1 rect.al{fill:var(--vio)}
+.f1 .fund{stroke:var(--ink);stroke-width:1.8;stroke-dasharray:6 4}
+.f1 svg text.fl{font:800 13px var(--zh);fill:var(--ink)}
+.f1 svg text.shl{font:700 12.5px var(--zh);fill:var(--ink)}
+.f1 svg text.ln{font:600 12.5px var(--zh);fill:var(--ink2)}
+.f1 svg text.lv{font:800 14px var(--mono);fill:var(--ink)}
+.f1 svg text.v{fill:var(--vio2)}
+.f1n{display:none!important}
+
+/* ---------- 图 2 ---------- */
+.f2-ctl{align-items:flex-end}
+.f2-ctl label.rng{flex:1 1 240px}
+.f2-ctl2{gap:10px 22px}
+.f2-ctl2 [data-a=reset]{margin-left:auto}
+.sg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.sgl{font:700 12.5px var(--zh);color:var(--ink2)}
+.seg{flex-wrap:wrap}
+.sg .seg{border-radius:18px}
+.f2-outs{grid-template-columns:2fr 1fr 1fr;margin:0 0 12px}
+.f2-outs dd{font-size:17px}
+.f2-outs .ox{background:var(--ink)}
+.f2-outs .ox dt{color:rgba(255,255,255,.75)}
+.f2-outs .ox dd{color:var(--lime);font:800 22px/1.4 var(--zh)}
+.f2 svg text{font:600 12px var(--zh);fill:var(--ink2)}
+.f2 svg text.tk{font:600 11.5px var(--mono)}
+.f2 svg text.ax{font:600 12px var(--zh)}
+.f2 .grid{stroke:var(--line);stroke-width:1}
+.f2 .base{stroke:var(--ink);stroke-width:1.5}
+.f2 .over{fill:var(--pale)}
+.f2 svg text.ovl{font:700 12px var(--zh);fill:var(--vio2)}
+.f2 .cv{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.f2 .drop{stroke:var(--ink3);stroke-width:1.2;stroke-dasharray:3 4}
+.f2 .dot{fill:var(--lime);stroke:var(--ink);stroke-width:2.5}
+.f2 .dot.o{fill:var(--card);stroke:var(--vio2)}
+.f2 svg text.dl{font:800 14px var(--zh);fill:var(--ink)}
+.f2n{display:none!important}
+
+/* ---------- 图 3 ---------- */
+.f3 svg text{font:600 12px var(--zh);fill:var(--ink2)}
+.f3 svg text.tk{font:600 11.5px var(--mono)}
+.f3 .grid{stroke:var(--line);stroke-width:1}
+.f3 .base{stroke:var(--ink);stroke-width:1.5}
+.f3 .tail{fill:var(--pale)}
+.f3 .bar{fill:var(--ink);opacity:.82}
+.f3 svg text.bn{font:600 11px var(--mono);fill:var(--ink2)}
+.f3 .nc{fill:none;stroke:var(--vio2);stroke-width:2.5;stroke-linejoin:round}
+.f3 .ln{stroke:var(--ink);stroke-width:1.4;stroke-dasharray:5 4}
+.f3 svg text.lt{font:700 12px var(--mono);fill:var(--ink)}
+.f3 svg text.tc{font:800 14px var(--zh);fill:var(--vio2)}
+.f3 .rug{stroke:var(--vio2);stroke-width:1.5}
+.f3n{display:none!important}
+.f3-key{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:6px 0 0;font:500 12.5px/1.6 var(--zh);color:var(--ink2)}
+.f3-key{gap:4px 16px}
+.f3-key .ki{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.f3-key i{display:inline-block}
+.f3-key .k-bar{width:12px;height:12px;background:var(--ink);opacity:.82}
+.f3-key .k-nc{width:22px;height:0;border-top:2.5px solid var(--vio2)}
+.f3-key .k-rug{width:0;height:12px;border-left:2px solid var(--vio2)}
+.f3-outs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.f3-outs .ox{background:var(--ink)}
+.f3-outs .ox dt,.f3-outs .ox dd small{color:rgba(255,255,255,.75)}
+.f3-outs .ox dd{color:var(--lime)}
+.f3-outs .wide{grid-column:1 / -1}
+.f3-outs dd{font:700 17px/1.45 var(--zh)}
+
+/* ---------- 宽度 ---------- */
+@media (max-width:760px){
+  .hd3{padding:14px 12px 12px;gap:6px}
+  .hd3-hd{font-size:19px}
+  .hdw{display:none!important}
+  .hdn{display:block!important}
+  .hd3 svg text{font-size:11px}
+  .hd3 svg text.tk{font-size:10.5px}
+  .hd3 svg text.bt{font-size:12.5px}
+  .hd3 svg text.n0,.hd3 svg text.n2{font-size:13px}
+  .hd3 svg text.s0,.hd3 svg text.s2{font-size:10.5px}
+  .hd3-ax{font-size:11.5px}
+  .hd3-say{font-size:14px;padding:8px 12px}
+  .hd3-src{font-size:11.5px}
+  .f1w,.f2w,.f3w{display:none!important}
+  .f1n,.f2n,.f3n{display:block!important}
+  .f1 svg text{font-size:11px}
+  .f1 svg text.bh{font-size:12.5px}
+  .f1 svg text.lv{font-size:12.5px}
+  .f1 svg text.fl,.f1 svg text.shl{font-size:11.5px}
+  .f1 svg text.tk{font-size:10.5px}
+  .f2 svg text,.f2 svg text.ax{font-size:11px}
+  .f2 svg text.tk{font-size:10.5px}
+  .f2 svg text.dl{font-size:13px}
+  .f2-outs{grid-template-columns:1fr 1fr}
+  .f2-outs .ox{grid-column:1 / -1}
+  .f2-outs .ox dd{font-size:19px}
+  .f2-outs dd{font-size:15.5px}
+  .f2-ctl2 [data-a=reset]{margin-left:0}
+  .f3 svg text{font-size:11px}
+  .f3 svg text.tk,.f3 svg text.lt{font-size:10.5px}
+  .f3 svg text.tc{font-size:12.5px}
+  .f3-outs{grid-template-columns:1fr 1fr}
+  .f3-outs .ox{grid-column:1 / -1}
+  .f3-outs dd{font-size:15.5px}
+  article .fml .fml-c{padding-left:0}
+  .fml p span{display:block}
+}
+@media print{ .hd3{break-inside:avoid} details.tbl summary{display:none} }

@@ -1,0 +1,190 @@
+/* ---------- 开场：形式 B，文字排版。一张成绩单，旁边一个分数：1,280 选 1 ---------- */
+.h112{margin:0;border:1.5px solid var(--ink);padding:24px 28px 20px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.h112-k{margin:0;display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;flex-wrap:wrap;font:700 15px/1.5 var(--zh);color:var(--ink2)}
+.h112-tag{font:700 11px var(--zh);border:1.5px dashed var(--vio2);color:var(--vio2);border-radius:999px;padding:2px 10px}
+.h112-body{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 28px;align-items:center}
+.h112-rep{border-top:3px solid var(--ink);border-bottom:1.5px solid var(--ink);padding:12px 0 10px}
+.h112-rule{margin:0 0 12px;font:700 19px/1.55 var(--serif);color:var(--ink)}
+.h112-m{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.h112-m div{padding:8px 10px 6px 0}
+.h112-m div+div{padding-left:10px;border-left:1px solid var(--line)}
+.h112-m dt{font:600 12px var(--zh);color:var(--ink2)}
+.h112-m dd{margin:2px 0 0;font:700 27px/1.15 var(--mono);color:var(--ink);letter-spacing:-.03em;white-space:nowrap}
+.h112-m .hi dd{display:inline-block;background:var(--lime);padding:0 6px;border-radius:6px;margin-left:-6px}
+.h112-vs{margin:8px 0 0;font:500 13px/1.6 var(--zh);color:var(--ink2)}
+.h112-frac{margin:0;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:170px}
+.h112-frac b{font:700 104px/.95 var(--mono);color:var(--ink);letter-spacing:-.06em}
+.h112-frac i{display:block;width:100%;height:5px;background:var(--ink);margin:8px 0 6px;border-radius:3px}
+.h112-frac span{font:700 52px/1.05 var(--mono);color:var(--ink2);letter-spacing:-.05em}
+.h112-frac small{margin-top:6px;font:700 13px/1.5 var(--zh);color:var(--ink)}
+.h112-say{margin:0;font:600 19px/1.6 var(--serif);color:var(--ink)}
+.h112-src{margin:0;align-self:flex-start;border:1.5px dashed var(--ink2);border-radius:8px;padding:4px 10px;font:500 12.5px/1.6 var(--zh);color:var(--ink2)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* 表格视图 */
+details.tbl{margin:12px 0 0}
+details.tbl summary{cursor:pointer;font:700 13px var(--zh);color:var(--ink2);padding:4px 2px;width:max-content;max-width:100%}
+details.tbl summary:focus-visible{outline:3px solid var(--vio);outline-offset:2px;border-radius:6px}
+details.tbl .tblw{margin:8px 0 0;overflow-x:auto}
+details.tbl table.bs{font-size:14px;margin:0 0 12px}
+details.tbl table.bs td.n{font-size:13.5px;white-space:nowrap}
+details.tbl table.bs th{white-space:nowrap}
+details.tbl caption{text-align:left;font:700 13px var(--zh);color:var(--ink);padding:4px 2px 6px}
+.f1-tn{margin:0 0 12px;font:500 13px/1.7 var(--zh);color:var(--ink2)}
+
+/* ---------- 图 1：回测实验室 ---------- */
+.sg{display:inline-flex;flex-direction:column;gap:4px}
+.sgl{font:700 12.5px var(--zh);color:var(--ink2)}
+.f1-pick{gap:10px 14px;align-items:flex-end;margin-bottom:8px}
+.f1-sel{display:flex;flex-direction:column;gap:4px;font:700 12.5px var(--zh);color:var(--ink2)}
+.f1-sel select{appearance:none;-webkit-appearance:none;border:1.5px solid var(--ink);border-radius:10px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23111827' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center/10px 6px;padding:6px 30px 6px 10px;font:700 14px var(--zh);color:var(--ink);cursor:pointer;min-width:84px}
+.f1-sel select:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+.f1-rule{margin:0 0 10px;font:600 14px/1.6 var(--zh);color:var(--ink)}
+.f1-rule::before{content:"规则：";color:var(--ink2);font-weight:700}
+.f1-sw{margin-bottom:12px}
+.f1-warn{margin:0 0 8px;padding:6px 10px;border-radius:10px;background:#FDECEC;color:#B42318;font:700 14px/1.6 var(--zh)}
+.f1.bad .f1-t tr.me td{color:#B42318}
+.f1-px svg,.f1-ch svg{display:block;width:100%;height:auto}
+.f1 svg text{font:600 11.5px var(--zh);fill:var(--ink2)}
+.f1 svg text.tk{font:500 11px var(--mono)}
+.f1 svg text.rg{font:600 11.5px var(--zh);fill:var(--ink3)}
+.f1 svg text.rg.b{font-weight:800;fill:var(--ink)}
+.f1 svg text.mt{font:800 15px var(--zh);fill:var(--ink2)}
+.f1 svg text.bl{font:800 12px var(--zh);fill:var(--ink)}
+.f1 svg text.rl{font:800 12px var(--zh);fill:var(--vio2)}
+.f1 svg text.at{font:600 11.5px var(--zh);fill:var(--ink2)}
+.f1 svg text.dl{font:600 11px var(--zh);fill:var(--ink3)}
+.f1 .gl{stroke:var(--line);stroke-width:1}
+.f1 .zero{stroke:var(--ink);stroke-width:1.2}
+.f1 .wu{fill:var(--bg)}
+.f1 .pl{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round}
+.f1 .dv{stroke:var(--ink3);stroke-width:1;stroke-dasharray:3 3}
+.f1 .hb{fill:var(--bg)}
+.f1 .hl{stroke:var(--line);stroke-width:3}
+.f1 .mask{stroke:var(--ink3);stroke-width:1}
+.f1 .sb{fill:var(--bg)}
+.f1 .hd{fill:var(--ink)}
+.f1 .br{fill:var(--ink3)}
+.f1 .br.cur{fill:var(--ink)}
+.f1 .br.best{fill:var(--lime);stroke:var(--ink);stroke-width:1}
+.f1 .ref{stroke:var(--vio2);stroke-width:1.8;stroke-dasharray:5 3}
+.f1 .bm{fill:var(--ink)}
+.f1 .cm{fill:var(--ink)}
+.f1 .dg{stroke:var(--ink3);stroke-width:1.2;stroke-dasharray:4 4}
+.f1 .sd{fill:var(--ink3);opacity:.55}
+.f1 .sc{fill:none;stroke:var(--ink);stroke-width:2.2}
+.f1 .sbst{fill:var(--lime);stroke:var(--ink);stroke-width:1.8}
+.f1-tw{margin:10px 0 0;overflow-x:auto}
+table.bs.f1-t{font-size:14px}
+table.bs.f1-t th[scope=col]{white-space:nowrap}
+.f1-t tr.sec th{background:var(--card);color:var(--ink);font:800 13px var(--zh);border-bottom:1.5px solid var(--ink);padding-top:12px}
+.f1-t th[scope=row]{font:700 13px var(--zh);color:var(--ink);background:var(--card);white-space:nowrap}
+.f1-t tr.ho th,.f1-t tr.ho td{color:var(--ink2)}
+.f1-t .sm{display:none}
+.f1-t tr.ho td.n{font-weight:500}
+.f1-run{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;align-items:center}
+.pf .f1-run button{background:var(--bg)}
+.pf .f1-run button.pri{background:var(--ink);color:var(--lime)}
+.pf .f1-run button.pri.on{background:var(--lime);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.f1-bk{display:inline-flex;gap:8px;margin-left:auto}
+.f1-ch{margin:14px 0 0;border-top:1.5px solid var(--line);padding-top:12px}
+.f1-ct{margin:0 0 6px;font:800 14px/1.6 var(--zh);color:var(--ink)}
+.f1-cs{margin:8px 0 0;font:500 14px/1.75 var(--zh);color:var(--ink2)}
+.f1-cs b{color:var(--ink)}
+
+/* ---------- 图 2：试得越多，最好的越好看 ---------- */
+.f2 svg text{font:600 12px var(--zh);fill:var(--ink2)}
+.f2 svg text.tk{font:500 11.5px var(--mono)}
+.f2 svg text.rl{font:800 12px var(--zh);fill:var(--ink2)}
+.f2 svg text.at{font:600 12px var(--zh)}
+.f2 svg text.vl,.f2 svg text.ve,.f2 svg text.t45,.f2 svg text.rl,.f2 svg text.nl{paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.f1 svg text.bl,.f1 svg text.rl,.f1 svg text.mt,.f1 svg text.dl{paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.f2 svg text.vl{font:700 13px var(--mono);fill:var(--ink)}
+.f2 svg text.ve{font:700 13px var(--mono);fill:var(--vio2)}
+.f2 svg text.nl{font:700 11.5px var(--zh);fill:var(--ink2)}
+.f2 svg text.t45{font:700 12px var(--zh);fill:var(--vio2)}
+.f2 .gl{stroke:var(--line);stroke-width:1}
+.f2 .zero{stroke:var(--ink3);stroke-width:1.2}
+.f2 .ref{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:2 3}
+.f2 .xt{stroke:var(--ink3);stroke-width:1}
+.f2 .rb{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round}
+.f2 .em{fill:none;stroke:var(--vio2);stroke-width:2.2;stroke-dasharray:6 4}
+.f2 .pt{fill:var(--ink);stroke:var(--card);stroke-width:1.5}
+.f2 .pe{fill:var(--card);stroke:var(--vio2);stroke-width:2}
+.f2 .vt{stroke:var(--ink3);stroke-width:1;stroke-dasharray:2 3}
+.f2 .p45{fill:var(--vio2)}
+.f2 [data-s].off{visibility:hidden}
+.f2 .mk.cur .pt{fill:var(--lime);stroke:var(--ink);stroke-width:2}
+.f2n{display:none!important}
+/* 窄屏上 640 次与 1,280 次挨得太近：走到第 4 步（或一次显示全部）时，640 次只留点，不留数字 */
+#fig2[data-step="4"] .f2n .m640 text,#fig2[data-step="static"] .f2n .m640 text{visibility:hidden}
+.f2-lg{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:2px;font:500 12.5px/1.6 var(--zh);color:var(--ink2)}
+article .f2-lg li,article .f3-lg li{display:flex;gap:8px;align-items:baseline;margin:0;font-size:12.5px;line-height:1.6}
+article .f3-lg li{display:block}
+.f2-lg i{flex:none;display:inline-block;width:22px;height:0;vertical-align:4px}
+.f2-lg i.rb{border-top:2.6px solid var(--ink)}
+.f2-lg i.em{border-top:2.2px dashed var(--vio2)}
+
+/* ---------- 图 3：一千只基金，十年之后 ---------- */
+.f3{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:center}
+.f3-g{display:grid;grid-template-columns:repeat(40,minmax(0,1fr));gap:2px}
+.f3-g i{display:block;aspect-ratio:1;border-radius:2px;background:var(--ink);border:1px solid var(--ink)}
+.f3-g i.z{background:var(--card);border-color:var(--ink3)}
+.f3-g i.nw{background:var(--pale);border-color:var(--vio2);border-width:1.5px}
+.f3-n{margin:0 0 12px;display:flex;align-items:baseline;gap:8px}
+.f3-n b{font:700 46px/1 var(--mono);color:var(--ink);letter-spacing:-.04em}
+.f3-n span{font:700 15px/1.4 var(--zh);color:var(--ink)}
+.f3-n small{display:block;font:600 12.5px var(--zh);color:var(--ink2)}
+.f3-row{margin:0 0 10px}
+.f3-l{margin:0 0 4px;font:600 12.5px/1.5 var(--zh);color:var(--ink2)}
+.f3-t{position:relative;height:22px;display:flex;align-items:center;gap:8px;border-left:1.5px solid var(--ink)}
+.f3-b{display:block;height:16px;border-radius:0 6px 6px 0;min-width:2px}
+.f3-row.sv .f3-b{background:var(--ink)}
+.f3-row.al .f3-b{background:var(--lime);border:1px solid var(--ink)}
+.f3-v{font:700 15px var(--mono);color:var(--ink);white-space:nowrap}
+.f3-bars{position:relative}
+.f3-ax{margin:2px 0 0;display:flex;justify-content:space-between;font:500 11px var(--mono);color:var(--ink3)}
+.f3-ax span:last-child{font-family:var(--zh)}
+.f3-lg{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font:500 12.5px/1.6 var(--zh);color:var(--ink2)}
+.f3-lg i{display:inline-block;width:11px;height:11px;border-radius:2px;vertical-align:-1px;margin-right:5px;border:1px solid var(--ink)}
+.f3-lg i.a{background:var(--ink)}
+.f3-lg i.z{background:var(--card);border-color:var(--ink3)}
+.f3-lg i.nw{background:var(--pale);border:1.5px solid var(--vio2)}
+
+@media (max-width:900px){
+  .h112-body{grid-template-columns:1fr}
+  .h112-frac{flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-content:flex-start;gap:4px 10px;text-align:left;min-width:0}
+  .h112-frac b{font-size:64px}
+  .h112-frac i{width:5px;height:52px;margin:0;transform:skewX(-20deg);align-self:center}
+  .h112-frac span{font-size:44px}
+  .h112-frac small{flex-basis:100%;margin-top:0}
+}
+@media (max-width:760px){
+  .h112{padding:14px 14px 12px;gap:10px}
+  .h112-k{font-size:13.5px}
+  .h112-rule{font-size:16px;margin-bottom:8px}
+  .h112-m dd{font-size:21px}
+  .h112-m dt{font-size:11.5px}
+  .h112-frac b{font-size:50px}
+  .h112-frac span{font-size:36px}
+  .h112-frac i{height:40px}
+  .h112-say{font-size:16px}
+  .h112-src{font-size:11.5px}
+  .f3{grid-template-columns:1fr}
+  .f3-n b{font-size:38px}
+  table.bs.f1-t{font-size:12.5px}
+  table.bs.f1-t th,table.bs.f1-t td{padding:7px 4px}
+  table.bs.f1-t th:first-child{padding-left:8px}
+  table.bs.f1-t td.n{font-size:12.5px}
+  table.bs.f1-t th[scope=col]{white-space:normal;font-size:11.5px}
+  .f1-t .lg{display:none}
+  .f1-t .sm{display:inline}
+  table.bs.f1-t td.n{font-size:12px;letter-spacing:-.03em;padding:7px 3px}
+  .f1-bk{margin-left:0}
+}
+@media (max-width:560px){
+  .f2w{display:none!important}
+  .f2n{display:block!important}
+  .f1-sel select{min-width:0}
+}
+@media print{ .h112{break-inside:avoid} details.tbl summary{display:none} .f1-run{display:none} }

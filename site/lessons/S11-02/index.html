@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>为什么历史回测特别容易制造出「投资天才」？ · S11-02 · MarketPilot</title>
+<meta name="description" content="MarketPilot S11-02：一份夏普比率 1.21 的五年回测，来自一只由随机数生成的股票，是 1,280 次尝试里最好的一次。在回测实验室里亲手试一条、64 条、1,280 条规则，再揭开后五年；看试验次数怎样抬高最好的成绩，前人替你做过的数据窥探，一千只模拟基金里的幸存者偏差，提前一天的前视偏差，以及交易成本。">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2212%22 fill=%22%23D4FF3A%22 stroke=%22%23111827%22 stroke-width=%227%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<a class="skip" href="#lesson-body">跳到正文</a>
+
+<header class="top"><div class="w">
+  <a class="logo" href="../../"><i></i>MarketPilot</a>
+  <nav class="mainnav" aria-label="主导航">
+    <a href="../../">首页</a>
+    <a href="../../#courses" aria-current="page">课程</a>
+    <a href="../../#stories">故事</a>
+  </nav>
+  <a class="sbtn" href="../../?search=" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>搜索</span></a>
+</div>
+<div class="rprog" aria-hidden="true"><i id="rprog"></i></div>
+</header>
+
+<main class="w" id="main">
+  <div class="crumb"><a href="../../#courses">课程</a><span>/</span><a href="../../#layer-4">第四层 现代市场与独立判断</a><span>/</span><a href="../../#S11">S11 独立金融判断</a><span>/</span>第 2 课</div>
+
+  <section class="lhero" aria-labelledby="lesson-title">
+    <div class="card l">
+      <div class="lab">MarketPilot · S11 独立金融判断 · 第 2 课</div>
+      <h1 id="lesson-title">为什么历史回测特别容易制造出「投资天才」？</h1>
+      <p class="q">筛选和反复尝试怎样凭空制造出好看的结果？</p>
+      <p class="goal"><b>学习目标</b>能在随机数据上亲手「发现」一个好策略，并说出其中的四种偏差（数据窥探与过度拟合、幸存者偏差、前视偏差、忽略交易成本）</p>
+    </div>
+    <figure class="h112 card" aria-labelledby="h112-cap">
+      <p class="h112-k"><span>一份五年的回测报告</span><span class="h112-tag">模拟</span></p>
+      <div class="h112-body">
+        <div class="h112-rep">
+          <p class="h112-rule">从低点涨 10% 买进<br>从高点跌 10% 卖出</p>
+          <dl class="h112-m">
+            <div><dt>平均每年</dt><dd>15.6%</dd></div>
+            <div class="hi"><dt>夏普比率</dt><dd>1.21</dd></div>
+            <div><dt>最大回撤</dt><dd>15.7%</dd></div>
+          </dl>
+          <p class="h112-vs">一直持有：每年 11.8%，最大回撤 38.0%</p>
+        </div>
+        <p class="h112-frac" id="h112-cap" aria-label="它是 1,280 次尝试里最好的一次"><b>1</b><i aria-hidden="true"></i><span>1,280</span><small aria-hidden="true">次尝试里最好的一次</small></p>
+      </div>
+      <p class="h112-say">那只股票并不存在，每天的涨跌是随机数</p>
+      <p class="h112-src">本课的模拟：20 只随机生成的股票 × 64 条规则</p>
+    </figure>
+  </section>
+
+  <div class="card reader">
+    <nav class="ltoc" aria-label="本课章节">
+      <div class="lab">本课 8 节</div>
+      <ol id="toc">
+        <li><a href="#s1"><span class="n">01</span>一份五年的回测报告</a></li>
+        <li><a href="#s2"><span class="n">02</span>自己找一个「天才」</a></li>
+        <li><a href="#s3"><span class="n">03</span>最好的那一个，为什么总是好看</a></li>
+        <li><a href="#s4"><span class="n">04</span>别人替你试过的</a></li>
+        <li><a href="#s5"><span class="n">05</span>消失的那些</a></li>
+        <li><a href="#s6"><span class="n">06</span>提前一天知道答案</a></li>
+        <li><a href="#s7"><span class="n">07</span>纸上的交易不花钱</a></li>
+        <li><a href="#s8"><span class="n">08</span>拆开那份报告</a></li>
+        <li><a href="#keys"><span class="n">··</span>本课要点</a></li>
+        <li><a href="#srcs"><span class="n">··</span>来源</a></li>
+      </ol>
+    </nav>
+
+    <article id="lesson-body" tabindex="-1">
+<section id="s1" aria-labelledby="h-s1"><h2 id="h-s1" tabindex="-1"><span class="hn">第 01 节</span>一份五年的回测报告</h2>
+<p>一套策略的说明只有两行：股价从最近的低点涨 10%，就买进；从买进后的最高点跌 10%，就卖出。</p>
+<p>把它放到一只股票过去五年的每日收盘价上走一遍，结果是：平均每年赚 15.6%，夏普比率 1.21，最大回撤 15.7%。同一段时间里，一直拿着这只股票不动，每年赚 11.8%，最大回撤却有 38.0%。以一直持有为基准，这套策略每年的超额回报约 3.8 个百分点，跌得还不到一半深。五年里它只换了 5 次仓，不用盯盘，交易费用也花不了几个钱。</p>
+<p>上一课的四个追问，它好像都答得上来：基准是同一只股票，风险更小，成本很低。只有「看了多长时间」差一点，五年不算长。</p>
+<p>现在说出这只股票的来历。它不存在。它的每日涨跌是一台程序按固定的公式算出来的：每一天都从一条钟形曲线里随机抽一个数，平均是 0，标准差是 1%。今天涨还是跌，和昨天、上个月毫无关系。在这样的价格上，任何规则都不可能有真正的优势，因为根本没有规律可抓。</p>
+<p>那 1.21 是从哪里来的？答案是：这套规则是从 1,280 次尝试里挑出来的最好的一个。这一课就从这 1,280 次尝试开始。</p>
+</section>
+
+<section id="s2" aria-labelledby="h-s2"><h2 id="h-s2" tabindex="-1"><span class="hn">第 02 节</span>自己找一个「天才」</h2>
+<p>把一条交易规则放到过去的数据上，假装当时就照着它买卖，算出它本来会得到的成绩，这叫<strong>回测</strong>（backtest）。用来设计和挑选规则的那段数据，叫<strong>样本内</strong>（in-sample）；挑选完成之后、从没被碰过的另一段数据，叫<strong>样本外</strong>（out-of-sample）。通俗地讲，样本内是做过的练习题，样本外是没见过的考卷。</p>
+<p>下面这个实验室里有 20 只模拟股票，每只十年的日收盘价，全部由同一种随机公式生成。前五年是样本内，后五年先遮住。回测的做法和真实交易一样：每天收盘后，规则根据到这一刻为止的价格，决定第二天是持有这只股票还是拿着现金；持有就赚或赔第二天的涨跌，拿着现金就是 0。为了简单，这个模拟世界里现金不付利息，所以夏普比率就是平均回报除以波动率。</p>
+<figure class="pf" id="fig1" aria-labelledby="fig1-t">
+  <figcaption class="pf-hd"><span class="flab">图 1</span><span id="fig1-t">回测实验室</span><span class="kind model">模拟</span></figcaption>
+  <p class="pf-desc">20 只模拟股票，每只十年。前五年拿来挑规则，后五年先遮住</p>
+  <div class="ctl f1-pick">
+    <label class="f1-sel" for="fig1-j">股票<select id="fig1-j"><option value="1" selected>1 号</option><option value="2">2 号</option><option value="3">3 号</option><option value="4">4 号</option><option value="5">5 号</option><option value="6">6 号</option><option value="7">7 号</option><option value="8">8 号</option><option value="9">9 号</option><option value="10">10 号</option><option value="11">11 号</option><option value="12">12 号</option><option value="13">13 号</option><option value="14">14 号</option><option value="15">15 号</option><option value="16">16 号</option><option value="17">17 号</option><option value="18">18 号</option><option value="19">19 号</option><option value="20">20 号</option></select></label>
+    <label class="f1-sel" for="fig1-k">规则<select id="fig1-k"><option value="ma" selected>均线</option><option value="mm">双均线</option><option value="flt">过滤</option><option value="run">连涨连跌</option></select></label>
+    <label class="f1-sel" for="fig1-p">参数<select id="fig1-p"><option value="5">5 天</option><option value="10">10 天</option><option value="20">20 天</option><option value="30">30 天</option><option value="40">40 天</option><option value="50" selected>50 天</option><option value="60">60 天</option><option value="80">80 天</option><option value="100">100 天</option><option value="120">120 天</option><option value="150">150 天</option><option value="200">200 天</option></select></label>
+    <span class="sg"><span class="sgl" id="fig1-d-l">方向</span><span class="seg" role="group" aria-labelledby="fig1-d-l" id="fig1-d"><button type="button" data-v="1" aria-pressed="true">顺着做</button><button type="button" data-v="-1" aria-pressed="false">反着做</button></span></span>
+  </div>
+  <p class="f1-rule" id="fig1-rule">收盘价在过去 50 天平均价之上，就持有</p>
+  <div class="ctl f1-sw">
+    <span class="sg"><span class="sgl" id="fig1-c-l">每次买卖的成本</span><span class="seg" role="group" aria-labelledby="fig1-c-l" id="fig1-c"><button type="button" data-v="0" aria-pressed="true">0</button><button type="button" data-v="0.001" aria-pressed="false">0.1%</button></span></span>
+    <span class="sg"><span class="sgl" id="fig1-g-l">信号哪天生效</span><span class="seg" role="group" aria-labelledby="fig1-g-l" id="fig1-g"><button type="button" data-v="1" aria-pressed="true">次日</button><button type="button" data-v="0" aria-pressed="false">当天</button></span></span>
+  </div>
+  <div class="pf-stage f1">
+    <p class="f1-warn" id="fig1-warn" hidden>这是错误的回测：用到了当天收盘才知道的价格</p>
+    <div class="f1-px"><svg id="fig1-px" aria-hidden="true"></svg></div>
+    <div class="f1-tw"><table class="bs f1-t"><thead><tr><th scope="col"><span class="vh">区间与对象</span></th><th scope="col"><span class="lg">平均</span>年回报</th><th scope="col">夏普<span class="lg">比率</span></th><th scope="col"><span class="lg">最大</span>回撤</th><th scope="col"><span class="lg">每年</span>换仓<span class="lg">（次）</span><span class="sm">/年</span></th></tr></thead>
+      <tbody id="fig1-is"></tbody><tbody id="fig1-oos" hidden></tbody></table></div>
+    <div class="f1-run" role="group" aria-label="让程序替你试">
+      <button type="button" class="pri" data-ph="1">在这只股票上试遍 64 条</button>
+      <button type="button" class="pri" data-ph="2" disabled>在 20 只股票上试遍</button>
+      <button type="button" class="pri" data-ph="3" disabled>揭开后五年</button>
+      <span class="f1-bk"><button type="button" data-a="back" disabled>退一步</button><button type="button" data-a="again">重来</button></span>
+    </div>
+    <div class="f1-ch" id="fig1-ch" hidden>
+      <p class="f1-ct" id="fig1-ct"></p>
+      <svg id="fig1-cv" aria-hidden="true"></svg>
+      <p class="f1-cs" id="fig1-cs"></p>
+    </div>
+  </div>
+  <p class="verdict" id="fig1-say" aria-live="polite"></p>
+  <details class="tbl"><summary>表格：正文走读用到的取值，前五年最好的 10 个，20 只股票一直持有</summary><div class="tblw"><table class="bs"><caption>不计成本、信号次日生效，除非另外注明；每年换仓为前五年</caption><thead><tr><th>场景</th><th>前五年年回报</th><th>夏普</th><th>最大回撤</th><th>每年换仓</th><th>后五年年回报</th><th>夏普</th><th>最大回撤</th></tr></thead><tbody>
+    <tr><td>1 号股票，均线 50 天，顺着做</td><td class="n">−2.5%</td><td class="n">−0.18</td><td class="n">20.4%</td><td class="n">18.4</td><td class="n">1.8%</td><td class="n">0.21</td><td class="n">17.3%</td></tr>
+    <tr><td>1 号股票 64 条里最好的一条：连涨 5 天，顺着做</td><td class="n">1.7%</td><td class="n">0.69</td><td class="n">2.6%</td><td class="n">6.8</td><td class="n">−0.4%</td><td class="n">−0.12</td><td class="n">7.8%</td></tr>
+    <tr><td>1,280 个里最好的：7 号股票，过滤 10%，顺着做</td><td class="n">15.6%</td><td class="n">1.21</td><td class="n">15.7%</td><td class="n">1.0</td><td class="n">−4.2%</td><td class="n">−0.32</td><td class="n">30.0%</td></tr>
+    <tr><td>7 号股票一直持有</td><td class="n">11.8%</td><td class="n">0.79</td><td class="n">38.0%</td><td class="n">—</td><td class="n">−6.1%</td><td class="n">−0.32</td><td class="n">42.3%</td></tr>
+    <tr><td>7 号股票，均线 5 天，顺着做</td><td class="n">3.5%</td><td class="n">0.36</td><td class="n">29.1%</td><td class="n">67.8</td><td class="n">−6.6%</td><td class="n">−0.55</td><td class="n">40.7%</td></tr>
+    <tr><td>同上，信号当天生效（错误的回测）</td><td class="n">111.5%</td><td class="n">7.20</td><td class="n">1.7%</td><td class="n">68.0</td><td class="n">99.9%</td><td class="n">7.01</td><td class="n">1.7%</td></tr>
+    <tr><td>6 号股票，过滤 1%，反着做</td><td class="n">12.0%</td><td class="n">1.07</td><td class="n">13.0%</td><td class="n">59.2</td><td class="n">5.2%</td><td class="n">0.53</td><td class="n">15.8%</td></tr>
+    <tr><td>同上，每次买卖成本 0.1%</td><td class="n">5.5%</td><td class="n">0.54</td><td class="n">14.5%</td><td class="n">59.2</td><td class="n">−0.3%</td><td class="n">0.02</td><td class="n">20.9%</td></tr>
+    <tr><td>7 号股票，过滤 10%，顺着做，成本 0.1%</td><td class="n">15.5%</td><td class="n">1.20</td><td class="n">15.9%</td><td class="n">1.0</td><td class="n">−4.3%</td><td class="n">−0.34</td><td class="n">30.5%</td></tr>
+  </tbody></table>
+  <p class="f1-tn">1,280 个组合：前五年夏普比率超过 1 的 17 个，计入 0.1% 的成本后 12 个；前五年夏普比率平均 −0.02，后五年 0.09，两段的相关系数 −0.08；前五年夏普比率的均方根 0.45</p>
+  <table class="bs"><caption>前五年夏普比率最高的 10 个</caption><thead><tr><th>名次</th><th>股票</th><th>规则</th><th>前五年夏普</th><th>后五年夏普</th></tr></thead><tbody>
+    <tr><td class="n">1</td><td class="n">7</td><td>过滤 10%，顺着做</td><td class="n">1.21</td><td class="n">−0.32</td></tr>
+    <tr><td class="n">2</td><td class="n">14</td><td>双均线 20 / 200 天，反着做</td><td class="n">1.21</td><td class="n">0.44</td></tr>
+    <tr><td class="n">3</td><td class="n">14</td><td>均线 100 天，反着做</td><td class="n">1.19</td><td class="n">0.06</td></tr>
+    <tr><td class="n">4</td><td class="n">7</td><td>双均线 5 / 100 天，顺着做</td><td class="n">1.17</td><td class="n">−0.86</td></tr>
+    <tr><td class="n">5</td><td class="n">7</td><td>双均线 20 / 100 天，顺着做</td><td class="n">1.16</td><td class="n">−0.41</td></tr>
+    <tr><td class="n">6</td><td class="n">7</td><td>均线 150 天，顺着做</td><td class="n">1.16</td><td class="n">−0.52</td></tr>
+    <tr><td class="n">7</td><td class="n">14</td><td>过滤 10%，反着做</td><td class="n">1.13</td><td class="n">0.24</td></tr>
+    <tr><td class="n">8</td><td class="n">7</td><td>双均线 10 / 100 天，顺着做</td><td class="n">1.11</td><td class="n">−0.78</td></tr>
+    <tr><td class="n">9</td><td class="n">7</td><td>双均线 5 / 200 天，顺着做</td><td class="n">1.11</td><td class="n">−0.38</td></tr>
+    <tr><td class="n">10</td><td class="n">7</td><td>均线 120 天，顺着做</td><td class="n">1.11</td><td class="n">−0.42</td></tr>
+  </tbody></table>
+  <table class="bs"><caption>20 只股票一直持有</caption><thead><tr><th>股票</th><th>前五年年回报</th><th>夏普</th><th>最大回撤</th><th>后五年年回报</th><th>夏普</th></tr></thead><tbody>
+    <tr><td class="n">1</td><td class="n">−2.3%</td><td class="n">−0.07</td><td class="n">26.3%</td><td class="n">4.3%</td><td class="n">0.34</td></tr>
+    <tr><td class="n">2</td><td class="n">−4.2%</td><td class="n">−0.19</td><td class="n">56.6%</td><td class="n">−3.0%</td><td class="n">−0.10</td></tr>
+    <tr><td class="n">3</td><td class="n">−4.0%</td><td class="n">−0.18</td><td class="n">35.2%</td><td class="n">−14.9%</td><td class="n">−0.93</td></tr>
+    <tr><td class="n">4</td><td class="n">−4.1%</td><td class="n">−0.19</td><td class="n">35.1%</td><td class="n">6.9%</td><td class="n">0.50</td></tr>
+    <tr><td class="n">5</td><td class="n">1.7%</td><td class="n">0.19</td><td class="n">32.3%</td><td class="n">−3.7%</td><td class="n">−0.17</td></tr>
+    <tr><td class="n">6</td><td class="n">8.0%</td><td class="n">0.56</td><td class="n">18.1%</td><td class="n">6.1%</td><td class="n">0.46</td></tr>
+    <tr><td class="n">7</td><td class="n">11.8%</td><td class="n">0.79</td><td class="n">38.0%</td><td class="n">−6.1%</td><td class="n">−0.32</td></tr>
+    <tr><td class="n">8</td><td class="n">−5.1%</td><td class="n">−0.27</td><td class="n">44.9%</td><td class="n">−5.3%</td><td class="n">−0.25</td></tr>
+    <tr><td class="n">9</td><td class="n">−5.1%</td><td class="n">−0.25</td><td class="n">37.1%</td><td class="n">−4.2%</td><td class="n">−0.19</td></tr>
+    <tr><td class="n">10</td><td class="n">−14.8%</td><td class="n">−0.93</td><td class="n">65.4%</td><td class="n">−1.3%</td><td class="n">−0.00</td></tr>
+    <tr><td class="n">11</td><td class="n">−2.9%</td><td class="n">−0.11</td><td class="n">38.1%</td><td class="n">3.4%</td><td class="n">0.28</td></tr>
+    <tr><td class="n">12</td><td class="n">2.4%</td><td class="n">0.23</td><td class="n">28.7%</td><td class="n">1.0%</td><td class="n">0.14</td></tr>
+    <tr><td class="n">13</td><td class="n">−6.9%</td><td class="n">−0.37</td><td class="n">49.0%</td><td class="n">4.1%</td><td class="n">0.33</td></tr>
+    <tr><td class="n">14</td><td class="n">2.7%</td><td class="n">0.25</td><td class="n">17.3%</td><td class="n">4.4%</td><td class="n">0.35</td></tr>
+    <tr><td class="n">15</td><td class="n">7.6%</td><td class="n">0.57</td><td class="n">28.7%</td><td class="n">−2.9%</td><td class="n">−0.10</td></tr>
+    <tr><td class="n">16</td><td class="n">−1.3%</td><td class="n">−0.01</td><td class="n">34.8%</td><td class="n">0.6%</td><td class="n">0.12</td></tr>
+    <tr><td class="n">17</td><td class="n">2.4%</td><td class="n">0.23</td><td class="n">25.5%</td><td class="n">0.7%</td><td class="n">0.12</td></tr>
+    <tr><td class="n">18</td><td class="n">0.2%</td><td class="n">0.09</td><td class="n">30.7%</td><td class="n">11.8%</td><td class="n">0.80</td></tr>
+    <tr><td class="n">19</td><td class="n">−12.8%</td><td class="n">−0.78</td><td class="n">55.0%</td><td class="n">−1.3%</td><td class="n">−0.00</td></tr>
+    <tr><td class="n">20</td><td class="n">0.2%</td><td class="n">0.09</td><td class="n">52.1%</td><td class="n">17.4%</td><td class="n">1.09</td></tr>
+  </tbody></table></div></details>
+  <p class="pf-note">全部价格由固定种子的随机数生成，每天涨跌的平均为 0，任何规则都没有真实优势。现金不付利息。成本按每次买卖 0.1% 计，不计买卖价差变化和对价格的冲击。第 1 年只用来计算均线，不计成绩</p>
+</figure>
+<p>先随手试一条：1 号股票，股价在 50 天平均价之上就持有。前五年的夏普比率是 −0.18，不赚钱。再点第一个按钮，让程序替你在 1 号股票上把 64 条规则都试一遍，最好的那条夏普比率 0.69，已经有点像样了。</p>
+<p>再点第二个按钮，把 20 只股票都试遍，一共 1,280 个组合。最好的那个，就是开场那份报告：7 号股票，10% 的过滤规则，顺着做。它五年里约三分之二的日子持有，其余时间拿着现金。1,280 个组合里，有 17 个的五年夏普比率超过 1。</p>
+<p>这 20 只股票本身也值得看一眼。它们来自同一个公式，每天涨跌的平均都是 0，可是前五年一直持有的成绩，从每年 −14.8% 到 +11.8% 都有。7 号股票恰好是这五年里涨得最多的一只，一条顺着趋势做的规则在它身上显得格外聪明，并不奇怪。</p>
+<p>最后点「揭开后五年」。开场那套规则在第 6 到第 10 年平均每年亏 4.2%，夏普比率 −0.32，最大回撤 30.0%。再看全部 1,280 个组合：前五年的夏普比率平均约 −0.02，后五年约 0.09，一个组合前五年好不好，和它后五年好不好几乎没有关系，两段成绩的相关系数只有 −0.08。</p>
+</section>
+
+<section id="s3" aria-labelledby="h-s3"><h2 id="h-s3" tabindex="-1"><span class="hn">第 03 节</span>最好的那一个，为什么总是好看</h2>
+<p>一条规则在随机数据上，真实的夏普比率是 0。可是只用五年数据算出来的那个数，不会正好是 0，它会上下晃。在这个实验室里，1,280 个组合的五年夏普比率散开的幅度（均方根）约为 0.45，和理论上的 1 ÷ √5 几乎一样：数据只有五年，算出来的夏普比率天生就带着约 0.45 的误差。讲 CAPM 时见过的标准误差，在这里换了一个名字出现。</p>
+<p>一次尝试，晃到 1.2 的机会很小。可是试的次数一多，总有几个晃得特别高；只把最高的那个拿出来看，看到的就几乎一定是一个好数字。这个数字的大小，主要取决于试了多少次，而不是规则有多好。</p>
+<p>它涨得并不快。在彼此独立、真实夏普比率为 0 的情况下，最好成绩大约和试验次数的对数的平方根成正比：试 10 次到试 100 次，涨得明显；从 1,000 次到 10,000 次，只再涨一小截。可它一直在涨，只要肯试，总能再高一点。另一方面，数据越长，每次尝试晃得越小，同样的次数挑出来的最好成绩就越低，这是对付它最直接的办法，也是它最贵的地方。</p>
+<figure class="pf" id="fig2" aria-labelledby="fig2-t" data-steps="[{&quot;label&quot;:&quot;试 10 次&quot;,&quot;what&quot;:&quot;按股票顺序逐个尝试，1 号股票上的前 10 条规则，最好的夏普比率 0.30；彼此独立的 10 次尝试，最好的期望约 0.70。&quot;,&quot;why&quot;:&quot;每多试一次，就多一次碰巧晃得更高的机会。&quot;,&quot;learn&quot;:&quot;到那时为止的最好成绩只会上升或不变，不会下降。&quot;},{&quot;label&quot;:&quot;试 64 次&quot;,&quot;what&quot;:&quot;1 号股票的 64 条规则试完，最好 0.69；独立尝试的期望约 1.06，在 45 次时已经到 1.00。&quot;,&quot;why&quot;:&quot;五年数据让夏普比率天生上下晃约 0.45，试几十次，总有一次晃得高。&quot;,&quot;learn&quot;:&quot;只有五年数据时，几十次独立的尝试就足以挑出夏普比率 1 左右的成绩。&quot;},{&quot;label&quot;:&quot;试 640 次&quot;,&quot;what&quot;:&quot;试到第 10 只股票为止，最好 1.21。它在第 437 次尝试时出现，来自 7 号股票，也就是开场那条规则。&quot;,&quot;why&quot;:&quot;7 号股票恰好是前五年涨得最多的一只，顺着趋势做的规则在它身上显得格外聪明。&quot;,&quot;learn&quot;:&quot;实线一旦碰上一个特别好的组合，就停在那里。&quot;},{&quot;label&quot;:&quot;试 1,280 次&quot;,&quot;what&quot;:&quot;20 只股票全部试完，最好仍是 1.21；独立尝试的期望约 1.49。&quot;,&quot;why&quot;:&quot;同一只股票上的规则彼此很像，有效的尝试次数少得多，所以实线在虚线下方。&quot;,&quot;learn&quot;:&quot;最好的成绩主要取决于试了多少次，而不是规则有多好。&quot;}]">
+  <figcaption class="pf-hd"><span class="flab">图 2</span><span id="fig2-t">试得越多，最好的越好看</span><span class="kind model">模拟 · 近似公式</span></figcaption>
+  <p class="pf-desc">纵轴是到那时为止前五年最好的夏普比率。点「下一步」</p>
+  <div class="pf-stage f2">
+    <svg class="f2w" viewBox="0 0 680 300" aria-hidden="true"><line class="zero" x1="60" x2="650" y1="222.4" y2="222.4"/><text class="tk" x="54" y="226.4" text-anchor="end">0.0</text><line class="gl" x1="60" x2="650" y1="158.6" y2="158.6"/><text class="tk" x="54" y="162.6" text-anchor="end">0.5</text><line class="ref" x1="60" x2="650" y1="94.7" y2="94.7"/><text class="tk" x="54" y="98.7" text-anchor="end">1.0</text><line class="gl" x1="60" x2="650" y1="30.8" y2="30.8"/><text class="tk" x="54" y="34.8" text-anchor="end">1.5</text><text class="rl" x="64" y="88.7">夏普比率 1</text><line class="xt" x1="60" x2="60" y1="248" y2="253"/><text class="tk" x="60" y="267" text-anchor="start">1</text><line class="xt" x1="249.9" x2="249.9" y1="248" y2="253"/><text class="tk" x="249.9" y="267" text-anchor="middle">10</text><line class="xt" x1="439.8" x2="439.8" y1="248" y2="253"/><text class="tk" x="439.8" y="267" text-anchor="middle">100</text><line class="xt" x1="629.6" x2="629.6" y1="248" y2="253"/><text class="tk" x="629.6" y="267" text-anchor="middle">1,000</text><text class="at" x="355" y="290" text-anchor="middle">尝试的次数（对数刻度）</text><g data-s="1"><path class="em" d="M117.2 192.7L120.5 190.6L123.8 188.6L127.1 186.6L130.4 184.7L133.8 182.8L137.1 180.9L140.4 179.1L143.7 177.3L147 175.6L150.3 173.8L153.7 172.2L157 170.5L160.3 168.9L163.6 167.3L166.9 165.7L170.2 164.2L173.6 162.7L176.9 161.2L180.2 159.7L183.5 158.2L186.8 156.8L190.2 155.4L193.5 154L196.8 152.6L200.1 151.2L203.4 149.9L206.7 148.6L210.1 147.2L213.4 145.9L216.7 144.6L220 143.4L223.3 142.1L226.7 140.9L230 139.6L233.3 138.4L236.6 137.2L239.9 136L243.2 134.8L246.6 133.6L249.9 132.5"/><path class="rb" d="M60 231.5H117.2V226.1H150.6V202.6H231.5V193.8H249.9V184H249.9"/></g><g data-s="2"><path class="em" d="M249.9 132.5L253.7 131.1L257.5 129.8L261.4 128.5L265.2 127.2L269 125.9L272.8 124.7L276.7 123.4L280.5 122.2L284.3 120.9L288.2 119.7L292 118.5L295.8 117.3L299.6 116.1L303.5 114.9L307.3 113.8L311.1 112.6L314.9 111.4L318.8 110.3L322.6 109.2L326.4 108L330.2 106.9L334.1 105.8L337.9 104.7L341.7 103.6L345.6 102.5L349.4 101.4L353.2 100.4L357 99.3L360.9 98.2L364.7 97.2L368.5 96.2L372.3 95.1L376.2 94.1L380 93.1L383.8 92L387.7 91L391.5 90L395.3 89L399.1 88L403 87"/><path class="rb" d="M249.9 184H322.1V178H393.4V161.1H401.7V134.7H403"/></g><g data-s="3"><path class="em" d="M403 87L407.7 85.8L412.5 84.6L417.2 83.4L421.9 82.2L426.7 81.1L431.4 79.9L436.2 78.7L440.9 77.5L445.7 76.4L450.4 75.3L455.2 74.1L459.9 73L464.7 71.9L469.4 70.7L474.2 69.6L478.9 68.5L483.7 67.4L488.4 66.4L493.2 65.3L497.9 64.2L502.6 63.1L507.4 62.1L512.1 61L516.9 59.9L521.6 58.9L526.4 57.9L531.1 56.8L535.9 55.8L540.6 54.8L545.4 53.7L550.1 52.7L554.9 51.7L559.6 50.7L564.4 49.7L569.1 48.7L573.9 47.7L578.6 46.7L583.3 45.8L588.1 44.8L592.8 43.8"/><path class="rb" d="M403 134.7H404.2V102.2H546.3V86.2H554.7V80.8H555.1V73.9H556.3V72.4H561.4V67.8H592.8"/></g><g data-s="4"><path class="em" d="M592.8 43.8L594.3 43.5L595.7 43.2L597.1 42.9L598.6 42.7L600 42.4L601.4 42.1L602.8 41.8L604.3 41.5L605.7 41.2L607.1 40.9L608.6 40.6L610 40.3L611.4 40.1L612.8 39.8L614.3 39.5L615.7 39.2L617.1 38.9L618.6 38.6L620 38.3L621.4 38.1L622.8 37.8L624.3 37.5L625.7 37.2L627.1 36.9L628.6 36.6L630 36.4L631.4 36.1L632.9 35.8L634.3 35.5L635.7 35.2L637.1 35L638.6 34.7L640 34.4L641.4 34.1L642.9 33.8L644.3 33.6L645.7 33.3L647.1 33L648.6 32.7L650 32.5"/><path class="rb" d="M592.8 67.8H650"/></g><g data-s="1"><circle class="pt" cx="60" cy="231.5" r="4"/><text class="vl" x="66" y="247.5" text-anchor="start">−0.07</text></g><g data-s="1" class="mk m10"><line class="vt" x1="249.9" x2="249.9" y1="132.5" y2="248"/><circle class="pe" cx="249.9" cy="132.5" r="4.5"/><circle class="pt" cx="249.9" cy="184" r="5"/><text class="ve" x="249.9" y="122.5" text-anchor="middle">0.70</text><text class="vl" x="249.9" y="203" text-anchor="middle">0.30</text><text class="nl" x="255.9" y="242" text-anchor="start">10 次</text></g><g data-s="2" class="mk m64"><line class="vt" x1="403" x2="403" y1="87" y2="248"/><circle class="pe" cx="403" cy="87" r="4.5"/><circle class="pt" cx="403" cy="134.7" r="5"/><text class="ve" x="403" y="77" text-anchor="middle">1.06</text><text class="vl" x="403" y="153.7" text-anchor="middle">0.69</text><text class="nl" x="409" y="242" text-anchor="start">64 次</text></g><g data-s="3" class="mk m640"><line class="vt" x1="592.8" x2="592.8" y1="43.8" y2="248"/><circle class="pe" cx="592.8" cy="43.8" r="4.5"/><circle class="pt" cx="592.8" cy="67.8" r="5"/><text class="ve" x="592.8" y="33.8" text-anchor="middle">1.40</text><text class="vl" x="592.8" y="86.8" text-anchor="middle">1.21</text><text class="nl" x="586.8" y="242" text-anchor="end">640 次</text></g><g data-s="4" class="mk m1280"><line class="vt" x1="650" x2="650" y1="32.5" y2="248"/><circle class="pe" cx="650" cy="32.5" r="4.5"/><circle class="pt" cx="650" cy="67.8" r="5"/><text class="ve" x="644" y="22.5" text-anchor="end">1.49</text><text class="vl" x="644" y="86.8" text-anchor="end">1.21</text><text class="nl" x="644" y="242" text-anchor="end">1,280 次</text></g><g data-s="2" class="m45"><circle class="p45" cx="373.9" cy="94.7" r="4"/><text class="t45" x="365.9" y="85.7" text-anchor="end">45 次约 1.00</text></g></svg>
+    <svg class="f2n" viewBox="0 0 340 290" aria-hidden="true"><line class="zero" x1="40" x2="318" y1="213.6" y2="213.6"/><text class="tk" x="34" y="217.6" text-anchor="end">0.0</text><line class="gl" x1="40" x2="318" y1="152.4" y2="152.4"/><text class="tk" x="34" y="156.4" text-anchor="end">0.5</text><line class="ref" x1="40" x2="318" y1="91.3" y2="91.3"/><text class="tk" x="34" y="95.3" text-anchor="end">1.0</text><line class="gl" x1="40" x2="318" y1="30.2" y2="30.2"/><text class="tk" x="34" y="34.2" text-anchor="end">1.5</text><text class="rl" x="44" y="85.3">夏普比率 1</text><line class="xt" x1="40" x2="40" y1="238" y2="243"/><text class="tk" x="40" y="257" text-anchor="start">1</text><line class="xt" x1="129.5" x2="129.5" y1="238" y2="243"/><text class="tk" x="129.5" y="257" text-anchor="middle">10</text><line class="xt" x1="218.9" x2="218.9" y1="238" y2="243"/><text class="tk" x="218.9" y="257" text-anchor="middle">100</text><line class="xt" x1="308.4" x2="308.4" y1="238" y2="243"/><text class="tk" x="308.4" y="257" text-anchor="middle">1,000</text><text class="at" x="179" y="280" text-anchor="middle">尝试的次数（对数刻度）</text><g data-s="1"><path class="em" d="M66.9 185.1L68.5 183.1L70.1 181.2L71.6 179.3L73.2 177.4L74.8 175.6L76.3 173.8L77.9 172.1L79.4 170.4L81 168.7L82.6 167.1L84.1 165.5L85.7 163.9L87.3 162.3L88.8 160.8L90.4 159.3L91.9 157.8L93.5 156.4L95.1 154.9L96.6 153.5L98.2 152.1L99.8 150.8L101.3 149.4L102.9 148.1L104.5 146.7L106 145.4L107.6 144.1L109.1 142.9L110.7 141.6L112.3 140.4L113.8 139.1L115.4 137.9L117 136.7L118.5 135.5L120.1 134.3L121.7 133.2L123.2 132L124.8 130.9L126.3 129.7L127.9 128.6L129.5 127.5"/><path class="rb" d="M40 222.2H66.9V217.1H82.7V194.6H120.8V186.2H129.5V176.8H129.5"/></g><g data-s="2"><path class="em" d="M129.5 127.5L131.3 126.2L133.1 125L134.9 123.7L136.7 122.5L138.5 121.2L140.3 120L142.1 118.8L143.9 117.6L145.7 116.5L147.5 115.3L149.3 114.1L151.1 113L152.9 111.8L154.7 110.7L156.5 109.6L158.3 108.5L160.1 107.4L161.9 106.3L163.7 105.2L165.5 104.1L167.3 103L169.1 102L170.9 100.9L172.7 99.9L174.5 98.8L176.4 97.8L178.2 96.8L180 95.8L181.8 94.8L183.6 93.8L185.4 92.8L187.2 91.8L189 90.8L190.8 89.8L192.6 88.8L194.4 87.9L196.2 86.9L198 85.9L199.8 85L201.6 84"/><path class="rb" d="M129.5 176.8H163.5V171.1H197.1V154.8H201V129.6H201.6"/></g><g data-s="3"><path class="em" d="M201.6 84L203.8 82.9L206.1 81.7L208.3 80.6L210.5 79.4L212.8 78.3L215 77.2L217.3 76.1L219.5 75L221.7 73.9L224 72.8L226.2 71.7L228.4 70.6L230.7 69.5L232.9 68.5L235.1 67.4L237.4 66.3L239.6 65.3L241.9 64.2L244.1 63.2L246.3 62.2L248.6 61.2L250.8 60.1L253 59.1L255.3 58.1L257.5 57.1L259.8 56.1L262 55.1L264.2 54.1L266.5 53.2L268.7 52.2L270.9 51.2L273.2 50.2L275.4 49.3L277.6 48.3L279.9 47.4L282.1 46.4L284.4 45.5L286.6 44.6L288.8 43.6L291.1 42.7"/><path class="rb" d="M201.6 129.6H202.2V98.6H269.1V83.2H273.1V78.1H273.3V71.5H273.9V70H276.2V65.6H291.1"/></g><g data-s="4"><path class="em" d="M291.1 42.7L291.7 42.4L292.4 42.1L293.1 41.9L293.8 41.6L294.4 41.3L295.1 41L295.8 40.7L296.5 40.5L297.1 40.2L297.8 39.9L298.5 39.6L299.1 39.4L299.8 39.1L300.5 38.8L301.2 38.5L301.8 38.3L302.5 38L303.2 37.7L303.9 37.5L304.5 37.2L305.2 36.9L305.9 36.6L306.6 36.4L307.2 36.1L307.9 35.8L308.6 35.6L309.2 35.3L309.9 35L310.6 34.8L311.3 34.5L311.9 34.2L312.6 34L313.3 33.7L314 33.4L314.6 33.2L315.3 32.9L316 32.6L316.7 32.4L317.3 32.1L318 31.8"/><path class="rb" d="M291.1 65.6H318"/></g><g data-s="1"><circle class="pt" cx="40" cy="222.2" r="4"/><text class="vl" x="46" y="238.2" text-anchor="start">−0.07</text></g><g data-s="1" class="mk m10"><line class="vt" x1="129.5" x2="129.5" y1="127.5" y2="238"/><circle class="pe" cx="129.5" cy="127.5" r="4.5"/><circle class="pt" cx="129.5" cy="176.8" r="5"/><text class="ve" x="129.5" y="117.5" text-anchor="middle">0.70</text><text class="vl" x="129.5" y="195.8" text-anchor="middle">0.30</text><text class="nl" x="135.5" y="232" text-anchor="start">10 次</text></g><g data-s="2" class="mk m64"><line class="vt" x1="201.6" x2="201.6" y1="84" y2="238"/><circle class="pe" cx="201.6" cy="84" r="4.5"/><circle class="pt" cx="201.6" cy="129.6" r="5"/><text class="ve" x="201.6" y="74" text-anchor="middle">1.06</text><text class="vl" x="201.6" y="148.6" text-anchor="middle">0.69</text><text class="nl" x="207.6" y="232" text-anchor="start">64 次</text></g><g data-s="3" class="mk m640"><line class="vt" x1="291.1" x2="291.1" y1="42.7" y2="238"/><circle class="pe" cx="291.1" cy="42.7" r="4.5"/><circle class="pt" cx="291.1" cy="65.6" r="5"/><text class="ve" x="285.1" y="32.7" text-anchor="end">1.40</text><text class="vl" x="285.1" y="84.6" text-anchor="end">1.21</text><text class="nl" x="285.1" y="232" text-anchor="end">640 次</text></g><g data-s="4" class="mk m1280"><line class="vt" x1="318" x2="318" y1="31.8" y2="238"/><circle class="pe" cx="318" cy="31.8" r="4.5"/><circle class="pt" cx="318" cy="65.6" r="5"/><text class="ve" x="312" y="21.8" text-anchor="end">1.49</text><text class="vl" x="312" y="84.6" text-anchor="end">1.21</text><text class="nl" x="312" y="232" text-anchor="end">1,280 次</text></g><g data-s="2" class="m45"><circle class="p45" cx="187.9" cy="91.4" r="4"/><text class="t45" x="179.9" y="82.4" text-anchor="end">45 次约 1.00</text></g></svg>
+    <ul class="f2-lg" aria-hidden="true"><li><i class="rb"></i>实线：图 1 里按股票顺序逐个尝试的实际结果</li><li><i class="em"></i>虚线：彼此独立的尝试、真实夏普比率为 0、五年数据时，最好成绩的期望（贝利等人的近似公式）</li></ul>
+  </div>
+  <div class="pf-now" aria-live="polite"></div>
+  <div class="pf-ctrl"><button type="button" data-a="prev">上一步</button><button type="button" class="pri" data-a="next">下一步</button><button type="button" data-a="again">重来</button><span class="cnt"></span></div>
+  <ol class="pf-steps"></ol>
+  <details class="tbl"><summary>表格：尝试次数与最好的夏普比率</summary><div class="tblw"><table class="bs"><thead><tr><th>尝试次数</th><th>实际最好</th><th>独立尝试的期望</th></tr></thead><tbody>
+    <tr><td class="n">1</td><td class="n">−0.07</td><td class="n">—</td></tr>
+    <tr><td class="n">10</td><td class="n">0.30</td><td class="n">0.70</td></tr>
+    <tr><td class="n">45</td><td class="n">0.35</td><td class="n">1.00</td></tr>
+    <tr><td class="n">64</td><td class="n">0.69</td><td class="n">1.06</td></tr>
+    <tr><td class="n">100</td><td class="n">0.94</td><td class="n">1.13</td></tr>
+    <tr><td class="n">640</td><td class="n">1.21</td><td class="n">1.40</td></tr>
+    <tr><td class="n">1,280</td><td class="n">1.21</td><td class="n">1.49</td></tr>
+  </tbody></table></div></details>
+  <p class="pf-note">虚线假设尝试彼此独立；实验室里同一只股票上的规则高度相似，有效尝试次数少得多，所以实线在虚线下方</p>
+</figure>
+<p>2014 年，贝利、博温、洛佩斯·德普拉多和朱四位研究者在美国数学会的会刊上，把这件事算成了一个公式。他们的例子很直白：如果只有五年的数据，最多只能试大约 45 种彼此独立的设计；试得更多，几乎肯定会找到一个样本内夏普比率达到 1、样本外期望却是 0 的策略。图 2 的实线比虚线低，主要是因为实验室里的 1,280 次尝试并不独立，同一只股票上的规则彼此很像，有效的尝试次数要少得多。</p>
+<p>这种现象叫<strong>过度拟合</strong>（overfitting）。通俗地讲，规则记住的不是市场的规律，而是这一段数据里碰巧出现的噪声。</p>
+<p>参数也是尝试。双均线规则有两个参数，短期取 5、10、20 天，长期取 50、100、200 天，再分顺着做和反着做，一条「规则」其实是 18 次尝试。报告里写的是「双均线策略」，看不到那 18 个格子里另外 17 个的成绩。参数越多、每个参数可选的值越细，可以拧的旋钮就越多，挑出来的最好成绩也越高。</p>
+<p>这也给了一个简单的检验办法：先把同样的搜索在随机数据上做一遍，看看「什么都没有」的时候，最好的成绩能有多好。在这个实验室里，答案是夏普比率 1.21。真实数据上找到的规则，如果不能明显超过这条线，就没有理由相信它找到的是规律而不是噪声。</p>
+<p>论文还指出一件更麻烦的事：做回测的人很少报告自己一共试了多少次。不知道这个数，旁人就没法判断那个夏普比率里有多少是挑出来的。开场的报告没有写「1,280 选 1」，它看起来就和一条深思熟虑后写下的规则一模一样。</p>
+<div class="quiz" id="q1" data-answer="2">
+  <p class="qq"><span class="qh">小题 1</span>把实验室里 1,280 个组合按前五年的夏普比率排队，取最好的 10 个。它们在后五年的平均夏普比率，最可能是多少？</p>
+  <ul class="opts"><li>约 1.2，和前五年差不多</li><li>约 0.6，打个对折</li><li>0 附近，正负都有可能</li><li>一定明显为负，因为过度拟合会反过来伤害样本外的成绩</li></ul>
+  <p class="qhint" hidden><b>提示：</b>这些价格每天的涨跌互不相关。前五年晃得高，对后五年意味着什么？</p>
+  <p class="qans" hidden><b>答案：</b>C。价格是互不相关的随机数，前五年晃得高，对后五年什么也不说明，后五年的期望仍是 0。在这一组随机数里，最好的 10 个后五年平均约 −0.29，换一组随机数可能是正的。D 不对：在没有任何记忆的数据上，挑选本身不会让样本外变差，只是让样本内的好成绩变得毫无意义。</p>
+</div>
+<details class="more"><summary>展开：样本外为什么有时比零还差</summary><p>贝利等人的论文区分了两种情形。如果数据没有「记忆」，像这个实验室一样每天的涨跌互不相关，被挑中的策略在样本外的期望就是 0。如果数据有某种记忆，比如价格在一段时间里有向某个平均水平回归的倾向，那么在样本内恰好顺着某段偏离赚得最多的规则，到了样本外更可能碰上反向的回归，挑得越狠，样本外越差。他们在模拟里只给随机路径加了一个整体约束，就得到了样本内与样本外成绩明显负相关的结果。真实市场有没有这种记忆、有多强，因资产和时期而异，所以这里只说「有时」。</p></details>
+</section>
+
+<section id="s4" aria-labelledby="h-s4"><h2 id="h-s4" tabindex="-1"><span class="hn">第 04 节</span>别人替你试过的</h2>
+<p>也许你会说：我只试了一条规则，就是那条有名的。</p>
+<p>可是它为什么有名？一条规则流传开来，往往是因为它在过去的数据上表现好；表现不好的，早被人忘了。你没有亲手试 1,280 次，是成千上万的前人替你试过，你拿到的是他们筛剩下的那一条。同一批历史数据被许多人反复用来寻找和检验规则，这叫<strong>数据窥探</strong>（data snooping）。下面要讲的沙利文等人把它形容为整个规则世界里的一种幸存者偏差：表现好的规则被人记住、被人引用，表现差的被人遗忘，只看留下来的那些，就看不到它们是从多少条里活下来的。</p>
+<p>1999 年，沙利文、蒂默曼和怀特检验了这件事。1992 年一项有名的研究发现，26 条技术交易规则用在 1897 到 1986 年道琼斯工业平均指数的日数据上，都胜过持有现金。三位作者把规则的范围扩大到 7,846 条，用怀特设计的方法，拿最好的那一条和整个规则范围里纯凭运气能达到的成绩去比。在原研究的那 90 年里，最好的规则在扣除挑选的影响之后仍然胜出。可是 1986 年之后还有十年新数据，到了 1987 到 1996 年，几乎找不到证据说明这些规则有任何经济价值。他们在论文开头引了 1970 年的一句话，大意是：给足电脑时间，在一张随机数表上也一定能找到一条「管用」的交易规则，只要允许在找到它的同一张表上检验它。</p>
+<p>学术研究同样逃不开。讲投资者行为时看过，发表过的回报规律离开原论文的样本期、还没发表的那几年里，回报平均就少了约 26%，这一截最多只能归于统计上的巧合。到 2016 年，哈维、刘和朱在论文摘要里写道，试图解释股票回报差异的论文和因子已有好几百个，他们据此认为，金融经济学里大多数号称的发现很可能是假的。当成百上千个备选同时摆在面前时，检验的门槛该怎样提高，是下一课要讲的。</p>
+</section>
+
+<section id="s5" aria-labelledby="h-s5"><h2 id="h-s5" tabindex="-1"><span class="hn">第 05 节</span>消失的那些</h2>
+<p>前面的偏差来自试了太多次。下一种偏差来自数据本身少了一块。</p>
+<p>假设有 1,000 只基金，管理者全都毫无本事：每一年相对基准的超额回报，都从一条平均为 0、标准差为 6% 的钟形曲线里随机抽出。再假设一条规则：哪只基金的累计超额回报跌破 −10%，年底就被关掉或者并入别的基金，从此不再出现在任何名单上。真实的基金公司不会照着一条固定的线做事，但业绩差的基金更容易被清盘或合并，这里把它简化成一条线。</p>
+<figure class="pf" id="fig3" aria-labelledby="fig3-t" data-steps="[{&quot;label&quot;:&quot;第 1 年末&quot;,&quot;what&quot;:&quot;第 1 年里，又有 54 只基金的累计超额跌破 −10%，被关掉；还剩 946 只。&quot;,&quot;why&quot;:&quot;第一年就跌破那条线的，是那一年运气最差的一批，被拿走的总是分布左边的那一截。&quot;,&quot;learn&quot;:&quot;活着的 946 只平均每年超额 +0.72 个百分点；把关掉的算进来，全部基金只有 +0.00。&quot;,&quot;k&quot;:1,&quot;alive&quot;:946,&quot;surv&quot;:0.7166,&quot;all&quot;:0.0035,&quot;prev&quot;:0,&quot;nw&quot;:54},{&quot;label&quot;:&quot;第 3 年末&quot;,&quot;what&quot;:&quot;第 2–3 年里，又有 141 只基金的累计超额跌破 −10%，被关掉；还剩 805 只。&quot;,&quot;why&quot;:&quot;时间越长，被删掉的差基金越多。&quot;,&quot;learn&quot;:&quot;活着的 805 只平均每年超额 +1.24 个百分点；把关掉的算进来，全部基金只有 +0.14。&quot;,&quot;k&quot;:3,&quot;alive&quot;:805,&quot;surv&quot;:1.2375,&quot;all&quot;:0.1359,&quot;prev&quot;:1,&quot;nw&quot;:141},{&quot;label&quot;:&quot;第 5 年末&quot;,&quot;what&quot;:&quot;第 4–5 年里，又有 121 只基金的累计超额跌破 −10%，被关掉；还剩 684 只。&quot;,&quot;why&quot;:&quot;时间越长，被删掉的差基金越多。&quot;,&quot;learn&quot;:&quot;活着的 684 只平均每年超额 +1.35 个百分点；把关掉的算进来，全部基金只有 +0.08。&quot;,&quot;k&quot;:5,&quot;alive&quot;:684,&quot;surv&quot;:1.3543,&quot;all&quot;:0.0789,&quot;prev&quot;:3,&quot;nw&quot;:121},{&quot;label&quot;:&quot;第 10 年末&quot;,&quot;what&quot;:&quot;第 6–10 年里，又有 146 只基金的累计超额跌破 −10%，被关掉；还剩 538 只。&quot;,&quot;why&quot;:&quot;关掉的基金不在名单上，它们差的那几年也跟着消失了。&quot;,&quot;learn&quot;:&quot;活着的 538 只平均每年超额 +1.28 个百分点；把关掉的算进来，全部基金只有 +0.08。&quot;,&quot;k&quot;:10,&quot;alive&quot;:538,&quot;surv&quot;:1.277,&quot;all&quot;:0.0826,&quot;prev&quot;:5,&quot;nw&quot;:146}]">
+  <figcaption class="pf-hd"><span class="flab">图 3</span><span id="fig3-t">一千只基金，十年之后</span><span class="kind model">模拟</span></figcaption>
+  <p class="pf-desc">每格一只基金，没有一只有本事。点「下一步」看第 1、3、5、10 年末</p>
+  <div class="pf-stage f3">
+    <div class="f3-g" id="fig3-g" role="img" aria-label="1,000 个方格，每格一只基金；实心为还活着，空心为已关闭"><i data-d="7"></i><i></i><i data-d="7"></i><i></i><i></i><i data-d="1"></i><i></i><i data-d="4"></i><i data-d="5"></i><i></i><i data-d="1"></i><i></i><i data-d="4"></i><i data-d="9"></i><i></i><i data-d="9"></i><i></i><i></i><i data-d="4"></i><i data-d="4"></i><i></i><i data-d="4"></i><i></i><i data-d="6"></i><i></i><i></i><i></i><i data-d="2"></i><i></i><i data-d="3"></i><i></i><i></i><i></i><i data-d="3"></i><i data-d="2"></i><i></i><i></i><i></i><i></i><i data-d="8"></i><i></i><i></i><i data-d="5"></i><i data-d="5"></i><i></i><i></i><i></i><i data-d="2"></i><i data-d="1"></i><i></i><i data-d="6"></i><i></i><i></i><i></i><i></i><i data-d="4"></i><i data-d="3"></i><i></i><i data-d="4"></i><i data-d="1"></i><i data-d="4"></i><i></i><i data-d="10"></i><i></i><i data-d="6"></i><i data-d="6"></i><i></i><i></i><i></i><i></i><i></i><i data-d="4"></i><i></i><i data-d="2"></i><i data-d="5"></i><i></i><i data-d="1"></i><i></i><i></i><i></i><i data-d="4"></i><i></i><i data-d="5"></i><i data-d="1"></i><i></i><i></i><i data-d="3"></i><i data-d="8"></i><i></i><i></i><i data-d="3"></i><i></i><i></i><i data-d="1"></i><i></i><i></i><i></i><i data-d="3"></i><i data-d="3"></i><i></i><i data-d="6"></i><i data-d="5"></i><i data-d="7"></i><i></i><i></i><i data-d="3"></i><i data-d="5"></i><i data-d="2"></i><i></i><i></i><i data-d="2"></i><i></i><i></i><i data-d="6"></i><i></i><i data-d="3"></i><i data-d="3"></i><i></i><i></i><i data-d="5"></i><i></i><i></i><i data-d="2"></i><i></i><i data-d="2"></i><i data-d="1"></i><i data-d="10"></i><i></i><i data-d="3"></i><i data-d="4"></i><i></i><i data-d="6"></i><i data-d="3"></i><i></i><i data-d="3"></i><i></i><i data-d="4"></i><i data-d="4"></i><i></i><i data-d="1"></i><i data-d="5"></i><i data-d="9"></i><i data-d="1"></i><i></i><i data-d="9"></i><i data-d="10"></i><i></i><i></i><i></i><i data-d="1"></i><i data-d="2"></i><i></i><i data-d="2"></i><i data-d="1"></i><i></i><i></i><i data-d="6"></i><i></i><i data-d="7"></i><i data-d="6"></i><i data-d="1"></i><i data-d="10"></i><i></i><i></i><i data-d="4"></i><i></i><i></i><i data-d="6"></i><i></i><i></i><i></i><i></i><i data-d="5"></i><i></i><i></i><i data-d="4"></i><i></i><i></i><i data-d="3"></i><i></i><i></i><i data-d="2"></i><i></i><i data-d="4"></i><i data-d="2"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i data-d="8"></i><i></i><i data-d="6"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i data-d="1"></i><i data-d="3"></i><i data-d="2"></i><i></i><i></i><i data-d="6"></i><i></i><i></i><i></i><i data-d="2"></i><i></i><i></i><i data-d="1"></i><i></i><i data-d="5"></i><i data-d="2"></i><i></i><i data-d="7"></i><i data-d="2"></i><i></i><i data-d="6"></i><i data-d="8"></i><i data-d="2"></i><i data-d="6"></i><i data-d="5"></i><i data-d="8"></i><i></i><i data-d="2"></i><i data-d="4"></i><i></i><i></i><i data-d="1"></i><i data-d="2"></i><i data-d="3"></i><i data-d="1"></i><i data-d="3"></i><i></i><i data-d="8"></i><i></i><i></i><i data-d="6"></i><i data-d="6"></i><i data-d="5"></i><i data-d="4"></i><i></i><i></i><i data-d="6"></i><i></i><i></i><i data-d="4"></i><i data-d="2"></i><i data-d="5"></i><i data-d="1"></i><i></i><i></i><i></i><i data-d="3"></i><i></i><i data-d="8"></i><i data-d="4"></i><i data-d="10"></i><i data-d="4"></i><i data-d="9"></i><i data-d="6"></i><i data-d="2"></i><i></i><i></i><i></i><i data-d="2"></i><i></i><i data-d="5"></i><i></i><i></i><i data-d="5"></i><i></i><i></i><i data-d="2"></i><i></i><i data-d="4"></i><i data-d="4"></i><i data-d="10"></i><i></i><i data-d="7"></i><i></i><i></i><i data-d="2"></i><i></i><i></i><i></i><i></i><i data-d="10"></i><i data-d="2"></i><i data-d="3"></i><i></i><i data-d="10"></i><i></i><i></i><i data-d="1"></i><i></i><i></i><i data-d="8"></i><i></i><i data-d="7"></i><i></i><i></i><i></i><i></i><i></i><i data-d="3"></i><i data-d="1"></i><i></i><i data-d="8"></i><i></i><i data-d="8"></i><i></i><i></i><i></i><i data-d="2"></i><i></i><i></i><i></i><i data-d="8"></i><i></i><i data-d="1"></i><i></i><i></i><i data-d="2"></i><i data-d="8"></i><i></i><i></i><i></i><i data-d="10"></i><i></i><i data-d="2"></i><i></i><i></i><i data-d="9"></i><i></i><i data-d="2"></i><i></i><i data-d="7"></i><i data-d="4"></i><i data-d="1"></i><i data-d="2"></i><i data-d="1"></i><i></i><i></i><i></i><i data-d="1"></i><i></i><i></i><i data-d="2"></i><i></i><i></i><i></i><i data-d="4"></i><i data-d="2"></i><i data-d="3"></i><i data-d="8"></i><i></i><i data-d="2"></i><i></i><i></i><i data-d="1"></i><i data-d="5"></i><i></i><i data-d="5"></i><i data-d="5"></i><i></i><i></i><i></i><i></i><i data-d="6"></i><i></i><i data-d="4"></i><i></i><i data-d="8"></i><i data-d="4"></i><i data-d="4"></i><i data-d="4"></i><i></i><i data-d="6"></i><i data-d="9"></i><i></i><i></i><i></i><i data-d="3"></i><i data-d="1"></i><i></i><i></i><i data-d="4"></i><i></i><i data-d="5"></i><i></i><i></i><i data-d="3"></i><i></i><i></i><i></i><i data-d="2"></i><i data-d="6"></i><i data-d="8"></i><i data-d="6"></i><i></i><i></i><i data-d="5"></i><i data-d="8"></i><i></i><i data-d="10"></i><i></i><i data-d="7"></i><i></i><i></i><i></i><i></i><i data-d="5"></i><i data-d="5"></i><i data-d="3"></i><i></i><i data-d="5"></i><i data-d="8"></i><i></i><i data-d="1"></i><i></i><i></i><i data-d="10"></i><i></i><i data-d="1"></i><i data-d="6"></i><i></i><i></i><i data-d="4"></i><i></i><i data-d="4"></i><i data-d="2"></i><i></i><i></i><i data-d="3"></i><i data-d="1"></i><i></i><i></i><i></i><i data-d="4"></i><i></i><i data-d="2"></i><i></i><i></i><i data-d="2"></i><i data-d="7"></i><i></i><i></i><i></i><i></i><i></i><i data-d="10"></i><i></i><i></i><i data-d="1"></i><i data-d="1"></i><i></i><i data-d="4"></i><i></i><i></i><i data-d="7"></i><i data-d="4"></i><i data-d="7"></i><i data-d="9"></i><i data-d="2"></i><i></i><i></i><i></i><i data-d="5"></i><i></i><i></i><i></i><i data-d="2"></i><i></i><i></i><i></i><i></i><i></i><i data-d="3"></i><i></i><i data-d="1"></i><i data-d="7"></i><i></i><i data-d="6"></i><i></i><i data-d="6"></i><i></i><i></i><i></i><i></i><i data-d="9"></i><i data-d="3"></i><i></i><i data-d="2"></i><i data-d="10"></i><i></i><i></i><i></i><i></i><i></i><i></i><i data-d="7"></i><i></i><i data-d="7"></i><i data-d="7"></i><i></i><i data-d="5"></i><i></i><i></i><i></i><i data-d="1"></i><i data-d="4"></i><i></i><i></i><i></i><i></i><i></i><i></i><i data-d="4"></i><i data-d="8"></i><i data-d="4"></i><i></i><i></i><i></i><i></i><i data-d="5"></i><i data-d="2"></i><i data-d="4"></i><i data-d="5"></i><i></i><i data-d="2"></i><i></i><i data-d="2"></i><i></i><i data-d="10"></i><i></i><i data-d="7"></i><i></i><i></i><i></i><i data-d="8"></i><i></i><i></i><i data-d="5"></i><i data-d="6"></i><i></i><i data-d="3"></i><i data-d="4"></i><i></i><i data-d="1"></i><i data-d="9"></i><i></i><i data-d="7"></i><i></i><i></i><i data-d="1"></i><i data-d="4"></i><i data-d="3"></i><i></i><i data-d="8"></i><i data-d="9"></i><i></i><i></i><i data-d="4"></i><i></i><i data-d="5"></i><i data-d="2"></i><i data-d="4"></i><i></i><i></i><i data-d="4"></i><i></i><i></i><i></i><i data-d="6"></i><i></i><i></i><i data-d="8"></i><i data-d="7"></i><i></i><i data-d="4"></i><i></i><i></i><i data-d="4"></i><i></i><i></i><i></i><i></i><i></i><i data-d="5"></i><i data-d="7"></i><i></i><i data-d="1"></i><i data-d="3"></i><i></i><i></i><i></i><i></i><i data-d="5"></i><i data-d="2"></i><i></i><i data-d="1"></i><i data-d="5"></i><i></i><i></i><i></i><i data-d="10"></i><i data-d="5"></i><i></i><i></i><i data-d="2"></i><i></i><i></i><i data-d="4"></i><i></i><i></i><i data-d="6"></i><i data-d="3"></i><i></i><i></i><i data-d="7"></i><i data-d="3"></i><i></i><i data-d="2"></i><i></i><i></i><i data-d="6"></i><i></i><i data-d="3"></i><i></i><i data-d="4"></i><i data-d="2"></i><i data-d="8"></i><i data-d="1"></i><i data-d="4"></i><i></i><i data-d="4"></i><i data-d="6"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i data-d="8"></i><i></i><i></i><i></i><i data-d="1"></i><i></i><i></i><i data-d="1"></i><i data-d="3"></i><i></i><i></i><i></i><i></i><i data-d="4"></i><i></i><i data-d="2"></i><i></i><i data-d="3"></i><i></i><i></i><i></i><i data-d="2"></i><i></i><i></i><i></i><i></i><i data-d="2"></i><i data-d="6"></i><i data-d="3"></i><i></i><i></i><i></i><i data-d="2"></i><i data-d="10"></i><i></i><i></i><i></i><i data-d="4"></i><i></i><i></i><i data-d="4"></i><i></i><i></i><i></i><i data-d="2"></i><i></i><i></i><i data-d="2"></i><i data-d="6"></i><i data-d="9"></i><i data-d="4"></i><i></i><i></i><i></i><i></i><i></i><i data-d="2"></i><i></i><i data-d="1"></i><i data-d="7"></i><i></i><i></i><i></i><i></i><i data-d="2"></i><i></i><i data-d="1"></i><i data-d="3"></i><i data-d="8"></i><i data-d="3"></i><i></i><i data-d="2"></i><i></i><i></i><i data-d="5"></i><i></i><i></i><i></i><i data-d="7"></i><i></i><i></i><i></i><i data-d="2"></i><i></i><i></i><i></i><i data-d="6"></i><i data-d="4"></i><i data-d="6"></i><i data-d="10"></i><i></i><i data-d="8"></i><i data-d="4"></i><i data-d="5"></i><i data-d="2"></i><i></i><i data-d="7"></i><i></i><i></i><i></i><i data-d="10"></i><i></i><i data-d="3"></i><i></i><i data-d="1"></i><i data-d="2"></i><i data-d="2"></i><i data-d="3"></i><i></i><i></i><i></i><i></i><i data-d="2"></i><i data-d="10"></i><i></i><i data-d="3"></i><i data-d="10"></i><i data-d="5"></i><i></i><i data-d="2"></i><i></i><i data-d="7"></i><i data-d="2"></i><i></i><i></i><i data-d="5"></i><i></i><i></i><i data-d="4"></i><i></i><i data-d="6"></i><i data-d="7"></i><i></i><i></i><i></i><i data-d="2"></i><i data-d="9"></i><i></i><i data-d="2"></i><i data-d="5"></i><i data-d="2"></i><i></i><i></i><i></i><i data-d="2"></i><i data-d="1"></i><i></i><i></i><i></i><i data-d="9"></i><i data-d="7"></i><i></i><i data-d="8"></i><i></i><i data-d="2"></i><i data-d="5"></i><i></i><i data-d="7"></i><i data-d="2"></i><i></i><i></i><i data-d="4"></i><i data-d="2"></i><i data-d="9"></i><i data-d="3"></i><i></i><i data-d="2"></i><i data-d="8"></i><i></i><i></i><i data-d="2"></i><i></i><i data-d="1"></i><i data-d="6"></i><i></i><i></i><i data-d="4"></i><i data-d="4"></i><i data-d="4"></i><i data-d="9"></i><i></i><i data-d="4"></i><i data-d="5"></i><i data-d="10"></i><i></i><i></i><i></i><i></i><i data-d="3"></i><i data-d="10"></i><i data-d="10"></i><i data-d="1"></i><i></i><i data-d="2"></i><i></i><i></i><i data-d="3"></i><i></i><i></i><i></i><i></i><i></i><i data-d="5"></i><i></i><i></i><i data-d="3"></i><i></i><i data-d="3"></i><i data-d="2"></i><i></i><i></i><i data-d="3"></i><i data-d="3"></i><i data-d="5"></i><i data-d="4"></i><i></i><i data-d="2"></i><i data-d="7"></i><i data-d="5"></i><i data-d="3"></i><i data-d="1"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i data-d="8"></i><i></i><i></i><i></i><i data-d="5"></i><i data-d="9"></i><i data-d="1"></i><i></i><i></i><i data-d="3"></i><i></i><i data-d="1"></i><i data-d="3"></i><i data-d="4"></i><i data-d="5"></i><i></i><i></i><i data-d="1"></i><i></i><i data-d="9"></i><i></i><i data-d="8"></i><i></i><i data-d="10"></i><i data-d="5"></i><i></i><i data-d="5"></i><i></i><i></i><i data-d="3"></i><i data-d="5"></i><i></i><i data-d="4"></i><i></i><i data-d="4"></i><i></i><i data-d="4"></i><i></i><i data-d="2"></i><i></i><i></i><i data-d="5"></i><i></i><i></i><i data-d="6"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i data-d="6"></i><i data-d="6"></i><i data-d="2"></i><i></i><i></i><i data-d="3"></i><i data-d="5"></i><i data-d="3"></i><i></i><i data-d="3"></i><i data-d="1"></i><i></i><i data-d="10"></i><i></i><i></i><i data-d="1"></i><i></i><i></i><i></i><i></i><i data-d="6"></i><i></i><i data-d="7"></i><i></i><i></i><i></i><i></i><i></i><i data-d="3"></i><i data-d="6"></i><i data-d="4"></i><i data-d="9"></i><i data-d="2"></i><i></i><i></i><i data-d="2"></i><i></i><i data-d="2"></i><i data-d="6"></i><i data-d="4"></i><i></i><i></i><i data-d="3"></i><i data-d="4"></i><i data-d="10"></i><i data-d="1"></i><i data-d="2"></i><i data-d="1"></i><i data-d="2"></i><i data-d="3"></i></div>
+    <div class="f3-r">
+      <p class="f3-n"><b id="fig3-n">538</b><span>只还活着<small id="fig3-y">第 10 年末</small></span></p>
+      <div class="f3-bars">
+        <div class="f3-row sv"><p class="f3-l">今天还活着的基金，平均每年超额</p><div class="f3-t"><i class="f3-b" id="fig3-sb"></i><span class="f3-v" id="fig3-sv">+1.28</span></div></div>
+        <div class="f3-row al"><p class="f3-l">全部基金（含已关闭）实际经历的年份，平均每年超额</p><div class="f3-t"><i class="f3-b" id="fig3-ab"></i><span class="f3-v" id="fig3-av">+0.08</span></div></div>
+        <p class="f3-ax" aria-hidden="true"><span>0</span><span>+0.5</span><span>+1.0</span><span>+1.5 个百分点</span></p>
+      </div>
+      <ul class="f3-lg" aria-hidden="true"><li><i class="a"></i>还活着</li><li><i class="z"></i>已关闭</li><li><i class="nw"></i>这一步里新关闭的</li></ul>
+    </div>
+  </div>
+  <div class="pf-now" aria-live="polite"></div>
+  <div class="pf-ctrl"><button type="button" data-a="prev">上一步</button><button type="button" class="pri" data-a="next">下一步</button><button type="button" data-a="again">重来</button><span class="cnt"></span></div>
+  <ol class="pf-steps"></ol>
+  <details class="tbl"><summary>表格：四个年末</summary><div class="tblw"><table class="bs"><thead><tr><th>年末</th><th>还活着</th><th>累计关闭</th><th>幸存者平均每年超额（个百分点）</th><th>全部基金平均（个百分点）</th></tr></thead><tbody>
+    <tr><td class="n">1</td><td class="n">946</td><td class="n">54</td><td class="n">+0.72</td><td class="n">+0.00</td></tr>
+    <tr><td class="n">3</td><td class="n">805</td><td class="n">195</td><td class="n">+1.24</td><td class="n">+0.14</td></tr>
+    <tr><td class="n">5</td><td class="n">684</td><td class="n">316</td><td class="n">+1.35</td><td class="n">+0.08</td></tr>
+    <tr><td class="n">10</td><td class="n">538</td><td class="n">462</td><td class="n">+1.28</td><td class="n">+0.08</td></tr>
+  </tbody></table></div></details>
+  <p class="pf-note">全部为模拟。每只基金每年的超额回报独立抽自平均 0、标准差 6% 的正态分布；累计超额跌破 −10% 即在当年末关闭。真实基金的关闭与合并不遵循一条固定的线</p>
+</figure>
+<p>十年后，只剩 538 只。拿今天还活着的基金去算，它们平均每年跑赢基准约 1.3 个百分点；把关掉的那些也算进来，平均只有 +0.08，和真实的 0 只差一点抽样误差。没有一只基金有本事，名单却整体好看，因为差的那些被名单删掉了。道理和考试只统计没退学的学生一样：每一年都有运气差的基金跌破那条线，被拿走的总是分布左边的那一截，剩下的平均自然往右偏。只看幸存下来的样本、把消失的那些漏掉，由此造成的偏差叫<strong>幸存者偏差</strong>（survivorship bias）。</p>
+<p>真实的基金数据库里正有这个问题。埃尔顿、格鲁伯和布莱克 1996 年的论文摘要说，消失的基金大多是因为业绩差。卡哈特等四位研究者 2002 年的论文摘要报告，如果只用幸存基金，平均业绩每年被高估的幅度随样本长度增加：1 年的样本约 0.07%，超过 15 年的样本约 1%。图 3 里的偏差在头几年随年数上升，道理相近：时间越长，被删掉的差基金越多。</p>
+<p>回测一套选股规则时，同样的偏差藏在股票名单里。如果用今天还在交易的股票去回测过去二十年，那些后来破产、退市的公司就不在名单上，规则在过去「本来会买到」的坏股票被悄悄拿掉了。</p>
+</section>
+
+<section id="s6" aria-labelledby="h-s6"><h2 id="h-s6" tabindex="-1"><span class="hn">第 06 节</span>提前一天知道答案</h2>
+<p>回到实验室，把「信号哪天生效」从「次日」拨到「当天」。</p>
+<p>正确的回测里，规则用今天收盘时已经知道的价格，决定明天持有还是空仓。拨到「当天」，等于用今天的收盘价决定今天是否持有，也就是先看到今天涨了，再决定今天要不要拿着。7 号股票上一条 5 天均线规则，顺着做，正确回测是平均每年 3.5%，夏普比率 0.36；只把信号提前一天，就变成了每年 111.5%，夏普比率 7.20。</p>
+<p>原因不难想。今天大涨，收盘价多半会冲到过去 5 天的平均价之上；今天大跌，多半会跌到下面。信号提前一天，规则就恰好在上涨的日子持有、在下跌的日子空仓，它不是预测了涨跌，而是看到了涨跌。在程序里，这只是把一个日期错开了一天。</p>
+<p>回测时用到了当时还拿不到的信息，这叫<strong>前视偏差</strong>（look-ahead bias）。真实的回测很少错得这么明显，它通常藏在细节里：用年度利润挑股票，却忘了年报要在年度结束几个月后才公布；用后来修订过的经济数据，而当时公布的是初值；用今天的指数成分股名单，而这份名单本身是事后才定下的，这一条又和幸存者偏差连在一起。</p>
+<p>前视偏差有一个可怕的性质：样本外检验抓不住它。拨到「当天」再揭开后五年，那条 5 天均线规则的夏普比率仍有 7.01。错误写在回测程序里，前五年和后五年用的是同一个程序，所以两段都同样「好」。要发现它，只能逐条去问：这个信号用到的每一个数，在那一天收盘时真的已经知道了吗？认真的回测会为每个数据记下它第一次公开的日期，回测走到哪一天，就只许用那一天之前公开过的版本，后来的修订和补登一概不用。</p>
+<div class="quiz" id="q2" data-answer="2">
+  <p class="qq"><span class="qh">小题 2</span>一份回测说：每年 1 月 2 日，买进上一年净利润增长最快的 20 家上市公司，持有一年，十年平均每年赚 25%。这份回测最需要先追问哪一种偏差？</p>
+  <ul class="opts"><li>数据窥探</li><li>幸存者偏差</li><li>前视偏差</li><li>忽略交易成本</li></ul>
+  <p class="qhint" hidden><b>提示：</b>1 月 2 日那天，上一年的利润公布了吗？</p>
+  <p class="qans" hidden><b>答案：</b>C。上市公司的年报要在年度结束之后才编出来、经过审计再公布，1 月 2 日那天通常拿不到全年的利润，回测却假设已经知道了。其他几项也值得追问：这条规则是不是试了很多种「最快的 20 家、30 家、50 家」之后挑出来的；用的公司名单里有没有后来退市的；每年换一次仓的成本是多少。但在数据不可能在当天拿到的情况下，其他问题都还排在后面。</p>
+</div>
+</section>
+
+<section id="s7" aria-labelledby="h-s7"><h2 id="h-s7" tabindex="-1"><span class="hn">第 07 节</span>纸上的交易不花钱</h2>
+<p>最后一种偏差最朴素：回测里的买卖不花钱，真的买卖要花钱。</p>
+<p>把实验室的成本开关拨到每次买卖 0.1%。开场那套规则五年只换 5 次仓，几乎不受影响，夏普比率从 1.21 变成 1.20；成本救不了一条靠挑选得来的规则。受影响最大的是换仓频繁的那些。6 号股票上一条反着做的 1% 过滤规则，也就是从高点跌 1% 就买、从低点涨 1% 就卖，前五年每年换仓约 59 次，不计成本时平均每年赚 12.0%，夏普比率 1.07，也在那 17 个超过 1 的组合里。计入 0.1% 的成本，每年只剩 5.5%，夏普比率降到 0.54；成本到 0.2%，就变成每年亏 0.5%。拨上 0.1% 的成本之后，1,280 个组合里夏普比率超过 1 的，从 17 个减到 12 个。</p>
+<p>讲有效市场时提到过，很小的过滤规则能比一直持有多赚一点，可交易次数太多，连场内交易员要付的最低费用都足以把利润吃光。前面那项 7,846 条规则的研究也算了这笔账：1897 到 1996 年这 100 年里，表现最好的规则平均每年赚 17.17%，可是它一共交易了 6,310 次，平均每年 63.1 次，每次交易的成本只要超过 0.27%，这 17.17% 就全部被成本抵消。作者指出，样本早期的交易成本很可能高于这个数，后期则更低。</p>
+<p>成本也不只是佣金。买进时要付卖方的报价，卖出时只能拿到买方的报价，这一进一出的价差，回测里如果按收盘价成交就看不见；买得多了，自己的买单还会把价格推高。回测里一条策略能管多少钱、成交时价格会不会被自己推动，常常也是不写出来的。</p>
+<div class="quiz" id="q3" data-answer="1">
+  <p class="qq"><span class="qh">小题 3</span>一条规则每年交易 50 次，扣除成本之前，平均每年比一直持有多赚 10 个百分点。如果不考虑复利，每次交易的成本超过多少，这份优势就被全部吃掉？</p>
+  <ul class="opts"><li>0.02%</li><li>0.2%</li><li>2%</li><li>10%</li></ul>
+  <p class="qhint" hidden><b>提示：</b>一年的总成本等于交易次数乘以每次的成本。</p>
+  <p class="qans" hidden><b>答案：</b>B。10 ÷ 50 = 0.2%：每次成本 0.2% 时，一年的成本正好是 10 个百分点。A 少算了一位小数；C 会让一年的成本变成 100 个百分点；D 把一年的优势当成了每次的门槛。前面那项研究里每年 63.1 次交易、0.27% 的盈亏平衡成本，是同一种算法。</p>
+</div>
+</section>
+
+<section id="s8" aria-labelledby="h-s8"><h2 id="h-s8" tabindex="-1"><span class="hn">第 08 节</span>拆开那份报告</h2>
+<p>上一课的四个追问，问的是一份已经发生的业绩。回测还多一个更早的问题：这份成绩是怎么造出来的。</p>
+<p>开场那份报告，现在可以拆开看了。它的 1.21 是 1,280 次尝试里最高的一次；五年数据让夏普比率天生上下晃约 0.45，试这么多次，晃出 1.2 并不稀奇。报告没有说试了多少次，也没有说股票名单从哪里来、信号哪天生效、成本怎么算，而这几处，正是另外三种偏差藏身的地方。四种偏差的共同点是，它们都不需要任何人说谎：每一步看起来都合情合理，好看的数字是在挑选、遗漏和疏忽里自己长出来的。</p>
+<p>监管者也知道这一点。SEC 对投资顾问广告的规则，把回测出来的业绩归入「假设业绩」，即没有被顾问的任何真实组合实现过的业绩。按 2026 年 11 月查到的现行条文，广告里要用假设业绩，顾问必须有制度保证它和看广告的人的财务状况、投资目标相关，并提供足够信息，让人看懂计算用的标准和假设，以及拿它做决定的风险和局限。</p>
+<aside class="cn" aria-label="中国对照"><b>中国对照 · 宣传材料里的模拟业绩</b><p>中国证监会 2020 年发布、当年 10 月 1 日起施行的《公开募集证券投资基金宣传推介材料管理暂行规定》，对公募基金的宣传推介材料规定：引用的统计数据和资料应当真实、准确并注明出处，不得引用未经核实、尚未发生或者模拟的数据。推介定期定额投资等确需模拟历史业绩的，应当采用有代表性的指数，按它过去足够长时间的实际收益率去模拟，注明复合年平均收益率，并说明模拟数据的来源、方法和主要计算公式，作出风险提示。</p><p>登载基金经理的过往业绩，原则上要覆盖他管理的全部同类产品，不得片面选取特定或部分产品、特定或部分区间进行宣传，这正对着幸存者偏差和挑选窗口。基金投资顾问机构展业时登载基金、投资组合的过往业绩和历史模拟业绩，参照适用这一规定。截至 2026 年 11 月，未查到这份规定被废止或修订的公告。两边管的对象不完全相同，一边是投资顾问的广告，一边是公募基金的宣传推介材料。和美国的做法相比，它不是给回测业绩附加披露条件，而是原则上不许宣传材料用模拟数据，只给定投测算这类用途留了一个按真实指数回报去算的口子。</p></aside>
+<p>不过，假设写得再全，一份回测背后试过多少次，读的人还是数不出来。对付这一点，留出一段样本外是好办法，但它只在真正没被碰过时才管用。看了样本外的结果不满意，回去改几个参数再看一遍，样本外就变成了样本内；改十次，就又回到了「试了很多次挑最好的」。贝利等人也提醒过，单靠留出一段数据，并不能告诉你在这之前已经试了多少次。</p>
+<p>最干净的样本外，是还没有发生的未来。把规则、参数、成本假设事先写下来，然后照着它真的交易，或者至少逐日记录它本来会怎样交易，等上几年再看。这样得到的记录里不会有前视，也很难再偷偷多试几次。它的代价是时间，回报晃得越厉害，要等的时间越长。回测能做的，是帮你排除明显不行的想法，不能替你证明一个想法行。</p>
+<p>一个回报规律可能有三种来历：巧合、风险补偿、定价错误。回测只能告诉你它在过去的数据里出现过，分不出是哪一种。能帮你分的，一是看数据之前就说得出的道理：谁在承担什么风险，或者谁在犯什么错，为什么这份钱还没被别人拿走；二是事后从没被碰过的数据。两样都没有的一份漂亮回测，最可能的来历就是第一种。</p>
+<p>还有一个问题，这一课没有回答。真实世界里不止有回测，还有成千上万只真的在运作的基金，它们的业绩是实打实的，没有前视，也扣了成本。可当这么多基金同时被比较时，总会有一些纯凭运气排在前面。一份超额回报里，有多少能用承担的市场风险和其他因子来解释，剩下的部分有多大可能只是运气，数据又要多长才说得清，是下一课的事。</p>
+</section>
+
+
+<section id="keys" class="keys" aria-labelledby="h-keys"><h2 id="h-keys" tabindex="-1">本课要点</h2>
+<ul><li>在随机数据上试得足够多，也能挑出一份漂亮的回测；数据越短、试得越多，最好的那个越好看，和规则好坏无关。</li><li>一条有名的规则，往往是许多前人替你试过、筛剩下来的。</li><li>只看活下来的基金或股票，差的那些就从名单上消失了。</li><li>用到当时拿不到的信息，回测会好得离谱，而且样本外检验抓不住；换仓越勤，纸面优势被成本吃掉得越多。</li><li>回测只能排除明显不行的想法；能撑起一个想法的，是事先说得出的道理和从没被碰过的数据。</li></ul></section>
+
+<section class="srcs" id="srcs" aria-labelledby="h-srcs"><h2 id="h-srcs" tabindex="-1">来源</h2>
+<ul><li>David H. Bailey, Jonathan M. Borwein, Marcos López de Prado and Qiji Jim Zhu, "Pseudo-Mathematics and Financial Charlatanism: The Effects of Backtest Overfitting on Out-of-Sample Performance", <em>Notices of the American Mathematical Society</em> 61(5), May 2014, pp. 458–471（作者 2014 年 4 月 1 日定稿本）.</li><li>Ryan Sullivan, Allan Timmermann and Halbert White, "Data-Snooping, Technical Trading Rule Performance, and the Bootstrap", <em>Journal of Finance</em> 54(5), October 1999, pp. 1647–1691（文中所引 1970 年的话出自 Michael C. Jensen and George A. Bennington, "Random Walks and Technical Theories: Some Additional Evidence", <em>Journal of Finance</em> 25, 1970, pp. 469–482, 此处 p. 470，转引）.</li><li>Halbert White, "A Reality Check for Data Snooping", <em>Econometrica</em> 68(5), September 2000, pp. 1097–1126.</li><li>Campbell R. Harvey, Yan Liu and Heqing Zhu, "… and the Cross-Section of Expected Returns", <em>Review of Financial Studies</em> 29(1), January 2016, pp. 5–68（摘要）.</li><li>R. David McLean and Jeffrey Pontiff, "Does Academic Research Destroy Stock Return Predictability?", <em>Journal of Finance</em> 71(1), February 2016, pp. 5–32.</li><li>Edwin J. Elton, Martin J. Gruber and Christopher R. Blake, "Survivorship Bias and Mutual Fund Performance", <em>Review of Financial Studies</em> 9(4), 1996, pp. 1097–1120（摘要）.</li><li>Mark M. Carhart, Jennifer N. Carpenter, Anthony W. Lynch and David K. Musto, "Mutual Fund Survivorship", <em>Review of Financial Studies</em> 15(5), 2002, pp. 1439–1463（摘要）.</li><li>U.S. Securities and Exchange Commission, Investment Adviser Marketing Rule, 17 CFR § 275.206(4)-1, paragraphs (d)(6), (e)(8)（Legal Information Institute 所载现行文本，2026 年 11 月查阅）.</li><li>中国证券监督管理委员会：《公开募集证券投资基金宣传推介材料管理暂行规定》（证监会公告〔2020〕59 号，2020 年 10 月 1 日起施行），第五、六、十九、二十条.</li></ul></section>
+    </article>
+
+    <aside class="notesR" aria-label="读图说明">
+      <div><b>读图</b><span class="sw" style="border-top:2.5px solid var(--ink)"></span>墨黑实线：模拟价格；实验室里逐个尝试的最好成绩<br><span class="sw" style="border-top:2.5px dashed var(--vio2)"></span>紫色虚线：彼此独立的尝试的期望最好成绩<br><span class="sw" style="background:var(--lime);height:10px"></span>荧光：最好的那一个；当前选中的规则<br><span class="sw" style="height:10px;background:repeating-linear-gradient(45deg,var(--line) 0 3px,var(--bg) 3px 6px)"></span>灰色斜纹：还没揭开的后五年</div>
+      <div><b>史实与模型</b>三张图全部是模拟：20 只股票的价格和 1,000 只基金的业绩都由固定种子的随机数生成，每天的涨跌、每年的超额回报平均都是 0，任何规则、任何基金都没有真实的本事。正文里沙利文等人、卡哈特等人的研究数字和 SEC、中国证监会的规定是真实的，只写在正文，没有画进图</div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site"><div class="w">
+  <div class="row"><b style="color:var(--ink)">MarketPilot</b><span>S11-02</span></div>
+  <p class="credits"><b>图片来源</b> 开场与课内各图均为原创。全部价格、规则成绩和基金都由本课固定种子的随机数生成，没有使用任何真实的价格、指数、基金或公司数据；图 2 的虚线按贝利、博温、洛佩斯·德普拉多与朱（2014）的近似公式计算</p>
+</div></footer>
+
+<button class="totop" id="totop" type="button" aria-label="回到顶部" title="回到顶部（长按可拖动，双击复位）">
+  <svg class="ring" viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="31" r="28"/></svg>
+  <svg class="ico-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  <svg class="ico-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg>
+</button>
+<div class="totop-tip" id="totop-tip" role="status" aria-live="polite"></div>
+
+<script src="../../assets/totop.js"></script>
+<script src="data.js"></script>
+<script src="steps.js"></script>
+<script src="lesson.js"></script>
+<script src="../S02-02/reader.js"></script>
+</body>
+</html>

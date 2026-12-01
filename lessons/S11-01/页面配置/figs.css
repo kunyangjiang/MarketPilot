@@ -1,0 +1,142 @@
+/* ---------- 开场：形式 D，同一个 20%，两种来历 ---------- */
+.h11{margin:0;border-radius:24px;background:var(--card);border:1.5px solid var(--ink);padding:22px 26px 18px;display:flex;flex-direction:column;justify-content:center;gap:10px;overflow:hidden}
+.h11-hd{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;flex-wrap:wrap;font:900 24px/1.35 var(--serif)}
+.h11-k{font:700 11px var(--zh);border:1.5px dashed var(--vio2);color:var(--vio2);border-radius:999px;padding:2px 10px}
+.h11 svg{display:block;width:100%;height:auto}
+.h11 svg text{font:600 12.5px var(--zh);fill:var(--ink2)}
+.h11 svg text.gh{font:800 14px var(--zh);fill:var(--ink)}
+.h11 svg text.v{font:700 14px var(--mono);fill:var(--ink)}
+.h11 svg text.v.loan{fill:var(--vio2)}
+.h11 svg text.v.int{fill:var(--vio2)}
+.h11 svg text.v.jia,.h11 svg text.v.tot{font-size:17px;font-weight:800}
+.h11 svg text.c1{font:700 12.5px var(--zh);fill:var(--ink)}
+.h11 svg text.c2{font:600 12px var(--mono)}
+.h11 svg text.eql{font:800 12.5px var(--zh);fill:var(--ink)}
+.h11 rect.jia{fill:var(--ink)}
+.h11 rect.own{fill:var(--ink)}
+.h11 rect.loan{fill:var(--vio)}
+.h11 rect.int{fill:var(--pale);stroke:var(--vio2);stroke-width:1.5;stroke-dasharray:4 3}
+.h11 rect.tot{fill:var(--card);stroke:var(--ink);stroke-width:2.5}
+.h11 .z{stroke:var(--ink);stroke-width:1.5}
+.h11 .dv{stroke:var(--line);stroke-width:1.5}
+.h11 .eq{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 4}
+.h11 .st{stroke:var(--ink3);stroke-width:1.2;stroke-dasharray:3 3}
+.h11n{display:none!important}
+.h11-q{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;background:var(--ink);border-radius:14px;padding:10px 14px}
+.h11-ql{font:700 11px var(--sans);letter-spacing:.14em;color:rgba(255,255,255,.72)}
+.h11-q ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px}
+.h11-q li{margin:0;display:flex;align-items:center;gap:6px;font:700 14px/1.5 var(--zh);color:#fff}
+.h11-q li b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#fff;color:var(--ink);font:800 11px var(--sans)}
+.h11-src{margin:0;font:500 12.5px/1.6 var(--zh);color:var(--ink2)}
+
+/* ---------- 正文里的夏普比率算式 ---------- */
+.fml{margin:6px 0 1.2em;padding:12px 16px;border-radius:14px;background:var(--bg)}
+article .fml p{margin:0;font:700 16px/1.8 var(--zh)}
+
+/* 表格视图 */
+details.tbl{margin:12px 0 0}
+details.tbl summary{cursor:pointer;font:700 13px var(--zh);color:var(--ink2);padding:4px 2px;width:max-content;max-width:100%}
+details.tbl summary:focus-visible{outline:3px solid var(--vio);outline-offset:2px;border-radius:6px}
+details.tbl .tblw{margin:8px 0 0}
+details.tbl table.bs{font-size:14px;margin:0 0 12px}
+details.tbl table.bs td{font-size:13.5px}
+details.tbl table.bs td.n{font-size:13.5px}
+details.tbl table.bs caption{text-align:left;font:700 13px var(--zh);padding:6px 2px}
+
+/* 控件 */
+.sg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.sgl{font:700 12.5px var(--zh);color:var(--ink2)}
+.f1-ctl{align-items:flex-end}
+.f1-ctl label.rng{flex:1 1 240px}
+
+/* ---------- 图 1 ---------- */
+.f1 svg text{font:600 12px var(--zh);fill:var(--ink2)}
+.f1 svg text.tk{font:600 11.5px var(--mono)}
+.f1 svg text.at{font:700 12px var(--zh);fill:var(--ink2)}
+.f1 .grid{stroke:var(--line);stroke-width:1}
+.f1 .ax{stroke:var(--ink3);stroke-width:1.5}
+.f1 .ln{fill:none;stroke:var(--vio);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.f1 .ghost{fill:none;stroke:var(--ink3);stroke-width:1.5;stroke-dasharray:6 4}
+.f1 .tick{fill:var(--card);stroke:var(--vio2);stroke-width:1.5}
+.f1 svg text.lnl{font:800 12.5px var(--zh);fill:var(--vio2)}
+.f1 svg text.lnl.g{fill:var(--ink2)}
+.f1 .rf{fill:var(--card);stroke:var(--ink);stroke-width:2}
+.f1 .fx{fill:var(--ink)}
+.f1 .fx.i2{fill:var(--card);stroke:var(--ink);stroke-width:2.5}
+.f1 svg text.pl{font:700 12.5px var(--zh);fill:var(--ink)}
+.f1 svg tspan.sv{font:700 12px var(--mono);fill:var(--ink2)}
+.f1 .cur{fill:var(--lime);stroke:var(--ink);stroke-width:2.5}
+.f1 svg text.cl{font:800 13px var(--zh);fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.f1 svg text.pl,.f1 svg text.lnl{paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.f1n{display:none!important}
+.f1-key{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:6px 0 0;font:500 12.5px/1.6 var(--zh);color:var(--ink2)}
+.f1-key span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.f1-key i{display:inline-block;flex:none}
+.f1-key .k-cur{width:12px;height:12px;border-radius:50%;background:var(--lime);border:2px solid var(--ink)}
+.f1-key .k-ln{width:22px;height:0;border-top:3px solid var(--vio)}
+.f1-key .k-fx{width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.f1-key .k-rf{width:9px;height:9px;border:2px solid var(--ink);background:var(--card)}
+.f1-outs{grid-template-columns:repeat(5,minmax(0,1fr))}
+.f1-outs .yr{grid-column:1 / -1}
+.f1-outs .yr dd{font-size:16px;word-spacing:.2em}
+.f1-outs dd{white-space:nowrap}
+.f1-outs .hi{background:var(--ink)}
+.f1-outs .hi dt{color:rgba(255,255,255,.75)}
+.f1-outs .hi dd{color:var(--lime)}
+.f1-cmp{margin:8px 0 0;padding:8px 12px;border-radius:12px;border:1.5px dashed var(--ink3);font:600 13.5px/1.7 var(--zh);color:var(--ink)}
+.f1-cmp b{margin-right:8px;font:800 12px var(--zh);color:var(--ink2)}
+
+/* ---------- 图 2 ---------- */
+.f2-tl{margin:0 0 12px}
+.f2-tlh{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:0 0 6px;font:600 12.5px/1.5 var(--zh);color:var(--ink2)}
+.f2-tlh b{font:800 13px var(--zh);color:var(--ink)}
+.f2-yrs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.f2-yr{margin:0;padding:8px 6px;border-radius:10px;text-align:center;background:var(--bg);opacity:.45;border:2px solid transparent}
+.f2-yr .y{display:block;font:600 11.5px var(--zh);color:var(--ink2)}
+.f2-yr b{display:block;font:800 17px/1.4 var(--mono);color:var(--ink)}
+.f2-yr small{display:block;font:600 11.5px var(--mono);color:var(--ink2)}
+.f2-yr.in{opacity:1;border-color:var(--ink);background:var(--card)}
+.f2-yr.hit{background:var(--lime)}
+.f2-hitn{margin:6px 0 0;font:800 13px var(--zh);color:var(--ink)}
+.f2-hitn::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--lime);border:1.5px solid var(--ink);margin-right:6px;vertical-align:-1px}
+.f2 .tblw{margin:0;overflow-x:auto}
+.f2-t{border:1.5px solid var(--line)}
+.f2 .off{visibility:hidden}
+.f2-t tr.cur td{background:var(--lime)}
+.f2-t td.k{white-space:nowrap;font-weight:700}
+.f2-t th+th{text-align:right}
+
+/* ---------- 宽度 ---------- */
+@media (max-width:760px){
+  .h11{padding:14px 12px 12px;gap:8px}
+  .h11-hd{font-size:19px}
+  .h11w{display:none!important}
+  .h11n{display:block!important}
+  .h11 svg text.gh{font-size:12.5px}
+  .h11 svg text.v{font-size:12px}
+  .h11 svg text.v.jia,.h11 svg text.v.tot{font-size:14px}
+  .h11 svg text.c1{font-size:10.5px}
+  .h11 svg text.c2{font-size:10.5px}
+  .h11 svg text.eql{font-size:11px}
+  .h11-q{padding:8px 10px}
+  .h11-q li{font-size:13px}
+  .h11-src{font-size:11.5px}
+  .f1w{display:none!important}
+  .f1n{display:block!important}
+  .f1 svg text{font-size:11px}
+  .f1 svg text.tk{font-size:10.5px}
+  .f1 svg text.pl,.f1 svg text.lnl{font-size:11px}
+  .f1 svg tspan.sv{font-size:10.5px}
+  .f1 svg text.cl{font-size:12px}
+  .f1-outs{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .f1-outs .wl{grid-column:1 / -1}
+  .f1-outs div{padding:8px 8px}
+  .f1-outs dd{font-size:15px}
+  .f1-outs .yr dd{font-size:14px;word-spacing:0}
+  .f2-yr{padding:6px 2px}
+  .f2-yr b{font-size:14.5px}
+  .f2-yr .y,.f2-yr small{font-size:10.5px}
+  .f2-t th,.f2-t td{padding:8px 7px}
+  .f2-t td.n{font-size:13.5px}
+}
+@media print{ .h11{break-inside:avoid} details.tbl summary{display:none} .f2 .off{visibility:visible} }
