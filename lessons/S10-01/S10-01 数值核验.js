@@ -136,7 +136,12 @@ ok('格林伍德与萨蒙：7.4 → <1，下降', 7.4 > 1);
 ok('小题 4 道', (body.match(/【小题 \d】/g) || []).length === 4);
 ok('图 3 张', new Set((body.match(/【图 \d】/g) || [])).size === 3);
 ok('正文 ## 节 8 个', (body.match(/^## /gm) || []).length === 8);
-ok('展开 4 处', (body.match(/【展开】/g) || []).length === 4);
+ok('展开 5 处', (body.match(/【展开】/g) || []).length === 5);
+// v1.1 改写：要点 3–5 条且不抄数字；无路线图句与「回到标题」节
+{ const pts = body.split('### 本课要点')[1].split('### 参考来源')[0].split('\n').filter(l => /^- /.test(l));
+  ok('要点 3–5 条', pts.length >= 3 && pts.length <= 5);
+  ok('要点不含数字', pts.every(l => !/\d/.test(l))); }
+ok('无路线图句与「回到标题」', !/这一课先|## 回到标题/.test(body));
 ok('中国对照 1 处', (body.match(/【中国对照】/g) || []).length === 1);
 ok('正文无行话与弃用词', !/轧空|北岭银行|盘口|扫货|吃单/.test(body));
 ok('正文无课号式回指', !/第 ?\d+ ?阶段第|本阶段第|S\d\d-\d\d/.test(body.split('### 参考来源')[0]));

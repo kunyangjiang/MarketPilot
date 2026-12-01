@@ -81,7 +81,8 @@ const notL = (...a) => a.forEach(s => ok('课文不含「' + s + '」', !lesson.
   const total0511 = 37, deposited = 6.96, varC = 13, ecp = 22;
   const gap = total0511 - deposited;
   ok('缺口 37 − 6.96 ≈ 30 亿', Math.round(gap) === 30);
-  inL('当天要押在清算基金里的钱，约 37 亿美元', '它前一天押在那里的，约 7 亿美元', '缺口约 30 亿美元');
+  inL('当天要在清算基金里押多少钱。这一天的数字约 37 亿美元', '前一天押在那里的，约 7 亿美元', '缺口约 30 亿美元');
+  inL('全美证券清算公司（NSCC），美国股票的中央清算所', 'NSCC 的母公司美国存管信托和结算公司（DTCC）');
   ok('已押 6.96 亿取整为「约 7 亿」', Math.round(deposited) === 7);
   const other = total0511 - varC - ecp;
   ok('其余部分 = 37 − 13 − 22 = 2 亿', near(other, 2));
@@ -91,7 +92,9 @@ const notL = (...a) => a.forEach(s => ok('课文不含「' + s + '」', !lesson.
   // 9:11 之后
   const total0911 = 14, wired = 7.34;
   ok('6.96 + 7.34 = 14.3 ≈ 14 亿', near(deposited + wired, 14.3) && Math.round(deposited + wired) === total0911);
-  inL('总额约 14 亿美元，附加费为零', '电汇了约 7.34 亿美元', '附加费降到约 8.76 亿美元', '离开盘 19 分钟');
+  inL('新的通知到了：附加费为零', '10 点前电汇，补足了剩下的缺口', '离开盘 19 分钟');
+  // 8.76 亿、9:11 后的约 14 亿与 7.34 亿只在图 2 出现，正文不重复
+  notL('8.76 亿美元', '电汇了约 7.34 亿美元');
   inF('附加费一段缩短到约 8.76 亿', '总额约 14 亿，缺口约 7.34 亿', '总额降到约 3.54 亿美元');
   ok('9:11 是开盘前 19 分钟', 9 * 60 + 30 - (9 * 60 + 11) === 19);
   // 1 月 29 日
@@ -103,7 +106,9 @@ const notL = (...a) => a.forEach(s => ok('课文不含「' + s + '」', !lesson.
   inL('超额净资本只有约 4.87 亿美元', '基本收费约 14 亿美元，是超额净资本的近三倍');
   ok('嘉信 11 亿 < 超额净资本 31 亿', 11 < 31);
   ok('TD Ameritrade 17.5 亿 < 超额净资本 41 亿，且大于 Robinhood 基本收费 14 亿', 17.5 < 41 && 17.5 > 14);
-  inL('嘉信理财的缴款要求约 11 亿美元，超额净资本约 31 亿', 'TD Ameritrade 的缴款要求约 17.5 亿，超额净资本约 41 亿', 'TD Ameritrade 还更多');
+  // 两家的具体数字（11/31、17.5/41）只留在来源登记与图方案说明里，正文压成一句
+  inL('嘉信理财和 TD Ameritrade 要押的钱和它相差不大，可资本垫得厚，都没有触发这项附加费');
+  ok('两家缴款要求（11、17.5 亿）与 Robinhood 基本收费 14 亿「相差不大」', Math.abs(11 - 14) <= 3.5 && Math.abs(17.5 - 14) <= 3.5);
   inL('合计 97 亿美元', '六家会员', '1 月 25 日的 10 倍', '35 只每位客户合计只能买 1 股，其余最多 5 股', '50 只股票');
   // 假设的例子
   const sh = 1e6, p0 = 300, p1 = 150;
@@ -126,6 +131,20 @@ ok('小题 3 道', (body.match(/【小题 \d】/g) || []).length === 3);
 ok('图 2 张', new Set((body.match(/【图 \d】/g) || [])).size === 2);
 ok('正文 ## 节 7 个', (body.match(/^## /gm) || []).length === 7);
 ok('不设中国对照', !/【中国对照】/.test(body));
+// v1.1 改写（2026-11-30）
+inL('自 2024 年 5 月 28 日起已改为 T+1', '少给价格一天从 $300 往下掉的时间');
+notL('回到标题', '四件值得', '这一课沿着四条线');
+{
+  const pts = body.split('### 本课要点')[1].split('### 参考来源')[0];
+  ok('要点 3–5 条', (pts.match(/^- /gm) || []).length >= 3 && (pts.match(/^- /gm) || []).length <= 5);
+  ok('要点不抄数字', !/\d/.test(pts));
+  ok('图 2 在资本对照与按分钟叙事之前', main.indexOf('【图 2】') < main.indexOf('附加费为什么偏偏落在它头上') && main.indexOf('【图 2】') < main.indexOf('6 点半到 7 点半之间'));
+  ok('小题 1 紧跟申报滞后一段', main.indexOf('第七个营业日') < main.indexOf('【小题 1】') && main.indexOf('【小题 1】') < main.indexOf('借券也贵得少见'));
+  ok('小题 2 在学者批评之前', main.indexOf('【小题 2】') < main.indexOf('米茨、格洛斯滕'));
+  ok('小题 3 在融资与持仓限额之前', main.indexOf('【小题 3】') < main.indexOf('开始紧急融资'));
+  const nat = (main.match(/讲[^，。；]{1,8}时(说|提)/g) || []).length + (main.match(/上一课/g) || []).length;
+  ok('自然回指不超过 3 处（每节至多一处）', nat <= 3, String(nat));
+}
 ok('正文无行话与弃用词', !/轧空|北岭银行|盘口|扫货|吃单/.test(body));
 ok('正文无课号式回指', !/第 ?\d+ ?阶段第|本阶段第|S\d\d-\d\d/.test(main));
 ok('正文不出现行业数据商名', !/SpotGamma|SqueezeMetrics|ORTEX|S3 Partners/i.test(main));

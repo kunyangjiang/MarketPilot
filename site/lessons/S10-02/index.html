@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>算法交易和高频交易究竟改变了什么？ · S10-02 · MarketPilot</title>
+<meta name="description" content="MarketPilot S10-02：花约 3 亿美元把纽约到芝加哥的来回缩短 3 毫秒，抢的是什么？用北岭电池上的一个小模型，看连续交易里「被抢先」怎样单独撑起两美分的价差；再看速度竞赛的代价、价差变窄的证据、2010 年 5 月 6 日的闪崩，以及散户订单为什么因为「慢」而值钱。">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2212%22 fill=%22%23D4FF3A%22 stroke=%22%23111827%22 stroke-width=%227%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<a class="skip" href="#lesson-body">跳到正文</a>
+
+<header class="top"><div class="w">
+  <a class="logo" href="../../"><i></i>MarketPilot</a>
+  <nav class="mainnav" aria-label="主导航">
+    <a href="../../">首页</a>
+    <a href="../../#courses" aria-current="page">课程</a>
+    <a href="../../#stories">故事</a>
+  </nav>
+  <a class="sbtn" href="../../?search=" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>搜索</span></a>
+</div>
+<div class="rprog" aria-hidden="true"><i id="rprog"></i></div>
+</header>
+
+<main class="w" id="main">
+  <div class="crumb"><a href="../../#courses">课程</a><span>/</span><a href="../../#layer-4">第四层 现代市场与独立判断</a><span>/</span><a href="../../#S10">S10 现代市场结构与全球联系</a><span>/</span>第 2 课</div>
+
+  <section class="lhero" aria-labelledby="lesson-title">
+    <div class="card l">
+      <div class="lab">MarketPilot · S10 现代市场结构与全球联系 · 第 2 课</div>
+      <h1 id="lesson-title">算法交易和高频交易究竟改变了什么？</h1>
+      <p class="q">速度竞争给市场带来了哪些好处和代价？</p>
+      <p class="goal"><b>学习目标</b>能说明高频做市与传统做市的异同，并同时陈述正反两方面的证据</p>
+    </div>
+    <figure class="h12 card" aria-labelledby="h12-cap">
+      <p class="h12-k" id="h12-cap"><span>2010 年，纽约到芝加哥，一条新光缆</span><span class="h12-tag">史实</span></p>
+      <p class="h12-big"><span class="h12-a"><small>造价约</small><b>3</b><i>亿美元</i></span><span class="h12-x">换</span><span class="h12-b"><b>3</b><i>毫秒</i></span></p>
+      <p class="h12-rt">两座城市之间一个来回<span class="h12-ms"><s>16 毫秒</s><span aria-hidden="true">→</span><b>13 毫秒</b></span></p>
+      <div class="h12-ruler" role="img" aria-label="眨一下眼约 400 毫秒，省下的 3 毫秒不到它的百分之一">
+        <div class="h12-bar"><i style="width:0.75%"></i></div>
+        <p class="h12-rl"><span>省下的<b>3 毫秒</b></span><span>眨一下眼，约 400 毫秒</span></p>
+      </div>
+      <p class="h12-q">花几亿美元抢下来的，到底是什么？</p>
+      <p class="h12-src">造价是论文开头引用的报道估计；眨眼的时长是约数</p>
+    </figure>
+  </section>
+
+  <div class="card reader">
+    <nav class="ltoc" aria-label="本课章节">
+      <div class="lab">本课 10 节</div>
+      <ol id="toc">
+        <li><a href="#s1"><span class="n">01</span>三毫秒</a></li>
+        <li><a href="#s2"><span class="n">02</span>做市的人换了</a></li>
+        <li><a href="#s3"><span class="n">03</span>一条人人都看见的消息</a></li>
+        <li><a href="#s4"><span class="n">04</span>竞赛没有终点</a></li>
+        <li><a href="#s5"><span class="n">05</span>价差确实变窄了</a></li>
+        <li><a href="#s6"><span class="n">06</span>2010 年 5 月 6 日，下午两点半</a></li>
+        <li><a href="#s7"><span class="n">07</span>那个下午该怪谁</a></li>
+        <li><a href="#s8"><span class="n">08</span>事后补上的规矩</a></li>
+        <li><a href="#s9"><span class="n">09</span>最慢的订单最受欢迎</a></li>
+        <li><a href="#s10"><span class="n">10</span>回到那条光缆</a></li>
+        <li><a href="#keys"><span class="n">··</span>本课要点</a></li>
+        <li><a href="#srcs"><span class="n">··</span>来源</a></li>
+      </ol>
+    </nav>
+
+    <article id="lesson-body" tabindex="-1">
+<section id="s1" aria-labelledby="h-s1"><h2 id="h-s1" tabindex="-1"><span class="hn">第 01 节</span>三毫秒</h2>
+<p>2010 年，纽约和芝加哥之间铺好了一条新光缆。旧线路沿着铁路绕山走，新光缆几乎挖成了一条直线。经济学家布迪什等三人在论文开头引用的报道说，造价估计约 3 亿美元。换来的是两座城市之间一个来回的通信时间从 16 毫秒缩短到 13 毫秒。</p>
+<p>人眨一下眼大约要 400 毫秒。省下的三毫秒，连眨眼的百分之一都不到。没过几年，微波线路又把这个来回压到 10 毫秒、9 毫秒、8.5 毫秒，那条光缆随之过时。</p>
+<p>三毫秒里，没有哪家公司的价值会变，经济形势更不会。花几亿美元抢下来的，到底是什么？</p>
+<p>答案不在什么新发明里，而在一个老问题里：做市商害怕比自己先知道消息的对手。先看做市这门生意换了一批什么样的人来做。</p>
+</section>
+
+<section id="s2" aria-labelledby="h-s2"><h2 id="h-s2" tabindex="-1"><span class="hn">第 02 节</span>做市的人换了</h2>
+<p>2003 年以前，纽约证券交易所的买一和卖一要靠人来更新。交易大厅里负责一只股票的<strong>专家</strong>（specialist）手下有文员，从开盘到收盘不停地敲键盘，录入撮合、成交和报价，仍然几乎跟不上；如果专家 30 秒还没更新，交易所的软件才会自动发出新报价。通俗地讲，专家就是交易所指定、守在一只股票旁边给它做市的人。按交易所规则，登记的做市商要尽量协助维持公平有序的市场，并且始终同时挂着买价和卖价。</p>
+<p>2003 年，纽约证券交易所改为只要订单簿一变就自动发出新报价。这个看似不起眼的改动，让用程序下单的人能早几秒看到订单簿的变化。用计算机程序自动做出交易决定、提交订单、并在提交之后管理订单，叫<strong>算法交易</strong>（algorithmic trading）。机构把大单拆成小单慢慢执行，用的是它；做市，也可以交给它。</p>
+<p>算法交易里最快的那一部分，叫<strong>高频交易</strong>（high-frequency trading）。SEC 在 2010 年说这个词还没有明确的定义，通常指用自有资金、每天成交极多笔的专业交易者，并列出几个常见特征：程序极快；把服务器放进交易所机房，直接接收交易所的数据；持仓时间极短；大量订单提交后很快撤掉；收盘时尽量不留仓位。</p>
+<p>门克维尔德研究过这样一家公司。2007 至 2008 年，它同时在欧洲老牌的泛欧交易所和新开的 Chi-X 上交易荷兰指数成分股，平均每只股票每天成交上千笔，多数是别人来成交它挂着的单，多数交易日开盘和收盘时都不持仓。按工作论文版的算法，它每笔交易的毛利约 0.88 欧元。这正是做市商的老账本：赚价差，在存货上吃点亏，只是每一笔都小得多，快得多。</p>
+<figure class="pf" id="fig1" aria-labelledby="fig1-t">
+  <figcaption class="pf-hd"><span class="flab">图 1</span><span id="fig1-t">两种做市商</span><span class="kind">史实 · 规则与研究</span></figcaption>
+  <p class="pf-desc">同一门生意，换了一批人来做</p>
+  <div class="pf-stage f1">
+    <table class="f1-t"><thead><tr><th scope="col"><span class="vh">项目</span></th><th scope="col" class="c0">传统的指定做市商</th><th scope="col" class="c1">高频做市商</th></tr></thead><tbody>
+      <tr><th scope="row">谁来做</th><td>交易所指定，一只股票由一位专家负责</td><td>自愿进场的自营公司，同一只股票上同时有许多家，在多个交易场所报价</td></tr>
+      <tr><th scope="row">规则上的义务</th><td>持续双边报价，协助维持公平有序的市场；规则一般不规定报价离市价多远</td><td>一般没有；在完全电子化的 E-mini 期货市场里，没有任何做市义务</td></tr>
+      <tr><th scope="row">更新报价</th><td>人工录入，靠文员与软件补位</td><td>程序在毫秒乃至更短的时间里改单、撤单</td></tr>
+      <tr><th scope="row">存货</th><td>用自己的存货吸收一时的买卖不平衡</td><td>存货很小，多数日子收盘不留仓</td></tr>
+      <tr><th scope="row">怎样赚钱</th><td>价差，加上大厅里的结构性优势</td><td>价差（扣除交易费用），减去持仓上的损失</td></tr>
+      <tr class="fear"><th scope="row">最怕什么</th><td>比自己知道得多的对手</td><td>比自己快的对手</td></tr>
+    </tbody></table>
+    <div class="f1-cards">
+      <section class="f1-c c0" aria-label="传统的指定做市商"><p class="f1-ch">传统的指定做市商</p><dl><div><dt>谁来做</dt><dd>交易所指定，一只股票由一位专家负责</dd></div><div><dt>规则上的义务</dt><dd>持续双边报价，协助维持公平有序的市场；规则一般不规定报价离市价多远</dd></div><div><dt>更新报价</dt><dd>人工录入，靠文员与软件补位</dd></div><div><dt>存货</dt><dd>用自己的存货吸收一时的买卖不平衡</dd></div><div><dt>怎样赚钱</dt><dd>价差，加上大厅里的结构性优势</dd></div><div class="fear"><dt>最怕什么</dt><dd>比自己知道得多的对手</dd></div></dl></section>
+      <section class="f1-c c1" aria-label="高频做市商"><p class="f1-ch">高频做市商</p><dl><div><dt>谁来做</dt><dd>自愿进场的自营公司，同一只股票上同时有许多家，在多个交易场所报价</dd></div><div><dt>规则上的义务</dt><dd>一般没有；在完全电子化的 E-mini 期货市场里，没有任何做市义务</dd></div><div><dt>更新报价</dt><dd>程序在毫秒乃至更短的时间里改单、撤单</dd></div><div><dt>存货</dt><dd>存货很小，多数日子收盘不留仓</dd></div><div><dt>怎样赚钱</dt><dd>价差（扣除交易费用），减去持仓上的损失</dd></div><div class="fear"><dt>最怕什么</dt><dd>比自己快的对手</dd></div></dl></section>
+    </div>
+    <p class="f1-same"><span>最怕的，其实是</span><b>同一种风险：别人先知道</b></p>
+  </div>
+  <p class="pf-note">依据 CFTC 与 SEC 联合报告对做市义务的说明、SEC 2010 年对高频交易的描述，以及亨德肖特等人、门克维尔德、基里连科等人的研究</p>
+</figure>
+<p>表的最后一行是这一课要回答的。比自己快，为什么和比自己知道得多一样可怕？</p>
+</section>
+
+<section id="s3" aria-labelledby="h-s3"><h2 id="h-s3" tabindex="-1"><span class="hn">第 03 节</span>一条人人都看见的消息</h2>
+<p>把北岭电池放回订单簿上。下面的数字都是为这一课设的假设。</p>
+<p>一家做市公司用程序给北岭电池报价：买一 $50.00，卖一 $50.02，两边各 100 股，中间价 $50.01。找上门来的事情分两种。一种是普通投资者：有人要买，有人要卖，为的是自己的需要，跟消息无关，也就是流动性交易者。另一种根本不是投资者，而是一条消息：比如芝加哥的股指期货刚刚跳了一格，按两者一贯的关系，北岭电池随之该值 $50.06，或者 $49.96。消息是公开的，所有盯着它的程序在同一瞬间看到。</p>
+<p>消息一到，两件事同时发生。做市程序要撤掉还挂在 $50.02 的卖单，换上新报价；几家同样快的交易公司则要抢在它撤单之前按 $50.02 买走这 100 股，转手就值 $50.06。撮合引擎一次只处理一条指令，撤单和别人的订单几乎同时到达时，结果看系统先处理哪一个。在这里，这个「几乎同时」就是全部的生意。</p>
+<p>假设来抢的有 3 家，和做市程序一样快，谁先到全凭运气，做市程序先到的机会是四分之一。另外四分之三的时候，卖单被买走，每股亏 $0.04，100 股亏 $4。消息往下走时同理，它的买单会被人按 $50.00 卖给它，股票却只值 $49.96。</p>
+<p>再假设，平均每 100 件找上门的事里，75 件是普通投资者，各买或卖 100 股；25 件是这样的公开消息，涨跌各半。账是这样的：</p>
+<div class="tblw"><table class="bs"><thead><tr><th>来的是什么</th><th>平均次数</th><th>每次的得失</th><th>合计</th></tr></thead><tbody><tr><td>普通投资者</td><td class="n">75</td><td>每股多收半个价差 $0.01，共 +$1</td><td class="n">+$75</td></tr><tr><td>公开消息，做市程序先撤了单</td><td class="n">6.25</td><td class="n">0</td><td class="n">$0</td></tr><tr><td>公开消息，被人抢先</td><td class="n">18.75</td><td>每股 −$0.04，共 −$4</td><td class="n">−$75</td></tr></tbody></table></div>
+<p>正好打平。做市公司之间的竞争会把报价压到不赚不亏的地方，所以这两美分的价差，就是被人抢先的代价：普通投资者每人多付的一美元，补上了做市程序在消息到来时输掉的钱。这个模型里没有订单处理成本，没有存货风险，也不管一美分的最小报价单位，只留下这一项。</p>
+<p>讲逆向选择时，算过一笔几乎一样的账：价差是流动性交易者替知情交易者付的账。这一回，对面没有人掌握内幕，也没有人更会分析，所有人同时看到同一条公开消息，抢先的人只是快了一点，或者运气好一点。布迪什等人专门指出了这个区别：在格洛斯滕与米尔格罗姆的模型里，逆向选择来自有人知道得更多；在他们的模型里，信息是对称的，逆向选择来自连续交易「一次只处理一条指令」的设计。</p>
+<p>业内管这种做法叫「狙击」（sniping）过时的报价。研究文献里的名字是<strong>延迟套利</strong>（latency arbitrage）：利用别人改报价的那一点延迟，在两个本该同步变动的价格之间赚一笔。</p>
+<figure class="pf" id="fig2" aria-labelledby="fig2-t" data-lo="49.96" data-hi="50.059999999999995">
+  <figcaption class="pf-hd"><span class="flab">图 2</span><span id="fig2-t">被抢先的代价</span><span class="kind model">教学模型</span></figcaption>
+  <p class="pf-desc">调消息的大小、来抢单的家数和消息的频率，看做市程序要报多宽的价差才不赚不亏</p>
+  <div class="ctl fctl">
+    <label class="rng" for="fig2-j">每次公开消息，价值跳多少 <span class="val" id="fig2-jv">$0.05</span><input type="range" id="fig2-j" min="0" max="5" step="1" value="2" aria-valuetext="$0.05" aria-describedby="fig2-res"><span class="rng-s" aria-hidden="true"><i>$0.03</i><i>$0.04</i><i>$0.05</i><i>$0.06</i><i>$0.08</i><i>$0.10</i></span></label>
+    <label class="rng" for="fig2-n">来抢单的公司 <span class="val" id="fig2-nv">3 家</span><input type="range" id="fig2-n" min="0" max="5" step="1" value="3" aria-valuetext="3 家" aria-describedby="fig2-res"><span class="rng-s" aria-hidden="true"><i>0 家</i><i>1 家</i><i>2 家</i><i>3 家</i><i>5 家</i><i>9 家</i></span></label>
+    <label class="rng" for="fig2-k">每 100 件事里，公开消息占几件 <span class="val" id="fig2-kv">25 件</span><input type="range" id="fig2-k" min="0" max="5" step="1" value="3" aria-valuetext="25 件" aria-describedby="fig2-res"><span class="rng-s" aria-hidden="true"><i>10 件</i><i>15 件</i><i>20 件</i><i>25 件</i><i>30 件</i><i>40 件</i></span></label>
+  </div>
+  <div class="ctl"><span class="fg-l" id="fig2-m-l">撮合方式</span><span class="seg" role="group" aria-labelledby="fig2-m-l" id="fig2-m"><button type="button" data-v="0" aria-pressed="true">连续交易</button><button type="button" data-v="1" aria-pressed="false">分批竞价</button></span></div>
+  <div class="pf-stage f2">
+    <div class="f2-top">
+      <p class="f2-sp"><span>不赚不亏的价差</span><b id="fig2-sp">$0.0200</b></p>
+      <p class="f2-p" id="fig2-p"></p>
+    </div>
+    <div class="f2-ax" aria-hidden="true">
+      <div class="f2-line"><i class="f2-tk" style="left:0.00%"><span>49.96</span></i><i class="f2-tk" style="left:10.00%"><span>49.97</span></i><i class="f2-tk" style="left:20.00%"><span>49.98</span></i><i class="f2-tk" style="left:30.00%"><span>49.99</span></i><i class="f2-tk" style="left:40.00%"><span>50.00</span></i><i class="f2-tk" style="left:50.00%"><span>50.01</span></i><i class="f2-tk" style="left:60.00%"><span>50.02</span></i><i class="f2-tk" style="left:70.00%"><span>50.03</span></i><i class="f2-tk" style="left:80.00%"><span>50.04</span></i><i class="f2-tk" style="left:90.00%"><span>50.05</span></i><i class="f2-tk" style="left:100.00%"><span>50.06</span></i></div>
+      <i class="f2-band" id="fig2-band" style="left:40.00%;width:20.00%"></i>
+      <i class="f2-mid" style="left:50.00%"><span>中间价 $50.01</span></i>
+      <i class="f2-q bid" id="fig2-bid" style="left:40.00%"><span><small>买价</small><b id="fig2-bidv">$50.0000</b></span></i>
+      <i class="f2-q ask" id="fig2-ask" style="left:60.00%"><span><small>卖价</small><b id="fig2-askv">$50.0200</b></span></i>
+    </div>
+    <p class="f2-qv" aria-hidden="true"><span>买价 <b id="fig2-bidm">$50.0000</b></span><span>卖价 <b id="fig2-askm">$50.0200</b></span></p>
+    <div class="f2-bars">
+      <div class="f2-row liq"><p class="f2-l"><b>普通投资者多付</b><span id="fig2-lf"></span></p><div class="f2-t"><i class="f2-b" id="fig2-lb"></i><span class="f2-v" id="fig2-lv"></span></div></div>
+      <div class="f2-row snp"><p class="f2-l"><b>被抢先输掉</b><span id="fig2-sf"></span></p><div class="f2-t"><i class="f2-b" id="fig2-sb"></i><span class="f2-v" id="fig2-sv"></span></div></div>
+    </div>
+    <p class="f2-res" id="fig2-res" aria-live="polite"></p>
+  </div>
+  <div class="pf-ctrl"><button type="button" data-a="again">重来</button></div>
+  <details class="tbl"><summary>表格：各档组合的价差（美元，连续交易）</summary><div class="tblw"><table class="bs"><thead><tr><th>公开消息 k</th><th>价值跳 J</th><th>0 家来抢</th><th>1 家来抢</th><th>2 家来抢</th><th>3 家来抢</th><th>5 家来抢</th><th>9 家来抢</th></tr></thead><tbody>
+    <tr><td class="n">10</td><td class="n">$0.03</td><td class="n">0.0000</td><td class="n">0.0032</td><td class="n">0.0041</td><td class="n">0.0046</td><td class="n">0.0051</td><td class="n">0.0055</td></tr>
+    <tr><td class="n">10</td><td class="n">$0.05</td><td class="n">0.0000</td><td class="n">0.0053</td><td class="n">0.0069</td><td class="n">0.0077</td><td class="n">0.0085</td><td class="n">0.0091</td></tr>
+    <tr><td class="n">10</td><td class="n">$0.10</td><td class="n">0.0000</td><td class="n">0.0105</td><td class="n">0.0138</td><td class="n">0.0154</td><td class="n">0.0169</td><td class="n">0.0182</td></tr>
+    <tr><td class="n">25</td><td class="n">$0.03</td><td class="n">0.0000</td><td class="n">0.0086</td><td class="n">0.0109</td><td class="n">0.0120</td><td class="n">0.0130</td><td class="n">0.0138</td></tr>
+    <tr><td class="n">25</td><td class="n">$0.05</td><td class="n">0.0000</td><td class="n">0.0143</td><td class="n">0.0182</td><td class="n">0.0200</td><td class="n">0.0217</td><td class="n">0.0231</td></tr>
+    <tr><td class="n">25</td><td class="n">$0.10</td><td class="n">0.0000</td><td class="n">0.0286</td><td class="n">0.0364</td><td class="n">0.0400</td><td class="n">0.0435</td><td class="n">0.0462</td></tr>
+    <tr><td class="n">40</td><td class="n">$0.03</td><td class="n">0.0000</td><td class="n">0.0150</td><td class="n">0.0185</td><td class="n">0.0200</td><td class="n">0.0214</td><td class="n">0.0225</td></tr>
+    <tr><td class="n">40</td><td class="n">$0.05</td><td class="n">0.0000</td><td class="n">0.0250</td><td class="n">0.0308</td><td class="n">0.0333</td><td class="n">0.0357</td><td class="n">0.0375</td></tr>
+    <tr><td class="n">40</td><td class="n">$0.10</td><td class="n">0.0000</td><td class="n">0.0500</td><td class="n">0.0615</td><td class="n">0.0667</td><td class="n">0.0714</td><td class="n">0.0750</td></tr>
+  </tbody></table>
+  <p class="f2-tn">分批竞价：所有格均为 0.0000。没有人来抢单时，做市程序从不亏，本模型里价差为零；来抢的公司越多，做市程序先到的机会越小，价差越宽，但有上限：来抢的家数趋于无穷时，半个价差等于 k × J ÷ 100。真实报价须取整到一美分，表中数字只用于比较</p></div></details>
+  <p class="pf-note">本课的假设：做市程序两边各报 100 股，中间价 $50.01；普通投资者买卖各半，与消息无关；做市程序和来抢的公司一样快，谁先到全凭运气；做市公司之间的竞争把报价压到不赚不亏。只含被抢先这一项成本，没有订单处理与存货成本，也不取整到一美分。分批竞价按布迪什等人的思路简化为被抢先的机会为零，忽略了消息恰好落在一批末尾时仍可能被抢先的情形</p>
+</figure>
+<div class="quiz" id="q1" data-answer="1">
+  <p class="qq"><span class="qh">小题 1</span>还是这个模型：75 件普通投资者、25 件公开消息、3 家来抢。假设这一天市场很不平静，每条消息让价值跳 $0.10，而不是 $0.05。做市程序要报多宽的价差才能不赚不亏？</p>
+  <ul class="opts"><li>$0.02</li><li>$0.04</li><li>$0.10</li></ul>
+  <p class="qhint" hidden><b>提示：</b>设半个价差为 h。普通投资者一共多付 75 × h；被抢先平均 18.75 次，每次每股亏的是 $0.10 减去 h。两边相等时，h 是多少？</p>
+  <p class="qans" hidden><b>答案：</b>B。75 × h = 18.75 × (0.10 − h)，得 h = $0.02，价差 $0.04。验算：普通投资者共多付 75 × 100 × $0.02 = $150；被抢先 18.75 次，每次亏 100 × $0.08 = $8，共 $150。消息跳得越大，过时报价被抢走时亏得越多，价差就越宽。</p>
+</div>
+</section>
+
+<section id="s4" aria-labelledby="h-s4"><h2 id="h-s4" tabindex="-1"><span class="hn">第 04 节</span>竞赛没有终点</h2>
+<p>做市程序当然也可以去买那条更快的线路。可是来抢的几家也会买。四家都快了三毫秒，彼此还是一样快，做市程序先到的机会仍是四分之一，只是每家都多了一笔线路的开销。如果大家能约好谁都不买，人人都省钱；可只要别人不买，自己买了就能赢，于是谁都会买。布迪什等人把这叫作写在市场设计里的囚徒困境。在他们的模型里，大家花在速度上的钱，最后都通过更宽的价差，从普通投资者的口袋里出。</p>
+<p>这是模型。他们也拿数据看了。E-mini 标普 500 指数期货在芝加哥交易，追踪同一指数的 SPY 基金在纽约交易，两者按天、按小时、按分钟看几乎同步。可在 2011 年的数据里，按 10 毫秒算，两者收益率相关系数的中位数只有 0.0923，按 1 毫秒算只有 0.0073。一边先跳、另一边还没动的那一刻，就是一次机会。他们估计这一对平均每天有一千次左右，一年价值约 7,500 万美元。2005 年到 2011 年，这种机会持续时间的中位数从 97 毫秒缩短到 7 毫秒，每年的总值却没有跟着缩小，主要随市场波动起伏。竞赛没有消灭机会，只是不断抬高抓住它所需的速度。</p>
+<p>后来，阿奎利纳、布迪什与奥尼尔用伦敦证券交易所 2015 年的数据，直接把这些竞赛数了出来。富时 100 指数成分股里，每只股票平均大约每分钟就有一场，赢家和第一个输家通常只差几微秒，少数几家大公司包揽了大部分输赢。他们估计，竞赛约占价格冲击和有效价差的三分之一。</p>
+<details class="more"><summary>展开：怎样数出一场只有几微秒的竞赛</summary><p>普通的订单簿数据只记录改变了订单簿的消息，看不见输家，也就看不见竞赛。这项研究用的是交易所的消息数据，里面连失败的尝试也有：一张来抢的「立即成交否则取消」买单晚到了，交易所会回一条它已被取消的消息；一张想撤的卖单晚到了，交易所会回一条「来不及撤」。几家参与者在极短的时间里对同一只股票、同一价位、同一方向下单或撤单，其中至少一家成功、至少一家失败，就算一场竞赛。数据是伦敦证券交易所 2015 年 8 月 17 日至 10 月 16 日富时 350 指数成分股的全部消息，剔除一天损坏的数据，共 43 个交易日。</p><p>按这套界定，最常见的情形是赢家和第一个输家只差 5 到 10 微秒；竞赛里的成交约占全部成交量的 20%；最大的 6 家公司包揽了八成以上的输赢。竞赛利润相当于对交易征收约 0.5 个基点的税；这笔「税」与平均有效价差（略高于 3 个基点）相比，意味着换一种消除延迟套利的市场设计，流动性的成本可降低 17%。把伦敦的结果外推到全球股票市场，每年涉及的金额约 50 亿美元，这只是数量级估计。</p></details>
+<p>布迪什等人开的药方是<strong>频繁批量竞价</strong>（frequent batch auctions）：不再随到随撮合，而是每隔一段很短的固定时间，把收到的订单放在一起，用一个统一的价格成交。讲订单簿时介绍过开盘和收盘的集合竞价，这就是把它一天做成千上万次。同一批里，快一毫秒通常不再有用，做市程序的新报价和抢单者的订单在同一批里按价格比高低，竞争就从比速度变回比价格。图 2 的开关演示的正是这一点。这是一个设计提议，换成它会带来什么新问题，不在本课讨论之内。</p>
+<div class="quiz" id="q2" data-answer="1">
+  <p class="qq"><span class="qh">小题 2</span>在图 2 的默认设定里，做市程序和 3 家抢单公司都花钱换上了更快的线路，换完之后四家仍然一样快。下面哪个说法对？</p>
+  <ul class="opts"><li>做市程序被抢先的机会降到零，价差可以收窄</li><li>做市程序被抢先的机会还是四分之三，价差不会因此收窄；如果线路的钱也要从价差里赚回来，价差还要更宽</li><li>普通投资者付的价差一定变窄，因为市场变快了</li></ul>
+  <p class="qhint" hidden><b>提示：</b>谁先到，取决于绝对速度，还是彼此之间的相对速度？</p>
+  <p class="qans" hidden><b>答案：</b>B。四家同时变快，相对速度没变，谁先到仍然全凭运气。被抢先的损失不变，线路开销又多了一笔，这就是囚徒困境：每家单独看都该买，合起来大家都没得到好处。</p>
+</div>
+</section>
+
+<section id="s5" aria-labelledby="h-s5"><h2 id="h-s5" tabindex="-1"><span class="hn">第 05 节</span>价差确实变窄了</h2>
+<p>讲到这里，高频交易像是一种税。可另一组证据说，它也让交易变便宜了。</p>
+<p>亨德肖特、琼斯与门克维尔德用的正是开头那次纽约证券交易所的改动。自动报价在 2003 年分批推开，有的股票先改，有的后改，正好可以当作一次自然实验。他们发现，对大公司股票，算法交易增加以后，报价价差和有效价差都变窄了；变窄主要是因为逆向选择的部分变小了，报价本身包含了更多信息。一个出乎他们意料的发现是，刚改完的那段时间，做市一方的收入反而增加，显示早到的算法一度有定价能力；更长的时间里，这部分收入又下降了。对小公司股票，他们没有找到显著的效果。</p>
+<p>门克维尔德研究的那家公司进场以后，Chi-X 在这些股票上的成交份额从最初的百分之一二，一个月左右跳到两位数；同一时期，这些股票的价差下降了约一半。布罗加德、亨德肖特与赖尔登用纳斯达克 2008 至 2009 年标明了高频交易者身份的数据发现，高频交易者总体上顺着价格的长期变动方向交易，逆着短暂的偏离交易，让价格更准；这主要靠他们主动去成交别人报价的那部分订单。他们挂出来等人成交的那部分订单，则遭受了逆向选择。他们主动交易的方向，与宏观数据公布、全市场的价格变动、订单簿的买卖失衡这些公开信息相关。</p>
+<p>最后这句话把两组证据接在了一起。同一种速度有两种用法：挂单做市时，快让它能更早撤掉过时的报价，敢把价差报得更窄；主动出击时，快让它能抢走别人过时的报价，这正是延迟套利。两组证据并不互相否定。布迪什等人也写明，他们并不是说今天的价差比高频交易出现以前更宽，而是说，因为被抢先的成本，今天的价差比本来可以做到的更宽。</p>
+</section>
+
+<section id="s6" aria-labelledby="h-s6"><h2 id="h-s6" tabindex="-1"><span class="hn">第 06 节</span>2010 年 5 月 6 日，下午两点半</h2>
+<p>平时，高频做市商把价差压得很窄。2010 年 5 月 6 日下午，许多美国股票和股指产品在几分钟里暴跌，又几乎同样快地涨了回来，这十几分钟后来被叫作<strong>闪崩</strong>（Flash Crash）。SEC 和 CFTC 的联合工作人员报告，把流动性在压力下的样子一分钟一分钟地记了下来。下面的时间都是纽约时间。</p>
+<p>那天美国市场一开盘就不平静，欧洲债务危机的消息让人紧张。到下午，主要股指已比前一天收盘跌了 4% 以上。2:32，一家共同基金公司开始卖出 75,000 张 E-mini 合约，价值约 41 亿美元，为已持有的股票做对冲。执行交给一个程序：按前一分钟全市场成交量的 9% 往外卖，不管价格，也不管时间。上一次卖出同样的数量，这家机构花了 5 个多小时；这一次，程序在 20 分钟左右就卖完了。</p>
+<p>先接手的，有高频交易者和其他中间商，也有期货市场里的买家和跨市场套利者。高频交易者一度攒下约 3,300 张的净多头，2:41 到 2:44 之间又主动卖出约 2,000 张，把仓位降回来。成交量随之暴涨，而那个程序把成交量当作信号，卖得更快了。这四分钟里，E-mini 跌了约 3%。</p>
+<p>接下来的一段，报告叫它「烫手山芋」。2:45:13 到 2:45:27 这十几秒里，高频交易者之间成交了 27,000 多张合约，约占全部成交量的 49%，净买入却只有约 200 张：同一批合约在他们之间飞快地传来传去，没有人真正把它接住。买方的挂单深度跌到约 5,800 万美元，不到当天早上的 1%，价格又跌了 1.7%。2:45:28，芝加哥商业交易所的系统自动把 E-mini 的交易暂停 5 秒。恢复交易后，价格稳住，开始回升。</p>
+<p>股票市场的第二场危机跟着到来。许多做市商的程序设有自动暂停，价格骤变时先停下来，让人判断：行情数据会不会错了？风险限额还够不够？成交会不会事后被取消？系统扛不扛得住近十倍的成交量？是不是发生了什么自己还不知道的大事？判断的结果，有的拉宽了价差，有的减少了挂单，相当多的干脆完全退出。平时自己承接散户订单的批发做市商，把订单大量转送到交易所，去争抢正在消失的买盘。</p>
+<p>结果是一些股票的订单簿空了。按市价卖出的订单找不到买家，只好成交在<strong>存根报价</strong>（stub quote）上。通俗地讲，存根报价是做市商为了满足「始终双边报价」的义务，挂在离市价极远处、本不打算成交的报价，比如 1 美分的买价、10 万美元的卖价。埃森哲的买价在 2:47:47 到 2:47:54 这 7 秒里从约 30 美元落到 1 美分。2:40 到 3:00 之间，300 多只证券的 2 万多笔成交，价格偏离 2:40 时的水平 60% 以上，事后全部取消。到 3 点左右，多数证券已回到正常价格。</p>
+<figure class="pf" id="fig3" aria-labelledby="fig3-t">
+  <figcaption class="pf-hd"><span class="flab">图 3</span><span id="fig3-t">那十几分钟</span><span class="kind">史实</span></figcaption>
+  <p class="pf-desc">2010 年 5 月 6 日下午，纽约时间。节点间距不按时间比例，没有画任何价格曲线</p>
+  <div class="pf-stage f3">
+    <div class="f3-col em"><p class="f3-h">E-mini 期货<small>芝加哥</small></p>
+      <ol class="tl">
+        <li><span class="tl-t">2:32</span><div class="tl-b"><p class="tl-h">卖出程序启动</p><p class="tl-p">75,000 张 E-mini，约 41 亿美元；按前一分钟成交量的 9% 卖出，不看价格，也不看时间</p></div></li>
+        <li><span class="tl-t">2:41–2:44</span><div class="tl-b"><p class="tl-h">高频交易者转身卖出</p><p class="tl-p">此前一度净多约 3,300 张，这几分钟卖出约 2,000 张；四分钟里价格跌约 3%</p></div></li>
+        <li class="big"><span class="tl-t">2:45:13–2:45:27</span><div class="tl-b"><p class="tl-h">烫手山芋</p><p class="tl-p">高频交易者之间成交 27,000 多张，约占 49%，净买入只有约 200 张；买方挂单深度约 5,800 万美元，不到早上的 1%</p></div></li>
+        <li><span class="tl-t">2:45:28</span><div class="tl-b"><p class="tl-h">交易自动暂停 5 秒</p><p class="tl-p">芝加哥商业交易所的系统触发</p></div></li>
+        <li><span class="tl-t">2:45:33</span><div class="tl-b"><p class="tl-h">恢复交易</p><p class="tl-p">价格稳住，开始回升</p></div></li>
+      </ol>
+    </div>
+    <p class="f3-link"><span>跨市场套利者买期货、卖股票，把卖压传到股市</span></p>
+    <div class="f3-col st"><p class="f3-h">股票<small>美国各交易场所</small></p>
+      <ol class="tl">
+        <li><span class="tl-t">约 2:45</span><div class="tl-b"><p class="tl-h">做市程序自动暂停</p><p class="tl-p">有的拉宽价差，有的减少挂单，相当多完全退出；批发做市商把散户订单大量转送交易所</p></div></li>
+        <li class="big"><span class="tl-t">2:47:47–2:47:54</span><div class="tl-b"><p class="tl-h">埃森哲的买价</p><p class="tl-p">7 秒里从约 30 美元落到 1 美分</p></div></li>
+        <li><span class="tl-t">2:40–3:00</span><div class="tl-b"><p class="tl-h">成交在离谱的价格上</p><p class="tl-p">300 多只证券的 2 万多笔成交，偏离 2:40 时的价格 60% 以上，事后全部取消</p></div></li>
+        <li><span class="tl-t">约 3:00</span><div class="tl-b"><p class="tl-h">多数证券回到正常价格</p></div></li>
+      </ol>
+    </div>
+  </div>
+  <details class="tbl"><summary>表格：两个市场的几个时刻</summary><div class="tblw"><table class="bs"><thead><tr><th>市场</th><th>时刻</th><th>发生了什么</th></tr></thead><tbody>
+    <tr><td>E-mini 期货</td><td class="n">2:32</td><td>卖出程序启动：75,000 张 E-mini，约 41 亿美元；按前一分钟成交量的 9% 卖出，不看价格，也不看时间</td></tr>
+    <tr><td>E-mini 期货</td><td class="n">2:41–2:44</td><td>高频交易者转身卖出：此前一度净多约 3,300 张，这几分钟卖出约 2,000 张；四分钟里价格跌约 3%</td></tr>
+    <tr><td>E-mini 期货</td><td class="n">2:45:13–2:45:27</td><td>烫手山芋：高频交易者之间成交 27,000 多张，约占 49%，净买入只有约 200 张；买方挂单深度约 5,800 万美元，不到早上的 1%</td></tr>
+    <tr><td>E-mini 期货</td><td class="n">2:45:28</td><td>交易自动暂停 5 秒：芝加哥商业交易所的系统触发</td></tr>
+    <tr><td>E-mini 期货</td><td class="n">2:45:33</td><td>恢复交易：价格稳住，开始回升</td></tr>
+    <tr><td>股票</td><td class="n">约 2:45</td><td>做市程序自动暂停：有的拉宽价差，有的减少挂单，相当多完全退出；批发做市商把散户订单大量转送交易所</td></tr>
+    <tr><td>股票</td><td class="n">2:47:47–2:47:54</td><td>埃森哲的买价：7 秒里从约 30 美元落到 1 美分</td></tr>
+    <tr><td>股票</td><td class="n">2:40–3:00</td><td>成交在离谱的价格上：300 多只证券的 2 万多笔成交，偏离 2:40 时的价格 60% 以上，事后全部取消</td></tr>
+    <tr><td>股票</td><td class="n">约 3:00</td><td>多数证券回到正常价格</td></tr>
+  </tbody></table></div></details>
+  <p class="pf-note">依据 CFTC 与 SEC 联合工作人员报告（2010 年 9 月 30 日）。报告里的时间是纽约时间</p>
+</figure>
+<p>做市商为什么在那一刻集体撤退？他们列出的理由里，好几条说的是同一件事：价格这样动，也许是因为发生了自己还不知道的事，这时候肯来跟自己成交的人，可能正是知道的那一方。这就是逆向选择。讲 1987 年股灾时说过的流动性幻觉在这里又出现了一次：平时足够接住少数卖单的流动性，在人人同时想卖时并不存在。不同的是，登记的做市商还有一条报价义务，可这条义务只要求有报价，不要求报价离市价多近，撤退的做市商就把报价挂到了 1 美分；没有登记的高频交易者，连这一条也没有。</p>
+<div class="quiz" id="q3" data-answer="1">
+  <p class="qq"><span class="qh">小题 3</span>判断：2:45:13 到 2:45:27 之间，E-mini 的成交量极大，说明那几秒的流动性很好，大卖单很容易被接住。</p>
+  <ul class="opts"><li class="add">对</li><li class="add">错</li></ul>
+  <p class="qhint" hidden><b>提示：</b>那十几秒里，高频交易者成交了多少张？净买入了多少张？买方的挂单还剩多少？</p>
+  <p class="qans" hidden><b>答案：</b>错。高频交易者之间成交了 27,000 多张，净买入只有约 200 张，买方深度不到早上的 1%。成交量大，是因为同一批合约被来回传递，不是因为有人在接卖单。报告的教训之一正是：在剧烈波动时，成交量大并不能可靠地说明流动性好。那个按成交量卖出的程序，恰恰被这个信号带着越卖越快。</p>
+</div>
+</section>
+
+<section id="s7" aria-labelledby="h-s7"><h2 id="h-s7" tabindex="-1"><span class="hn">第 07 节</span>那个下午该怪谁</h2>
+<p>联合报告的结论是一个链条：压力之下，一个不看价格的大卖单程序，和各种算法交易策略相互作用，迅速耗尽了流动性。报告没有说是高频交易者引发了闪崩。后来的研究和案件，从不同方向补充了这幅图。</p>
+<p>报告写 E-mini 的部分，部分依据了基里连科等四位研究者的初步分析。他们 2010 年的工作论文写道，高频交易者没有引发闪崩，但他们面对异常卖压的反应加剧了波动。七年后在期刊上正式发表时，措辞收得更窄：被归为高频交易者的那批中间商，在价格下跌时交易模式没有改变；而其他做市的中间商在那天改变了。所有中间商合起来的净存货从没超过 6,000 张，比那笔 75,000 张的卖单小一个数量级。研究者的解读是，这些中间商承担风险的能力本来就有限。</p>
+<p>布罗加德等六位研究者看的是更广的样本：单只股票出现极端价格变动时，高频交易者平均而言站在另一边，承接别人造成的买卖失衡；可当许多只股票同时出现极端变动时，他们主动成交的需求超过了提供的流动性。2010 年 5 月 6 日那种许多股票一起下跌的情形，属于后一种。</p>
+<p>2015 年 4 月，CFTC 起诉了住在英国的个人交易者萨劳，指控他从 2009 年起用改装的程序，在 E-mini 订单簿上离最优价几档远的地方挂出一串巨额卖单，制造卖压，又在成交前撤掉。这种挂出并不打算成交的订单、制造假买卖压力的做法，叫<strong>幌骗</strong>（spoofing）。2016 年，他在刑事案中承认幌骗和电信欺诈各一项罪名；在 CFTC 的民事案里，他接受法院的同意令，承认 5 月 6 日他的分层挂单程序运行了 4 个多小时，订单改了 8 万 1 千多次，只成交 81 张，占卖方挂单的 20% 到 29%，助长了极端的订单簿失衡。这些挂单在纽约时间 2:40 撤掉，就在最陡的那几分钟开始之前。2010 年的联合报告里没有出现他。</p>
+<p>这几种说法并不需要选一个。一个问题是谁按下了开关，另一个问题是为什么一个开关就能让价格在几分钟里塌下去又弹回来。前一个问题，有一笔对冲卖单，后来又多了一个承认助长了失衡的交易者；后一个问题的答案，在这一课前面已经看到：没有义务的流动性提供者，在看不清的时候会先离开。</p>
+</section>
+
+<section id="s8" aria-labelledby="h-s8"><h2 id="h-s8" tabindex="-1"><span class="hn">第 08 节</span>事后补上的规矩</h2>
+<p>5 月 6 日之后，SEC 和交易所补了几条规矩。存根报价在 2010 年 12 月 6 日起被禁止：做市商的报价必须落在全国最优报价附近，对标普 500、罗素 1000 成分股等在常规时段为 8% 以内。单只股票先试行了 5 分钟内涨跌 10% 就暂停交易 5 分钟的熔断，2012 年 SEC 又批准了讲正反馈时提过的涨跌限制价带。哪些异常成交会被取消，也定了更客观的标准，因为报告发现，不知道成交会不会被取消，本身就让人不敢提供流动性。</p>
+<p>这些规矩能做的有限。它们可以要求报价不要离谱，可以在价格失控时让时间停一下，芝加哥那 5 秒的暂停说明这样做有用；但它们不能要求谁在看不清的时候把大量订单挂出来。</p>
+</section>
+
+<section id="s9" aria-labelledby="h-s9"><h2 id="h-s9" tabindex="-1"><span class="hn">第 09 节</span>最慢的订单最受欢迎</h2>
+<p>讲交易成本时留下过一个问题：美国零售券商把九成以上要求马上成交的散户订单交给少数几家批发做市商，这对散户是好是坏？这一课的逻辑提供了一个入口。</p>
+<p>SEC 在 2022 年 12 月的提案说明里写道，散户订单之所以流向批发做市商，是因为它们给流动性提供者带来的逆向选择成本更低。用这一课的话说，散户订单是最不会「狙击」做市商的订单：不比它快，也很少比它知道得多。对着这样的订单，做市商可以报更好的价，这是批发做市商能给出价格改善的原因。</p>
+<p>争论在于改善给得够不够。SEC 根据交易数据估计，批发做市商给的价格改善没有完全反映低得多的成本，差额约为每成交一美元 1.08 个基点，一年约 15 亿美元。它提议让这类订单先进入 100 到 300 毫秒的公开竞价，让别的机构也能来报价。这是 SEC 自己的估计。提案在 2025 年 6 月被撤回，SEC 表示不打算据此出台最终规则。券商因把订单送到某处而收到的报酬，在美国规则里叫<strong>订单流付费</strong>（payment for order flow），交易确认书上要写明是否收取。它对散户是好是坏，本课不下结论；但要看懂这场争论，先要看懂一张订单为什么因为「慢」而值钱。</p>
+<aside class="cn" aria-label="中国对照"><b>中国对照 · 程序化交易与「高频」的认定</b><p>SEC 在 2010 年说，高频交易还没有明确的定义。中国内地走了另一条路。证监会 2024 年 5 月 15 日发布《证券市场程序化交易管理规定（试行）》，同年 10 月 8 日施行，把程序化交易定义为通过计算机程序自动生成或者下达交易指令在证券交易所进行证券交易的行为，要求投资者「先报告、后交易」，并在报告、收费、交易监控上对高频交易实行差异化监管。</p><p>以上海证券交易所为例，它的实施细则 2025 年 4 月 3 日发布、7 月 7 日施行，按速度和数量认定高频交易：单个账户每秒申报、撤单合计最高达到 300 笔以上，或者全天合计最高达到 20,000 笔以上。被认定的投资者要额外报告服务器所在地、系统测试报告和故障应急方案；交易所对瞬时申报速率异常、频繁瞬时撤单等行为设了专门的监控标准；对高频交易收取更高流量费、撤单费的差异化收费方案，上交所当时表示将适时制定。</p><p>两种做法的出发点不同。美国的讨论多围绕价差、竞赛和市场设计；中国内地的规则直接从申报和撤单的频率入手，看的是速度本身对交易系统和交易秩序的影响。</p></aside>
+</section>
+
+<section id="s10" aria-labelledby="h-s10"><h2 id="h-s10" tabindex="-1"><span class="hn">第 10 节</span>回到那条光缆</h2>
+<p>三毫秒值几亿美元，是因为连续交易的订单簿一次只处理一条指令，而价格每变一次，就有一批报价在那一瞬间过时，谁先到，谁就拿走过时报价和新价值之间的差。</p>
+<p>算法交易和高频交易换掉了交易大厅里的专家，把报价的先后从几秒压到了几微秒。做市这门生意最古老的一条却没有变：报价的人要为被更快或更懂的对手占便宜付钱，这笔钱算进价差里，由所有来成交的人分摊。看不清的时候，谁都可以先撤，只是现在撤得更快。</p>
+</section>
+
+
+<section id="keys" class="keys" aria-labelledby="h-keys"><h2 id="h-keys" tabindex="-1">本课要点</h2>
+<ul><li>高频交易是算法交易里最快的部分。高频做市商和传统做市商一样靠价差赚钱、怕逆向选择，但家数多、存货小，一般没有报价义务。</li><li>连续交易一次只处理一条指令，公开消息一到，慢一步的报价就被抢走。延迟套利里没有谁知道得更多，逆向选择来自速度。</li><li>大家一起变快，谁先到仍凭运气，速度的开销最后落进价差；同一种速度也能用来更早撤掉过时报价，让价差变窄。</li><li>闪崩那天，成交量最大的时候，恰恰是能接住卖单的人最少的时候。</li><li>散户订单受批发做市商欢迎，是因为它们慢，也很少知道得更多。</li></ul></section>
+
+<section class="srcs" id="srcs" aria-labelledby="h-srcs"><h2 id="h-srcs" tabindex="-1">来源</h2>
+<ul><li>U.S. Commodity Futures Trading Commission and U.S. Securities and Exchange Commission, <em>Findings Regarding the Market Events of May 6, 2010: Report of the Staffs of the CFTC and SEC to the Joint Advisory Committee on Emerging Regulatory Issues</em>, September 30, 2010.</li><li>Eric Budish, Peter Cramton and John Shim, "The High-Frequency Trading Arms Race: Frequent Batch Auctions as a Market Design Response", <em>Quarterly Journal of Economics</em> 130(4), 2015, pp. 1547–1621（数字引自 2013 年 9 月工作论文版）.</li><li>Matteo Aquilina, Eric Budish and Peter O'Neill, "Quantifying the High-Frequency Trading 'Arms Race'", <em>Quarterly Journal of Economics</em> 137(1), 2022, pp. 493–564（工作论文版：Chicago BFI Working Paper No. 2020-86）.</li><li>Terrence Hendershott, Charles M. Jones and Albert J. Menkveld, "Does Algorithmic Trading Improve Liquidity?", <em>Journal of Finance</em> 66(1), 2011, pp. 1–33.</li><li>Albert J. Menkveld, "High Frequency Trading and the New Market Makers", <em>Journal of Financial Markets</em> 16(4), 2013, pp. 712–740（每笔利润数字引自 Tinbergen Institute Discussion Paper TI 11-076/2, 2011）.</li><li>Jonathan Brogaard, Terrence Hendershott and Ryan Riordan, "High-Frequency Trading and Price Discovery", <em>Review of Financial Studies</em> 27(8), 2014, pp. 2267–2306（工作论文版：ECB Working Paper No. 1602, 2013）.</li><li>Jonathan Brogaard, Allen Carrion, Thibaut Moyaert, Ryan Riordan, Andriy Shkilko and Konstantin Sokolov, "High Frequency Trading and Extreme Price Movements", <em>Journal of Financial Economics</em> 128(2), 2018, pp. 253–265.</li><li>Andrei Kirilenko, Albert S. Kyle, Mehrdad Samadi and Tugkan Tuzun, "The Flash Crash: High-Frequency Trading in an Electronic Market", <em>Journal of Finance</em> 72(3), 2017, pp. 967–998；早期版本 "The Flash Crash: The Impact of High Frequency Trading on an Electronic Market", working paper, December 10, 2010.</li><li>U.S. Securities and Exchange Commission, <em>Concept Release on Equity Market Structure</em>, Release No. 34-61358, January 2010, Section IV.B.</li><li>U.S. Securities and Exchange Commission, press release 2010-216, "SEC Approves New Rules Prohibiting Market Maker Stub Quotes", November 8, 2010；press release 2012-107, "SEC Approves Proposals to Address Extraordinary Volatility in Individual Stocks and Broader Stock Market", June 1, 2012.</li><li>U.S. Commodity Futures Trading Commission, Release No. 7156-15（April 21, 2015）与 Release No. 7486-16（November 17, 2016），<em>CFTC v. Nav Sarao Futures Limited PLC and Navinder Singh Sarao</em>；Release No. 7480-16（November 9, 2016）.</li><li>U.S. Securities and Exchange Commission, <em>Fact Sheet: Proposed Rule to Enhance Order Competition</em>, Release No. 34-96495, December 14, 2022；Withdrawal of Proposed Regulatory Actions, Release No. 33-11377, June 12, 2025.</li><li>17 CFR 240.10b-10（交易确认书；(d)(8) payment for order flow 的定义）.</li><li>中国证券监督管理委员会，《证券市场程序化交易管理规定（试行）》发布新闻稿，2024 年 5 月 15 日.</li><li>上海证券交易所，《上交所就正式发布程序化交易管理实施细则并就配套业务规则征求意见答记者问》，2025 年 4 月 3 日.</li></ul></section>
+    </article>
+
+    <aside class="notesR" aria-label="读图说明">
+      <div><b>读图</b><span class="sw" style="background:var(--ink);height:10px"></span>墨黑：不赚不亏的买价与卖价、普通投资者多付的钱<br><span class="sw" style="background:var(--vio2);height:10px"></span>紫色：被抢先输掉的钱<br><span class="sw" style="background:var(--lime);height:10px"></span>荧光：价差；时间线上最紧的时刻</div>
+      <div><b>史实与模型</b>北岭电池是虚构的公司，图 2 的报价、每 100 件事的构成、消息大小和来抢的家数都是本课的假设，模型只含被抢先这一项成本，不代表任何真实股票的价差。图 1 依据交易所规则与研究文献的概括；开场与图 3 的数字取自论文引用的报道和 CFTC 与 SEC 的联合报告，只标单个数字，没有画曲线</div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site"><div class="w">
+  <div class="row"><b style="color:var(--ink)">MarketPilot</b><span>S10-02</span></div>
+  <p class="credits"><b>图片来源</b> 开场与课内各图均为原创。开场的造价与通信时间是布迪什、克拉姆顿与沈（The High-Frequency Trading Arms Race，2015）开头引用的报道数字；图 2 的北岭电池报价、消息与抢单者都是本课的教学假设；图 3 的时刻与数字取自 CFTC 与 SEC 联合工作人员报告（Findings Regarding the Market Events of May 6, 2010，2010 年 9 月 30 日），没有画出任何价格、指数或成交量的走势</p>
+</div></footer>
+
+<button class="totop" id="totop" type="button" aria-label="回到顶部" title="回到顶部（长按可拖动，双击复位）">
+  <svg class="ring" viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="31" r="28"/></svg>
+  <svg class="ico-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  <svg class="ico-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg>
+</button>
+<div class="totop-tip" id="totop-tip" role="status" aria-live="polite"></div>
+
+<script src="../../assets/totop.js"></script>
+<script src="data.js"></script>
+<script src="steps.js"></script>
+<script src="lesson.js"></script>
+<script src="../S02-02/reader.js"></script>
+</body>
+</html>

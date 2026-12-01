@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>汇率到底是什么东西的价格？ · S10-06 · MarketPilot</title>
+<meta name="description" content="MarketPilot S10-06：北岭电池一张一年后付款的日元发票。远期汇率怎样由即期和两种利率钉住，2008 年以后抛补利率平价为什么留下一条缝，非抛补利率平价与远期溢价之谜，购买力平价回归得多慢，汇率模型为什么难胜过随机游走，以及 1992 年英镑退出欧洲汇率机制的那一天。">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2212%22 fill=%22%23D4FF3A%22 stroke=%22%23111827%22 stroke-width=%227%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<a class="skip" href="#lesson-body">跳到正文</a>
+
+<header class="top"><div class="w">
+  <a class="logo" href="../../"><i></i>MarketPilot</a>
+  <nav class="mainnav" aria-label="主导航">
+    <a href="../../">首页</a>
+    <a href="../../#courses" aria-current="page">课程</a>
+    <a href="../../#stories">故事</a>
+  </nav>
+  <a class="sbtn" href="../../?search=" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>搜索</span></a>
+</div>
+<div class="rprog" aria-hidden="true"><i id="rprog"></i></div>
+</header>
+
+<main class="w" id="main">
+  <div class="crumb"><a href="../../#courses">课程</a><span>/</span><a href="../../#layer-4">第四层 现代市场与独立判断</a><span>/</span><a href="../../#S10">S10 现代市场结构与全球联系</a><span>/</span>第 6 课</div>
+
+  <section class="lhero" aria-labelledby="lesson-title">
+    <div class="card l">
+      <div class="lab">MarketPilot · S10 现代市场结构与全球联系 · 第 6 课</div>
+      <h1 id="lesson-title">汇率到底是什么东西的价格？</h1>
+      <p class="q">即期汇率、远期汇率与各国利率、物价之间有什么关系？这些关系能在多大程度上预测汇率？</p>
+      <p class="goal"><b>学习目标</b>能用两种利率从即期汇率算出远期汇率，并分清抛补利率平价、非抛补利率平价和购买力平价各自说了什么、能预测多少</p>
+    </div>
+    <figure class="ph has-photo" aria-labelledby="ph-sub">
+      <img class="ph-img" src="https://upload.wikimedia.org/wikipedia/commons/9/9d/Morgenthau_Bretton_Woods_opening_1944.jpg" width="706" height="572" alt="会场里坐满了代表，一个人站在台前讲话">
+      <span class="ph-shade" aria-hidden="true"></span>
+      <p class="ph-date">1944　布雷顿森林</p>
+      <p class="ph-big">汇率有时由各国<em>坐下来谈定</em>，<br>更多时候由市场<em>每天报出</em></p>
+      <p class="ph-sub" id="ph-sub">它和利率、物价是什么关系，又能预测多少？这一课从一张一年后付款的日元发票讲起</p>
+      <figcaption class="ph-cap"><a href="https://commons.wikimedia.org/wiki/File:Morgenthau_Bretton_Woods_opening_1944.jpg" rel="noopener">布雷顿森林会议开幕，美国财政部长摩根索向各国代表致辞，1944 年 · 美国国家档案馆</a></figcaption>
+    </figure>
+  </section>
+
+  <div class="card reader">
+    <nav class="ltoc" aria-label="本课章节">
+      <div class="lab">本课 8 节</div>
+      <ol id="toc">
+        <li><a href="#s1"><span class="n">01</span>一张一年后付款的日元发票</a></li>
+        <li><a href="#s2"><span class="n">02</span>两条路，同一笔日元</a></li>
+        <li><a href="#s3"><span class="n">03</span>2008 年以后，缝没有合上</a></li>
+        <li><a href="#s4"><span class="n">04</span>远期不是预测，那预测在哪里</a></li>
+        <li><a href="#s5"><span class="n">05</span>一篮子东西的价格</a></li>
+        <li><a href="#s6"><span class="n">06</span>和「今天的价」比一比</a></li>
+        <li><a href="#s7"><span class="n">07</span>1992 年 9 月 16 日：守住一个价要付什么</a></li>
+        <li><a href="#s8"><span class="n">08</span>签，还是不签</a></li>
+        <li><a href="#keys"><span class="n">··</span>本课要点</a></li>
+        <li><a href="#srcs"><span class="n">··</span>来源</a></li>
+      </ol>
+    </nav>
+
+    <article id="lesson-body" tabindex="-1">
+<section id="s1" aria-labelledby="h-s1"><h2 id="h-s1" tabindex="-1"><span class="hn">第 01 节</span>一张一年后付款的日元发票</h2>
+<p>北岭电池向一家日本供应商订了一条涂布生产线，合同写明：一年后交货，同时付款 15.15 亿日元。下面的数字都是为这一课设的假设，为了好算取了整数。</p>
+<p>公司账上是美元。一年后日元是贵是便宜，谁也说不准，财务部于是去问银行。银行给了两个报价。今天就换，1 美元换 156 日元；今天签约、一年后交割，1 美元换 151.5 日元。前一个叫<strong>即期汇率</strong>（spot exchange rate），通俗地讲，是现在一手交钱、一手交货的价格。后一个叫<strong>远期汇率</strong>（forward exchange rate），是今天把价格定下、将来才交割的价格。讲期货的来历时说过远期合约：先把将来的买卖谈定。远期汇率就是一份货币的远期合约上写的价格。</p>
+<p>这一课的汇率都写成「1 美元换多少日元」。数字变大，是美元变贵、日元变便宜；数字变小，反过来。</p>
+<p>按远期价，这张发票要花 15.15 亿 ÷ 151.5 = 1,000 万美元。财务部的人盯着两个数看了一会儿：一年后的价格，1 美元只换 151.5 日元，比今天少换 4.5 日元，等于日元贵了约 3%。银行是不是认为日元会升值？如果它真这样看，为什么还肯把这个价格锁给我们？</p>
+</section>
+
+<section id="s2" aria-labelledby="h-s2"><h2 id="h-s2" tabindex="-1"><span class="hn">第 02 节</span>两条路，同一笔日元</h2>
+<p>财务部要的，是一年后手里正好有 15.15 亿日元。除了签远期合约，还有第二条路。</p>
+<p><strong>假设</strong>一年期的美元利率是 4%，日元利率是 1%，借和存都按这个利率。今天借入 961.5 万美元，按 156 换成 15 亿日元，存进日本的银行。一年后，日元存款连本带息正好是 15 亿 × 1.01 = 15.15 亿，拿去付发票；美元借款要还 961.5 万 × 1.04 = 1,000 万美元。</p>
+<div class="tblw"><table class="bs"><thead><tr><th>一年后</th><th>第一条路：签远期</th><th>第二条路：借美元、换日元、存一年</th></tr></thead><tbody><tr><td>收到的日元</td><td>15.15 亿</td><td>15.15 亿</td></tr><tr><td>付出的美元</td><td>1,000 万</td><td>1,000 万（还借款）</td></tr><tr><td>今天要动用的钱</td><td class="n">0</td><td>0（借来的钱全部换成了日元）</td></tr></tbody></table></div>
+<p>两条路一年后的结果一模一样，今天都不用掏一分钱。讲期权定价时用过同一个办法：用别的东西搭出一个和它分毫不差的复制组合，两样东西结果相同，价格就必须相同，否则就有无风险的套利。这里的复制组合是一笔美元借款加一笔日元存款，所以远期汇率必须是 151.5。</p>
+<p>写成一般的式子：</p>
+<p><strong>远期汇率 = 即期汇率 × (1 + 日元利率) ÷ (1 + 美元利率)</strong></p>
+<p>156 × 1.01 ÷ 1.04 = 151.5。这个关系叫<strong>抛补利率平价</strong>（covered interest parity，CIP）。「抛补」指的是汇率风险已经用远期合约盖住了：两条路都锁定了结果，谁也不必押汇率的方向。通俗地讲，远期汇率比即期低多少、高多少，只由两种货币的利差决定。</p>
+<figure class="pf" id="fig1" aria-labelledby="fig1-t">
+  <figcaption class="pf-hd"><span class="flab">图 1</span><span id="fig1-t">两条路，同一笔日元</span><span class="kind model">简化例子</span></figcaption>
+  <p class="pf-desc">点「下一步」，先签远期，再一步步搭出第二条路，看一年后两边是不是一样</p>
+  <div class="pf-stage f1">
+    <div class="f1-hd" aria-hidden="true"><span></span><span>今天</span><span>这一年</span><span>一年后</span></div>
+    <div class="f1-path p1" data-s="1">
+      <p class="f1-name"><b>第一条路</b>签远期</p>
+      <div class="f1-c now"><p class="f1-it" data-s="2">签约：1 美元换 <b>151.5</b> 日元<small>今天不付钱</small></p></div>
+      <div class="f1-c mid"><p class="f1-it dim" data-s="2">什么都不用做</p></div>
+      <div class="f1-c end"><p class="f1-it usd" data-s="2">付 <b>1,000 万</b>美元</p><p class="f1-it yen" data-s="2">收 <b>15.15 亿</b>日元</p></div>
+    </div>
+    <div class="f1-path p2" data-s="1">
+      <p class="f1-name"><b>第二条路</b>借美元、换日元、存一年</p>
+      <div class="f1-c now"><p class="f1-it" data-s="3">借入 <b>961.5 万</b>美元</p><p class="f1-it" data-s="4">按 156 换成 <b>15 亿</b>日元<small>借来的钱全部换掉，今天不掏钱</small></p></div>
+      <div class="f1-c mid"><p class="f1-it" data-s="5">日元存一年<small>15 亿 × 1.01</small></p></div>
+      <div class="f1-c end"><p class="f1-it usd" data-s="3">还借款 <b>1,000 万</b>美元<small>961.5 万 × 1.04</small></p><p class="f1-it yen" data-s="5">取出 <b>15.15 亿</b>日元</p></div>
+    </div>
+    <p class="f1-eq" data-s="6">结果相同，所以远期必须是 156 × 1.01 ÷ 1.04 = <b>151.5</b></p>
+  </div>
+  <div class="pf-now" aria-live="polite"></div>
+  <div class="pf-ctrl"><button type="button" data-a="prev">上一步</button><button type="button" class="pri" data-a="next">下一步</button><button type="button" data-a="again">重来</button><span class="cnt"></span></div>
+  <ol class="pf-steps"></ol>
+  <details class="tbl"><summary>表格：一年后两条路的结果</summary><div class="tblw"><table class="bs"><thead><tr><th>一年后</th><th>第一条路：签远期</th><th>第二条路：借美元、换日元、存一年</th></tr></thead><tbody>
+    <tr><td>收到的日元</td><td class="n">15.15 亿</td><td class="n">15.15 亿</td></tr>
+    <tr><td>付出的美元</td><td class="n">1,000 万</td><td>1,000 万（还借款）</td></tr>
+    <tr><td>今天要动用的钱</td><td class="n">0</td><td>0（借来的钱全部换成了日元）</td></tr>
+  </tbody></table></div></details>
+  <p class="pf-note">本课假设：即期 1 美元换 156 日元，一年期美元利率 4%、日元利率 1%，借和存同一利率，不计买卖价差</p>
+</figure>
+<p>现在回到财务部的疑问。远期价里日元贵了约 3%，是因为日元存款一年只多给 1%，美元借款一年要多付 4%。把日元留在手里等一年，比把美元留在手里等一年少赚 3 个点；远期合约把这 3 个点折进了价格。期货里管这叫持有成本：期货价大约等于现货价加上持有它的利息。货币的远期是同一个道理，只不过持有的东西本身也付利息，两种利息相抵之后的差额，就是远期与即期之间的距离。</p>
+<p>所以银行报出 151.5，并不需要对日元有任何看法。它可以和财务部签下远期，再在自己账上走一遍第二条路，把风险对冲掉。哪天联储调整政策利率，美元利率跟着变，这个远期价也会跟着变，哪怕汇率本身一动不动。</p>
+<p>远期也不总是比即期「少换」。方向取决于哪边的利率高：<strong>假设</strong>某种货币的一年期利率是 7%，即期 1 美元换 10 个单位，美元利率仍是 4%，远期就是 10 × 1.07 ÷ 1.04 ≈ 10.29，一年后 1 美元能换得更多。利率高的那种货币，在远期上总是更便宜。还有一处要补上：现实里借钱的利率高于存钱的利率，换汇也有买卖价差，无套利钉住的不是一个点，而是一段很窄的区间。</p>
+<div class="quiz" id="q1" data-answer="1">
+  <p class="qq"><span class="qh">小题 1</span>另一家银行报出的一年期远期是 1 美元换 153 日元，即期和两种利率都不变。对北岭电池来说，和走第二条路相比，签这家银行的远期能省下多少美元？</p>
+  <ul class="opts"><li>约 4.5 万美元</li><li>约 9.8 万美元</li><li>约 15 万美元</li><li>一分不省，因为远期只是预测</li></ul>
+  <p class="qhint" hidden><b>提示：</b>按 153 算，15.15 亿日元要付多少美元？第二条路的成本是 1,000 万美元。</p>
+  <p class="qans" hidden><b>答案：</b>B。15.15 亿 ÷ 153 ≈ 990.2 万美元，比 1,000 万少约 9.8 万。这样的报价不会长久：任何人都可以按 153 买入日元远期，同时借日元、换成美元存一年，一年后用存款按 153 买回日元还债，白赚这笔差价，而这些买卖会把远期价推回 151.5。</p>
+</div>
+</section>
+
+<section id="s3" aria-labelledby="h-s3"><h2 id="h-s3" tabindex="-1"><span class="hn">第 03 节</span>2008 年以后，缝没有合上</h2>
+<p>照上一节的推理，远期价偏离 151.5 一点点，就会有人来套利，偏离很快被抹平。2008 年以前，大体就是这样。杜文欣、泰珀与韦尔德朗研究了十种主要货币兑美元的远期，发现危机前三个月期限的偏离几乎为零。按他们的说法，那时全球大银行积极地跨币种套取融资成本的差额，这个平价就是靠它们维持的。</p>
+<p>衡量偏离的那个数，叫<strong>交叉货币基差</strong>（cross-currency basis），通俗地讲，就是实际的远期价离抛补利率平价算出来的价差多远，折成年利率来表示。危机最紧张的时候偏离很大，这不奇怪：银行彼此不敢借钱。奇怪的是危机过去以后。2010 到 2016 年，十种货币三个月期限的基差，按绝对值平均约 0.24 个百分点；日元的基差一直是负的，五年期限平均约 −0.62 个百分点。研究者怀疑是信用风险作怪，换成以证券作抵押的回购利率，又换成由德国政府担保的开发银行发行的债券，偏离依然存在；扣掉交易成本，仍有平均每年约 0.09 到 0.2 个百分点的无风险利润。</p>
+<details class="more"><summary>展开：这组证据是怎样做出来的</summary><p>基差的定义：直接借美元的利率，减去借另一种货币、再用远期换回美元得到的「合成美元利率」。为零时平价成立；为负时，借美元、投资另一种货币并卖出远期可以获利，为正时反过来。论文的基准算法使用各国银行间拆借利率（Libor 及各地对应利率），三个月期限由即期与远期报价算出，五年期限直接取交叉货币互换的报价。</p><p>2000 到 2006 年，三个月基差的各币种均值在 ±0.07 个百分点之内，统计上与零没有差别。2010 到 2016 年，五年期限的基差按绝对值平均约 0.27 个百分点；日元三个月期限平均约 −0.26 个百分点。2015 年底，日元五年期的基差接近 −0.9 个百分点，比当时日美两国五年期银行间利率之差（约 −0.7 个百分点）还大。</p><p>改用一般担保品回购利率后，日元、瑞士法郎、丹麦克朗的回购基差持续为负；改用德国复兴信贷银行以不同货币发行的债券，欧元、瑞士法郎、日元的基差显著不为零。季末效应在 2015 年 1 月以后更强，那时欧洲银行开始按季末时点计算并公开披露杠杆率。论文还发现，高利率货币的基差倾向于为正，低利率货币倾向于为负。</p><p>本课读的是 2017 年 2 月的工作论文版，数字取自其中的表 1 与正文；正式发表于 2018 年。</p></details>
+<p>负的基差落到北岭电池头上，是什么样子？<strong>假设</strong>日元的基差是 −0.2 个百分点，相当于在式子里把日元利率从 1% 换成 0.8%：远期价是 156 × 1.008 ÷ 1.04 = 151.2。按这个价买 15.15 亿日元，要付约 1,002 万美元，比平价多出约 2 万。</p>
+<p>那一边就有一笔套利。一家银行按 151.2 和北岭电池签远期，同时走一遍第二条路：借 961.5 万美元、换成日元存一年，一年后把 15.15 亿日元交给北岭电池，收回约 1,002 万美元，还掉 1,000 万的借款，剩下约 1.98 万美元。没有汇率风险，借款和存款也都可以选几乎没有信用风险的那一种。</p>
+<p>钱摆在那里，为什么没人捡？研究者的解释落在银行的资产负债表上。这笔交易要先借 961.5 万美元、再存 15 亿日元，银行的资产和负债同时变大。危机以后的杠杆率要求不看资产风险高低，只看规模：按巴塞尔协议 III，资本至少要占全部敞口的 3%。按 3% 算，这笔交易要占用约 28.8 万美元资本，1.98 万美元的利润，资本回报约 6.9%。研究者粗算过：如果银行要求资本每年赚 10%，基差至少要到 3% × 10% = 0.3 个百分点，才值得做。0.2 个百分点的缝，就这样留在了那里。</p>
+<figure class="pf" id="fig2" aria-labelledby="fig2-t">
+  <figcaption class="pf-hd"><span class="flab">图 2</span><span id="fig2-t">一条缝值不值得补</span><span class="kind model">教学模型</span></figcaption>
+  <p class="pf-desc">数字为本课假设；10% 目标与 3% 的粗算来自杜文欣等人的论文</p>
+  <div class="ctl f2-ctl">
+    <span class="sg"><span class="sgl" id="fig2-x-l">日元基差（个百分点）</span><span class="seg" role="radiogroup" aria-labelledby="fig2-x-l"><button type="button" role="radio" data-v="0" aria-checked="false" tabindex="-1">0</button><button type="button" role="radio" data-v="-0.001" aria-checked="false" tabindex="-1">−0.1</button><button type="button" role="radio" data-v="-0.002" aria-checked="true" tabindex="0">−0.2</button><button type="button" role="radio" data-v="-0.003" aria-checked="false" tabindex="-1">−0.3</button><button type="button" role="radio" data-v="-0.005" aria-checked="false" tabindex="-1">−0.5</button></span></span>
+    <span class="sg"><span class="sgl" id="fig2-l-l">杠杆率要求</span><span class="seg" role="radiogroup" aria-labelledby="fig2-l-l"><button type="button" role="radio" data-v="0.03" aria-checked="true" tabindex="0">3%</button><button type="button" role="radio" data-v="0.05" aria-checked="false" tabindex="-1">5%</button></span></span>
+  </div>
+  <div class="pf-stage f2">
+    <p class="f2-h">北岭电池：一年期远期，1 美元换多少日元</p>
+    <div class="f2-ru" aria-hidden="true">
+      <div class="f2-row"><span class="f2-rl">平价远期</span><div class="f2-trk"><i class="f2-pt par" id="fig2-par"><b>151.50</b></i></div></div>
+      <div class="f2-row"><span class="f2-rl">带基差的远期</span><div class="f2-trk"><i class="f2-gap" id="fig2-gap"></i><i class="f2-pt" id="fig2-fx"><b id="fig2-fxv"></b></i></div></div>
+      <div class="f2-ax" id="fig2-ax"></div>
+    </div>
+    <p class="f2-pay" id="fig2-pay"></p>
+    <p class="f2-h">银行：借美元、换日元存一年、按这个远期卖出日元</p>
+    <dl class="outs f2-outs">
+      <div><dt>借款</dt><dd>961.5 万美元</dd></div>
+      <div><dt>套利利润</dt><dd id="fig2-pr">—</dd></div>
+      <div><dt>占用资本</dt><dd id="fig2-cap">—</dd></div>
+      <div class="hi"><dt>资本回报率</dt><dd id="fig2-ret">—</dd></div>
+    </dl>
+    <div class="f2-bar" aria-hidden="true">
+      <div class="f2-btrk"><i id="fig2-rbar"></i><span class="f2-tg" style="left:50.00%"><b>目标 10%</b></span></div>
+      <div class="f2-bax"><span style="left:0">0</span><span style="left:50%">10%</span><span style="left:100%">20%</span></div>
+    </div>
+  </div>
+  <p class="verdict" id="fig2-say" aria-live="polite"></p>
+  <details class="tbl"><summary>表格：五档基差、两档杠杆率要求</summary><div class="tblw"><table class="bs"><thead><tr><th>日元基差</th><th>带基差的远期</th><th>北岭电池成本（万美元）</th><th>银行利润（万美元）</th><th>资本回报（3%）</th><th>资本回报（5%）</th><th>3% 时值得做吗</th></tr></thead><tbody>
+    <tr><td class="n">0</td><td class="n">151.50</td><td class="n">1,000.00</td><td class="n">0.00</td><td class="n">0.0%</td><td class="n">0.0%</td><td>无缝可补</td></tr>
+    <tr><td class="n">−0.1</td><td class="n">151.35</td><td class="n">1,000.99</td><td class="n">0.99</td><td class="n">3.4%</td><td class="n">2.1%</td><td>不值得</td></tr>
+    <tr><td class="n">−0.2</td><td class="n">151.20</td><td class="n">1,001.98</td><td class="n">1.98</td><td class="n">6.9%</td><td class="n">4.1%</td><td>不值得</td></tr>
+    <tr><td class="n">−0.3</td><td class="n">151.05</td><td class="n">1,002.98</td><td class="n">2.98</td><td class="n">10.3%</td><td class="n">6.2%</td><td>刚过线</td></tr>
+    <tr><td class="n">−0.5</td><td class="n">150.75</td><td class="n">1,004.98</td><td class="n">4.98</td><td class="n">17.2%</td><td class="n">10.3%</td><td>值得</td></tr>
+  </tbody></table></div></details>
+  <p class="pf-note">带基差的远期 = 156 × (1.01 + 基差) ÷ 1.04；占用资本 = 借款 × 杠杆率要求。3% 是巴塞尔协议 III 的杠杆率下限；5% 是那些年美国对最大几家银行控股公司的要求，2026 年 4 月起已经放宽，这里只作要求更严时的对比。不计交易成本、资本本身的融资成本与税</p>
+</figure>
+<p>最有说服力的证据来自季末。银行按季度末那一天的资产负债表向监管机构报告，有些地区还按季末那一天计算、公布杠杆率。一份一周的远期，如果它的存续期跨过季末，就会出现在季末的报表上，偏离在这时明显变大；一份三个月的远期，无论哪天签都会跨过季末，就看不到这种跳动。同样的交易，只因为会不会被报表「看见」，价格就不一样。研究者据此认为，是银行监管影响了这个价格。</p>
+<p>讲泡沫为什么没人提前做空时，挡住套利者的是借不借得到股票、撑不撑得到价格回来、别人什么时候动手。这里几乎没有风险，交易可以短到一周，那些障碍都不在。论文作者也指出，这对靠长期市场风险来解释套利受限的模型同样是个谜。挡在中间的是另一样东西：套利需要资产负债表，而资产负债表有价格。</p>
+<p>研究者的另一半解释是：在一个方向上想换货币、锁汇率的需求，比另一个方向多。全球各地的机构怎样借美元、在什么时候抢美元，是下一课的话题。</p>
+<div class="quiz" id="q2" data-answer="1">
+  <p class="qq"><span class="qh">小题 2</span>杜文欣等人研究的那些年，美国对最大几家银行的杠杆率要求比 3% 更严：控股公司 5%，旗下的存款银行 6%（2025 年 11 月的新规自 2026 年 4 月起已经放宽）。仍按 −0.2 个百分点的基差，如果按 5% 占用资本，那笔约 1.98 万美元的套利，资本回报大约是多少？</p>
+  <ul class="opts"><li>约 0.2%</li><li>约 4.1%</li><li>约 6.9%</li><li>约 10%</li></ul>
+  <p class="qhint" hidden><b>提示：</b>961.5 万美元的 5% 是多少？</p>
+  <p class="qans" hidden><b>答案：</b>B。961.5 万 × 5% ≈ 48.1 万美元，1.98 ÷ 48.1 ≈ 4.1%。要求越高，同一条缝越不值得补。C 是按 3% 算的结果；A 是利润占交易金额的比例。</p>
+</div>
+</section>
+
+<section id="s4" aria-labelledby="h-s4"><h2 id="h-s4" tabindex="-1"><span class="hn">第 04 节</span>远期不是预测，那预测在哪里</h2>
+<p>如果 151.5 只是算出来的，市场对一年后汇率的看法藏在哪里？经济学里有一个专门的假说回答这个问题。</p>
+<p><strong>非抛补利率平价</strong>（uncovered interest parity，UIP）说：利率高的货币，预期会贬值，贬值的幅度恰好抵消利差。通俗地讲，人们不做对冲，直接把钱放到利率高的那边，平均下来也不会多赚。照它的说法，美元利率比日元高 3 个点，市场就该预期一年后美元贬值约 3%，也就是一年后的即期汇率预期在 151.5 附近。验算一下：1 美元存一年变 1.04 美元，按 151.5 换回日元是 157.56 日元；156 日元在日本存一年，也是 157.56 日元。</p>
+<p>两种平价只差两个字，性质完全不同。抛补利率平价是无套利关系：不成立，就有人能无风险地赚钱。非抛补利率平价是一个关于预期的假说：一年后的汇率不知道，把钱放到高利率那边，就是在承担汇率风险。它要成立，还得假设投资者对这份风险不要额外补偿、预期平均来说也没有系统性的偏差。只有在这些条件下，远期价才同时是对未来即期的无偏预测。</p>
+<p>检验的办法是把实际发生的汇率变动，对事前的利差做回归，斜率叫法玛系数，得名于 1984 年做这项检验的经济学家法玛。假说成立，斜率应该是 1：利差 3 个点，高利率货币之后平均贬值 3%。斜率是 0，利差对汇率毫无预示。斜率是负的，意思是利差越大，高利率货币之后平均反而越倾向于升值，和假说说的方向相反。长期以来的检验，常常得到负数。这个现象叫<strong>远期溢价之谜</strong>（forward premium puzzle）。</p>
+<p>故事没有停在那里。比西埃尔、钦恩等人用八种货币兑美元的数据，把 1999 到 2021 年分成三段重做了一遍：</p>
+<div class="tblw"><table class="bs"><thead><tr><th>时段（大致）</th><th>一年期法玛系数</th><th>和假说比</th></tr></thead><tbody><tr><td>1999 年到 2006 年前后</td><td>全部为负，在 −2.1 到 −5.2 之间</td><td>方向相反，全部拒绝等于 1</td></tr><tr><td>此后约十年，涵盖金融危机和零利率时期</td><td>全部为正</td><td>方向对了，但八种货币里有五种仍拒绝等于 1</td></tr><tr><td>美国加息之后的几年</td><td>除日元外都为负</td><td>又反了过来</td></tr></tbody></table></div>
+<p>他们把这称作「新法玛之谜」：系数会变号，变了又变回去。即使系数不显著偏离 1，利差能解释的汇率变动比例也非常小。据他们介绍，另一组研究者也发现 2007 到 2020 年的系数为正，而且大多不能拒绝等于 1。</p>
+<p>为什么会这样？最常见的解释是风险溢价。设想一位日本投资者不做对冲，把日元换成美元存一年：汇率如果一年后还是 156，他比存日元多赚约 3%；如果日元升到 145，他就亏了。他肯承担这份风险，可能要求平均多赚一点，远期价和预期的未来汇率之间，就隔着这份补偿。可这份补偿忽大忽小，很难在数据里找到对得上的证据。比西埃尔等人换了个办法，直接用调查得来的汇率预期。结果是，利差和人们的预期变动始终大致同向，与假说更相符；系数的翻转，主要来自实际汇率与预期之间的误差和利差的关系变了。也就是说，人们的预期大体按利差走，汇率却没按预期走。</p>
+<p>期限也有关系。据比西埃尔等人对文献的概括，期限在一年以内时，检验大多拒绝这个假说；把期限拉长到五年、十年，七个主要工业国的系数为正，多数更接近 1 而不是 0。非抛补利率平价在哪段时间、哪种货币、多长的期限上接近成立，本身随环境而变。不对冲、借低利率货币去买高利率货币，赌汇率不按利差走，这种交易叫利差交易，它的收益和风险是下一课的内容。</p>
+<div class="quiz" id="q3" data-answer="1">
+  <p class="qq"><span class="qh">小题 3</span>判断：既然一年期远期是 151.5，低于即期的 156，说明市场一致预期一年后日元会升值约 3%。</p>
+  <ul class="opts"><li class="add">对</li><li class="add">错</li></ul>
+  <p class="qhint" hidden><b>提示：</b>151.5 是用哪几个数算出来的？要把它当作预期，还需要再加哪一个假说，以及什么条件？</p>
+  <p class="qans" hidden><b>答案：</b>错。151.5 由即期汇率和两种利率按抛补利率平价算出，是无套利的结果，不含任何人对行情的判断。只有再假设非抛补利率平价成立，而且投资者对汇率风险不要求补偿、预期没有系统偏差，它才等于预期的未来汇率；实证上这一点时成立时不成立。</p>
+</div>
+</section>
+
+<section id="s5" aria-labelledby="h-s5"><h2 id="h-s5" tabindex="-1"><span class="hn">第 05 节</span>一篮子东西的价格</h2>
+<p>利率是一条线索，物价是另一条。</p>
+<p><strong>假设</strong>一篮子东西在美国卖 100 美元，在日本卖 15,600 日元。按 1 美元换 156 日元，两边一样贵。此后一年，美国物价涨 3%，日本涨 1%，篮子变成 103 美元和 15,756 日元；要让两边仍然一样贵，汇率就得移到约 153。这个想法叫<strong>购买力平价</strong>（purchasing power parity，PPP）：换算成同一种货币以后，同一篮子东西在两国应当一样贵。讲通胀时把回报分成名义和实际，汇率也可以这样分：用两国物价调整过的汇率叫<strong>实际汇率</strong>（real exchange rate），购买力平价成立，就是实际汇率不变。</p>
+<p>这个道理靠的是商品的套利：东西在一国便宜，就会被买去另一国卖。可是很多东西搬不动。罗戈夫 1996 年的综述举过巨无霸汉堡的例子：牛肉饼可以进口，店面和店员却只能在当地。关税、运费和各种贸易障碍，让同一件东西在两国的价格之间隔着一段距离；即便只看高度可贸易的同类商品，两国价差的波动也大得出奇。</p>
+<p>这篇综述概括了当时文献的两点共识。长期来看，实际汇率确实会朝购买力平价回归，但非常慢：偏离每年大约只消掉 15%，消掉一半要三到五年。短期的偏离又大又多变：一个月里实际汇率的波动，和名义汇率的波动差不多大。他把这两点并在一起，称为购买力平价之谜：短期晃得这么厉害，靠的多半是货币和金融方面的冲击，可这类冲击本该在几年里被物价消化掉，为什么偏离要拖三到五年才消掉一半？</p>
+<div class="quiz" id="q4" data-answer="2">
+  <p class="qq"><span class="qh">小题 4</span>某种货币的实际汇率偏离购买力平价 20%。如果偏离每年消掉 15%，大约几年后会只剩 10% 左右？</p>
+  <ul class="opts"><li>约 1 年</li><li>约 2 年</li><li>约 4 年</li><li>约 7 年</li></ul>
+  <p class="qhint" hidden><b>提示：</b>每年剩下 85%。20% × 0.85 × 0.85 × … 乘几次接近 10%？</p>
+  <p class="qans" hidden><b>答案：</b>C。0.85 的 4 次方约 0.52，20% × 0.52 ≈ 10.4%。按每年 15% 算，偏离消掉一半约需 4.3 年，落在综述说的三到五年之间。</p>
+</div>
+</section>
+
+<section id="s6" aria-labelledby="h-s6"><h2 id="h-s6" tabindex="-1"><span class="hn">第 06 节</span>和「今天的价」比一比</h2>
+<p>现在财务部桌上有三个关于一年后汇率的数：远期价 151.5，从利率算来；购买力平价约 153，从物价算来，前提是今天的汇率正好在平价上；还有今天的价 156。最笨的猜法，是假设一年后还是今天的价。</p>
+<p>1983 年，米斯和罗戈夫拿这个最笨的猜法，同当时最受重视的几种汇率模型比了一场。这些模型用两国的货币供应、收入、利率、通胀差等基本面来解释汇率。为了让模型占尽便宜，他们直接把基本面后来的实际值喂给模型，模型不用去猜下个月的货币供应是多少。</p>
+<p>即便这样，在 1 到 12 个月的期限上，没有一个模型的预测误差比「下一期还是今天的价」更小。远期汇率也没有比它预测得更好。这种「下一期的最好猜测就是这一期」的走法，叫<strong>随机游走</strong>（random walk）。它不是说汇率不动，而是说汇率往哪边动，事先猜不出来。</p>
+<details class="more"><summary>展开：那场比赛是怎么比的</summary><p>比赛用的是 1973 年 3 月主要货币开始浮动以后的月度数据：先用 1976 年 11 月以前的数据估计模型，预测往后 1 到 12 个月的汇率；每过一个月加入新数据重新估计，一直做到 1981 年 6 月。对象是美元兑英镑、马克、日元以及一篮子货币，比的是预测误差的均方根。作者列了几种可能的原因，没有下定论：石油冲击和政策体制的变化让模型不稳定，货币需求的设定可能有误，预期也难以写进模型。</p></details>
+<p>后来的研究没有把这个结果推翻。据比西埃尔等人对后续文献的概括，在短期限上，用利差预测汇率仍然跑不赢随机游走；只有期限拉长以后，利差才明显好过它。四十多年后，这场比赛在短期限上的结论大体还站得住。财务部桌上那三个数，151.5 是利率折算出来的价，153 是一个很远的锚，156 只是今天，哪一个都说不准一年后。</p>
+</section>
+
+<section id="s7" aria-labelledby="h-s7"><h2 id="h-s7" tabindex="-1"><span class="hn">第 07 节</span>1992 年 9 月 16 日：守住一个价要付什么</h2>
+<p>到这里说的都是自由浮动的汇率。有些时候，政府要把汇率守在一个范围里。</p>
+<p>1992 年，英镑参加欧洲货币体系的汇率机制（Exchange Rate Mechanism，ERM），对德国马克有一条下限：1 英镑不低于 2.7780 马克。英格兰银行 1992 年第 4 期季报记下了 9 月 16 日这一天。早上 8 点，英镑已经跌到 2.7794 马克，英格兰银行在德国和法国央行的帮助下大量买入英镑。英镑仍然贴在下限上。11 点，英格兰银行的最低贷款利率，也就是当时的政策利率，从 10% 提高到 12%；没用。下午 2 点 15 分，又宣布第二天起提高到 15%；英镑还是没离开下限。干预买入的外汇要在周四、周五交割，抽走了大量英镑，周三谈定的周四隔夜和周末借款，利率被推到 100% 和 180%。</p>
+<p>晚上 7 点半刚过，财政大臣宣布英镑暂停参加汇率机制，并撤回 15% 的决定。第二天上午，政策利率降回 10%。9 月 18 日收盘，英镑跌到 2.6100 马克，比原来的下限低 6%。</p>
+<p>用非抛补利率平价的算法看，加息为什么挡不住？<strong>假设</strong>市场认为一个月内英镑会贬值 6%。按 15% 的年利率持有英镑一个月，只能拿到约 1.25% 的利息，远远补不上预期的损失；要靠利息补足，年利率得在 70% 以上。季报写道，那天上午，货币市场上很少有人认为官方利率会大幅提高，除非只维持很短的时间，因为那和国内经济的需要背道而驰，难以持久；到收市时，守住原来平价的预期代价已经高得无法承受。</p>
+<figure class="pf" id="fig3" aria-labelledby="fig3-t">
+  <figcaption class="pf-hd"><span class="flab">图 3</span><span id="fig3-t">1992 年 9 月 16 日到 18 日</span><span class="kind">史实</span></figcaption>
+  <p class="pf-desc">只标季报里的单个数字，不画汇率走势。汇率机制给英镑的下限：1 英镑不低于 2.7780 马克</p>
+  <div class="pf-stage f3">
+    <div class="f3-day"><p class="f3-d">9 月 16 日</p><ol class="f3-tl">
+      <li class="fx"><span class="f3-t">8:00</span><span class="f3-v">2.7794 马克</span><span class="f3-s">英镑离下限只差一点；英格兰银行在德、法央行协助下大量买入英镑</span></li>
+      <li class="rate"><span class="f3-t">11:00</span><span class="f3-v">12%</span><span class="f3-s">最低贷款利率从 10% 提高到 12%，英镑仍贴着下限</span></li>
+      <li class="rate"><span class="f3-t">14:15</span><span class="f3-v">15%</span><span class="f3-s">宣布第二天起提高到 15%，英镑还是没离开下限</span></li>
+      <li class="rate"><span class="f3-t">当日</span><span class="f3-v">100% 与 180%</span><span class="f3-s">干预买入的外汇要在周四、周五交割，抽走大量英镑；周四隔夜与周末借款的利率被推到这里</span></li>
+      <li class="stop"><span class="f3-t">19:30 后</span><span class="f3-v">暂停</span><span class="f3-s">财政大臣宣布英镑暂停参加汇率机制，撤回 15% 的决定</span></li>
+    </ol></div>
+    <div class="f3-day"><p class="f3-d">9 月 17 日</p><ol class="f3-tl">
+      <li class="rate"><span class="f3-t">9:30</span><span class="f3-v">10%</span><span class="f3-s">最低贷款利率降回 10%</span></li>
+    </ol></div>
+    <div class="f3-day"><p class="f3-d">9 月 18 日</p><ol class="f3-tl">
+      <li class="fx"><span class="f3-t">收盘</span><span class="f3-v">2.6100 马克</span><span class="f3-s">比下限 2.7780 低 6%</span></li>
+    </ol></div>
+    <ul class="f3-lg" aria-hidden="true"><li><i class="fx"></i>英镑兑马克</li><li><i class="rate"></i>利率</li><li><i class="stop"></i>退出</li></ul>
+  </div>
+  <p class="pf-note">数据取自英格兰银行《季报》1992 年第 4 期《货币政策的操作》。最低贷款利率是当时的政策利率</p>
+</figure>
+<p>守住一个汇率，要么有足够的外汇储备去买自己的货币，要么愿意把利率抬到能压住贬值预期的高度，而这个高度要和国内经济承受得了的利率相容。两样都做不到，平价就守不住。</p>
+<aside class="cn" aria-label="中国对照"><b>中国对照 · 人民币的中间价，和远期上的一道开关</b><p>人民币兑美元的即期汇率，围绕一个每天公布的基准波动。中国外汇交易中心受权在每个交易日开盘前公布银行间外汇市场的人民币汇率<strong>中间价</strong>（central parity rate），例如 2026 年 11 月 25 日是 1 美元对人民币 6.7088 元。它和讲买卖价差时说的「买卖价的正中间」不是一回事。按中国人民银行 2015 年 8 月 11 日的声明，做市商在每日开盘前参考上一日银行间外汇市场的收盘汇率，综合考虑外汇供求情况以及国际主要货币汇率变化，向交易中心提供中间价报价。按 2014 年 3 月的公告，银行间即期市场的人民币兑美元交易价，可以在当日中间价上下 2% 的幅度内浮动。</p><p>远期上，人民银行用过一个可以开关的工具：金融机构为客户做远期售汇，也就是约定将来把外汇卖给客户，要按签约额缴存一定比例的外汇风险准备金。2022 年 9 月 28 日起，这个比例从 0 调到 20%，公告写的理由是稳定外汇市场预期、加强宏观审慎管理；2026 年 3 月 2 日起，又从 20% 调回 0，理由是促进外汇市场发展、支持企业管理汇率风险。用这一课的算式看，它在抛补利率平价的两条路之外，给其中一条加了一项成本。这是教学上的对照，不是公告本身的说法。</p></aside>
+</section>
+
+<section id="s8" aria-labelledby="h-s8"><h2 id="h-s8" tabindex="-1"><span class="hn">第 08 节</span>签，还是不签</h2>
+<p>北岭电池的财务部最后要定的，其实不是一年后汇率是多少，而是要不要现在就把它锁住。</p>
+<p>签下远期，这张发票就是 1,000 万美元，一年后汇率怎么走都不变。不签，就到时候按即期买日元：汇率如果还是 156，只要约 971.2 万美元；如果日元升到 145，就要约 1,044.8 万美元。远期价不是这些可能的平均，也不是银行的押注，它是今天就能把汇率风险交出去的价格。照非抛补利率平价，不签平均下来不会更省；在法玛系数为负的那些年，不签平均反而省一点，可这一点是拿汇率风险换来的，碰上日元大涨的一年，就要多付几十万美元。一家造电池的公司愿不愿意年年押这个注，要看它自己扛得住多大的波动。</p>
+<p>汇率是一种货币用另一种货币表示的价格，而货币本身是一种资产：拿着它能收利息，拿它能买东西，人们对它的需求随消息、风险和政策而变。罗戈夫在综述里写，对汇率短期波动的多数解释，都指向资产组合偏好的变化、短期的资产价格泡沫和货币冲击这类金融因素。像别的资产价格一样，它事后讲得出道理，事前很难猜中。</p>
+</section>
+
+
+<section id="keys" class="keys" aria-labelledby="h-keys"><h2 id="h-keys" tabindex="-1">本课要点</h2>
+<ul><li>远期汇率首先由即期汇率和两种货币的利率经无套利钉住，不是银行对行情的预测。</li><li>无风险的套利也要占用资产负债表；金融危机以后资产负债表变贵，抛补利率平价留下了一条长期不合的缝。</li><li>非抛补利率平价是关于预期的假说，时成立时不成立；购买力平价只是一个回归得很慢的锚；在短期限上，模型和远期都难以胜过「还是今天的价」。</li><li>守住一个固定的汇率，要靠外汇储备，以及国内经济承受得了的利率。</li></ul></section>
+
+<section class="srcs" id="srcs" aria-labelledby="h-srcs"><h2 id="h-srcs" tabindex="-1">来源</h2>
+<ul><li>Wenxin Du, Alexander Tepper and Adrien Verdelhan, "Deviations from Covered Interest Rate Parity", <em>Journal of Finance</em> 73(3), 2018, pp. 915–957（本课读 NBER Working Paper 23170, February 2017；数字取自工作论文的正文与表 1）.</li><li>Matthieu Bussière, Menzie D. Chinn, Laurent Ferrara and Jonas Heipertz, "The New Fama Puzzle", NBER Working Paper 24342, February 2018, revised January 2022.</li><li>Kenneth Rogoff, "The Purchasing Power Parity Puzzle", <em>Journal of Economic Literature</em> 34(2), 1996, pp. 647–668.</li><li>Richard A. Meese and Kenneth Rogoff, "Empirical Exchange Rate Models of the Seventies: Do They Fit Out of Sample?", <em>Journal of International Economics</em> 14(1–2), 1983, pp. 3–24.</li><li>Bank of England, "Operation of Monetary Policy", <em>Quarterly Bulletin</em> 1992 Q4.</li><li>Board of Governors of the Federal Reserve System, FDIC and OCC, joint press release on the final rule modifying the enhanced supplementary leverage ratio standards, November 25, 2025（小题 2 所说的新规）.</li><li>中国人民银行：《中国人民银行关于完善人民币兑美元汇率中间价报价的声明》，2015 年 8 月 11 日（据商务部政策法规库收录文本）；《中国人民银行公告〔2014〕第 5 号》，2014 年 3 月（据中国政府网英文版）；《中国人民银行决定将远期售汇业务的外汇风险准备金率调整为 20%》，2022 年 9 月 26 日；《中国人民银行决定将远期售汇业务的外汇风险准备金率下调为 0》，2026 年 2 月 27 日；中国人民银行西宁中心支行转载的外汇风险准备金政策问答，2018 年 8 月 10 日；中国外汇交易中心受权公布人民币汇率中间价公告，2026 年 11 月 25 日.</li><li>本课北岭电池的发票、汇率、利率、基差与一篮子物价都是教学假设。</li></ul></section>
+    </article>
+
+    <aside class="notesR" aria-label="读图说明">
+      <div><b>读图</b><span class="sw" style="border-top:3px solid var(--ink)"></span>墨黑：美元、汇率<br><span class="sw" style="border-top:8px solid var(--vio)"></span>紫色：日元、利率、多付的钱<br><span class="sw" style="border-top:3px dashed var(--ink)"></span>虚线：目标线、平价<br><span class="sw" style="border-top:8px solid var(--lime)"></span>荧光：当前这一步</div>
+      <div><b>史实与模型</b>开场是 1944 年布雷顿森林会议开幕时的真实照片。图 1、图 2 的发票、即期 156、利率 4% 与 1%、基差各档都是本课假设，不是哪一天的报价；图 2 的 10% 目标与 3% 的粗算来自杜文欣等人的论文。图 3 是英格兰银行季报记下的真实时刻与数字</div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site"><div class="w">
+  <div class="row"><b style="color:var(--ink)">MarketPilot</b><span>S10-06</span></div>
+  <p class="credits"><b>图片来源</b> 开场：布雷顿森林会议开幕，美国财政部长亨利·摩根索（Henry Morgenthau Jr.）向各国代表致辞，1944 年 · 美国国家档案馆（National Archives and Records Administration），RG 208 Roll 211 · 公有领域 · <a href="https://commons.wikimedia.org/wiki/File:Morgenthau_Bretton_Woods_opening_1944.jpg">Wikimedia Commons</a>。照片原样呈现，只作缩放和裁切。课内各图为原创示意；北岭电池和它的日元发票、汇率、利率与基差都是本课的教学假设，图 3 的数字取自英格兰银行《季报》1992 年第 4 期。</p>
+</div></footer>
+
+<button class="totop" id="totop" type="button" aria-label="回到顶部" title="回到顶部（长按可拖动，双击复位）">
+  <svg class="ring" viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="31" r="28"/></svg>
+  <svg class="ico-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  <svg class="ico-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg>
+</button>
+<div class="totop-tip" id="totop-tip" role="status" aria-live="polite"></div>
+
+<script src="../../assets/totop.js"></script>
+<script src="data.js"></script>
+<script src="steps.js"></script>
+<script src="lesson.js"></script>
+<script src="../S02-02/reader.js"></script>
+</body>
+</html>

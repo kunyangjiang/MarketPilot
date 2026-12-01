@@ -1,0 +1,112 @@
+/* ---------- 开场：形式 C，联储 2007 年 12 月 12 日的新闻稿 ---------- */
+.pr{margin:0;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);border-radius:24px;overflow:hidden;background:var(--card);border:1.5px solid var(--ink);min-height:440px}
+.pr-doc{background:#f6f3ea;border-right:1.5px solid var(--ink);padding:28px 26px 24px;font-family:Georgia,"Times New Roman",var(--serif);color:#1d1d1b;display:flex;flex-direction:column;gap:12px}
+.pr-org{margin:0;font:700 13px/1.4 Georgia,"Times New Roman",serif;letter-spacing:.06em;text-transform:uppercase;border-bottom:2px solid #1d1d1b;padding-bottom:10px}
+.pr-meta{margin:0;display:flex;justify-content:space-between;gap:10px;font:italic 400 13px/1.4 Georgia,"Times New Roman",serif;color:#55524a}
+.pr-h{margin:4px 0 0;font:700 19px/1.4 Georgia,"Times New Roman",serif}
+.pr-p{margin:0;font:400 14.5px/1.7 Georgia,"Times New Roman",serif;color:#2b2a27}
+.pr-p mark{background:var(--lime);color:#111;padding:0 2px}
+.pr-side{display:flex;flex-direction:column;justify-content:center;gap:16px;padding:26px 24px 20px}
+.pr-k{margin:0;font:900 20px/1.5 var(--serif);border-bottom:2.5px solid var(--ink);padding-bottom:10px}
+.pr-k small{display:block;font:500 13px/1.6 var(--zh);color:var(--ink2);margin-top:4px}
+.pr-n{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pr-n div{background:var(--bg);border-radius:14px;padding:10px 12px}
+.pr-n dt{font:700 12.5px var(--zh);color:var(--ink2)}
+.pr-n dd{margin:4px 0 0;font:900 28px/1.1 var(--sans);color:var(--ink);white-space:nowrap}
+.pr-n dd span{display:block;font:600 12px var(--zh);margin-top:4px;color:var(--ink2)}
+.pr-t{margin:0;font:600 14px/1.65 var(--zh);color:var(--vio2);border-left:4px solid var(--vio);padding-left:10px}
+.pr figcaption{font:500 12px/1.6 var(--zh)}
+.pr figcaption a{color:var(--ink2);text-decoration:none;border-bottom:1px dashed var(--ink3)}
+.pr figcaption a:hover{color:var(--vio2)}
+
+/* 表格视图 */
+details.tbl{margin:12px 0 0}
+details.tbl summary{cursor:pointer;font:700 13px var(--zh);color:var(--ink2);padding:4px 2px;width:max-content;max-width:100%}
+details.tbl summary:focus-visible{outline:3px solid var(--vio);outline-offset:2px;border-radius:6px}
+details.tbl .tblw{margin:8px 0 0}
+details.tbl table.bs{font-size:14px;margin:0 0 12px}
+details.tbl table.bs td.n{font-size:13.5px}
+
+/* ---------- 控件 ---------- */
+.sg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.sgl{font:700 12.5px var(--zh);color:var(--ink2)}
+.seg{flex-wrap:wrap}
+.sg .seg{border-radius:18px}
+.pf .seg button[aria-checked=true]{background:var(--ink);color:var(--lime)}
+.f1-ctl{flex-direction:column;align-items:flex-start}
+.f1-ctl .sg:first-child .seg button{font-family:var(--mono)}
+
+/* ---------- 图 1：利差交易的一本账 ---------- */
+.f1 svg{max-width:760px;margin:0 auto}
+.f1 .gd{stroke:var(--line);stroke-width:1}
+.f1 .tk,.f1 .axl{stroke:var(--ink);stroke-width:1.5}
+.f1 text{font-family:var(--zh)}
+.f1 text.ax{font:500 12px var(--mono);fill:var(--ink2)}
+.f1 .stair{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:miter}
+.f1 .cap{stroke:var(--ink);stroke-width:1.8;stroke-dasharray:6 5}
+.f1 .cap.over{stroke:var(--vio2)}
+.f1 text.capl{font:700 13px var(--zh);fill:var(--ink)}
+.f1 .lift{fill:var(--vio);opacity:.85}
+.f1 .drop{stroke:#fff;stroke-width:2}
+.f1 .droph{fill:#fff}
+.f1 text.lossl{font:800 15px var(--zh);fill:var(--vio2)}
+.f1 .brk{fill:none;stroke:var(--vio2);stroke-width:2}
+.f1 text.brkl{font:700 13.5px var(--zh);fill:var(--vio2)}
+.f1n{display:none!important}
+.f1-lg{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font:500 12.5px/1.6 var(--zh);color:var(--ink2)}
+.f1-lg li{margin:0;display:flex;align-items:center;gap:6px;font-size:12.5px}
+.f1-lg i{display:inline-block;width:18px;height:10px}
+.f1-lg i.st{border-top:2px solid var(--ink);border-right:2px solid var(--ink);height:8px}
+.f1-lg i.lf{width:10px;height:14px;background:var(--vio);border-radius:2px}
+.f1-lg i.cp{height:0;border-top:2px dashed var(--ink)}
+.f1-outs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.f1-outs dd{font-size:18px}
+#fig1-o{font-family:var(--zh)}
+.f1-outs dd.bad{color:var(--vio2)}
+
+/* ---------- 图 2：一条美元互换线怎样走 ---------- */
+.f2 svg{max-width:760px;margin:0 auto}
+.f2 .bx rect{fill:var(--card);stroke:var(--ink);stroke-width:2}
+.f2 .bx text{font:800 16px var(--zh);fill:var(--ink)}
+.f2 .bx-fed rect{fill:var(--ink)}
+.f2 .bx-fed text{fill:var(--lime)}
+.f2 .aw line{stroke:var(--ink);stroke-width:2.2}
+.f2 .aw.ds line{stroke-dasharray:5 4}
+.f2 .ah{fill:var(--ink)}
+.f2 .aw text{font:700 13.5px var(--zh);fill:var(--ink)}
+.f2 text.nt{font:700 12.5px var(--zh);fill:var(--vio2)}
+.f2 [data-s]{transition:opacity .2s}
+.f2 .off{opacity:0}
+.f2 .old{opacity:.3}
+.f2 .aw.cur line{stroke:var(--vio2);stroke-width:3}
+.f2 .aw.cur text{fill:var(--vio2)}
+.f2 .aw.cur text,.f2 text.nt.cur{paint-order:stroke;stroke:var(--lime);stroke-width:7px;stroke-linejoin:round}
+.f2n{display:none!important}
+.f2-sum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.f2-sum p{margin:0;padding:10px 14px;border-radius:12px;background:var(--bg);font:600 14.5px/1.6 var(--zh);border-left:5px solid var(--lime)}
+.f2-sum p b{display:block;font:700 12px var(--zh);color:var(--ink2)}
+.f2-sum.off{display:none}
+
+@media (prefers-reduced-motion:reduce){ .f2 [data-s]{transition:none} }
+
+/* ---------- 宽度 ---------- */
+@media (max-width:760px){
+  .pr{grid-template-columns:1fr;min-height:0}
+  .pr-doc{border-right:0;border-bottom:1.5px solid var(--ink);padding:16px 16px 14px;gap:8px}
+  .pr-org{font-size:11px;padding-bottom:7px}
+  .pr-meta{font-size:12px}
+  .pr-h{font-size:15.5px}
+  .pr-p{font-size:13px;line-height:1.6}
+  .pr-side{padding:14px 16px;gap:10px}
+  .pr-k{font-size:17px;padding-bottom:8px}
+  .pr-k small{font-size:12px}
+  .pr-n dd{font-size:24px}
+  .pr-t{font-size:13px}
+  .f1w,.f2w{display:none!important}
+  .f1n,.f2n{display:block!important}
+  .f1-outs{grid-template-columns:1fr 1fr}
+  .f1 text.lossl{font-size:14px}
+  .f2-sum{grid-template-columns:1fr}
+}
+@media print{ .pr{break-inside:avoid;min-height:0} details.tbl summary{display:none} }
+.f1 text.lossl,.f1 text.capl{paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}

@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>加密资产和 DeFi 改变了哪些金融规则，又保留了哪些旧风险？ · S10-05 · MarketPilot</title>
+<meta name="description" content="MarketPilot S10-05：一张永远兑得出来的欠条为什么兑不出来。储备型与算法稳定币的资产一侧，把桥头银行的挤兑账搬到 UST 上，2022 年 5 月 Terra 的七天，DeFi 借贷的健康因子与清算接力，去掉中介之后什么消失了、什么换了位置，以及美国 GENIUS 法案与中国的两份通知。">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2212%22 fill=%22%23D4FF3A%22 stroke=%22%23111827%22 stroke-width=%227%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<a class="skip" href="#lesson-body">跳到正文</a>
+
+<header class="top"><div class="w">
+  <a class="logo" href="../../"><i></i>MarketPilot</a>
+  <nav class="mainnav" aria-label="主导航">
+    <a href="../../">首页</a>
+    <a href="../../#courses" aria-current="page">课程</a>
+    <a href="../../#stories">故事</a>
+  </nav>
+  <a class="sbtn" href="../../?search=" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>搜索</span></a>
+</div>
+<div class="rprog" aria-hidden="true"><i id="rprog"></i></div>
+</header>
+
+<main class="w" id="main">
+  <div class="crumb"><a href="../../#courses">课程</a><span>/</span><a href="../../#layer-4">第四层 现代市场与独立判断</a><span>/</span><a href="../../#S10">S10 现代市场结构与全球联系</a><span>/</span>第 5 课</div>
+
+  <section class="lhero" aria-labelledby="lesson-title">
+    <div class="card l">
+      <div class="lab">MarketPilot · S10 现代市场结构与全球联系 · 第 5 课</div>
+      <h1 id="lesson-title">加密资产和 DeFi 改变了哪些金融规则，又保留了哪些旧风险？</h1>
+      <p class="q">去掉中介之后，哪些风险消失了，哪些只是换了位置？</p>
+      <p class="goal"><b>学习目标</b>能用挤兑和杠杆清算的框架分析一次稳定币脱锚或清算级联</p>
+    </div>
+    <figure class="h105 card" aria-labelledby="h105-cap">
+      <div class="h105-hd"><span id="h105-cap">100 张欠条，每张写着「随时兑 $1,000」</span><span class="h105-k">原创示意 · 数字为本课假设</span></div>
+      <div class="h105-grid" aria-hidden="true"><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i><i class="z"></i></div>
+      <div class="h105-lg" aria-hidden="true"><span><i class="p"></i>前 70 张：兑足 $1,000</span><span><i class="z"></i>后 30 张：LUNA 已经归零，换到的代币没人要</span></div>
+      <div class="h105-bar" aria-hidden="true"><span class="a" style="width:40.00%"><b>$70,000</b><small>付给先来的人</small></span><span class="x" style="width:60.00%"><b>$105,000</b><small>没有落到任何人手里</small></span></div>
+      <p class="h105-cap2" aria-hidden="true">挤兑之前，LUNA 的总市值是 $175,000，看上去足足是这 100 张欠条的 1.75 倍</p>
+      <p class="sr">示意图：100 位持有人各拿一张 $1,000 的欠条，背后是总市值 $175,000 的 LUNA。按本课的假设，前 70 人兑足 $1,000，一共付出 $70,000；LUNA 随即归零，后 30 人什么也没拿到，$105,000 没有落到任何人手里</p>
+      <p class="h105-say">兑换规则一条也没有违背</p>
+      <p class="h105-src">持有人人数、LUNA 的市值和每次兑换后的额外下跌，都是本课的教学假设</p>
+    </figure>
+  </section>
+
+  <div class="card reader">
+    <nav class="ltoc" aria-label="本课章节">
+      <div class="lab">本课 8 节</div>
+      <ol id="toc">
+        <li><a href="#s1"><span class="n">01</span>一张永远兑得出来的欠条</a></li>
+        <li><a href="#s2"><span class="n">02</span>稳定币欠你的是什么</a></li>
+        <li><a href="#s3"><span class="n">03</span>把挤兑的账搬到链上</a></li>
+        <li><a href="#s4"><span class="n">04</span>2022 年 5 月的七天</a></li>
+        <li><a href="#s5"><span class="n">05</span>没有追缴通知的借贷</a></li>
+        <li><a href="#s6"><span class="n">06</span>什么不见了，什么换了地方</a></li>
+        <li><a href="#s7"><span class="n">07</span>规则怎样回应</a></li>
+        <li><a href="#s8"><span class="n">08</span>回到那张欠条</a></li>
+        <li><a href="#keys"><span class="n">··</span>本课要点</a></li>
+        <li><a href="#srcs"><span class="n">··</span>来源</a></li>
+      </ol>
+    </nav>
+
+    <article id="lesson-body" tabindex="-1">
+<section id="s1" aria-labelledby="h-s1"><h2 id="h-s1" tabindex="-1"><span class="hn">第 01 节</span>一张永远兑得出来的欠条</h2>
+<p>设想有人给你一张欠条，上面写着：凭此条，随时可以向我换取价值 1 美元的东西；我永远不会拿不出来，因为我要付给你的那样东西，我自己就能造。</p>
+<p>这张欠条听上去比银行存款还稳当。讲存款时说过，存款是银行的负债，银行手里的现金只够应付一小部分，很多人同时来取，它就可能付不出。这张欠条没有这层顾虑：发欠条的一方不必攒任何现金，你来兑，它当场造一份给你。</p>
+<p>2022 年 5 月以前，这样的欠条真实存在，发行量约 185 亿枚，每枚对应 1 美元。它叫 UST，是 Terra 区块链上的一种数字代币；欠条背后的「东西」，是同一条链上的另一种代币 LUNA。规则写在程序里：任何人都可以交回 1 枚 UST 把它销毁，换到按当时市价值 1 美元的新 LUNA。</p>
+<p>2022 年 5 月 7 日到 13 日，这条规则一直在执行。七天里有约 74.2 亿枚 UST 被这样换成了 LUNA，可按兑换时的市价，这些 UST 只值约 46.5 亿美元。到 13 日结束，1 枚 UST 在市场上不到 20 美分；从 11 日到 13 日，LUNA 的数量从不到 10 亿枚变成约 5.89 万亿枚，价格从约 50 美元跌到百万分之一美元上下。两位麻省理工学院的研究者和一位伦敦政治经济学院的研究者后来逐笔分析了链上记录，按他们的估计，三天之内约 500 亿美元的市值没了。</p>
+<p>直到 13 日兑换被叫停之前，承诺一个字也没有违背，拿着欠条的人却大多没有拿回 1 美元。问题出在哪里？</p>
+<p>加密资产和建在它上面的那些服务，常被说成一套不需要银行、券商这类中介的新规则，这张欠条就是用这套规则写出来的。要看它为什么兑不出来，得先弄清它欠你的到底是什么。</p>
+</section>
+
+<section id="s2" aria-labelledby="h-s2"><h2 id="h-s2" tabindex="-1"><span class="hn">第 02 节</span>稳定币欠你的是什么</h2>
+<p>UST 属于一类叫<strong>稳定币</strong>（stablecoin）的代币：发行方承诺它的价格稳定在某种法定货币上，最常见的是 1 美元。它们记在区块链上。区块链可以理解为一本公开账本，由许多台电脑共同记账，谁转给谁多少、谁的余额是多少，任何人都能查。</p>
+<p>对一张欠条，可以问存款的那两个问题：它是谁的负债？它的背后有什么资产？按这两个问题，稳定币大致分成两类。</p>
+<p>第一类是<strong>储备型稳定币</strong>。一家公司收进美元，发出等量的代币，把收进来的钱放在银行存款和短期国债里；持有人交回代币，公司从储备里付美元。USDC 是这一类里规模最大的之一。它的账很像按每份 1 美元赎回的货币市场基金：负债一侧是随时按 1 美元兑付的承诺，资产一侧是安全但不是现金的短期资产，也没有存款保险。纽约联储的研究人员正是拿两者来比的。他们估计，一种稳定币的市价一旦跌到 1 美元以下，赎回会明显加快，每天的流出比例高出约 0.34 个百分点，和货币基金跌破一美元之后的情形相似。</p>
+<p>还有一处不同于存款。能直接找发行方按 1 美元赎回的，通常只是少数与它签约的机构，这叫一级市场；多数持有人只能在交易平台上把代币卖给别人，这是二级市场。2023 年 3 月，USDC 约 8% 的储备、33 亿美元，存在硅谷银行，而且超出了存款保险的额度。就是那家一天之内被要求提走约 420 亿美元的银行。消息传开，USDC 的持有人纷纷卖出或赎回，它在二级市场上的价格一度跌到 0.88 美元；3 月 12 日，财政部、联储和联邦存款保险公司宣布，硅谷银行的储户从 13 日起可以取回全部存款。这次价格偏离 1 美元，起因是储备里有一块可能收不回来。</p>
+<p>第二类是<strong>算法稳定币</strong>：外面没有放着一笔美元资产，靠程序规则维持价格。UST 就是这一类。前面那三位研究者的说法是，从经济上看，UST 像一种以 LUNA 为担保、面值 1 美元、永不到期的可转换债务。价格低于 1 美元时，有人会低价买进 UST、换成值 1 美元的 LUNA 再卖掉，赚这个差价，UST 的数量随之减少，价格被推回去；高于 1 美元时方向相反。（还有第三类，用别的加密资产超额抵押发行，这一课不展开。）</p>
+<figure class="pf" id="fig1" aria-labelledby="fig1-t">
+  <figcaption class="pf-hd"><span class="flab">图 1</span><span id="fig1-t">两张账，欠的东西不一样</span><span class="kind">结构示意</span></figcaption>
+  <p class="pf-desc">两张 T 型账户，每张都是左边资产、右边负债。不画任何金额和价格</p>
+  <div class="pf-stage f1">
+    <svg class="f1w" viewBox="0 0 700 294" aria-hidden="true"><defs><marker id="f1aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mh"/></marker></defs><text class="ah" x="170" y="24" text-anchor="middle">储备型稳定币发行方</text><line class="tl" x1="10" x2="330" y1="40" y2="40"/><line class="tl" x1="170" x2="170" y1="40" y2="164"/><text class="ch" x="90" y="60" text-anchor="middle">资产</text><text class="ch" x="250" y="60" text-anchor="middle">负债</text><rect class="li" x="180" y="72" width="140" height="80" rx="8"/><text class="bt" x="250" y="108" text-anchor="middle">流通中的</text><text class="bt" x="250" y="126" text-anchor="middle">稳定币</text><rect class="as" x="20" y="72" width="140" height="37" rx="8"/><text class="bt" x="90" y="96" text-anchor="middle">银行存款</text><rect class="as" x="20" y="115" width="140" height="37" rx="8"/><text class="bt" x="90" y="139" text-anchor="middle">短期国债</text><text class="nt" x="16" y="190">持有人来不来兑，</text><text class="nt" x="16" y="208">国债都还是那么多张</text><rect class="pill" x="88" y="256" width="164" height="32" rx="16"/><text class="pt" x="170" y="277" text-anchor="middle">付款靠储备</text><text class="ah" x="530" y="24" text-anchor="middle">UST 的结构</text><line class="tl" x1="370" x2="690" y1="40" y2="40"/><line class="tl" x1="530" x2="530" y1="40" y2="164"/><text class="ch" x="450" y="60" text-anchor="middle">资产</text><text class="ch" x="610" y="60" text-anchor="middle">负债</text><rect class="li" x="540" y="72" width="140" height="80" rx="8"/><text class="bt" x="610" y="108" text-anchor="middle">流通中的</text><text class="bt" x="610" y="126" text-anchor="middle">UST</text><rect class="emp" x="380" y="72" width="140" height="80" rx="8"/><text class="et" x="450" y="106" text-anchor="middle">没有一笔</text><text class="et" x="450" y="124" text-anchor="middle">外面的资产</text><line class="ar" x1="450" x2="450" y1="136" y2="198" marker-end="url(#f1aw)"/><rect class="lu" x="392" y="202" width="116" height="34" rx="17"/><text class="lt" x="450" y="224" text-anchor="middle">新造的 LUNA</text><text class="nt v" x="462" y="168">LUNA 的价值，有一部分</text><text class="nt v" x="462" y="186">来自 UST 有人愿意持有</text><rect class="pill r" x="448" y="256" width="164" height="32" rx="16"/><text class="pt r" x="530" y="277" text-anchor="middle">付款靠新造的代币</text><line class="sep" x1="345" x2="345" y1="10" y2="284"/></svg>
+    <svg class="f1n" viewBox="0 0 340 602" aria-hidden="true"><defs><marker id="f1an" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mh"/></marker></defs><text class="ah" x="170" y="24" text-anchor="middle">储备型稳定币发行方</text><line class="tl" x1="10" x2="330" y1="40" y2="40"/><line class="tl" x1="170" x2="170" y1="40" y2="164"/><text class="ch" x="90" y="60" text-anchor="middle">资产</text><text class="ch" x="250" y="60" text-anchor="middle">负债</text><rect class="li" x="180" y="72" width="140" height="80" rx="8"/><text class="bt" x="250" y="108" text-anchor="middle">流通中的</text><text class="bt" x="250" y="126" text-anchor="middle">稳定币</text><rect class="as" x="20" y="72" width="140" height="37" rx="8"/><text class="bt" x="90" y="96" text-anchor="middle">银行存款</text><rect class="as" x="20" y="115" width="140" height="37" rx="8"/><text class="bt" x="90" y="139" text-anchor="middle">短期国债</text><text class="nt" x="16" y="190">持有人来不来兑，</text><text class="nt" x="16" y="208">国债都还是那么多张</text><rect class="pill" x="88" y="256" width="164" height="32" rx="16"/><text class="pt" x="170" y="277" text-anchor="middle">付款靠储备</text><text class="ah" x="170" y="332" text-anchor="middle">UST 的结构</text><line class="tl" x1="10" x2="330" y1="348" y2="348"/><line class="tl" x1="170" x2="170" y1="348" y2="472"/><text class="ch" x="90" y="368" text-anchor="middle">资产</text><text class="ch" x="250" y="368" text-anchor="middle">负债</text><rect class="li" x="180" y="380" width="140" height="80" rx="8"/><text class="bt" x="250" y="416" text-anchor="middle">流通中的</text><text class="bt" x="250" y="434" text-anchor="middle">UST</text><rect class="emp" x="20" y="380" width="140" height="80" rx="8"/><text class="et" x="90" y="414" text-anchor="middle">没有一笔</text><text class="et" x="90" y="432" text-anchor="middle">外面的资产</text><line class="ar" x1="90" x2="90" y1="444" y2="506" marker-end="url(#f1an)"/><rect class="lu" x="32" y="510" width="116" height="34" rx="17"/><text class="lt" x="90" y="532" text-anchor="middle">新造的 LUNA</text><text class="nt v" x="102" y="476">LUNA 的价值，有一部分</text><text class="nt v" x="102" y="494">来自 UST 有人愿意持有</text><rect class="pill r" x="88" y="564" width="164" height="32" rx="16"/><text class="pt r" x="170" y="585" text-anchor="middle">付款靠新造的代币</text><line class="sep" x1="10" x2="330" y1="298" y2="298"/></svg>
+  </div>
+  <details class="tbl"><summary>文字版：两张账</summary><div class="tblw"><table class="bs"><thead><tr><th></th><th>资产一侧</th><th>负债一侧</th><th>拿什么付款</th></tr></thead><tbody>
+    <tr><td>储备型稳定币发行方</td><td>银行存款、短期国债；持有人来不来兑，国债都还是那么多张</td><td>流通中的稳定币</td><td>付款靠储备</td></tr>
+    <tr><td>UST 的结构</td><td>没有一笔外面的资产，只有新造的 LUNA；LUNA 的价值，有一部分来自 UST 有人愿意持有</td><td>流通中的 UST</td><td>付款靠新造的代币</td></tr>
+  </tbody></table></div></details>
+</figure>
+<p>两张账的差别在资产一侧。储备型稳定币用来付款的国债，价值不看持有人跑不跑；会出问题的，是储备里那些一时变不成现金或者收不回来的部分。UST 用来付款的是新造的 LUNA，LUNA 值多少钱，要看市场肯出多少钱买它，而市场肯出的价，有一部分正是因为 UST 有人用、有人存。付款用的那样东西，价值取决于还有多少人没来要求付款。</p>
+</section>
+
+<section id="s3" aria-labelledby="h-s3"><h2 id="h-s3" tabindex="-1"><span class="hn">第 03 节</span>把挤兑的账搬到链上</h2>
+<p>讲挤兑时，桥头银行的储户要在「现在取」和「再等等」之间选。把同样的账套在 UST 上，数字都是为这一课设的假设。</p>
+<p>把整个系统缩小成 100 位持有人，每人 1,000 枚 UST，一共是 $100,000 的承诺。LUNA 的总市值是 $175,000，看上去足足是 UST 的 1.75 倍。规则照旧：任何人都可以把 1,000 枚 UST 换成值 $1,000 的新 LUNA，随即卖掉。</p>
+<p>关键在下一条<strong>假设</strong>：每有 1,000 枚 UST 被换走，LUNA 的总市值除了被拿走的那 $1,000，还要另外跌掉 $1,500。理由有两层。一是人走了，UST 原先带给 LUNA 的那部分需求也跟着走；二是换到 LUNA 的人马上卖，新造出来的 LUNA 越多，原来的持有人越想抢在前面卖。这 $1,500 相当于桥头银行把贷款七五折贱卖时的折价，只是贱卖的东西换成了担保品自己。</p>
+<p>现在算留下来的人能拿到多少。设已经有 n 位持有人换走了，LUNA 的总市值还剩 175,000 − 2,500n，要撑住的是剩下 100 − n 位持有人的 UST。只要前者不少于后者，每枚 UST 背后都还有足够的 LUNA，留下的人不吃亏；一旦少于后者，留下的人平均只能分到 (175,000 − 2,500n) ÷ (100 − n)。两者相等时，n = 50。</p>
+<p>所以门槛是 50 人。换走的人不超过 50，留下的人仍然拿得到 $1,000，大家不必动；超过 50，等就比换差。比如 60 人换走后，LUNA 还剩 $25,000，由 40 位持有人分，每人约 $625。换的人呢？只要 LUNA 还有市值，前面的人每人都能拿到足额的 $1,000；到第 70 人换完，LUNA 的市值归零，之后再换，换到的是一堆没人要的代币。</p>
+<p>这张账和桥头银行那张是同一个结构。有先到先得：前 70 人拿全额，其余的人什么也没有；有策略互补：别人换得越多，自己越该换；也就有两个都稳的局面，一个人人不动，一个人人抢着换，后者是自我实现的。最后一共只付出去 $70,000，LUNA 那 $175,000 的市值全部消失，其中 $105,000 没有落到任何人手里，就是每次换走时那 $1,500 加起来的数。</p>
+<p>不同的地方也在这里。桥头银行的贷款，到期能收回多少，和储户跑不跑没有关系；UST 的担保品，价值本身就随挤兑缩水。把那 $1,500 改成 0，也就是 LUNA 的价值完全不受 UST 进出影响，LUNA 的市值减去被拿走的部分，始终够撑住剩下的 UST，门槛根本不存在。三位研究者也讨论过这一点：如果所有投资者都把 UST 换成 LUNA 之后的摊薄算进了 LUNA 的价格，换的时候价格就不必再额外下跌。他们的证据是，LUNA 的需求主要来自投机，UST 的需求主要来自下面要讲的高额补贴利息，所以那个额外下跌很可能不小。</p>
+<p>还要看「基本面」从哪里出发。如果 LUNA 的总市值先因为整个加密市场下跌掉到 $130,000，门槛就降到 (130,000 − 100,000) ÷ 1,500 = 20 人；如果掉到 $95,000，不到 UST 的总额，一个人都不必先跑，每位持有人自己算都该换。这和桥头银行的贷款收不回来、资不抵债时一样，是账本逼出来的挤兑。</p>
+<figure class="pf" id="fig2" aria-labelledby="fig2-t">
+  <figcaption class="pf-hd"><span class="flab">图 2</span><span id="fig2-t">轮到第几个人</span><span class="kind model">教学模型</span></figcaption>
+  <p class="pf-desc">教学模型，数字均为假设。100 位持有人各 1,000 枚 UST，每人随时可以换成值 $1,000 的新 LUNA</p>
+  <div class="ctl f2-c">
+    <span class="sg"><span class="sgl" id="fig2-n0-l">挤兑开始前 LUNA 的总市值</span><span class="seg" role="group" aria-labelledby="fig2-n0-l"><button type="button" data-v="175000" aria-pressed="true">$175,000</button><button type="button" data-v="130000" aria-pressed="false">$130,000</button><button type="button" data-v="95000" aria-pressed="false">$95,000</button></span></span>
+    <span class="sg"><span class="sgl" id="fig2-d-l">每 1,000 枚 UST 换走后 LUNA 另外跌掉</span><span class="seg" role="group" aria-labelledby="fig2-d-l"><button type="button" data-v="1500" aria-pressed="true">$1,500</button><button type="button" data-v="0" aria-pressed="false">$0</button></span></span>
+  </div>
+  <div class="ctl nctl">
+    <div class="nsl"><label class="rng" for="fig2-r">已经换走的人数 <span class="val" id="fig2-rv">0 人</span><input type="range" id="fig2-r" min="0" max="10" step="1" value="0" aria-valuetext="0 人"></label>
+    <span class="nticks" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>60</span><span>70</span><span>80</span><span>90</span><span>100</span></span></div>
+    <span class="nbtn"><button type="button" data-d="-1" aria-controls="fig2-r">少 10 人</button><button type="button" data-d="1" aria-controls="fig2-r">多 10 人</button></span>
+  </div>
+  <div class="pf-stage f2">
+    <svg class="f2w" id="fig2-cw" viewBox="0 0 680 128" aria-hidden="true"></svg>
+    <svg class="f2n" id="fig2-cn" viewBox="0 0 340 150" aria-hidden="true"></svg>
+    <ul class="f2-lg" aria-hidden="true"><li><i class="x"></i>已经换走</li><li><i class="s"></i>还拿着 UST</li><li><i class="t"></i>门槛</li><li><i class="z"></i>LUNA 归零</li></ul>
+  </div>
+  <dl class="outs f2-o">
+    <div><dt>LUNA 还剩的市值</dt><dd id="fig2-left">—</dd></div>
+    <div><dt>与剩下的 UST 之比</dt><dd id="fig2-ratio">—</dd></div>
+    <div class="ow"><dt>留下的人平均能分到</dt><dd id="fig2-w">—</dd></div>
+    <div><dt>下一个换的人拿到</dt><dd id="fig2-e">—</dd></div>
+    <div class="ot"><dt>门槛人数</dt><dd id="fig2-thr">—</dd></div>
+  </dl>
+  <p class="verdict" id="fig2-say" aria-live="polite"></p>
+  <details class="tbl"><summary>表格：三种起点，与每一档人数下留下的人分到多少</summary><div class="tblw"><table class="bs"><caption>每换走一人，LUNA 另外跌掉 $1,500</caption><thead><tr><th>起点 LUNA 总市值</th><th>与 UST 之比</th><th>门槛</th><th>LUNA 归零</th></tr></thead><tbody>
+    <tr><td class="n">$175,000</td><td class="n">1.75</td><td>50 人</td><td class="n">70 人</td></tr>
+    <tr><td class="n">$130,000</td><td class="n">1.30</td><td>20 人</td><td class="n">52 人</td></tr>
+    <tr><td class="n">$95,000</td><td class="n">0.95</td><td>0 人（一开始就该换）</td><td class="n">38 人</td></tr>
+  </tbody></table>
+  <table class="bs"><caption>留下的人平均能分到（已经换走 0 到 90 人）</caption><thead><tr><th>已换走</th><th>$175,000<br>另跌 $1,500</th><th>$175,000<br>另跌 $0</th><th>$130,000<br>另跌 $1,500</th><th>$130,000<br>另跌 $0</th><th>$95,000<br>另跌 $1,500</th><th>$95,000<br>另跌 $0</th></tr></thead><tbody>
+    <tr><td class="n">0</td><td class="n">$1,000</td><td class="n">$1,000</td><td class="n">$1,000</td><td class="n">$1,000</td><td class="n">$950</td><td class="n">$950</td></tr>
+    <tr><td class="n">10</td><td class="n">$1,000</td><td class="n">$1,000</td><td class="n">$1,000</td><td class="n">$1,000</td><td class="n">$778</td><td class="n">$944</td></tr>
+    <tr><td class="n">20</td><td class="n">$1,000</td><td class="n">$1,000</td><td class="n">$1,000</td><td class="n">$1,000</td><td class="n">$563</td><td class="n">$938</td></tr>
+    <tr><td class="n">30</td><td class="n">$1,000</td><td class="n">$1,000</td><td class="n">$786</td><td class="n">$1,000</td><td class="n">$286</td><td class="n">$929</td></tr>
+    <tr><td class="n">40</td><td class="n">$1,000</td><td class="n">$1,000</td><td class="n">$500</td><td class="n">$1,000</td><td class="n">$0</td><td class="n">$917</td></tr>
+    <tr><td class="n">50</td><td class="n">$1,000</td><td class="n">$1,000</td><td class="n">$100</td><td class="n">$1,000</td><td class="n">$0</td><td class="n">$900</td></tr>
+    <tr><td class="n">60</td><td class="n">$625</td><td class="n">$1,000</td><td class="n">$0</td><td class="n">$1,000</td><td class="n">$0</td><td class="n">$875</td></tr>
+    <tr><td class="n">70</td><td class="n">$0</td><td class="n">$1,000</td><td class="n">$0</td><td class="n">$1,000</td><td class="n">$0</td><td class="n">$833</td></tr>
+    <tr><td class="n">80</td><td class="n">$0</td><td class="n">$1,000</td><td class="n">$0</td><td class="n">$1,000</td><td class="n">$0</td><td class="n">$750</td></tr>
+    <tr><td class="n">90</td><td class="n">$0</td><td class="n">$1,000</td><td class="n">$0</td><td class="n">$1,000</td><td class="n">$0</td><td class="n">$500</td></tr>
+  </tbody></table></div></details>
+  <p class="pf-note">LUNA 还剩的市值 = 起点市值 −（$1,000 + 额外下跌）× 已换走人数，最低为 0。留下的人平均分到的数最多 $1,000；100 人都换走后，没有留下的人</p>
+</figure>
+<div class="quiz" id="q1" data-answer="0">
+  <p class="qq"><span class="qh">小题 1</span>其他假设不变（100 位持有人各 1,000 枚 UST，每换走 1,000 枚，LUNA 另外跌掉 $1,500），只是挤兑开始前 LUNA 的总市值是 $130,000。门槛是多少人？如果已经有 30 人换走，留下的人平均能分到多少？</p>
+  <ul class="opts"><li>门槛 20 人；约 $786</li><li>门槛 30 人；$1,000</li><li>门槛 20 人；$550</li><li>没有门槛，LUNA 的市值比 UST 多；$1,000</li></ul>
+  <p class="qhint" hidden><b>提示：</b>门槛是「LUNA 还剩的市值」等于「剩下的 UST」的那个人数，每换走一人，前者少 $2,500，后者少 $1,000。30 人换走后，LUNA 还剩多少，由几个人分？</p>
+  <p class="qans" hidden><b>答案：</b>A。130,000 − 2,500n = 100,000 − 1,000n，n = 20。30 人换走后 LUNA 还剩 130,000 − 75,000 = $55,000，由 70 人分，每人约 $786。B 用 $30,000 的富余除以每人拿走的 $1,000，可每换走一人，要撑住的 UST 也少 $1,000，真正吃掉富余的只是那 $1,500 的额外下跌；C 把 $55,000 除以了 100 人；D 只看了挤兑开始前的市值，那正是这类欠条看上去安全的原因。</p>
+</div>
+</section>
+
+<section id="s4" aria-labelledby="h-s4"><h2 id="h-s4" tabindex="-1"><span class="hn">第 04 节</span>2022 年 5 月的七天</h2>
+<p>真实的 UST 不是在一个风平浪静的早晨突然出事的。</p>
+<p>人们持有 UST，很大程度上是为了把它存进同一条链上的一个借贷程序 Anchor，那里给存款人约 19.5% 的稳定年利率，远高于别处。这个利率靠补贴撑着：借款人付的利息一直不够付存款利息，差额由 Terra 的开发公司 Terraform Labs（下称 TFL）和相关基金会往里补。到 2022 年 4 月，补贴每天约 600 万美元，社区投票决定从 5 月 1 日起让利率逐步下调。挤兑开始前，185 亿枚 UST 里约有 120 亿枚存在 Anchor 上。</p>
+<p>另一头，LUNA 的价格 4 月初见顶，之后随整个加密市场一路下跌；4 月下半月，离开 Anchor 的人明显变多，新来的明显变少。到 5 月 7 日，LUNA 的总市值只比流通中的 UST 多约 40 亿美元。</p>
+<p>这一天，两个大地址从 Anchor 取出数亿枚 UST，分批卖掉。中午以后，其他大地址也开始撤离，UST 的价格开始偏离 1 美元，市场上把这叫<strong>脱锚</strong>。接下来两天，TFL 和一个专为维持挂钩设立的基金会动用储备（主要是比特币）买入 UST 和 LUNA，事后审计显示一共花掉约 25 亿美元。价格一度被稳在 1 美元附近，提款却没有停。</p>
+<p>5 月 9 日晚，LUNA 的总市值跌到和流通中的 UST 一样多。几乎同时，Anchor 的提款加速，UST 跌到 0.75 美元，此后几天在 0.2 到 0.9 美元之间来回，再也没有回去。13 日，UST 和 LUNA 之间的兑换被停了下来；到那天结束，Anchor 上剩下不到 20 亿枚 UST。</p>
+<figure class="pf" id="fig3" aria-labelledby="fig3-t">
+  <figcaption class="pf-hd"><span class="flab">图 3</span><span id="fig3-t">七天里的先后</span><span class="kind">时间线</span></figcaption>
+  <p class="pf-desc">点一个事件或一条带子，下方出一句说明。只标日期与事件，不画价格和市值</p>
+  <div class="pf-stage f3">
+    <svg class="f3w" viewBox="0 0 720 300" role="group" aria-label="时间线：七个事件与三组地址"><defs><pattern id="f3hw" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" class="hp-bg"/><line x1="0" y1="0" x2="0" y2="6" class="hp-ln"/></pattern>
+    <linearGradient id="f3gw" x1="0" x2="1" y1="0" y2="0"><stop offset="0" class="gs0"/><stop offset="14.8%" class="gs1"/><stop offset="1" class="gs1"/></linearGradient></defs><line class="dl" x1="318" x2="318" y1="28" y2="292"/><line class="dl" x1="389.7" x2="389.7" y1="28" y2="292"/><line class="dl" x1="443.4" x2="443.4" y1="28" y2="292"/><line class="dl" x1="497.1" x2="497.1" y1="28" y2="292"/><line class="dl" x1="550.8" x2="550.8" y1="28" y2="292"/><line class="dl" x1="604.5" x2="604.5" y1="28" y2="292"/><line class="dl" x1="658.2" x2="658.2" y1="28" y2="292"/><line class="dl" x1="711.9" x2="711.9" y1="28" y2="292"/><text class="hd" x="136" y="16">4 月 1 日至 5 月 6 日（压缩）</text><text class="hd" x="336" y="16">5 月 7 日至 13 日（每格一天）</text><text class="rh" x="0" y="81">事件</text><line class="el" x1="136" x2="318" y1="76" y2="76"/><line class="el" x1="336" x2="711.9" y1="76" y2="76"/><path class="brk" d="M320 86L326 66M328 86L334 66"/><text class="ax" x="136" y="146">4 月 1 日</text><text class="ax" x="287.7" y="146" text-anchor="middle">5 月 1 日</text><text class="ax" x="362.9" y="146" text-anchor="middle">7 日</text><text class="ax" x="416.6" y="146" text-anchor="middle">8 日</text><text class="ax" x="470.3" y="146" text-anchor="middle">9 日</text><text class="ax" x="524" y="146" text-anchor="middle">10 日</text><text class="ax" x="577.7" y="146" text-anchor="middle">11 日</text><text class="ax" x="631.4" y="146" text-anchor="middle">12 日</text><text class="ax" x="685.1" y="146" text-anchor="middle">13 日</text><g class="ti" data-k="e1" tabindex="0" role="button" aria-pressed="false" aria-label="4 月初：LUNA 的价格见顶，之后随加密市场下跌"><circle class="dot" cx="146.1" cy="76" r="11"/><text class="dn" x="146.1" y="80" text-anchor="middle">1</text><text class="el-t" x="138.1" y="56" text-anchor="start">LUNA 见顶</text></g><g class="ti" data-k="e2" tabindex="0" role="button" aria-pressed="false" aria-label="4 月下半月：离开 Anchor 的人变多，新来的变少"><rect class="sp" x="211.8" y="72" width="75.3" height="8" rx="4"/><circle class="dot" cx="249.5" cy="76" r="11"/><text class="dn" x="249.5" y="80" text-anchor="middle">2</text><text class="el-t" x="249.5" y="106" text-anchor="middle">离开的人变多</text></g><g class="ti" data-k="e3" tabindex="0" role="button" aria-pressed="false" aria-label="5 月 1 日：Anchor 的补贴利率开始逐步下调（4 月社区投票决定）"><circle class="dot" cx="287.7" cy="76" r="11"/><text class="dn" x="287.7" y="80" text-anchor="middle">3</text><text class="el-t" x="287.7" y="56" text-anchor="middle">补贴下调</text></g><g class="ti" data-k="e4" tabindex="0" role="button" aria-pressed="false" aria-label="5 月 7 日：两个大地址从 Anchor 撤出、分批卖掉；中午后其他大地址跟上，UST 开始脱锚"><circle class="dot" cx="362.9" cy="76" r="11"/><text class="dn" x="362.9" y="80" text-anchor="middle">4</text><text class="el-t" x="362.9" y="106" text-anchor="middle">大地址撤出</text></g><g class="ti" data-k="e5" tabindex="0" role="button" aria-pressed="false" aria-label="5 月 8–9 日：TFL 和基金会动用储备护盘，价格一度稳住，提款没有停"><rect class="sp" x="389.7" y="72" width="91.3" height="8" rx="4"/><circle class="dot" cx="435.3" cy="76" r="11"/><text class="dn" x="435.3" y="80" text-anchor="middle">5</text><text class="el-t" x="435.3" y="56" text-anchor="middle">护盘</text></g><g class="ti" data-k="e6" tabindex="0" role="button" aria-pressed="false" aria-label="5 月 9 日晚：LUNA 的总市值跌到与流通中的 UST 相等，Anchor 提款加速"><circle class="dot" cx="486.4" cy="76" r="11"/><text class="dn" x="486.4" y="80" text-anchor="middle">6</text><text class="el-t" x="486.4" y="106" text-anchor="middle">市值相等</text></g><g class="ti" data-k="e7" tabindex="0" role="button" aria-pressed="false" aria-label="5 月 13 日：UST 与 LUNA 之间的兑换停止"><circle class="dot" cx="685.1" cy="76" r="11"/><text class="dn" x="685.1" y="80" text-anchor="middle">7</text><text class="el-t" x="685.1" y="56" text-anchor="middle">兑换停止</text></g><text class="rh" x="0" y="176">谁在走</text><text class="hd" x="136" y="176">按 5 月 6 日在 Anchor 上的余额分组</text><g class="ti" data-k="b1" tabindex="0" role="button" aria-pressed="false" aria-label="余额超过 1,000 万枚的一组：5 月 7 日开始撤离，到 12 日结束几乎全部取走"><text class="bl" x="0" y="207">余额超过 1,000 万枚</text><rect class="hit" x="0" y="186" width="658.2" height="32"/><rect class="bd out" x="318" y="190" width="340.2" height="24" rx="5"/><text class="bx out" x="328" y="207" text-anchor="start">撤离，到 12 日几乎取光</text></g><g class="ti" data-k="b2" tabindex="0" role="button" aria-pressed="false" aria-label="余额 1,000 到 1 万枚的一组：比上一组晚将近两天，9 日前后才开始撤离"><text class="bl" x="0" y="241">余额 1,000 到 1 万枚</text><rect class="hit" x="0" y="220" width="711.9" height="32"/><rect class="bd out" x="421.9" y="224" width="290" height="24" rx="5" fill="url(#f3gw)"/><text class="bx out fd" x="701.9" y="241" text-anchor="end">撤离</text></g><g class="ti" data-k="b3" tabindex="0" role="button" aria-pressed="false" aria-label="余额不到 1,000 枚的一组：到 10 日还在往 Anchor 里存入"><text class="bl" x="0" y="275">余额不到 1,000 枚</text><rect class="hit" x="0" y="254" width="550.8" height="32"/><rect class="bd in" x="318" y="258" width="232.8" height="24" rx="5" fill="url(#f3hw)"/><text class="bx in" x="328" y="275" text-anchor="start">仍在存入</text></g></svg>
+    <svg class="f3n" viewBox="0 0 340 550" role="group" aria-label="时间线：七个事件与三组地址"><defs><pattern id="f3hn" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" class="hp-bg"/><line x1="0" y1="0" x2="0" y2="6" class="hp-ln"/></pattern>
+    <linearGradient id="f3gn" x1="0" x2="0" y1="0" y2="1"><stop offset="0" class="gs0"/><stop offset="14.8%" class="gs1"/><stop offset="1" class="gs1"/></linearGradient></defs><line class="dl" x1="0" x2="340" y1="172" y2="172"/><line class="dl" x1="0" x2="340" y1="242" y2="242"/><line class="dl" x1="0" x2="340" y1="292" y2="292"/><line class="dl" x1="0" x2="340" y1="342" y2="342"/><line class="dl" x1="0" x2="340" y1="392" y2="392"/><line class="dl" x1="0" x2="340" y1="442" y2="442"/><line class="dl" x1="0" x2="340" y1="492" y2="492"/><line class="dl" x1="0" x2="340" y1="542" y2="542"/><text class="hd" x="0" y="14">事件</text><text class="hd" x="245" y="14" text-anchor="middle">大户</text><text class="hd" x="283" y="14" text-anchor="middle">中户</text><text class="hd" x="321" y="14" text-anchor="middle">小户</text><text class="ax s" x="0" y="38">4 月 1 日至 5 月 6 日压缩</text><line class="el" x1="70" x2="70" y1="52" y2="172"/><line class="el" x1="70" x2="70" y1="192" y2="542"/><path class="brk" d="M60 175L80 180M60 183L80 188"/><text class="ax" x="0" y="56">4 月 1 日</text><text class="ax" x="0" y="156">5 月 1 日</text><text class="ax" x="0" y="221">5 月 7 日</text><text class="ax" x="0" y="271">8 日</text><text class="ax" x="0" y="321">9 日</text><text class="ax" x="0" y="371">10 日</text><text class="ax" x="0" y="421">11 日</text><text class="ax" x="0" y="471">12 日</text><text class="ax" x="0" y="521">13 日</text><g class="ti" data-k="e1" tabindex="0" role="button" aria-pressed="false" aria-label="4 月初：LUNA 的价格见顶，之后随加密市场下跌"><circle class="dot" cx="70" cy="58.7" r="10"/><text class="dn" x="70" y="62.7" text-anchor="middle">1</text><text class="el-t" x="86" y="63.2">LUNA 见顶</text></g><g class="ti" data-k="e2" tabindex="0" role="button" aria-pressed="false" aria-label="4 月下半月：离开 Anchor 的人变多，新来的变少"><rect class="sp" x="66" y="102" width="8" height="49.7" rx="4"/><circle class="dot" cx="70" cy="126.8" r="10"/><text class="dn" x="70" y="130.8" text-anchor="middle">2</text><text class="el-t" x="86" y="131.3">离开的人变多</text></g><g class="ti" data-k="e3" tabindex="0" role="button" aria-pressed="false" aria-label="5 月 1 日：Anchor 的补贴利率开始逐步下调（4 月社区投票决定）"><circle class="dot" cx="70" cy="152" r="10"/><text class="dn" x="70" y="156" text-anchor="middle">3</text><text class="el-t" x="86" y="156.5">补贴下调</text></g><g class="ti" data-k="e4" tabindex="0" role="button" aria-pressed="false" aria-label="5 月 7 日：两个大地址从 Anchor 撤出、分批卖掉；中午后其他大地址跟上，UST 开始脱锚"><circle class="dot" cx="70" cy="217" r="10"/><text class="dn" x="70" y="221" text-anchor="middle">4</text><text class="el-t" x="86" y="221.5">大地址撤出</text></g><g class="ti" data-k="e5" tabindex="0" role="button" aria-pressed="false" aria-label="5 月 8–9 日：TFL 和基金会动用储备护盘，价格一度稳住，提款没有停"><rect class="sp" x="66" y="242" width="8" height="85" rx="4"/><circle class="dot" cx="70" cy="284.5" r="10"/><text class="dn" x="70" y="288.5" text-anchor="middle">5</text><text class="el-t" x="86" y="289">护盘</text></g><g class="ti" data-k="e6" tabindex="0" role="button" aria-pressed="false" aria-label="5 月 9 日晚：LUNA 的总市值跌到与流通中的 UST 相等，Anchor 提款加速"><circle class="dot" cx="70" cy="332" r="10"/><text class="dn" x="70" y="336" text-anchor="middle">6</text><text class="el-t" x="86" y="336.5">市值相等</text></g><g class="ti" data-k="e7" tabindex="0" role="button" aria-pressed="false" aria-label="5 月 13 日：UST 与 LUNA 之间的兑换停止"><circle class="dot" cx="70" cy="517" r="10"/><text class="dn" x="70" y="521" text-anchor="middle">7</text><text class="el-t" x="86" y="521.5">兑换停止</text></g><g class="ti" data-k="b1" tabindex="0" role="button" aria-pressed="false" aria-label="余额超过 1,000 万枚的一组：5 月 7 日开始撤离，到 12 日结束几乎全部取走"><rect class="hit" x="228" y="168" width="34" height="328"/><rect class="bd out" x="232" y="172" width="26" height="320" rx="5"/></g><g class="ti" data-k="b2" tabindex="0" role="button" aria-pressed="false" aria-label="余额 1,000 到 1 万枚的一组：比上一组晚将近两天，9 日前后才开始撤离"><rect class="hit" x="266" y="268" width="34" height="278"/><rect class="bd out" x="270" y="272" width="26" height="270" rx="5" fill="url(#f3gn)"/></g><g class="ti" data-k="b3" tabindex="0" role="button" aria-pressed="false" aria-label="余额不到 1,000 枚的一组：到 10 日还在往 Anchor 里存入"><rect class="hit" x="304" y="168" width="34" height="228"/><rect class="bd in" x="308" y="172" width="26" height="220" rx="5" fill="url(#f3hn)"/></g></svg>
+    <ul class="f3-lg" aria-hidden="true"><li><i class="out"></i>实色：在撤离</li><li><i class="in"></i>斜纹：仍在存入</li><li class="nb">大户：余额超过 1,000 万枚；中户：1,000 到 1 万枚；小户：不到 1,000 枚</li></ul>
+  </div>
+  <p class="verdict" id="fig3-say" aria-live="polite">点上面的一个事件或一条带子</p>
+  <details class="tbl"><summary>表格：日期与事件</summary><div class="tblw"><table class="bs"><thead><tr><th>日期</th><th>事件</th></tr></thead><tbody>
+    <tr><td>4 月初</td><td>LUNA 的价格见顶，之后随加密市场下跌</td></tr>
+    <tr><td>4 月下半月</td><td>离开 Anchor 的人变多，新来的变少</td></tr>
+    <tr><td>5 月 1 日</td><td>Anchor 的补贴利率开始逐步下调</td></tr>
+    <tr><td>5 月 7 日</td><td>两个大地址撤出；其他大地址跟上，UST 脱锚；余额最大的一组开始撤离</td></tr>
+    <tr><td>5 月 8–9 日</td><td>TFL 和基金会动用储备护盘</td></tr>
+    <tr><td>5 月 9 日前后</td><td>余额 1,000 到 1 万枚的一组开始撤离；9 日晚 LUNA 的总市值跌到与 UST 相等</td></tr>
+    <tr><td>5 月 10 日</td><td>余额不到 1,000 枚的一组还在存入</td></tr>
+    <tr><td>5 月 12 日</td><td>余额最大的一组几乎全部取走</td></tr>
+    <tr><td>5 月 13 日</td><td>兑换停止</td></tr>
+  </tbody></table></div></details>
+  <p class="pf-note">依据三位研究者对链上记录的分析（见参考来源第一条）自行绘制，不照搬原图。中间一组「晚了将近两天」是近似，带子的起点画成渐变</p>
+</figure>
+<p>把这段经过放回上一节的账里，有三处对得上。</p>
+<p>第一，门槛的位置。模型里留下的人开始吃亏，正是 LUNA 的剩余市值和剩余 UST 相等的那一刻。研究者也注意到，两者市值交叉的时点和 UST 的暴跌几乎同时，社交媒体上很多人把它当作「LUNA 已经撑不住 UST」的信号。他们提醒，如果投资者早把摊薄算进了 LUNA 的价格，这个交叉本不该有这么大分量；它成了大家一起行动的信号，恰好说明很多人没有这样算。</p>
+<p>第二，基本面和恐慌分不开。研究者的结论是，这次挤兑不大可能是哪一家刻意做空、操纵市场造成的，更像是对整个系统还能不能撑下去的担心越积越多，几个大户 5 月 7 日调整仓位，别的大户随即跟上。他们把它和讲挤兑时那种「基本面决定会不会出事，在一个区间里，出事是因为担心别人」的模型放在一起看。补贴难以为继、LUNA 下跌，相当于把图 2 里的起点从 $175,000 往下挪，门槛跟着降低，一点风吹草动就够了。</p>
+<p>第三，先到先得。按 5 月 6 日在 Anchor 上的存款分组，余额超过 1,000 万枚的地址跑得最早，到 12 日结束几乎全部取走；余额在 1,000 到 1 万枚之间的，晚了将近两天才开始跑；余额不到 1,000 枚的，直到 10 日还在往里存。到 13 日结束，余额超过 1,000 万枚的那一组平均亏损约 26%，不到 1,000 枚的那一组约 76%。</p>
+<p>银行门口排起的队，本身就是一条信息；链上的「队伍」更清楚，哪个大地址在什么时候取走多少，人人看得见，研究者认为这加快了挤兑。可看得见不等于看得懂。会处理这些信息、能同时使用多个交易平台的人先走，还有一些小地址在 9、10 日价格似乎企稳时进场「抄底」，结果亏得最多。</p>
+<div class="quiz" id="q2" data-answer="1">
+  <p class="qq"><span class="qh">小题 2</span>判断：区块链上所有地址的余额和交易都公开可查，所以在 UST 的挤兑里，小持有人和大持有人掌握同样的信息，处境也就大体相同。</p>
+  <ul class="opts"><li class="add">对</li><li class="add">错</li></ul>
+  <p class="qhint" hidden><b>提示：</b>想想研究者按挤兑前的余额分组之后，看到各组什么时候开始跑、最后亏了多少。「看得见」和「来得及看懂、来得及走」是一回事吗？</p>
+  <p class="qans" hidden><b>答案：</b>错。信息是公开的，处理信息的能力和退出的渠道却不同。余额最大的一组最早撤离，平均亏损约 26%；最小的一组到 10 日还在存入，平均亏损约 76%。公开透明反而让会看的人更早看到别人在走。</p>
+</div>
+<details class="more"><summary>展开：研究者怎样从链上记录里看出谁先跑</summary><p>他们自己架设节点，读取 Terra 链从 2020 年 10 月到 2022 年 5 月 15 日的记录，约 750 万个区块、2.28 亿笔交易，再加上以太坊链上与 UST 有关的兑换和跨链转账、19 家中心化交易平台的成交数据。地址是匿名的，他们借助数据公司的标签、公开论坛和交易流向，识别出交易所、借贷程序、TFL 和基金会的地址，再把普通地址按挤兑前在 Anchor 上的余额分组。「会不会处理信息」用三样东西衡量：以前是否用过多家交易平台、是否用过跨链转账，以及交易量相对余额的大小。在控制余额之后，这三样指标越高的地址亏损越小。亏损按 5 月 6 日到 13 日期间按市价计的进出和期末余额计算。</p></details>
+<p>一年前也有一次脱锚。2021 年 5 月，加密市场普跌，LUNA 的市值也一度跌到接近 UST 的总额，大户同样先跑，UST 却恢复了。研究者认为关键在规模：那时流通中的 UST 少得多，TFL 自己有能力把市场上抛出的 UST 接下来，充当了最后贷款人。到 2022 年 5 月，人人都看得到基金会地址里的储备有多少，也看得到 UST 比它多得多，护盘就很难让人相信了。</p>
+</section>
+
+<section id="s5" aria-labelledby="h-s5"><h2 id="h-s5" tabindex="-1"><span class="hn">第 05 节</span>没有追缴通知的借贷</h2>
+<p>UST 只是这套体系的一部分。建在区块链上、不由哪家公司逐笔审批的金融服务，统称<strong>去中心化金融</strong>（decentralized finance，常写作 DeFi）。其中最常见的一种是借钱，从一个账户看起最清楚。</p>
+<p>一位借款人手里有 100 枚某种加密资产，下面叫代币甲，价格 $20，市值 $2,000。他想借美元稳定币，又不想卖掉代币甲。在 DeFi 里，他不用找谁审批：把 100 枚代币甲存进一个借贷程序当抵押，就能从一个资金池里借走稳定币，池子里的钱是别的出借人存进来的。这种程序叫<strong>智能合约</strong>（smart contract），通俗地讲，就是写在链上、条件一满足就自动执行的规则。合约要知道代币甲此刻值多少钱，靠一种叫预言机的服务把链外的市场价格定时送进来。</p>
+<p>合约的规矩是：抵押品只按八成市值算作对债务的保障。这个比例叫<strong>清算阈值</strong>（liquidation threshold）。他借走 $1,520。合约随时算一个数，叫<strong>健康因子</strong>（health factor）：</p>
+<ol class="flow"><li>健康因子 = 抵押品市值 × 清算阈值 ÷ 债务</li></ol>
+<p>现在是 $2,000 × 80% ÷ $1,520 ≈ 1.05。价格跌到多少，它会跌破 1？100 × P × 80% = 1,520，P = $19。这就是借钱投资时那条追缴线，这里叫清算价。</p>
+<p>健康因子一跌破 1，这笔借款就可以被清算，而且任何人都能来做：替借款人还掉一部分债，按折扣拿走相应的抵押品。这个折扣叫<strong>清算奖励</strong>（liquidation bonus）。这个账户的奖励是 5%，一次最多替他还一半。真实的协议也是这个样子：一篇研究以太坊上借贷清算的论文记录，2021 年前后，两家主要借贷协议都规定一次最多只能还一半的债，其中一家的清算奖励按市场不同在 5% 到 15% 之间。</p>
+<ul><li>价格跌到 $18：健康因子 $1,800 × 80% ÷ $1,520 ≈ 0.95，可以清算。清算人还掉一半，$760，拿走价值 $760 × 1.05 = $798 的代币甲，按 $18 是约 44.33 枚。</li><li>清算之后：剩约 55.67 枚，市值约 $1,002，债务 $760，健康因子约 1.05，回到线上。借款人比按市价卖掉多付了 $38，那是清算人的奖励。</li></ul>
+<p>这和借钱买股票的账户是同一个结构：权益很薄，价格一过线，就有一笔不是出于看法的卖单。不同的是过程。券商会发追缴通知，借款人还有机会补钱；这里没有通知，也没有人决定要不要宽限，健康因子一过 1，几秒钟之内就可能有人动手，因为有奖励可拿。国际清算银行的研究人员拿它和回购比过：回购的折扣率由双方随行情商定，对方违约时，由没违约的一方去处置抵押品；DeFi 借贷的抵押要求事先写死，平仓由程序和外来的清算人自动完成。</p>
+<div class="quiz" id="q3" data-answer="0">
+  <p class="qq"><span class="qh">小题 3</span>另一个假设账户：押上 200 枚代币甲，借走 $3,000，清算阈值 80%，奖励 5%，一次最多还一半。它的清算价是多少？价格跌到 $17 时，清算人一次最多能拿走多少枚代币甲？</p>
+  <ul class="opts"><li>$18.75；约 92.6 枚</li><li>$18.75；约 88.2 枚</li><li>$15.00；约 92.6 枚</li><li>$18.75；200 枚全部</li></ul>
+  <p class="qhint" hidden><b>提示：</b>清算价是抵押品市值乘 80% 恰好等于债务的那个价格。拿走的抵押品，按市价值「还掉的债 × 1.05」。</p>
+  <p class="qans" hidden><b>答案：</b>A。200 × P × 80% = 3,000，P = $18.75。$17 时健康因子 3,400 × 80% ÷ 3,000 ≈ 0.91，可以清算；还掉一半，$1,500，拿走价值 $1,575 的代币甲，即约 92.6 枚。B 漏了 5% 的奖励；C 把清算价算成了债务除以抵押品数量，没乘清算阈值；D 忽略了一次最多还一半。</p>
+</div>
+<p>一个账户的清算掀不起波浪。可清算人拿到代币甲之后，如果马上卖掉换回稳定币，卖单就落在同一个市场上。假设有三组借款人，每组的账户条件相同：甲组 100 户，就是上面那个账户，合计 10,000 枚、清算价 $19；乙组合计 20,000 枚、清算价 $17.8；丙组合计 30,000 枚、清算价 $16.5。市场每净卖出 1,000 枚，价格跌 $0.10；每一轮按这一轮开始时的价格，把健康因子低于 1 的组各清算一次，清算人把拿到的代币全部卖掉。</p>
+<p>一位持有者因为自己的原因卖出 20,000 枚，价格从 $20 到 $18。</p>
+<div class="tblw"><table class="bs"><thead><tr><th>轮次</th><th>起始价</th><th>被清算的组</th><th>清算人卖出（枚）</th><th>轮末价格</th></tr></thead><tbody><tr><td class="n">1</td><td class="n">$18.00</td><td>甲</td><td class="n">4,433</td><td class="n">$17.56</td></tr><tr><td class="n">2</td><td class="n">$17.56</td><td>乙</td><td class="n">8,516</td><td class="n">$16.71</td></tr><tr><td class="n">3</td><td class="n">$16.71</td><td>甲（第二次）</td><td class="n">2,389</td><td class="n">$16.47</td></tr><tr><td class="n">4</td><td class="n">$16.47</td><td>丙</td><td class="n">12,626</td><td class="n">$15.20</td></tr><tr><td class="n">5</td><td class="n">$15.20</td><td>乙（第二次）</td><td class="n">4,917</td><td class="n">$14.71</td></tr><tr><td class="n">6</td><td class="n">$14.71</td><td>甲（第三次）</td><td class="n">1,356</td><td class="n">$14.58</td></tr></tbody></table></div>
+<p>外来的卖单 20,000 枚，引出的清算卖单合计约 34,237 枚，价格停在约 $14.58。乙组和丙组都没有被最初那笔卖单碰到，把它们推过线的，是前面清算人的卖单；甲组被清算了三次，因为每次清算之后价格又跌下来，刚回到线上的账户又掉到线下。这就是亏损螺旋，只是动手的人从券商换成了谁都可以当的清算人。如果最初只卖 15,000 枚，价格到 $18.50，只清算甲组一次，停在约 $18.07，乙组在线上方二十多美分处躲过去。</p>
+<figure class="pf" id="fig4" aria-labelledby="fig4-t">
+  <figcaption class="pf-hd"><span class="flab">图 4</span><span id="fig4-t">清算接力</span><span class="kind model">教学模型</span></figcaption>
+  <p class="pf-desc">教学模型，数字均为假设。选外来卖单和清算奖励，再点「下一轮」一轮一轮往下走；换任何一项，都从起点重来</p>
+  <div class="ctl f4-ctl">
+    <div class="f4-o"><span class="f4-ol" id="f4-shock">外来卖单</span><span class="seg" role="group" aria-labelledby="f4-shock" data-o="shock"><button type="button" data-v="5000" aria-pressed="false">5,000 枚</button><button type="button" data-v="15000" aria-pressed="false">15,000 枚</button><button type="button" data-v="20000" aria-pressed="true">20,000 枚</button><button type="button" data-v="25000" aria-pressed="false">25,000 枚</button><button type="button" data-v="30000" aria-pressed="false">30,000 枚</button></span></div>
+    <div class="f4-o"><span class="f4-ol" id="f4-ls">清算奖励</span><span class="seg" role="group" aria-labelledby="f4-ls" data-o="ls"><button type="button" data-v="0.05" aria-pressed="true">5%</button><button type="button" data-v="0.1" aria-pressed="false">10%</button></span></div>
+  </div>
+  <p class="f4-fix">固定：清算阈值 80%，一次最多还一半，每净卖出 1,000 枚价格跌 $0.10；起始清算价甲组 $19、乙组 $17.8、丙组 $16.5</p>
+  <div class="pf-stage f4">
+    <svg class="f4-svg" id="fig4-svg" viewBox="0 0 300 470" aria-hidden="true"></svg>
+    <div class="f4-r">
+      <dl class="f4-sum"><div><dt>外来卖单</dt><dd id="fig4-ext">—</dd></div><div class="fs"><dt>清算卖单合计</dt><dd id="fig4-tot">—</dd></div><div><dt>价格</dt><dd id="fig4-p">—</dd></div><div><dt>坏账</dt><dd id="fig4-bad">—</dd></div></dl>
+      <div class="f4-gw"><table class="bs f4-g"><thead><tr><th>组</th><th>剩余抵押品（枚）</th><th>债务</th><th>健康因子</th></tr></thead><tbody id="fig4-gs"></tbody></table></div>
+      <p class="f4-end" id="fig4-end" hidden></p>
+    </div>
+    <div class="f4-tw"><table class="bs f4-t"><thead><tr><th>轮</th><th>起始价</th><th>被清算的组</th><th>清算人卖出（枚）</th><th>轮末价格</th></tr></thead><tbody id="fig4-tb"></tbody></table></div>
+  </div>
+  <div class="f4-runs" id="fig4-runs"></div>
+  <details class="tbl"><summary>表格：初值下的六轮，与十种设定的终局</summary><div class="tblw"><table class="bs"><caption>外来卖单 20,000 枚，清算奖励 5%</caption><thead><tr><th>轮次</th><th>起始价</th><th>被清算的组</th><th>清算人卖出（枚）</th><th>轮末价格</th></tr></thead><tbody>
+    <tr><td class="n">1</td><td class="n">$18.00</td><td>甲</td><td class="n">4,433</td><td class="n">$17.56</td></tr>
+    <tr><td class="n">2</td><td class="n">$17.56</td><td>乙</td><td class="n">8,516</td><td class="n">$16.71</td></tr>
+    <tr><td class="n">3</td><td class="n">$16.71</td><td>甲（第二次）</td><td class="n">2,389</td><td class="n">$16.47</td></tr>
+    <tr><td class="n">4</td><td class="n">$16.47</td><td>丙</td><td class="n">12,626</td><td class="n">$15.20</td></tr>
+    <tr><td class="n">5</td><td class="n">$15.20</td><td>乙（第二次）</td><td class="n">4,917</td><td class="n">$14.71</td></tr>
+    <tr><td class="n">6</td><td class="n">$14.71</td><td>甲（第三次）</td><td class="n">1,356</td><td class="n">$14.58</td></tr>
+  </tbody></table>
+  <table class="bs"><caption>五种外来卖单、两种清算奖励</caption><thead><tr><th>外来卖单（枚）</th><th>清算奖励</th><th>轮数</th><th>清算卖单合计（枚）</th><th>最终价格</th><th>坏账</th></tr></thead><tbody>
+    <tr><td class="n">5,000</td><td class="n">5%</td><td class="n">0</td><td class="n">0</td><td class="n">$19.50</td><td class="n">$0</td></tr><tr><td class="n">5,000</td><td class="n">10%</td><td class="n">0</td><td class="n">0</td><td class="n">$19.50</td><td class="n">$0</td></tr>
+    <tr><td class="n">15,000</td><td class="n">5%</td><td class="n">1</td><td class="n">4,314</td><td class="n">$18.07</td><td class="n">$0</td></tr><tr><td class="n">15,000</td><td class="n">10%</td><td class="n">1</td><td class="n">4,519</td><td class="n">$18.05</td><td class="n">$0</td></tr>
+    <tr><td class="n">20,000</td><td class="n">5%</td><td class="n">6</td><td class="n">34,237</td><td class="n">$14.58</td><td class="n">$0</td></tr><tr><td class="n">20,000</td><td class="n">10%</td><td class="n">8</td><td class="n">53,740</td><td class="n">$12.63</td><td class="n">$0</td></tr>
+    <tr><td class="n">25,000</td><td class="n">5%</td><td class="n">6</td><td class="n">46,219</td><td class="n">$12.88</td><td class="n">$0</td></tr><tr><td class="n">25,000</td><td class="n">10%</td><td class="n">7</td><td class="n">58,538</td><td class="n">$11.65</td><td class="n">$11,409</td></tr>
+    <tr><td class="n">30,000</td><td class="n">5%</td><td class="n">7</td><td class="n">56,330</td><td class="n">$11.37</td><td class="n">$4,035</td></tr><tr><td class="n">30,000</td><td class="n">10%</td><td class="n">6</td><td class="n">60,000</td><td class="n">$11.00</td><td class="n">$28,764</td></tr>
+  </tbody></table></div></details>
+  <p class="pf-note">同一笔卖单，奖励从 5% 提到 10%，清算卖单多出一半以上。三组借款人各按一个合并账户计算；每一轮按本轮起始价，把健康因子低于 1 的组各清算一次，清算人把拿到的代币全部卖掉；抵押品被拿光后仍未还清的债务记为坏账</p>
+</figure>
+<p>图 4 里还能看到两件事。一是奖励越高，接力越长：奖励从 5% 提到 10%，同样 20,000 枚的卖单，价格停在约 $12.63。清算人每还掉 $1 债，要拿走更多抵押品卖掉。二是垫子会被穿透。奖励 5% 时，一笔借款的抵押品市值一旦低于债务的 1.05 倍，每清算一次，剩下的抵押品相对债务反而更少，越清算越糟。外来卖单加到 30,000 枚时，甲组的抵押品最后被全部拿走，还剩约 $4,035 的债务没有任何抵押品，成了坏账。国际清算银行的研究人员指出，自动清算并不能保证不出坏账：抵押品价格急跌到清算无利可图，或者借款太小、奖励抵不过交易手续费，就可能没人来清算。</p>
+<p>坏账落在谁身上？落在把稳定币存进资金池的出借人身上。研究清算的那篇论文写到，资金池里如果只剩坏账，出借人就取不出钱。到这一步，两套框架接上了：池子里的存款，又成了一张可能兑不满的债权，谁先取谁拿全额。</p>
+</section>
+
+<section id="s6" aria-labelledby="h-s6"><h2 id="h-s6" tabindex="-1"><span class="hn">第 06 节</span>什么不见了，什么换了地方</h2>
+<p>把前面的拆解归拢一下。</p>
+<div class="tblw"><table class="bs"><thead><tr><th>风险</th><th>有中介时</th><th>去掉中介之后</th></tr></thead><tbody><tr><td>对方能不能兑付</td><td>看银行、基金、发行方的资产，出事时有存款保险或救助</td><td>储备型照旧看储备；算法型的担保品随挤兑缩水；外面没有保险，能出手的只有发行方自己</td></tr><tr><td>挤兑</td><td>先到先得，柜台有营业时间，队伍要靠传闻</td><td>先到先得照旧，全天候，链上可见，会看的人走得更早</td></tr><tr><td>借钱投资的强制卖出</td><td>券商发追缴，可宽限，也可提高要求</td><td>程序自动清算，参数事先写好，谁都能当清算人；亏损螺旋照旧，坏账落到出借人头上</td></tr><tr><td>执行本身</td><td>人可以拖延、拒绝或犯错</td><td>换成程序漏洞、预言机报错和治理投票的风险</td></tr></tbody></table></div>
+<p>真正消失的，主要是最后一行左边那一格：某一个人决定不付、晚付或者看人下菜碟。规则写进程序，执行得又快又一致，这是实打实的变化。可它同时拿走了中介以前顺手做的几件事：慢一点、看一看、在最坏的时候有人兜底。挤兑和杠杆清算靠的从来不是中介，而是几样经济事实：用来兑付的资产一时变不成足额的现金，付款按先后顺序，借钱的人权益很薄，卖单会压低价格。这些事实，程序一样也没有改。</p>
+<p>Terra 的研究者还指出一处新的位置：治理。Anchor 的治理代币持有人能从高存款利率里得到好处，所以在要不要降低补贴利率这件事上，他们和整个系统的长期存续并不站在一边。去掉中介，决策权并没有消失，它转到了持有治理代币、参与投票的人手里。</p>
+</section>
+
+<section id="s7" aria-labelledby="h-s7"><h2 id="h-s7" tabindex="-1"><span class="hn">第 07 节</span>规则怎样回应</h2>
+<p>美国 2025 年 7 月 18 日签署了一部稳定币法律，简称 GENIUS 法案，管的是<strong>支付型稳定币</strong>：发行方有义务按固定金额兑付的那一类。几条要求可以直接放回这一课的账里读：</p>
+<ul><li>储备至少一比一，只能是现金、受保存款、剩余期限不超过 93 天的美国国债，以及以这类国债担保的回购等。这相当于把桥头银行那七五折尽量挪到接近 1。</li><li>每月公布储备构成，由首席执行官和首席财务官签字证明，并由注册会计师事务所检查。</li><li>不得向持有人支付任何形式的利息或收益。</li><li>发行方破产时，持有人对储备的求偿排在其他债权人前面。</li><li>不由美国政府的完全信用担保，不受存款保险保护，也不得宣传成受保。</li></ul>
+<p>对 UST 那种只靠同一发行方另一种代币维持价格的设计，法律要求财政部在一年内专门研究。按法律的生效条款，它自 2027 年 1 月 18 日起生效，也就是签署满 18 个月的那天。</p>
+<p>用挤兑的框架看，这些要求压低了储备的折价，保护了留下的人的求偿顺序，也拿走了高息这块磁铁；但存款保险仍然没有，储备里的银行存款超过保险额度的部分，仍可能像 USDC 在硅谷银行那样悬一阵。也有更审慎的看法：国际清算银行 2025 年的年报认为，稳定币在「同一种钱按面值互换」等几项检验上都不合格，不同发行方的代币可能彼此折价或溢价交易，最多只能起辅助作用。</p>
+<aside class="cn" aria-label="中国对照"><b>中国对照 · 从「交易炒作」到「挂钩人民币的稳定币」</b><p>2021 年 9 月 15 日，中国人民银行等十部门印发《关于进一步防范和处置虚拟货币交易炒作风险的通知》（银发〔2021〕237号）。通知写明，虚拟货币不具有与法定货币等同的法律地位，点名的币种里除了比特币、以太币，还有泰达币，而泰达币正是一种储备型稳定币；虚拟货币相关业务活动属于非法金融活动，境外虚拟货币交易所通过互联网向境内居民提供服务同样属于非法金融活动；参与虚拟货币投资交易活动存在法律风险，违背公序良俗的，相关民事法律行为无效，由此引发的损失由其自行承担。</p><p>这份通知现已不再适用。2026 年 2 月 6 日，中国人民银行等八部门发布《关于进一步防范和处置虚拟货币等相关风险的通知》（银发〔2026〕42号），自发布之日起施行，237号通知同时废止。新通知延续了「虚拟货币相关业务活动属于非法金融活动」的定性，并专门写到稳定币：挂钩法定货币的稳定币在流通使用中变相履行了法定货币的部分功能；未经相关部门依法依规同意，境内外任何单位和个人不得在境外发行挂钩人民币的稳定币。截至 2026 年 11 月，这是现行的规定。</p><p>两地走的路不同：美国给支付型稳定币设门槛、发许可，要求储备和披露；中国把虚拟货币相关业务整体定为非法金融活动，对挂钩人民币的稳定币另设禁止。回答的是同一个问题：一种随时要按面值兑付的私人负债，由谁来保证它兑得出来。</p></aside>
+<div class="quiz" id="q4" data-answer="1">
+  <p class="qq"><span class="qh">小题 4</span>按 GENIUS 法案的要求，下面哪一项最直接地针对 UST 挤兑之前那种「靠高利息吸引人持有」的局面？</p>
+  <ul class="opts"><li>储备只能是现金、受保存款、短期国债等</li><li>不得向持有人支付任何形式的利息或收益</li><li>每月公布储备构成并由高管签字证明</li><li>发行方破产时持有人对储备优先求偿</li></ul>
+  <p class="qhint" hidden><b>提示：</b>回想人们为什么大量持有 UST，钱主要存在哪里、拿多少利息。</p>
+  <p class="qans" hidden><b>答案：</b>B。约 120 亿枚 UST 存在 Anchor 上拿约 19.5% 的补贴利息，这是 UST 需求的主要来源。A、C、D 分别针对储备的质量、透明度和破产时的顺序，都对付挤兑有用，但不直接针对高息吸引。</p>
+</div>
+</section>
+
+<section id="s8" aria-labelledby="h-s8"><h2 id="h-s8" tabindex="-1"><span class="hn">第 08 节</span>回到那张欠条</h2>
+<p>开头那张欠条，直到兑换被叫停，都没有违背过一个字。程序忠实地执行了每一次兑换；正因为执行得忠实，它也忠实地执行了挤兑。没有人能对兑换说「不」，也就没有人能说「等一等」。</p>
+</section>
+
+
+<section id="keys" class="keys" aria-labelledby="h-keys"><h2 id="h-keys" tabindex="-1">本课要点</h2>
+<ul><li>看一种稳定币，先看资产一侧：储备型靠外面的储备兑付，算法型靠新造的代币兑付，后者的担保品随挤兑缩水。</li><li>担保品会缩水，先到先得和策略互补就造出门槛；起点越弱，门槛越低。</li><li>链上人人看得见，大小持有人却不在同一条起跑线上，会看、能走的人先走。</li><li>DeFi 借贷的清算没有追缴和宽限，清算卖单会把下一批账户推过线，穿透之后的坏账落到出借人头上。</li><li>去掉中介，消失的是人的拖延与拒付；挤兑和杠杆清算都还在，只是换到了程序、预言机和治理投票上。</li></ul></section>
+
+<section class="srcs" id="srcs" aria-labelledby="h-srcs"><h2 id="h-srcs" tabindex="-1">来源</h2>
+<ul><li>Jiageng Liu, Igor Makarov and Antoinette Schoar, "Anatomy of a Run: The Terra Luna Crash", NBER Working Paper No. 31160, April 2023（后刊于 <em>Journal of Financial Economics</em> 184, 2026）.</li><li>Kenechukwu Anadu, Pablo Azar, Marco Cipriani, Thomas M. Eisenbach, Catherine Huang, Mattia Landoni, Gabriele La Spada, Marco Macchiavelli, Antoine Malfroy-Camine and J. Christina Wang, "Runs and Flights to Safety: Are Stablecoins the New Money Market Funds?", Federal Reserve Bank of New York Staff Reports No. 1073, September 2023, revised April 2024.</li><li>Board of Governors of the Federal Reserve System, Department of the Treasury and Federal Deposit Insurance Corporation, "Joint Statement", March 12, 2023.</li><li>Kaihua Qin, Liyi Zhou, Pablo Gamito, Philipp Jovanovic and Arthur Gervais, "An Empirical Study of DeFi Liquidations: Incentives, Risks, and Instabilities", <em>Proceedings of the ACM Internet Measurement Conference (IMC '21)</em>, 2021.</li><li>Lioba Heimbach and Wenqian Huang, "DeFi Leverage", BIS Working Papers No. 1171, March 2024（本课读作者所载 2023 年 5 月初稿）.</li><li>Guiding and Establishing National Innovation for U.S. Stablecoins Act (GENIUS Act), Public Law 119-27, July 18, 2025：第 2、4、11、14、20 条.</li><li>Office of the Comptroller of the Currency, "GENIUS Act Regulations: Final Rule", OCC Bulletin 2026-50, October 21, 2026（最终规则发布后 120 天晚于签署满 18 个月，生效日因此为 2027 年 1 月 18 日）.</li><li>Bank for International Settlements, <em>Annual Economic Report 2025</em>, Chapter III, "The next-generation monetary and financial system", June 2025.</li><li>中国人民银行等十部门，《关于进一步防范和处置虚拟货币交易炒作风险的通知》（银发〔2021〕237号），2021 年 9 月 15 日.</li><li>中国人民银行等八部门，《关于进一步防范和处置虚拟货币等相关风险的通知》（银发〔2026〕42号），2026 年 2 月 6 日.</li><li>本课的持有人人数、LUNA 市值与额外下跌、代币甲的价格、三组借款人与价格冲击，都是教学假设。</li></ul></section>
+    </article>
+
+    <aside class="notesR" aria-label="读图说明">
+      <div><b>读图</b><span class="sw" style="height:10px;background:var(--ink)"></span>墨黑：已经换走、在撤离、清算卖单<br><span class="sw" style="height:10px;background:repeating-linear-gradient(45deg,var(--vio) 0 2px,var(--pale) 2px 5px)"></span>紫色斜纹：外来卖单、仍在存入<br><span class="sw" style="border-top:2px dashed var(--vio2)"></span>紫色虚线：门槛、清算价<br><span class="sw" style="height:10px;background:var(--lime)"></span>荧光：当前这一档、这一轮</div>
+      <div><b>史实与模型</b>图 1 是结构示意，不标金额。图 2 与图 4 是教学模型：100 位持有人、LUNA 的市值与额外下跌、代币甲的价格、三组借款人和价格冲击都是假设，不是对 Terra 或任何借贷协议的估计。图 3 的日期与事件来自研究者对链上记录的分析，只标先后，不画价格或市值</div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site"><div class="w">
+  <div class="row"><b style="color:var(--ink)">MarketPilot</b><span>S10-05</span></div>
+  <p class="credits"><b>图片来源</b> 开场与课内各图均为原创示意，没有使用任何加密资产的价格、市值或供应量数据。图 3 依据三位研究者对 Terra 链上记录的分析（参考来源第一条）自行绘制；持有人、LUNA 市值、代币甲与三组借款人都是本课的教学假设。</p>
+</div></footer>
+
+<button class="totop" id="totop" type="button" aria-label="回到顶部" title="回到顶部（长按可拖动，双击复位）">
+  <svg class="ring" viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="31" r="28"/></svg>
+  <svg class="ico-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  <svg class="ico-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg>
+</button>
+<div class="totop-tip" id="totop-tip" role="status" aria-live="polite"></div>
+
+<script src="../../assets/totop.js"></script>
+<script src="data.js"></script>
+<script src="steps.js"></script>
+<script src="lesson.js"></script>
+<script src="../S02-02/reader.js"></script>
+</body>
+</html>

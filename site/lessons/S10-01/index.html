@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>如果所有人都买指数基金，谁来决定每只股票值多少钱？ · S10-01 · MarketPilot</title>
+<meta name="description" content="MarketPilot S10-01：如果所有人都买指数基金，谁来决定价格？夏普的主动管理算术和它藏着的两条假设，佩德森的修正与一次指数纳入的隐含成本，被动份额的几种数法，被动增多时价格里的信息会不会变少，以及指数纳入效应为什么在美国几乎消失。">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2212%22 fill=%22%23D4FF3A%22 stroke=%22%23111827%22 stroke-width=%227%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<a class="skip" href="#lesson-body">跳到正文</a>
+
+<header class="top"><div class="w">
+  <a class="logo" href="../../"><i></i>MarketPilot</a>
+  <nav class="mainnav" aria-label="主导航">
+    <a href="../../">首页</a>
+    <a href="../../#courses" aria-current="page">课程</a>
+    <a href="../../#stories">故事</a>
+  </nav>
+  <a class="sbtn" href="../../?search=" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>搜索</span></a>
+</div>
+<div class="rprog" aria-hidden="true"><i id="rprog"></i></div>
+</header>
+
+<main class="w" id="main">
+  <div class="crumb"><a href="../../#courses">课程</a><span>/</span><a href="../../#layer-4">第四层 现代市场与独立判断</a><span>/</span><a href="../../#S10">S10 现代市场结构与全球联系</a><span>/</span>第 1 课</div>
+
+  <section class="lhero" aria-labelledby="lesson-title">
+    <div class="card l">
+      <div class="lab">MarketPilot · S10 现代市场结构与全球联系 · 第 1 课</div>
+      <h1 id="lesson-title">如果所有人都买指数基金，谁来决定每只股票值多少钱？</h1>
+      <p class="q">被动投资的增长对定价有什么影响？</p>
+      <p class="goal"><b>学习目标</b>能说明被动投资与主动投资之间的算术关系，并指出现有证据的边界</p>
+    </div>
+    <figure class="hd" aria-labelledby="hd-t">
+      <div class="hd-hd"><span id="hd-t">被动的份额会停在哪里</span><span class="hd-k">原创示意</span></div>
+      <div class="hd-ax" role="img" aria-label="示意：一条横轴表示被动投资的份额，从 0 到全部。夏普的算术把钱推向指数基金一端；信息成本悖论把研究的人拉回来。两股力量方向相反，中间是否有一条边界是个问题">
+        <div class="hd-ar r" aria-hidden="true">
+          <p><b>夏普的算术</b>扣掉成本，主动的钱整体比不过被动</p>
+          <span class="hd-arw"><em>钱流向指数基金</em></span>
+        </div>
+        <div class="hd-trk" aria-hidden="true">
+          <span class="hd-q">边界在哪？</span>
+          <span class="hd-end">全部被动</span>
+        </div>
+        <div class="hd-tk" aria-hidden="true"><span>被动的份额 0</span><span>全部</span></div>
+        <div class="hd-ar l" aria-hidden="true">
+          <span class="hd-arw"><em>研究的人回来</em></span>
+          <p><b>信息成本悖论</b>没人研究，价格里就没有信息，谁研究谁赚钱</p>
+        </div>
+      </div>
+      <p class="hd-say">两种说法各有道理，指向的却是相反的方向</p>
+      <p class="hd-src">示意图，横轴不按比例，不对应任何真实的份额</p>
+    </figure>
+  </section>
+
+  <div class="card reader">
+    <nav class="ltoc" aria-label="本课章节">
+      <div class="lab">本课 8 节</div>
+      <ol id="toc">
+        <li><a href="#s1"><span class="n">01</span>一个只剩指数基金的市场</a></li>
+        <li><a href="#s2"><span class="n">02</span>夏普的三行算术</a></li>
+        <li><a href="#s3"><span class="n">03</span>算术里藏着的两条</a></li>
+        <li><a href="#s4"><span class="n">04</span>指数换人的那一天</a></li>
+        <li><a href="#s5"><span class="n">05</span>被动到底有多大</a></li>
+        <li><a href="#s6"><span class="n">06</span>研究的人会不会走光</a></li>
+        <li><a href="#s7"><span class="n">07</span>不看价值的买卖，会不会把价格推歪</a></li>
+        <li><a href="#s8"><span class="n">08</span>价格还是有人定</a></li>
+        <li><a href="#keys"><span class="n">··</span>本课要点</a></li>
+        <li><a href="#srcs"><span class="n">··</span>来源</a></li>
+      </ol>
+    </nav>
+
+    <article id="lesson-body" tabindex="-1">
+<section id="s1" aria-labelledby="h-s1"><h2 id="h-s1" tabindex="-1"><span class="hn">第 01 节</span>一个只剩指数基金的市场</h2>
+<p>设想有一天，所有人都把钱交给了指数基金。没有人再读财报，没有人再去工厂看生产线，每个人手里都是同一样东西：市场上每家公司的同一个比例。</p>
+<p>这天早上，北岭电池公布了一份远低于预期的季度业绩。股价会怎样？</p>
+<p>指数基金的规矩是：它跟着指数和进出的资金走，价格贵不贵、业绩好不好，都不在规矩里。于是没有一个人因为这份业绩去卖北岭电池。有人赎回，基金就把每只成分股按比例卖一点；有人申购，就按比例买一点。北岭电池和其他公司永远被打包在一起买卖，它相对于别家的价格，没有任何一笔交易去改变。坏消息出来了，价格里却没有它。</p>
+<p>再过几天，一家新公司来上市。每只指数基金都按自己在每家公司的持股比例去认购，开价多少都照单全收。谁都能按任何价格把公司卖给市场，好公司和坏公司拿到同样的钱。</p>
+<p>这样的市场里，价格什么也不说明。现实当然不会走到这一步，可这个极端的设想逼出了一个真问题：指数基金越来越多，是谁在决定价格？指数基金的份额有没有一条边界，超过之后价格就开始失灵？</p>
+<p>关于这个问题，有两种乍听矛盾的说法。一种来自一篇只有三页的短文，它用加减乘除证明：主动投资的人作为一个整体，扣掉成本之后一定比不过被动投资。照此推下去，钱应该一直流向指数基金。另一种来自讲有效市场时的信息成本悖论：如果没有人研究，价格里就没有信息，这时谁去研究谁就能赚钱，研究的人又会回来。</p>
+<p>一个说钱会一直流向指数，一个说总有人会回来研究。两种说法各有道理，指向的却是相反的方向。</p>
+</section>
+
+<section id="s2" aria-labelledby="h-s2"><h2 id="h-s2" tabindex="-1"><span class="hn">第 02 节</span>夏普的三行算术</h2>
+<p>这篇短文的作者，是讲 CAPM 时见过的夏普。1991 年，他获得诺贝尔奖的第二年，在《金融分析师期刊》上发表了它。他先定义了两种人。</p>
+<p>选定一个「市场」，比如标准普尔 500 指数里的全部股票。他说的被动投资者，持有这个市场里的每一只证券，比例和市场一样：一家公司占市场总市值的 3%，它在被动投资者的组合里也占 3%。主动投资者就是所有不是被动的人。只要组合在某些时候和市场的比例不同，就算主动。</p>
+<p>用一个假设的小市场把账算一遍。年初，这个市场的股票总市值是 1,000 亿美元，其中 400 亿在被动投资者手里，600 亿在主动投资者手里。这一年，市场连股息算在内涨了 10%，年底总值 1,100 亿。</p>
+<p>被动投资者持有的是市场的一个缩小版，所以它的 400 亿也恰好涨 10%，变成 440 亿。剩下的 660 亿属于主动投资者。他们从 600 亿变成 660 亿，也是 10%。</p>
+<p>主动投资者内部当然有输有赢。假设其中一半，300 亿，这一年选股很成功，赚了 14%；另一半只赚了 6%。两半加起来，赚的还是 60 亿，平均仍是 10%。前一半多赚的那 12 亿，正是后一半少赚的那 12 亿。一个主动投资者胜过市场，必然有另一个主动投资者输给市场。</p>
+<p>这就是夏普说的<strong>主动管理的算术</strong>（arithmetic of active management）。他把结论写成两句：扣除成本之前，平均每一美元主动管理的钱，回报等于平均每一美元被动管理的钱；扣除成本之后，主动的那一美元回报更低。第二句来自成本：主动的人要做研究、要多交易、要付给经纪商和做市商，被动的人不用。假设被动的成本是每年 0.1%，主动的平均成本是 1%，扣完之后被动拿 9.9%，主动平均只剩 9%。</p>
+<p>通俗地讲：把市场切成被动和主动两块，被动那块的回报就是市场回报，两块的平均又必须是市场回报，所以主动那块在扣成本前也只能是市场回报。夏普强调，这只靠加减乘除，对任何一段时期都成立。</p>
+<figure class="pf" id="fig1" aria-labelledby="fig1-t">
+  <figcaption class="pf-hd"><span class="flab">图 1</span><span id="fig1-t">把市场切成两块</span><span class="kind model">假设</span></figcaption>
+  <p class="pf-desc">假设一个市场年初总市值 1,000 亿美元，回报含股息。调被动的份额和市场回报，看两块各赚多少</p>
+  <div class="ctl">
+    <label class="rng" for="fig1-p">被动的份额 <span class="val" id="fig1-p-v">40%</span><input type="range" id="fig1-p" min="0" max="100" step="10" value="40" aria-valuetext="40%"></label>
+    <label class="rng" for="fig1-r">市场全年回报 <span class="val" id="fig1-r-v">+10%</span><input type="range" id="fig1-r" min="-20" max="30" step="1" value="10" aria-valuetext="+10%"></label>
+  </div>
+  <div class="ctl">
+    <label class="tg"><input type="checkbox" id="fig1-x"> 展开主动的一块：赢的一半、输的一半</label>
+    <label class="tg"><input type="checkbox" id="fig1-c"> 扣除成本（被动每年 0.1%，主动 1%）</label>
+  </div>
+  <div class="ctl" id="fig1-wc" hidden>
+    <label class="rng" for="fig1-w">赢的一半的回报 <span class="val" id="fig1-w-v">+14%</span><input type="range" id="fig1-w" min="0" max="10" step="1" value="4" aria-valuetext="+14%"></label>
+  </div>
+  <div class="pf-stage f1">
+    <div class="f1-row"><span class="f1-k">年初</span><div class="f1-trk"><div class="f1-bar" id="fig1-b0"></div></div><span class="f1-t" id="fig1-t0"></span></div>
+    <div class="f1-row"><span class="f1-k">年底</span><div class="f1-trk"><div class="f1-bar" id="fig1-b1"></div></div><span class="f1-t" id="fig1-t1"></span></div>
+    <div class="tblw"><table class="bs f1-led" id="fig1-led"></table></div>
+  </div>
+  <dl class="outs">
+    <div><dt id="fig1-lp">被动的回报</dt><dd id="fig1-op">—</dd></div>
+    <div><dt id="fig1-la">主动的平均回报</dt><dd id="fig1-oa">—</dd></div>
+    <div class="od"><dt>被动减主动（百分点）</dt><dd id="fig1-od">—</dd></div>
+  </dl>
+  <p class="verdict" id="fig1-say" aria-live="polite"></p>
+  <details class="tbl"><summary>表格：三种情形，以及默认画面里主动的两半</summary><div class="tblw"><table class="bs"><thead><tr><th>被动份额</th><th>市场回报</th><th>被动回报</th><th>主动平均回报</th><th>扣成本后之差</th></tr></thead><tbody>
+    <tr><td class="n">40%</td><td class="n">+10%</td><td class="n">+10%</td><td class="n">+10%</td><td class="n">0.9 个百分点</td></tr>
+    <tr><td class="n">70%</td><td class="n">+10%</td><td class="n">+10%</td><td class="n">+10%</td><td class="n">0.9 个百分点</td></tr>
+    <tr><td class="n">40%</td><td class="n">−20%</td><td class="n">−20%</td><td class="n">−20%</td><td class="n">0.9 个百分点</td></tr>
+  </tbody></table>
+  <table class="bs"><caption>被动 40%、市场 +10%：主动的 600 亿美元对半分</caption><thead><tr><th></th><th>年初</th><th>年底</th><th>赚了</th><th>回报</th></tr></thead><tbody>
+    <tr><td>赢的一半</td><td class="n">300 亿</td><td class="n">342 亿</td><td class="n">42 亿</td><td class="n">+14%</td></tr>
+    <tr><td>输的一半</td><td class="n">300 亿</td><td class="n">318 亿</td><td class="n">18 亿</td><td class="n">+6%</td></tr>
+    <tr class="tot"><td>主动合计</td><td class="n">600 亿</td><td class="n">660 亿</td><td class="n">60 亿</td><td class="n">+10%</td></tr>
+  </tbody></table></div></details>
+  <p class="pf-note">被动的回报就是市场回报。主动的平均回报 =（整个市场赚的 − 被动赚的）÷ 主动的钱，份额和涨跌怎么调都等于市场回报。扣除成本后，被动 +9.9%、主动平均 +9%，差 0.9 个百分点，与份额无关</p>
+</figure>
+<p>调一调滑块就能看出这条算术的一个特点：被动的份额从 10% 调到 90%，主动的平均回报始终等于市场。它不管市场有效还是无效，不管主动的人聪明还是愚蠢，只要两块加起来是整个市场，就成立。</p>
+<details class="more"><summary>展开：夏普怎样解释「数据好像不符合」</summary><p>夏普在文中承认，一些研究得出的结果似乎与这条算术相反，他认为原因多半出在测量上。一是作比较的「被动」基金并不真正被动：有的只抽样持有市场里的一部分证券，有的收费高得和主动基金差不多。二是作比较的「主动」基金并不代表全部主动的钱：样本可能漏掉了个人投资者，可能包括手里留着现金、却拿全股票指数作比较的基金，也可能漏掉了已经关门的基金。三是平均的算法：把每位基金经理简单平均或取中位数，等于给小基金过大的分量，而小基金偏爱小盘股，小盘股那一年涨还是跌，就会左右结论。他也写明，个别主动经理扣除成本后完全可能胜过被动，投资者也可以挑出一组整体胜过被动的经理；算术说的只是全体主动的钱的平均。</p></details>
+<div class="quiz" id="q1" data-answer="2">
+  <p class="qq"><span class="qh">小题 1</span>一个假设的市场年初总市值 1,000 亿美元，被动投资者持有其中 500 亿。这一年市场涨了 8%。主动投资者里，有 250 亿这一年赚了 12%。其余 250 亿主动的钱，这一年赚了多少？（都不计成本）</p>
+  <ul class="opts"><li>8%</li><li>12%</li><li>4%</li><li>无法确定，要看市场是否有效</li></ul>
+  <p class="qhint" hidden><b>提示：</b>先算整个市场一年赚了多少钱，被动那块赚了多少，剩下的就是全体主动的钱赚的。再从中减去赚 12% 那一块。</p>
+  <p class="qans" hidden><b>答案：</b>C。市场赚 80 亿，被动的 500 亿赚 40 亿，主动一共赚 40 亿；赚 12% 的那 250 亿拿走 30 亿，其余 250 亿只剩 10 亿，即 4%。A 是全体主动的平均，不是这一半的回报；D 弄错了算术的性质，它不需要任何关于市场是否有效的假设。</p>
+</div>
+</section>
+
+<section id="s3" aria-labelledby="h-s3"><h2 id="h-s3" tabindex="-1"><span class="hn">第 03 节</span>算术里藏着的两条</h2>
+<p>算术本身没有错。可它把两件事放进了定义里，读的人很容易滑过去。</p>
+<p>第一条藏在「主动」的定义里。所有不是被动的人都算主动：读财报的研究员算，跟着趋势买卖的人算，要交首付而卖股票的老股东也算，因为他的组合在那一刻离开了市场的比例。夏普证明的是，这一大群人加在一起，赢不了被动。他没有证明其中做研究的那一部分赢不了。</p>
+<p>这正好接上信息成本悖论背后的那个模型。那里花钱研究的人叫知情交易者，只看价格的人叫不知情交易者，价格里还有与信息无关的噪声。知情交易者赚的钱，正是从噪声和不知情的一方那里来的。按夏普的分法，这两拨人都在「主动」这个大口袋里，一方赚的恰好是另一方亏的，口袋里加起来是零。所以夏普的算术和信息成本悖论并不冲突：研究的人可以长期赚钱，赚的是同属主动的另一些人的钱。指数基金不在这场输赢里，它一直拿着市场回报。</p>
+<p>第二条藏在「被动」的定义里。算术要求被动投资者在这段时期开始时已经按市场比例持有一切，中途一笔不动。夏普在脚注里写明了这一点：被动的人在时期开始前买好，在时期结束后才卖。如果市场里的证券永远不变，这个要求不难满足，因为按市值加权持有，价格怎么涨跌，比例都自动对得上。</p>
+<p>可是市场里的证券天天在变。新公司上市，老公司增发或回购，有的公司被并购、退市，指数也要定期换掉一些成分股。每变一次，被动投资者要继续保持「和市场一样」，就得买或卖。而一旦要交易，就没有什么能保证他们和主动投资者在同一个价格上成交。</p>
+<p>2018 年，经济学家佩德森在同一份期刊上发表文章，标题就叫《把主动管理的算术磨得更锋利》，抓的正是这第二条。他把「被动」的两种含义分开：一种是按市值比例持有全部证券，这是夏普的定义；另一种是从来不交易。人们常把两者当成一回事，在证券固定不变的世界里也差不多是一回事，可在真实市场里，要保持第一种，就做不到第二种。佩德森还指出一个推论：如果按原来的算术，市场无论多么无效，主动的钱整体都赢不了，资金就该一直流出主动管理，直到没有人给价格提供信息。他不接受这幅图景，认为问题就出在这条隐含的假设上。</p>
+</section>
+
+<section id="s4" aria-labelledby="h-s4"><h2 id="h-s4" tabindex="-1"><span class="hn">第 04 节</span>指数换人的那一天</h2>
+<p>看一次指数调整怎样让两种人的成交价分开。下面的数字都是为这一课设的假设。</p>
+<p>一个按市值加权的指数，成分股合计市值 1,000 亿美元；跟踪它的指数基金持有每只成分股的 10%。指数之外有一家公司丙，1,000 万股，股价 $40，市值 4 亿美元。某天指数公司宣布：丙将在两周后的生效日纳入指数。</p>
+<p>指数基金的规矩很清楚：生效那天收盘，它必须持有丙的 10%，也就是 100 万股。这件事人人都知道，日期和数量都写在公告里。于是有人在宣布后先买进丙，准备在生效日卖给指数基金；原本就持有丙的人，也不急着按 $40 卖。假设到生效日收盘，丙涨到 $42。</p>
+<p>指数基金在 $42 买进 100 万股，付出 4,200 万美元。同样这些股票，宣布之前只值 4,000 万。多出的 200 万，落进了在生效日卖给它的人口袋：有的是宣布后才买进的交易者，有的是原本的股东。这些人全都是夏普意义上的主动投资者。</p>
+<figure class="pf" id="fig2" aria-labelledby="fig2-t">
+  <figcaption class="pf-hd"><span class="flab">图 2</span><span id="fig2-t">一次纳入，两种成交价</span><span class="kind model">假设</span></figcaption>
+  <p class="pf-desc">一个按市值加权的指数，成分股合计 1,000 亿美元；跟踪它的指数基金持有每只成分股的 10%。不对应任何真实的指数调整</p>
+  <div class="pf-stage f2">
+    <div class="f2-top">
+      <div class="f2-idx" data-s="1"><p class="f2-h">指数的成分股 · 合计 1,000 亿美元</p><div class="f2-sq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="f2-c" data-s="1"><p class="f2-h">指数外的丙</p><div class="f2-cbox"><b>丙</b><span>1,000 万股</span><span class="f2-px" id="fig2-px">$40</span></div></div>
+    </div>
+    <p class="f2-ann" data-s="2">公告：丙两周后的生效日纳入指数</p>
+    <div class="f2-mid">
+      <div class="f2-act" data-s="3">
+        <p class="f2-h">主动投资者</p>
+        <p class="f2-tx">宣布后有人先买进丙，原本的股东也不急着按 $40 卖</p>
+        <div class="f2-lad" aria-hidden="true"><span style="height:28px"><em>$40</em></span><span style="height:44px"><em>$41</em></span><span style="height:60px"><em>$42</em></span></div>
+      </div>
+      <div class="f2-arw" data-s="4"><span class="f2-ln"><em>100 万股</em></span><p><b>4,200 万美元</b>比宣布前多 200 万</p></div>
+      <div class="f2-fund" data-s="1">
+        <p class="f2-h">指数基金 · 100 亿美元</p>
+        <p class="f2-tx">持有每只成分股的 10%</p>
+        <p class="f2-tik" data-s="2">生效日收盘买 100 万股，价格不限</p>
+        <p class="f2-done" data-s="4">成交：100 万股 × $42</p>
+      </div>
+    </div>
+    <p class="f2-yr" data-s="5"><span>换算成一年</span>新纳入的公司合计占指数 5% × 每家涨 5% ≈ 指数基金一年多付 0.25%</p>
+  </div>
+  <div class="pf-now" aria-live="polite"></div>
+  <div class="pf-ctrl"><button type="button" data-a="prev">上一步</button><button type="button" class="pri" data-a="next">下一步</button><button type="button" data-a="again">重来</button><span class="cnt"></span></div>
+  <ol class="pf-steps"></ol>
+  <details class="tbl"><summary>表格：五步</summary><div class="tblw"><table class="bs"><thead><tr><th>步</th><th>发生了什么</th><th>数字</th></tr></thead><tbody>
+    <tr><td class="n">1</td><td>指数的成分股与指数外的丙</td><td>丙 1,000 万股 × $40 = 4 亿美元</td></tr>
+    <tr><td class="n">2</td><td>公告两周后纳入；指数基金的买单写好了</td><td>1,000 万股 × 10% = 100 万股，价格不限</td></tr>
+    <tr><td class="n">3</td><td>主动投资者先买进，原股东惜售</td><td>$40 → $42，涨 5%</td></tr>
+    <tr><td class="n">4</td><td>生效日收盘，指数基金从主动投资者手里买进</td><td>100 万股 × $42 = 4,200 万美元，比 4,000 万多 200 万（基金的 0.02%）</td></tr>
+    <tr><td class="n">5</td><td>一年换算</td><td>5% × 5% ≈ 0.25%</td></tr>
+  </tbody></table></div></details>
+  <p class="pf-note">指数自己也按生效日的价格换股，所以基金完美地跟上了指数，多付的钱埋在指数里，不出现在任何一张账单上</p>
+</figure>
+<p>一次 200 万美元，对 100 亿美元的指数基金只是 0.02%。可这样的调整一年里不止一次。假设一年里新纳入的公司合计相当于指数市值的 5%，每一家在宣布到生效之间都这样涨 5%，指数基金一年就要多付约 5% × 5% = 0.25%。这笔钱不出现在任何一张账单上，因为指数自己也是按生效日的价格换股的，基金完美地跟上了指数，成本已经埋在指数里面。被纳入时多付，被剔除时少拿，道理相同。</p>
+<p>这正是夏普的等式断开的地方。指数基金和主动投资者在不同的价格上成交，两块的回报就不再必然相等；主动的钱整体可以在扣成本之前胜过被动。</p>
+<p>这种交易有多大？佩德森用美国全部上市股票 1926 到 2015 年的数据算过：一个想按市值比例持有全部股票的投资者，平均每年要换掉组合的 7.6%，其中 5.3% 来自新上市、增发、退市和回购。反过来，一个 1926 年买下整个市场、此后一股不动、股息也不再投进去的人，十年之后只持有市场的约 60%，因为新发的股票他一股都没有。至于代价，他引用了一项研究的估计：跟踪标准普尔 500 指数，指数换股本身带来的隐含成本，下限是每年 0.21% 到 0.28%。这和上面那个假设例子的量级相近，但那个例子是为讲道理设的，不是对这项估计的复算。</p>
+<p>佩德森的结论是克制的：主动管理在总体上能够比被动多创造一点价值，幅度不大但不可忽略；它是否超过主动基金收的费，是要靠数据回答的问题。按他汇总的研究，共同基金的主动管理费平均起来已经吃掉了全部超额回报，甚至更多，所以对普通投资者，夏普的建议依然站得住。他也在文章开头披露，自己在一家主动管理公司任职。</p>
+<details class="more"><summary>展开：佩德森列的另外几种「被动也得交易」</summary><p>首次公开发行：美国新股的发行价长期平均比上市后的价格低约 10% 到 20%。只在上市后才买的被动投资者，相当于按更高的价格接手；按每年新上市约占市场 1.2%、平均低估约 15% 粗算，差距约每年 0.18%。增发如果平均低估约 2%，约合每年 0.06%。指数层面，他引用的研究发现，从宣布到生效，纳入标准普尔 500 指数的股票平均涨 8.8%，剔除的平均跌 15.1%；罗素 2000 指数分别是涨 4.7% 和跌 4.6%；罗素 2000 的指数换股成本下限约每年 0.38% 到 0.77%，高于标准普尔 500，因为它的成分股换得更勤。此外，被动投资者自己也要决定把多少钱放在股票里，存钱、花钱、调整风险时都得买卖；同一时刻买的被动多于卖的被动，对面接单的只能是主动投资者。</p></details>
+<div class="quiz" id="q2" data-answer="0">
+  <p class="qq"><span class="qh">小题 2</span>沿用上面的假设：指数按市值加权，指数基金完全跟踪它。假如某一年新纳入的公司合计相当于指数市值的 4%，每一家从宣布到生效都涨了 3%，此外没有别的调整。和宣布前的价格相比，指数基金这一年因为换股大约多付了多少？</p>
+  <ul class="opts"><li>约 0.12%</li><li>约 7%</li><li>约 3%</li><li>0，因为它完全跟上了指数</li></ul>
+  <p class="qhint" hidden><b>提示：</b>多付的只是新纳入的那一部分，而且只多付了涨出来的那一截。两个比例相乘。</p>
+  <p class="qans" hidden><b>答案：</b>A。4% × 3% = 0.12%。B 把两个比例相加了；C 把整个组合都当成按高价买进了；D 混淆了两件事：基金跟上了指数，可指数本身就是按生效日的价格换股的，成本埋在指数里。</p>
+</div>
+</section>
+
+<section id="s5" aria-labelledby="h-s5"><h2 id="h-s5" tabindex="-1"><span class="hn">第 05 节</span>被动到底有多大</h2>
+<p>开场那个只剩指数基金的市场离现实有多远？答案取决于怎么数，不同的数法差出一倍以上。</p>
+<div class="tblw"><table class="bs"><thead><tr><th>统计的是什么</th><th>数字</th><th>时点</th><th>出处</th></tr></thead><tbody><tr><td>投资美国股票的指数共同基金与指数 ETF，占美国股票总市值</td><td class="n">19%</td><td>2025 年底</td><td>美国投资公司协会年鉴</td></tr><tr><td>美国股票 ETF，占美国股票总市值</td><td class="n">14.7%</td><td>2025 年底</td><td>上海证券交易所 ETF 报告（数据来自彭博）</td></tr><tr><td>指数基金，加上机构自己管理的指数组合、名为主动实际贴着指数的基金等，按指数调整日的成交量推算</td><td>33.5%（同年指数基金为 16%）</td><td>2021 年</td><td>钦科与萨蒙的论文</td></tr><tr><td>一只股票纳入标准普尔 500 指数时，跟踪该指数的基金要买进的股数，占它已发行股数</td><td>超过 7%</td><td>近年</td><td>格林伍德与萨蒙的工作论文</td></tr></tbody></table></div>
+<p>前两行数的是基金。第一行包括指数共同基金，第二行只数 ETF，而 ETF 里也有主动管理的，所以两者既不包含也不相等。第三行换了一种思路：不问钱放在什么产品里，而问交易时像不像被动。每次指数调整，被动的钱都必须在生效日收盘成交，从那天成交量异常放大的程度，可以倒推出被动的规模。按这种算法，被动的份额约是只数指数基金时的两倍。第四行回答的是另一个问题：对一只具体的股票，被动的钱在关键的那一天占多大分量。</p>
+<p>这些数字都远离「所有人」。它们说明的是被动已经大到值得认真研究它对价格的影响，而不是价格已经没人决定。</p>
+<aside class="cn" aria-label="中国对照"><b>中国对照 · 按同一把尺子量 A 股</b><p>上海证券交易所 2026 年发布的 ETF 行业发展报告，用同一种口径比较了几个市场的股票 ETF 占股票总市值的比重：截至 2025 年底，美国约 14.7%，欧洲约 10.2%，日本约 8.5%，中国约 3.6%。按报告的统计，2025 年底境内上市 ETF 总规模 6.02 万亿元，其中股票 ETF 3.83 万亿元，占 63.6%；报告还提到，2025 年以来《促进资本市场指数化投资高质量发展行动方案》等政策相继落地。</p><p>这个 3.6% 只数 ETF，不含指数型的普通公募基金，也不含机构自己管理的指数组合，所以它低估了 A 股里被动资金的全部分量，只适合和同一口径的其他市场比较。美国研究里那些关于定价影响的结论，都来自美国的样本，搬到被动份额小得多、交易制度也不同的 A 股，要另作检验。</p></aside>
+<div class="quiz" id="q3" data-answer="1">
+  <p class="qq"><span class="qh">小题 3</span>一位评论员说：「美国的基金里，指数基金已经超过一半，可见美国股市一半以上的价格是被动资金定的。」讲投资者类型时提到过，美国投资公司协会的年鉴里，2025 年底指数共同基金和指数 ETF 占美国长期基金资产的 52%。他的推理错在哪里？</p>
+  <ul class="opts"><li>52% 这个数字本身是错的</li><li>52% 的分母是长期基金的资产，不是美国股票的总市值；按后者，指数基金约占 19%</li><li>被动资金不交易，所以它的份额对价格没有任何意义</li><li>只有算上机构自管的指数组合，才能和 52% 比较</li></ul>
+  <p class="qhint" hidden><b>提示：</b>「一半」是谁的一半？基金之外，股票还被谁持有？</p>
+  <p class="qans" hidden><b>答案：</b>B。52% 是基金行业内部的比例，基金只持有美国股票的一部分，直接持股的个人、养老金、外国投资者等都不在分母里。C 也不对：被动资金在申赎和指数调整时要交易，而且份额越大，那几天越要紧；D 混淆了口径，加上机构自管的组合，是在估计另一个问题。</p>
+</div>
+</section>
+
+<section id="s6" aria-labelledby="h-s6"><h2 id="h-s6" tabindex="-1"><span class="hn">第 06 节</span>研究的人会不会走光</h2>
+<p>现在可以回到开场那个极端设想背后的问题：被动越来越多，做研究的人会不会一个个离开，直到价格里没有信息？</p>
+<p>用讲有效市场时的那个教学模型。数字和那里相同，全是假设：有 100 位潜在的研究者；没有人研究时，知情交易者一年能从对手那里赚到的利润合计 120 万元；每多一位知情交易者进场，价格多吸收一些信息，这块利润缩小 2 万元；研究的成本是每人每年 2 万元。那时算出的均衡是 30 人，利润从 120 万元缩到 60 万元，价格吸收了一半的信息。</p>
+<p>被动的钱从哪里来，结果大不一样。</p>
+<p>先设想改买指数基金的，是那些只看价格、不做研究的人。他们原来站在知情交易者的对面，噪声里有一部分来自他们的买卖。他们一走，可赚的利润就少了。假设没有人研究时的利润从 120 万元降到 96 万元，每多一位知情交易者仍缩小 2 万元，到 48 人时吸收全部信息。均衡时（96 − 2n）÷ n = 2，n = 24。</p>
+<p>研究的人从 30 位减到 24 位，可价格吸收的信息仍是 48 ÷ 96 的一半。这正是格罗斯曼与斯蒂格利茨模型的一个性质：噪声的多少会改变研究者的人数，却不改变均衡时价格所含的信息。</p>
+<p>换成研究者自己去买指数基金，情形就不同了。走了几位，剩下的人每人分到的变多，高于成本，就会有新人进来，直到又回到 30 人。只要外面还有足够多的人愿意做研究，价格里的信息不变。</p>
+<p>麻烦出在补位的人不够的时候。假设 100 位潜在研究者里，只剩 25 位还愿意或还能做研究。这 25 人每人分到（120 − 50）÷ 25 = 2.8 万元，高于成本，可没有第 26 个人进来。价格只吸收 50 ÷ 120，约 42% 的信息。</p>
+<figure class="pf" id="fig3" aria-labelledby="fig3-t">
+  <figcaption class="pf-hd"><span class="flab">图 3</span><span id="fig3-t">被动的钱从哪里来</span><span class="kind model">教学模型</span></figcaption>
+  <p class="pf-desc">教学模型，数字均为假设：100 位潜在研究者，每多一位知情交易者，可赚的利润缩小 2 万元，研究成本每人每年 2 万元</p>
+  <div class="ctl"><span class="seg" role="group" aria-label="被动的钱从哪里来" id="fig3-seg"><button type="button" data-k="base" aria-pressed="true">原来的市场</button><button type="button" data-k="noise" aria-pressed="false">不研究的人改买指数</button><button type="button" data-k="cap" aria-pressed="false">研究者改买指数，只剩 25 人</button></span></div>
+  <div class="pf-stage f3">
+    <svg class="chw" id="fig3-cw" viewBox="0 0 640 300" aria-hidden="true"></svg>
+    <svg class="chn" id="fig3-cn" viewBox="0 0 340 300" aria-hidden="true"></svg>
+  </div>
+  <dl class="outs">
+    <div><dt>均衡的知情交易者</dt><dd id="fig3-n">—</dd></div>
+    <div><dt>每人每年的研究收入</dt><dd id="fig3-f">—</dd></div>
+    <div><dt>价格吸收的信息</dt><dd id="fig3-a">—</dd></div>
+  </dl>
+  <p class="verdict" id="fig3-say" aria-live="polite"></p>
+  <details class="tbl"><summary>表格：三种情形与曲线上的几个点</summary><div class="tblw"><table class="bs"><thead><tr><th>情形</th><th>没人研究时的利润</th><th>愿意研究的人</th><th>均衡人数</th><th>每人收入</th><th>价格吸收的信息</th></tr></thead><tbody>
+    <tr><td>原来的市场</td><td class="n">120 万元</td><td class="n">100 位</td><td class="n">30 人</td><td class="n">2 万元</td><td>一半（50%）</td></tr>
+    <tr><td>不研究的人改买指数</td><td class="n">96 万元</td><td class="n">100 位</td><td class="n">24 人</td><td class="n">2 万元</td><td>一半（50%）</td></tr>
+    <tr><td>研究者改买指数，只剩 25 人</td><td class="n">120 万元</td><td class="n">25 位</td><td class="n">25 人</td><td class="n">2.8 万元</td><td>约 42%（41.7%）</td></tr>
+  </tbody></table>
+  <table class="bs"><caption>知情交易者人数与每人收入（万元）</caption><thead><tr><th>人数</th><th>10</th><th>20</th><th>25</th><th>30</th><th>40</th></tr></thead><tbody>
+    <tr><td>利润 120 万元</td><td class="n">10</td><td class="n">4</td><td class="n">2.8</td><td class="n">2</td><td class="n">1</td></tr>
+    <tr><td>利润 96 万元</td><td class="n">7.6</td><td class="n">2.8</td><td class="n">1.8</td><td class="n">1.2</td><td class="n">0.4</td></tr>
+  </tbody></table></div></details>
+  <p class="pf-note">每人收入 =（没人研究时的利润 − 2 × 人数）÷ 人数；价格吸收的信息 = 2 × 人数 ÷ 没人研究时的利润。模型不预测现实里发生哪一种；第三种情形「补位不足」是本课的教学推论，不是对任何实证估计的复算</p>
+</figure>
+<div class="quiz" id="q4" data-answer="0">
+  <p class="qq"><span class="qh">小题 4</span>沿用本节的教学模型：每多一位知情交易者，利润缩小 2 万元。假设一部分不研究的人改买指数基金之后，没有人研究时的利润从 120 万元降到 100 万元，到 50 人时吸收全部信息；研究成本是每人每年 3 万元。均衡时有多少位知情交易者？价格吸收了多少信息？</p>
+  <ul class="opts"><li>20 人，40%</li><li>24 人，40%</li><li>20 人，约 33%</li><li>25 人，50%</li></ul>
+  <p class="qhint" hidden><b>提示：</b>令（100 − 2n）÷ n = 3，解出 n；吸收的比例是已经缩掉的利润 2n 占 100 万元的多少。</p>
+  <p class="qans" hidden><b>答案：</b>A。100 = 5n，n = 20；缩掉 40 万元，占 100 万元的 40%。B 是利润仍为 120 万元、成本 3 万元时的人数：那时 n = 24，吸收的也是 40%。对比可见，噪声变少，研究的人从 24 位减到 20 位，价格吸收的信息比例却没有变。C 用 40 除以了 120。</p>
+</div>
+<p>这个模型不预测现实里会发生哪一种，它只说明：被动的份额本身决定不了价格里有多少信息，要看离开的是谁，留下的人能不能补位。这就把问题交给了数据。</p>
+<p>数据要量的东西，叫<strong>价格信息含量</strong>（price informativeness）：价格提前、充分地反映公司未来情况的程度。通俗地讲，就是看现在的价格，能猜到公司以后的情况有多少。科尔斯等人找到一批股票，它们只因为罗素指数换了档，被动持股就多出一截，公司本身什么也没变。此后关注这些股票的人确实少了，可价格信息含量用多种指标去量都没有变化，接近上面的前两种情形。萨蒙看的是公司公布盈利之前，价格已经提前反映了多少；据他的论文摘要，过去 30 年被动持股的上升，让这种提前反映下降了约相当于全样本平均值的四分之一，方向与第三种情形一致。</p>
+<p>也有研究发现被动工具帮了忙。格洛斯滕等三位学者发现，ETF 交易活跃，能让信息环境较差的冷门股更快反映与整个行业或市场有关的盈利消息：它自己的消息没人跟，可它所在的那一篮子被频繁交易，篮子的消息就进了它的价格。放在一起，可以说清的是：被动增多时，围绕单只股票的信息生产在一些研究里确实减少了；价格信息含量是否因此下降，研究设计不同，答案不同，还没有定论。</p>
+<details class="more"><summary>展开：「关注的人少了」是怎样量的</summary><p>科尔斯、希思与林根伯格利用罗素指数每年的调整：一只股票从罗素 1000 指数的底部掉进罗素 2000 指数的顶部，被动持股会因此增加约占市值 2% 的份额。按作者的介绍，这之后，关于这只股票的谷歌搜索少了 3.8%，美国证券交易委员会电子披露系统里的页面浏览少了 14.1%，买方分析师报告少了 10.8%。他们用格罗斯曼与斯蒂格利茨式的模型解释价格效率为何不变：研究的人少了，留下的人调整做法。萨蒙的结论来自几种不同的研究设计。格洛斯滕等人的研究里，信息环境较好的股票没有这种加速效果。</p></details>
+</section>
+
+<section id="s7" aria-labelledby="h-s7"><h2 id="h-s7" tabindex="-1"><span class="hn">第 07 节</span>不看价值的买卖，会不会把价格推歪</h2>
+<p>信息是一面。另一面是被动的钱在关键日子里集中进出，这些与公司价值无关的买卖，会不会让价格偏离。</p>
+<p>先看最直接的证据。一只股票被宣布纳入重要指数后，价格往往出现超过正常水平的上涨，这叫<strong>指数纳入效应</strong>（index inclusion effect）。通俗地讲，公司什么都没变，只因为被选进了指数，股价就涨了。按照被动越多、要买的越多的直觉，这个效应应该随着被动的增长而变大。</p>
+<p>格林伍德与萨蒙 2025 年发表的研究发现，事情正相反。纳入标准普尔 500 指数的股票，异常回报在 1990 年代平均是 7.4%，最近十年不到 1%；被剔除的股票，1990 年代平均跌得很多，到 2010 至 2020 年，平均的异常回报只剩约 0.1%，几乎为零。而同一时期，跟踪这个指数的资金份额明显上升了。</p>
+<p>这个效应怎么消失的？作者检验了几种解释，没有哪一种单独说得清。越来越多的新成分股是从中盘股指数「升级」上来的，它离开中盘股指数时，跟踪那个指数的基金正好在卖，一买一卖，净需求小了。哪家公司会被选进去，比以前更容易猜，有人提前买好。华尔街一些交易部门专门为指数调整准备了人手和资金，在生效日把股票卖给指数基金。</p>
+<p>他们还发现，跟踪指数的基金在一次纳入中要买进超过已发行股数 7% 的股份，可机构投资者的合计持股在调整前后几乎不变，说明主要是别的机构把股票卖给了它们。作者把这和其他已经被市场认识的反常现象相比：一旦人人都知道，赚钱的机会就被做没了。</p>
+<p>这正是信息成本悖论在指数调整上演了一遍：被动的钱集中、可预见，就成了别人的利润来源，利润又引来接单的人，把价格的偏离压了下去。可钱并没有消失。效应变小，说明多付的变少了；指数基金依然在可预见的日子以对手定的价格成交。</p>
+<details class="more"><summary>展开：指数纳入效应是怎样量的</summary><p>格林伍德与萨蒙量的是从宣布前一天到生效后一天的累计异常回报。发表版与 2022 年的工作论文版数字略有不同：工作论文写 1990 年代 7.6%、2010 年代 0.8%，剔除为 −0.6%；本课取发表版摘要。他们提到，类似的下降也出现在其他指数系列中。工作论文还统计到，从 1990 年代到近年，「升级」上来的新成分股从约四成增至八成以上；指数调整前后一个月里，生效日当天的成交量占比从约 15% 升到近 30%。</p></details>
+<p>纳入那几天的冲击变小，不等于被动的钱在平常日子里不留痕迹。有研究发现，股票被纳入标准普尔 500 指数之后，和指数一起涨跌得更多，和指数外的股票反倒疏远了，剔除时反过来。公司没有因为换了指数而改变，变的是买卖它的人。这种与基本面无关的共同涨跌，叫<strong>联动</strong>（comovement）。</p>
+<p>ETF 那扇申购赎回的门是双向的，只冲着 ETF 份额来的短期买卖，也会经过套利传到篮子里的股票上；ETF 持股越多的股票，波动越大。另一项估计从需求一侧看：被动的人对价格不作反应，剩下的人补位只补上约三分之二，个股的<strong>需求弹性</strong>（demand elasticity）因此下降。通俗地讲，同样一笔与价值无关的大买单，现在要把价格推得更远，才找得到足够多愿意卖的人。</p>
+<details class="more"><summary>展开：这几项研究是谁做的，边界在哪</summary><p>联动的证据来自巴伯里斯、施莱弗与沃格勒，样本是 1976 到 2000 年纳入和剔除标准普尔 500 指数的股票：纳入后，它对指数的 beta 和拟合程度都上升，对指数外股票的联系减弱。那时被动的份额远小于今天。波动的证据来自本-大卫、弗兰佐尼与穆萨维，他们利用指数成分的机械变化，发现 ETF 持股越多的股票，价格的涨跌也更容易随后反转；他们认为这部分波动带有无法分散的风险，ETF 持股高的股票每月因此多出最高约 0.56% 的回报补偿。这项研究只看 ETF，不是全部被动资金。需求弹性的估计来自哈达德、许布纳与卢阿利什：按论文摘要，过去 20 年被动投资的增长，使个股的需求弹性下降了 11%；这个数是一个关于机构需求的结构模型里的结果。几项研究的样本都是美国股票。</p></details>
+</section>
+
+<section id="s8" aria-labelledby="h-s8"><h2 id="h-s8" tabindex="-1"><span class="hn">第 08 节</span>价格还是有人定</h2>
+<p>开场那个市场里，价格不再对消息有反应，新股按什么价都卖得掉。那样的市场撑不下去，好在它离现实很远。现实里，价格仍由按自己的判断买卖的人决定，其中做研究的人把信息放进价格；被动的钱接受价格，只在指数调整和申赎的日子里，按别人定的价成交。</p>
+<p>夏普的算术没有算错。只是做研究的人赢的是其他主动投资者的钱，被动的钱又总有不得不交易的日子，这两处就是研究者的饭碗。被动越多，研究的人越少，留下的人反而越有钱可赚。值得担心的不是被动的份额到了几成，而是愿意补位的人还够不够。</p>
+<p>下一课换一种结构变化：交易越来越快之后，做市这件旧事变成了什么样子。</p>
+</section>
+
+
+<section id="keys" class="keys" aria-labelledby="h-keys"><h2 id="h-keys" tabindex="-1">本课要点</h2>
+<ul><li>夏普的算术只靠加减乘除：扣除成本前，全体主动的钱平均回报等于被动；扣除成本后更低。</li><li>这条算术藏着两条假设：「主动」里既有研究者，也有与信息无关的交易者，研究者赚的是后者的钱；被动被假定从不交易，可新股、增发、回购和指数换股都逼它交易，成交价由对手定。</li><li>被动有多大，要看数的是基金还是交易行为，不同口径差出一倍。</li><li>被动增多时价格里的信息会不会变少，要看离开的是谁、有没有人补位；实证上尚无定论。</li><li>指数纳入的价格冲击在美国已大大缩小，可指数基金仍在可预见的日子按别人定的价成交；被动结构也在平常日子里改变价格的走法。</li></ul></section>
+
+<section class="srcs" id="srcs" aria-labelledby="h-srcs"><h2 id="h-srcs" tabindex="-1">来源</h2>
+<ul><li>William F. Sharpe, "The Arithmetic of Active Management", <em>Financial Analysts Journal</em> 47(1), January/February 1991, pp. 7–9.</li><li>Lasse Heje Pedersen, "Sharpening the Arithmetic of Active Management", <em>Financial Analysts Journal</em> 74(1), 2018, pp. 21–36.</li><li>Sanford J. Grossman and Joseph E. Stiglitz, "On the Impossibility of Informationally Efficient Markets", <em>American Economic Review</em> 70(3), June 1980, pp. 393–408.</li><li>Investment Company Institute, <em>2026 Investment Company Fact Book</em>, Chapter 2, "Growth of Index Funds"（www.ici.org）.</li><li>上海证券交易所创新产品部：《上海证券交易所 ETF 行业发展报告（2026）》，第二章第三部分、摘要。</li><li>Alex Chinco and Marco Sammon, "The Passive Ownership Share Is Double What You Think It Is", <em>Journal of Financial Economics</em> 157, 2024, 103860.</li><li>Robin Greenwood and Marco C. Sammon, "The Disappearing Index Effect", <em>Journal of Finance</em> 80(2), 2025, pp. 657–698（工作论文版：NBER Working Paper No. 30748, December 2022）.</li><li>Jeffrey L. Coles, Davidson Heath and Matthew C. Ringgenberg, "On Index Investing", <em>Journal of Financial Economics</em> 145(3), 2022, pp. 665–683；作者在 Harvard Law School Forum on Corporate Governance 的介绍，2022 年 8 月 15 日.</li><li>Marco Sammon, "Passive Ownership and Price Informativeness", <em>Management Science</em> 71(6), 2025, pp. 4582–4598.</li><li>Lawrence Glosten, Suresh Nallareddy and Yuan Zou, "ETF Activity and Informational Efficiency of Underlying Securities", <em>Management Science</em> 67(1), 2021, pp. 22–47.</li><li>Nicholas Barberis, Andrei Shleifer and Jeffrey Wurgler, "Comovement", <em>Journal of Financial Economics</em> 75(2), 2005, pp. 283–317（工作论文版：NBER Working Paper No. 8895, 2002）.</li><li>Itzhak Ben-David, Francesco Franzoni and Rabih Moussawi, "Do ETFs Increase Volatility?", <em>Journal of Finance</em> 73(6), 2018, pp. 2471–2535.</li><li>Valentin Haddad, Paul Huebner and Erik Loualiche, "How Competitive Is the Stock Market? Theory, Evidence from Portfolios, and Implications for the Rise of Passive Investing", <em>American Economic Review</em> 115(3), 2025, pp. 975–1018.</li></ul></section>
+    </article>
+
+    <aside class="notesR" aria-label="读图说明">
+      <div><b>读图</b><span class="sw" style="border-top:8px solid var(--ink)"></span>墨黑：被动的钱、指数基金<br><span class="sw" style="border-top:8px solid var(--vio)"></span>紫色：主动的钱、主动投资者<br><span class="sw" style="border-top:3px dashed var(--ink2)"></span>虚线：公告、写好的买单<br><span class="sw" style="border-top:8px solid var(--lime)"></span>荧光：这一步、均衡点</div>
+      <div><b>史实与模型</b>三张图都没有真实数据。图 1 的 1,000 亿美元市场、图 2 的丙和指数基金都是本课的假设；图 3 是沿用的教学模型，三种情形不预测现实里会发生哪一种。正文和口径表里的份额、纳入效应等数字来自所列研究与官方报告，不进图</div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site"><div class="w">
+  <div class="row"><b style="color:var(--ink)">MarketPilot</b><span>S10-01</span></div>
+  <p class="credits"><b>图片来源</b> 开场与课内各图为原创示意；图 1 的小市场、图 2 的指数纳入都是本课的假设，图 3 沿用信息成本悖论那一课的教学模型，数字均为假设。</p>
+</div></footer>
+
+<button class="totop" id="totop" type="button" aria-label="回到顶部" title="回到顶部（长按可拖动，双击复位）">
+  <svg class="ring" viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="31" r="28"/></svg>
+  <svg class="ico-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  <svg class="ico-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg>
+</button>
+<div class="totop-tip" id="totop-tip" role="status" aria-live="polite"></div>
+
+<script src="../../assets/totop.js"></script>
+<script src="data.js"></script>
+<script src="steps.js"></script>
+<script src="lesson.js"></script>
+<script src="../S02-02/reader.js"></script>
+</body>
+</html>

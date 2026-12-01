@@ -171,6 +171,12 @@ ok('正文 ## 节 6 个', (body.match(/^## /gm) || []).length === 6);
 ok('展开 1 处', (body.match(/【展开】/g) || []).length === 1);
 ok('正文无行话与弃用词', !/轧空|北岭银行|盘口|扫货|吃单/.test(body));
 ok('正文无课号式回指', !/第 ?\d+ ?阶段第|本阶段第|S\d\d-\d\d/.test(body.split('### 参考来源')[0]));
+{
+  const pts = (body.split('### 本课要点')[1] || '').split('### 参考来源')[0];
+  ok('要点 3–5 条，且不抄数字', (pts.match(/^- /gm) || []).length >= 3 && (pts.match(/^- /gm) || []).length <= 5 && !/\d/.test(pts.replace(/增益到 1/g, '')));
+  ok('无「回到标题」节', !/^## 回到标题/m.test(body));
+  ok('节间有分隔线（6 节 → 至少 6 条 ---）', (body.match(/^---$/gm) || []).length >= 6);
+}
 ok('正文不出现行业 gamma 数据商名', !/SpotGamma|SqueezeMetrics|GEX/i.test(body));
 
 console.log(`通过 ${pass}，失败 ${fail}`);

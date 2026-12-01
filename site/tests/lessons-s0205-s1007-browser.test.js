@@ -1,5 +1,5 @@
-/* S02-05 至 S09-08 课程页的通用浏览器测试：真实 Chrome（无头）＋ CDP，不依赖 npm 包。
- * 运行：node --test site/tests/lessons-s0205-s0908-browser.test.js
+/* S02-05 至 S10-07 课程页的通用浏览器测试：真实 Chrome（无头）＋ CDP，不依赖 npm 包。
+ * 运行：node --test site/tests/lessons-s0205-s1007-browser.test.js
  * 每课在桌面 1280 与手机 390 各检查一遍：无报错、无横向滚动、图都在、分步图能走完并重来、选择题答错给提示答对给答案、减少动态效果时显示全部步骤。
  * CDP 小工具复制自 s02-batch01-browser.test.js。 */
 'use strict';
@@ -88,7 +88,7 @@ const errorsSeen = () => events.filter(e => e.method === 'Runtime.exceptionThrow
 
 
 
-const IDS = process.env.MP_IDS ? process.env.MP_IDS.split(',') : fs.readdirSync(path.join(ROOT, 'lessons')).filter(d => /^S0[2-9]-\d\d$/.test(d) && d >= 'S02-05' && d <= 'S09-08').sort();
+const IDS = process.env.MP_IDS ? process.env.MP_IDS.split(',') : fs.readdirSync(path.join(ROOT, 'lessons')).filter(d => /^S(0[2-9]|10)-\d\d$/.test(d) && d >= 'S02-05' && d <= 'S10-07').sort();
 const figCount = id => {
   const md = fs.readFileSync(path.join(ROOT, 'lessons', id, `${id} 课文 v1 候选.md`), 'utf8');
   return new Set((md.match(/^> \*\*【图 (\d+)(，续)?】/gm) || []).map(s => s.replace(/\D/g, '') + (s.includes('续') ? 'b' : ''))).size;
