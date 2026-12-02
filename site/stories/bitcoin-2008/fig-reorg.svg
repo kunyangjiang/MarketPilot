@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 560" role="img">
+<defs>
+<marker id="ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#1D2230" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#4B33C9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<g font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif">
+<!-- 共同的一段 -->
+<g fill="#1D2230">
+<rect x="40" y="206" width="44" height="44" rx="3"/>
+<rect x="110" y="206" width="44" height="44" rx="3"/>
+<rect x="180" y="206" width="44" height="44" rx="3"/>
+</g>
+<g stroke="#1D2230" stroke-width="1.6"><path d="M84 228H110"/><path d="M154 228H180"/></g>
+<text x="202" y="276" font-size="17" fill="#1D2230" text-anchor="middle">74637</text>
+<text x="40" y="306" font-size="17" fill="#5B6170">出事以前，</text>
+<text x="40" y="330" font-size="17" fill="#5B6170">大家的账本都一样</text>
+
+<!-- 旧链 -->
+<g stroke="#8A8E99" stroke-width="1.6" fill="none"><path d="M224 220L300 130"/><path d="M344 112H370"/><path d="M414 112H440"/><path d="M484 112H510"/></g>
+<rect x="300" y="90" width="44" height="44" rx="3" fill="#FFFFFF" stroke="#1D2230" stroke-width="2"/>
+<path d="M308 98L336 126M336 98L308 126" stroke="#1D2230" stroke-width="2"/>
+<g fill="none" stroke="#8A8E99" stroke-width="1.6" stroke-dasharray="5 4">
+<rect x="370" y="90" width="44" height="44" rx="3"/>
+<rect x="440" y="90" width="44" height="44" rx="3"/>
+<rect x="510" y="90" width="44" height="44" rx="3"/>
+</g>
+<text x="300" y="56" font-size="20" font-weight="700" fill="#1D2230">旧链</text>
+<text x="350" y="56" font-size="17" fill="#5B6170">第 74638 块里凭空多出约 1,840 亿枚，后面的块接着它往下挖</text>
+<text x="580" y="118" font-size="17" fill="#5B6170">新链追上以后被丢弃</text>
+
+<!-- 新链 -->
+<g stroke="#4B33C9" stroke-width="1.8" fill="none"><path d="M224 236L300 326"/><path d="M344 344H370"/><path d="M414 344H440"/><path d="M484 344H510"/><path d="M554 344H580"/><path d="M624 344H650"/><path d="M694 344H720"/></g>
+<g fill="#4B33C9">
+<rect x="300" y="322" width="44" height="44" rx="3"/>
+<rect x="370" y="322" width="44" height="44" rx="3"/>
+<rect x="440" y="322" width="44" height="44" rx="3"/>
+<rect x="510" y="322" width="44" height="44" rx="3"/>
+<rect x="580" y="322" width="44" height="44" rx="3"/>
+<rect x="650" y="322" width="44" height="44" rx="3"/>
+<rect x="720" y="322" width="44" height="44" rx="3"/>
+</g>
+<path d="M776 344H830" stroke="#4B33C9" stroke-width="1.8" marker-end="url(#am)"/>
+<text x="300" y="398" font-size="20" font-weight="700" fill="#4B33C9">新链</text>
+<text x="350" y="398" font-size="17" fill="#4B33C9">升级后的程序从第 74637 块另接，不收那笔交易</text>
+<text x="846" y="338" font-size="17" fill="#4B33C9">长过旧链以后，</text>
+<text x="846" y="362" font-size="17" fill="#4B33C9">升级的程序都只认这一条</text>
+
+<!-- 时间轴（世界时） -->
+<path d="M60 470H1120" stroke="#1D2230" stroke-width="1.4"/>
+<text x="60" y="446" font-size="16" fill="#5B6170">2010 年 8 月 15—16 日，世界时</text>
+<g fill="#1D2230">
+<circle cx="80" cy="470" r="5"/><circle cx="198" cy="470" r="5"/><circle cx="517" cy="470" r="5"/><circle cx="640" cy="470" r="5"/>
+</g>
+<circle cx="1108" cy="470" r="6" fill="#4B33C9"/>
+<g font-size="16" fill="#1D2230">
+<text x="80" y="500" font-weight="700">17:05</text><text x="80" y="522">坏块生成</text>
+<text x="198" y="500" font-weight="700">18:08</text><text x="198" y="522">论坛上有人发帖</text>
+<text x="517" y="500" font-weight="700" text-anchor="middle">20:59</text><text x="517" y="522" text-anchor="middle">临时补丁</text>
+<text x="640" y="500" font-weight="700" text-anchor="middle">22:05</text><text x="640" y="522" text-anchor="middle">中本聪上传补丁</text>
+</g>
+<g font-size="16" fill="#4B33C9" text-anchor="end">
+<text x="1120" y="500" font-weight="700">次日 02:16</text><text x="1120" y="522">0.3.10 版：新链已超过旧链</text>
+</g>
+</g>
+</svg>

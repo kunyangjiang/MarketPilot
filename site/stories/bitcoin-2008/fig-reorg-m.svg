@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 900" role="img">
+<defs>
+<marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#4B33C9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<g font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif">
+<!-- 旧链说明 -->
+<text x="32" y="44" font-size="26" font-weight="700" fill="#1D2230">旧链</text>
+<text x="32" y="80" font-size="22" fill="#5B6170">第 74638 块里凭空多出约 1,840 亿枚，</text>
+<text x="32" y="110" font-size="22" fill="#5B6170">后面的块接着它往下挖；新链追上后被丢弃</text>
+<!-- 共同段 -->
+<g fill="#1D2230"><rect x="32" y="232" width="40" height="40" rx="3"/><rect x="96" y="232" width="40" height="40" rx="3"/></g>
+<path d="M72 252H96" stroke="#1D2230" stroke-width="1.8"/>
+<text x="116" y="300" font-size="20" fill="#1D2230" text-anchor="middle">74637</text>
+<!-- 旧链 -->
+<g stroke="#8A8E99" stroke-width="1.8" fill="none"><path d="M136 244L196 172"/><path d="M236 160H260"/><path d="M300 160H324"/></g>
+<rect x="196" y="140" width="40" height="40" rx="3" fill="#FFFFFF" stroke="#1D2230" stroke-width="2"/>
+<path d="M203 147L229 173M229 147L203 173" stroke="#1D2230" stroke-width="2"/>
+<g fill="none" stroke="#8A8E99" stroke-width="1.8" stroke-dasharray="5 4"><rect x="260" y="140" width="40" height="40" rx="3"/><rect x="324" y="140" width="40" height="40" rx="3"/></g>
+<!-- 新链 -->
+<g stroke="#4B33C9" stroke-width="2" fill="none"><path d="M136 260L196 332"/><path d="M236 344H260"/><path d="M300 344H324"/><path d="M364 344H388"/><path d="M428 344H452"/><path d="M492 344H516"/></g>
+<g fill="#4B33C9"><rect x="196" y="324" width="40" height="40" rx="3"/><rect x="260" y="324" width="40" height="40" rx="3"/><rect x="324" y="324" width="40" height="40" rx="3"/><rect x="388" y="324" width="40" height="40" rx="3"/><rect x="452" y="324" width="40" height="40" rx="3"/><rect x="516" y="324" width="40" height="40" rx="3"/></g>
+<path d="M564 344H606" stroke="#4B33C9" stroke-width="2" marker-end="url(#am)"/>
+<text x="32" y="412" font-size="26" font-weight="700" fill="#4B33C9">新链</text>
+<text x="32" y="448" font-size="22" fill="#4B33C9">升级后的程序从第 74637 块另接，不收那笔</text>
+<text x="32" y="478" font-size="22" fill="#4B33C9">交易；长过旧链以后，升级的程序只认这一条</text>
+<!-- 时间（世界时） -->
+<text x="32" y="550" font-size="20" fill="#5B6170">2010 年 8 月 15—16 日，世界时</text>
+<path d="M44 576V860" stroke="#1D2230" stroke-width="1.6"/>
+<g fill="#1D2230"><circle cx="44" cy="590" r="6"/><circle cx="44" cy="646" r="6"/><circle cx="44" cy="702" r="6"/><circle cx="44" cy="758" r="6"/></g>
+<circle cx="44" cy="830" r="7" fill="#4B33C9"/>
+<g font-size="22" fill="#1D2230">
+<text x="72" y="598"><tspan font-weight="700">17:05</tspan>　坏块生成</text>
+<text x="72" y="654"><tspan font-weight="700">18:08</tspan>　论坛上有人发帖</text>
+<text x="72" y="710"><tspan font-weight="700">20:59</tspan>　临时补丁</text>
+<text x="72" y="766"><tspan font-weight="700">22:05</tspan>　中本聪上传补丁</text>
+</g>
+<g font-size="22" fill="#4B33C9">
+<text x="72" y="826"><tspan font-weight="700">次日 02:16</tspan>　0.3.10 版发布</text>
+<text x="72" y="858">新链已超过旧链</text>
+</g>
+</g>
+</svg>

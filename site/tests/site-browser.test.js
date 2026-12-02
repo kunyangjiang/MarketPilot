@@ -308,7 +308,7 @@ for (const M of MOUNTS) {
       let r = await evaluate(`return [...document.querySelectorAll('#s-list li')].map(li=>[li.querySelector('.ty').textContent, li.dataset.href])`);
       assert.ok(r.length > 3);
       // 订单簿在 S02-02 讲，后面的课接着用；S02-02 的结果排在前面
-      assert.ok(r.every(x => /^(课程|小节)$/.test(x[0]) && /^lessons\/S\d\d-\d\d\//.test(x[1])), JSON.stringify(r));
+      assert.ok(r.every(x => /^(课程|小节)$/.test(x[0]) && /^lessons\/S\d\d-\d\d\//.test(x[1]) || x[0] === '故事' && /^stories\/[a-z0-9-]+\//.test(x[1])), JSON.stringify(r)); // 故事里也会写到订单簿
       assert.ok(r[0][1].startsWith('lessons/S02-02/'), JSON.stringify(r[0]));
       assert.ok(r.some(x => x[0] === '小节' && x[1].includes('#')));
       assert.ok(r.every(x => x[0] !== '课程' || /^lessons\/S\d\d-\d\d\/$/.test(x[1])));

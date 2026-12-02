@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#1b2338"/>
+    <stop offset=".45" stop-color="#34405e"/>
+    <stop offset=".75" stop-color="#7a6a78"/>
+    <stop offset=".9" stop-color="#c98a62"/>
+    <stop offset="1" stop-color="#e4a66d"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="1180" cy="560" r="560" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#f3b877" stop-opacity=".55"/>
+    <stop offset=".5" stop-color="#c77f5b" stop-opacity=".18"/>
+    <stop offset="1" stop-color="#c77f5b" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="towerA" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#2a3044"/>
+    <stop offset=".55" stop-color="#3b4258"/>
+    <stop offset="1" stop-color="#6d6676"/>
+  </linearGradient>
+  <linearGradient id="towerB" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#232a3c"/>
+    <stop offset="1" stop-color="#3a4054"/>
+  </linearGradient>
+  <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3c4560"/>
+    <stop offset="1" stop-color="#4f5267"/>
+  </linearGradient>
+  <linearGradient id="room" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#151a25"/>
+    <stop offset="1" stop-color="#0d1018"/>
+  </linearGradient>
+  <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3a3532"/>
+    <stop offset=".08" stop-color="#27231f"/>
+    <stop offset="1" stop-color="#14110f"/>
+  </linearGradient>
+  <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#16202e"/>
+    <stop offset="1" stop-color="#0e151f"/>
+  </linearGradient>
+  <radialGradient id="screenLight" cx="800" cy="600" r="520" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#8fb3d9" stop-opacity=".32"/>
+    <stop offset=".55" stop-color="#5b7aa3" stop-opacity=".1"/>
+    <stop offset="1" stop-color="#5b7aa3" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="amber" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#ffb347" stop-opacity=".45"/>
+    <stop offset="1" stop-color="#ffb347" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="coat" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#1c2230"/>
+    <stop offset=".7" stop-color="#2a3346"/>
+    <stop offset="1" stop-color="#5d7393"/>
+  </linearGradient>
+  <linearGradient id="hair" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#1a1613"/>
+    <stop offset=".8" stop-color="#2e2620"/>
+    <stop offset="1" stop-color="#6a7f9e"/>
+  </linearGradient>
+  <linearGradient id="chair" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#121519"/>
+    <stop offset="1" stop-color="#262b33"/>
+  </linearGradient>
+  <linearGradient id="reflect" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".06"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <pattern id="winA" width="12" height="16" patternUnits="userSpaceOnUse">
+    <rect width="12" height="16" fill="none"/>
+    <rect x="2" y="3" width="7" height="2" fill="#f5cf8a" opacity=".55"/>
+  </pattern>
+  <pattern id="winB" width="10" height="14" patternUnits="userSpaceOnUse">
+    <rect x="2" y="4" width="5" height="1.6" fill="#f2d39a" opacity=".35"/>
+  </pattern>
+  <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
+    <path d="M22 0H0V22" fill="none" stroke="#9fb2cc" stroke-opacity=".08" stroke-width="1"/>
+  </pattern>
+  <filter id="b6" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+  <filter id="b20" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="20"/></filter>
+</defs>
+
+<!-- 房间底色 -->
+<rect width="1600" height="900" fill="url(#room)"/>
+
+<!-- 窗外：黄昏的法兰克福 -->
+<g>
+  <rect x="0" y="0" width="1600" height="560" fill="url(#sky)"/>
+  <rect x="0" y="0" width="1600" height="560" fill="url(#glow)"/>
+  <!-- 云 -->
+  <g fill="#e9b38a" opacity=".2" filter="url(#b6)">
+    <path d="M120 300c60-14 160-10 260 2c-90 10-190 12-260-2z"/>
+    <path d="M820 250c80-16 220-12 340 4c-120 10-250 10-340-4z"/>
+    <path d="M1260 330c50-10 140-8 220 2c-80 8-160 8-220-2z"/>
+  </g>
+  <!-- 远处的楼 -->
+  <g fill="url(#far)">
+    <rect x="40" y="430" width="70" height="130"/>
+    <rect x="120" y="402" width="46" height="158"/>
+    <rect x="176" y="448" width="90" height="112"/>
+    <rect x="290" y="380" width="54" height="180"/>
+    <path d="M300 380l17-26l17 26z"/>
+    <rect x="360" y="420" width="80" height="140"/>
+    <rect x="470" y="350" width="62" height="210"/>
+    <rect x="548" y="440" width="70" height="120"/>
+    <rect x="1330" y="410" width="60" height="150"/>
+    <rect x="1400" y="372" width="48" height="188"/>
+    <rect x="1458" y="440" width="96" height="120"/>
+    <rect x="1560" y="400" width="40" height="160"/>
+  </g>
+  <g fill="url(#winB)">
+    <rect x="120" y="402" width="46" height="158"/>
+    <rect x="290" y="380" width="54" height="180"/>
+    <rect x="470" y="350" width="62" height="210"/>
+    <rect x="1400" y="372" width="48" height="188"/>
+  </g>
+  <!-- 中景的塔楼 -->
+  <g>
+    <rect x="640" y="300" width="96" height="260" fill="url(#towerB)"/>
+    <rect x="640" y="300" width="96" height="260" fill="url(#winA)" opacity=".7"/>
+    <rect x="1190" y="330" width="110" height="230" fill="url(#towerB)"/>
+    <rect x="1190" y="330" width="110" height="230" fill="url(#winA)" opacity=".5"/>
+    <path d="M1236 330v-34" stroke="#3a4054" stroke-width="3"/>
+  </g>
+  <!-- 欧洲央行：两座斜切的玻璃塔，中间一道连廊 -->
+  <g>
+    <path d="M880 560V178l96-26v408z" fill="url(#towerA)"/>
+    <path d="M976 152l38 14v394h-38z" fill="#1e2434"/>
+    <path d="M1030 560V214l98 18v328z" fill="url(#towerA)"/>
+    <path d="M1014 300h16v260h-16z" fill="#2d344a"/>
+    <g stroke="#9aa6bf" stroke-opacity=".22" stroke-width="1">
+      <path d="M880 210l96-26M880 250l96-24M880 290l96-22M880 330l96-20M880 370l96-18M880 410l96-16M880 450l96-14M880 490l96-12M880 530l96-10"/>
+      <path d="M1030 246l98 16M1030 286l98 14M1030 326l98 12M1030 366l98 10M1030 406l98 8M1030 446l98 6M1030 486l98 4M1030 526l98 2"/>
+    </g>
+    <path d="M976 152l-96 26v8l96-26z" fill="#e8b98b" opacity=".45"/>
+    <path d="M1128 232v328h-6V231z" fill="#f0c08e" opacity=".35"/>
+    <g fill="#f6d79f" opacity=".6">
+      <rect x="906" y="388" width="10" height="3"/><rect x="934" y="352" width="10" height="3"/><rect x="950" y="440" width="10" height="3"/>
+      <rect x="1060" y="300" width="10" height="3"/><rect x="1088" y="420" width="10" height="3"/><rect x="1050" y="470" width="10" height="3"/>
+    </g>
+  </g>
+  <!-- 河边与近处的低楼 -->
+  <rect x="0" y="520" width="1600" height="40" fill="#20263a"/>
+  <g fill="#f4c27f" opacity=".7">
+    <circle cx="210" cy="534" r="2.4"/><circle cx="360" cy="536" r="2.4"/><circle cx="520" cy="534" r="2.4"/>
+    <circle cx="760" cy="536" r="2.4"/><circle cx="1180" cy="534" r="2.4"/><circle cx="1380" cy="536" r="2.4"/>
+  </g>
+  <!-- 玻璃反光 -->
+  <rect x="0" y="0" width="1600" height="560" fill="url(#reflect)"/>
+</g>
+
+<!-- 窗框 -->
+<g fill="#0c0f16">
+  <rect x="0" y="0" width="1600" height="22"/>
+  <rect x="0" y="548" width="1600" height="30"/>
+  <rect x="388" y="0" width="16" height="560"/>
+  <rect x="796" y="0" width="16" height="560"/>
+  <rect x="1204" y="0" width="16" height="560"/>
+</g>
+<rect x="0" y="570" width="1600" height="330" fill="url(#room)"/>
+
+<!-- 屏幕的光 -->
+<rect x="0" y="300" width="1600" height="600" fill="url(#screenLight)"/>
+
+<!-- 桌面 -->
+<path d="M0 742H1600V900H0z" fill="url(#desk)"/>
+<path d="M0 742H1600" stroke="#5b5048" stroke-width="2" opacity=".6"/>
+
+<g filter="url(#b20)" opacity=".5">
+  <ellipse cx="800" cy="760" rx="220" ry="14" fill="#ffb347" opacity=".35"/>
+  <ellipse cx="460" cy="762" rx="160" ry="10" fill="#7fb0e0" opacity=".3"/>
+  <ellipse cx="1140" cy="762" rx="160" ry="10" fill="#7fb0e0" opacity=".25"/>
+</g>
+<!-- 显示器支架 -->
+<g fill="#1a1d23">
+  <rect x="452" y="690" width="16" height="56"/><rect x="420" y="738" width="80" height="8" rx="3"/>
+  <rect x="792" y="694" width="16" height="52"/><rect x="760" y="738" width="80" height="8" rx="3"/>
+  <rect x="1132" y="690" width="16" height="56"/><rect x="1100" y="738" width="80" height="8" rx="3"/>
+</g>
+
+<!-- 左屏：走势 -->
+<g>
+  <rect x="300" y="520" width="320" height="176" rx="6" fill="#090b10"/>
+  <rect x="308" y="528" width="304" height="160" fill="url(#screen)"/>
+  <rect x="308" y="528" width="304" height="160" fill="url(#grid)"/>
+  <polyline points="318,560 340,562 360,561 380,566 400,570 418,574 436,580 452,586 470,598 476,640 480,644 492,672 600,672" fill="none" stroke="#7fb0e0" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M492 672H600" stroke="#ffb347" stroke-width="2" stroke-dasharray="5 5"/>
+  <text x="318" y="546" font-family="JetBrains Mono, Consolas, monospace" font-size="12" fill="#9fb2cc">VSK  15:41 – 16:11</text>
+</g>
+
+<!-- 中屏：订单簿，买方一栏空着 -->
+<g>
+  <rect x="630" y="500" width="340" height="200" rx="6" fill="#090b10"/>
+  <rect x="638" y="508" width="324" height="184" fill="url(#screen)"/>
+  <ellipse cx="800" cy="566" rx="120" ry="40" fill="url(#amber)"/>
+  <g font-family="JetBrains Mono, Consolas, monospace">
+    <text x="800" y="584" font-size="46" font-weight="500" fill="#ffb347" text-anchor="middle">12.40</text>
+    <text x="800" y="536" font-size="12" fill="#ffb347" text-anchor="middle" letter-spacing="2">VOLATILITY INTERRUPTION · EXT</text>
+    <g font-size="13">
+      <text x="660" y="620" fill="#7fb0e0">BID</text>
+      <text x="940" y="620" fill="#d98b7a" text-anchor="end">ASK</text>
+      <g fill="#4f6178">
+        <text x="660" y="642">  —</text><text x="660" y="660">  —</text><text x="660" y="678">  —</text>
+      </g>
+      <g fill="#d98b7a">
+        <text x="940" y="642" text-anchor="end">MKT 11000</text>
+      </g>
+      <g fill="#4f6178">
+        <text x="940" y="660" text-anchor="end">—</text><text x="940" y="678" text-anchor="end">—</text>
+      </g>
+    </g>
+    <path d="M800 606V684" stroke="#2c3a4e" stroke-width="1"/>
+  </g>
+</g>
+
+<!-- 右屏：新闻窗口，还是空白 -->
+<g>
+  <rect x="980" y="520" width="320" height="176" rx="6" fill="#090b10"/>
+  <rect x="988" y="528" width="304" height="160" fill="url(#screen)"/>
+  <g fill="#3c4a60">
+    <rect x="1004" y="548" width="140" height="8" rx="2"/>
+    <rect x="1004" y="572" width="250" height="5" rx="2"/>
+    <rect x="1004" y="590" width="230" height="5" rx="2"/>
+    <rect x="1004" y="608" width="244" height="5" rx="2"/>
+    <rect x="1004" y="626" width="180" height="5" rx="2"/>
+  </g>
+  <rect x="1004" y="652" width="54" height="18" rx="3" fill="none" stroke="#7fb0e0" stroke-opacity=".6"/>
+</g>
+
+<!-- 旁边空着的椅子，搭着一件外套 -->
+<g>
+  <path d="M1380 620c0-20 14-32 34-32h96c20 0 34 12 34 32v 150h-164z" fill="url(#chair)"/>
+  <path d="M1392 640c10-18 30-24 50-20l36 120h-80z" fill="#3b3430" opacity=".9"/>
+  <path d="M1442 620c16-6 34-2 46 10l-8 120h-36z" fill="#2e2824"/>
+  <path d="M1400 770h150 v 14h-150z" fill="#0f1114"/>
+  <rect x="1468" y="784" width="12" height="80" fill="#0f1114"/>
+</g>
+
+<!-- 约纳斯：背影，被屏幕的光勾出轮廓 -->
+<g>
+  <path d="M640 900c-6-110 26-180 96-206c30-11 98-11 128 0c70 26 102 96 96 206z" fill="url(#chair)"/>
+  <path d="M672 900c0-92 30-150 92-170c22-7 50-7 72 0c62 20 92 78 92 170z" fill="url(#coat)"/>
+  <path d="M752 732c14 10 34 14 48 14s34-4 48-14l-6 18c-12 8-26 12-42 12s-30-4-42-12z" fill="#d8dfe8" opacity=".55"/>
+  <path d="M772 710h56v30c-10 6-46 6-56 0z" fill="#3a2f28"/>
+  <ellipse cx="800" cy="668" rx="46" ry="54" fill="url(#hair)"/>
+  <path d="M754 668c0-30 20-54 46-54c18 0 33 10 41 26c-14-10-30-14-46-12c-20 3-36 20-41 40z" fill="#3a3029"/>
+  <path d="M844 650c4 10 4 26 0 36" stroke="#9fb6d6" stroke-opacity=".7" stroke-width="2" fill="none"/>
+  <path d="M756 650c-4 10-4 26 0 36" stroke="#9fb6d6" stroke-opacity=".5" stroke-width="2" fill="none"/>
+  <path d="M694 760c30-14 70-18 106-18" stroke="#8aa3c6" stroke-opacity=".35" stroke-width="3" fill="none"/>
+</g>
+
+<!-- 桌上的东西 -->
+<g>
+  <rect x="520" y="760" width="230" height="30" rx="4" fill="#1b1e24"/>
+  <g fill="#2a2e36">
+    <rect x="530" y="766" width="210" height="4" rx="1"/><rect x="530" y="774" width="210" height="4" rx="1"/><rect x="530" y="782" width="150" height="4" rx="1"/>
+  </g>
+  <g>
+    <path d="M1004 752h36l-4 46h-28z" fill="#e7e1d6"/>
+    <path d="M1040 762c12 0 14 18 0 20" stroke="#e7e1d6" stroke-width="4" fill="none"/>
+    <ellipse cx="1022" cy="752" rx="18" ry="4" fill="#3a2a20"/>
+  </g>
+  <g>
+    <rect x="1080" y="768" width="54" height="92" rx="8" fill="#0d0f13" transform="rotate(-12 1107 814)"/>
+    <rect x="1086" y="776" width="42" height="74" rx="4" fill="#1a2433" transform="rotate(-12 1107 814)"/>
+    <circle cx="1107" cy="800" r="9" fill="none" stroke="#7fb0e0" stroke-opacity=".6" stroke-width="2" transform="rotate(-12 1107 814)"/>
+  </g>
+  <g>
+    <path d="M190 780l200-10l10 60l-200 12z" fill="#e9dfc6"/>
+    <g stroke="#9b8f78" stroke-width="1.4">
+      <path d="M214 796l150-8M216 812l130-7M218 828l140-7"/>
+    </g>
+  </g>
+</g>
+
+<!-- 暗角 -->
+<rect width="1600" height="900" fill="#05070b" opacity=".12"/>
+<rect x="0" y="0" width="1600" height="900" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="80" filter="url(#b20)"/>
+</svg>
