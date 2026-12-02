@@ -89,6 +89,17 @@
 .s-src li{margin:0 0 6px;padding-left:2px}
 .s-src a{color:var(--ink2)}
 ul.s-src{list-style:none;padding-left:0}
+/* 资料来源默认收起：一行标题＋条数，点开是完整书目；打印时展开 */
+.s-srcd{margin:22px 0 6px}
+.s-srcd summary{display:flex;align-items:baseline;gap:10px;cursor:pointer;list-style:none;padding:4px 0}
+.s-srcd summary::-webkit-details-marker{display:none}
+.s-srcd summary h3{margin:0}
+.s-srcd summary::after{content:"+";margin-left:auto;font:400 18px/1 var(--sans);color:var(--ink2)}
+.s-srcd[open] summary::after{content:"−"}
+.s-srcn{font-size:13px;color:var(--ink3)}
+.s-srcd summary:hover .s-srcn{color:var(--ink)}
+.s-srcd summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.s-srcd .s-src{margin-top:10px}
 .s-next{margin:34px 0 0;padding:24px 0 0;border-top:1px solid var(--ink);display:flex;flex-direction:column;gap:14px}
 .s-nx{display:block;text-decoration:none;color:var(--ink);padding:4px 0}
 .s-nl{display:block;font:700 11px var(--sans);letter-spacing:.16em;color:var(--ink2)}
@@ -127,4 +138,5 @@ ul.s-src{list-style:none;padding-left:0}
   .story-page{background:#fff}
   .s-ill.wide,.s-dia,.s-photo{width:100%;margin-left:0;transform:none}
   .s-body{font-size:12pt}
+  .s-srcd summary::after,.s-srcn{display:none}
 }

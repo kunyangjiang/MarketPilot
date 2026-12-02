@@ -53,7 +53,7 @@ test('类型标注：纪实有「关于这篇」和资料来源；虚构在开�
     assert.ok(html.includes('class="s-type t-' + st.type + '">' + st.label + '<'), st.id + '：缺少类型标注');
     if (st.type === 'nf') {
       assert.ok(html.includes('>关于这篇<') && html.includes(CONFIG.nfNote), st.id + '：缺少纪实说明');
-      assert.ok(/<h3>资料来源<\/h3><ol class="s-src"><li>/.test(html), st.id + '：缺少资料来源');
+      assert.ok(/<details class="s-srcd"><summary><h3>资料来源<\/h3>[\s\S]*?<\/summary><ol class="s-src"><li>/.test(html), st.id + '：缺少资料来源');
     } else {
       const n = (html.match(/均为虚构/g) || []).length;
       assert.ok(n >= 2, st.id + '：虚构声明应在开头和结尾各出现一次，实际 ' + n + ' 次');

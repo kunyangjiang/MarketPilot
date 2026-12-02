@@ -222,7 +222,7 @@ ${mech ? '<section class="s-mech" aria-labelledby="s-mech-h"><h2 id="s-mech-h">�
 <section class="s-notes" aria-labelledby="s-notes-h">
 <h2 id="s-notes-h">${nf ? '关于这篇' : '关于这篇小说'}</h2>
 ${nf ? '<p>' + esc(CONFIG.nfNote) + '</p>' : '<p>' + esc(fictionLine) + '</p>'}
-${doc.sources.length ? '<h3>资料来源</h3><ol class="s-src">' + doc.sources.map(x => '<li>' + inline(x) + '</li>').join('') + '</ol>' : ''}
+${doc.sources.length ? '<details class="s-srcd"><summary><h3>资料来源</h3><span class="s-srcn">' + doc.sources.length + ' 种，点开查看</span></summary><ol class="s-src">' + doc.sources.map(x => '<li>' + inline(x) + '</li>').join('') + '</ol></details>' : ''}
 ${photoCredits.length ? '<h3>图片</h3><ul class="s-src">' + photoCredits.map(f => '<li>' + esc(f.caption.replace(/。$/, '')) + '。' + esc(f.who) + '，' + esc(f.lic) + '，<a href="' + esc(f.page) + '" rel="noopener">' + esc(f.via || 'Wikimedia Commons') + '</a></li>').join('') + '<li>' + esc(CONFIG.illusCredit) + '</li></ul>' : '<h3>图片</h3><ul class="s-src"><li>' + esc(CONFIG.illusCredit) + '</li></ul>'}
 </section>
 <nav class="s-next" aria-label="下一篇故事">

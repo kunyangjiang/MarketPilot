@@ -1,107 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 730" role="img" aria-labelledby="fc-t">
-  <title id="fc-t">一张卡怎样把持卡人、商店和银行连起来：以前与 1958 年以后</title>
-  <defs>
-    <marker id="fc-ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#B4532A"/>
-    </marker>
-    <marker id="fc-av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#4B33C9"/>
-    </marker>
-  </defs>
-
-  <!-- ===== 以前 ===== -->
-  <text x="30" y="56" font-size="27" font-weight="700" fill="#111827">以前</text>
-  <text x="30" y="92" font-size="18" fill="#5F6878">在哪家店赊账，就只能在哪家店买</text>
-
-  <g fill="#FFFFFF" stroke="#111827" stroke-width="1.5">
-    <rect x="24" y="128" width="154" height="92" rx="9"/>
-    <rect x="182" y="128" width="154" height="92" rx="9"/>
-    <rect x="340" y="128" width="154" height="92" rx="9"/>
-  </g>
-  <g font-size="20" font-weight="600" fill="#111827" text-anchor="middle">
-    <text x="102" y="166">商店甲</text>
-    <text x="259" y="166">商店乙</text>
-    <text x="417" y="166">商店丙</text>
-  </g>
-  <g font-size="18" fill="#5F6878" text-anchor="middle">
-    <text x="102" y="200">自己的赊账账户</text>
-    <text x="259" y="200">自己的赊账账户</text>
-    <text x="417" y="200">自己的赊账账户</text>
-  </g>
-
-  <g stroke="#B4532A" stroke-width="2.2" fill="none" marker-end="url(#fc-ao)">
-    <path d="M110,224 L218,492"/>
-    <path d="M259,224 L259,492"/>
-    <path d="M408,224 L300,492"/>
-  </g>
-  <g font-size="18" fill="#B4532A">
-    <text x="154" y="364" text-anchor="end">账单</text>
-    <text x="270" y="364">账单</text>
-    <text x="364" y="364">账单</text>
-  </g>
-
-  <rect x="164" y="498" width="190" height="70" rx="35" fill="#FFFFFF" stroke="#111827" stroke-width="1.5"/>
-  <text x="259" y="540" font-size="20" font-weight="600" fill="#111827" text-anchor="middle">一户人家</text>
-  <text x="259" y="610" font-size="18" fill="#5F6878" text-anchor="middle">每家店各寄一张账单，</text>
-  <text x="259" y="638" font-size="18" fill="#5F6878" text-anchor="middle">各自记账、各自上门催收</text>
-
-  <!-- divider -->
-  <line x1="525" y1="30" x2="525" y2="690" stroke="#D9D6CE" stroke-width="1.5"/>
-
-  <!-- ===== 1958 年以后 ===== -->
-  <text x="565" y="56" font-size="27" font-weight="700" fill="#111827">1958 年以后</text>
-  <text x="565" y="92" font-size="18" fill="#5F6878">一张卡，城里几百家店通用</text>
-
-  <rect x="640" y="112" width="460" height="172" rx="10" fill="none" stroke="#5F6878" stroke-width="1.2" stroke-dasharray="5 4"/>
-  <text x="870" y="142" font-size="18" fill="#5F6878" text-anchor="middle">签约商户（城里几百家）</text>
-  <g fill="#FFFFFF" stroke="#111827" stroke-width="1.5">
-    <rect x="660" y="158" width="130" height="58" rx="8"/>
-    <rect x="805" y="158" width="130" height="58" rx="8"/>
-    <rect x="950" y="158" width="130" height="58" rx="8"/>
-  </g>
-  <g font-size="20" font-weight="600" fill="#111827" text-anchor="middle">
-    <text x="725" y="194">商店</text>
-    <text x="870" y="194">商店</text>
-    <text x="1015" y="194">牙医</text>
-  </g>
-  <text x="870" y="260" font-size="16" fill="#5F6878" text-anchor="middle">商户付：签约费 25 美元，压印机每月租金 1 美元</text>
-
-  <!-- A: cardholder -> merchants (slip) -->
-  <path d="M640,494 L700,292" stroke="#B4532A" stroke-width="2.2" fill="none" marker-end="url(#fc-ao)"/>
-  <text x="648" y="384" font-size="18" fill="#B4532A" text-anchor="end">刷卡时压印</text>
-  <text x="648" y="410" font-size="18" fill="#B4532A" text-anchor="end">一张签购单</text>
-
-  <!-- B: merchants -> bank (slip) -->
-  <path d="M1030,292 L1090,494" stroke="#B4532A" stroke-width="2.2" fill="none" marker-end="url(#fc-ao)"/>
-  <text x="1080" y="384" font-size="18" fill="#B4532A">交回</text>
-  <text x="1080" y="410" font-size="18" fill="#B4532A">签购单</text>
-
-  <!-- C: bank -> merchants (money) -->
-  <path d="M1040,494 L980,292" stroke="#4B33C9" stroke-width="2.6" fill="none" marker-end="url(#fc-av)"/>
-  <text x="992" y="370" font-size="18" fill="#4B33C9" text-anchor="end">付货款，</text>
-  <text x="992" y="396" font-size="18" fill="#4B33C9" text-anchor="end">扣下平均约 4%</text>
-  <text x="992" y="422" font-size="16" fill="#5F6878" text-anchor="end">（先扣，按季度退回一部分）</text>
-
-  <!-- nodes -->
-  <rect x="565" y="498" width="195" height="72" rx="36" fill="#FFFFFF" stroke="#111827" stroke-width="1.5"/>
-  <text x="662" y="541" font-size="20" font-weight="600" fill="#111827" text-anchor="middle">持卡人</text>
-  <rect x="955" y="498" width="195" height="72" rx="10" fill="#D4FF3A" stroke="#111827" stroke-width="1.5"/>
-  <text x="1052" y="541" font-size="20" font-weight="600" fill="#111827" text-anchor="middle">银行</text>
-
-  <!-- D: bank -> cardholder (bill) -->
-  <path d="M951,520 L764,520" stroke="#B4532A" stroke-width="2.2" fill="none" marker-end="url(#fc-ao)"/>
-  <text x="858" y="508" font-size="18" fill="#B4532A" text-anchor="middle">每月一张汇总账单</text>
-
-  <!-- E: cardholder -> bank (money) -->
-  <path d="M764,550 L949,550" stroke="#4B33C9" stroke-width="2.6" fill="none" marker-end="url(#fc-av)"/>
-  <text x="858" y="610" font-size="18" fill="#4B33C9" text-anchor="middle">付清，或只付一个最低数</text>
-  <text x="858" y="638" font-size="18" fill="#4B33C9" text-anchor="middle">没付完的余额按月计息</text>
-
-  <!-- legend -->
-  <g font-size="16" fill="#5F6878">
-    <line x1="565" y1="696" x2="605" y2="696" stroke="#B4532A" stroke-width="2.2"/>
-    <text x="614" y="702">单据（签购单、账单）</text>
-    <line x1="820" y1="696" x2="860" y2="696" stroke="#4B33C9" stroke-width="2.6"/>
-    <text x="869" y="702">钱</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 560" role="img">
+<defs>
+<marker id="ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#1D2230" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#4B33C9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<g font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif">
+<!-- 以前 -->
+<text x="40" y="52" font-size="26" font-weight="700" fill="#1D2230">以前</text>
+<text x="40" y="86" font-size="18" fill="#5B6170">在哪家店赊账，就只能在哪家店买</text>
+<g font-size="20" font-weight="600" fill="#1D2230" text-anchor="middle">
+<text x="130" y="176">商店甲</text><text x="280" y="176">商店乙</text><text x="430" y="176">商店丙</text>
+</g>
+<g stroke="#1D2230" stroke-width="1.4" fill="none" opacity=".75">
+<path d="M140 196L262 372" marker-end="url(#ap)"/>
+<path d="M280 196V368" marker-end="url(#ap)"/>
+<path d="M420 196L298 372" marker-end="url(#ap)"/>
+</g>
+<text x="280" y="412" font-size="22" font-weight="700" fill="#1D2230" text-anchor="middle">一户人家</text>
+<g font-size="18" fill="#5B6170" text-anchor="middle">
+<text x="280" y="460">三家店，三张账单</text>
+<text x="280" y="488">各自记账，各自上门催收</text>
+</g>
+<path d="M580 40V520" stroke="#DDD8CD" stroke-width="1.5"/>
+<!-- 1958 年以后 -->
+<text x="640" y="52" font-size="26" font-weight="700" fill="#1D2230">1958 年以后</text>
+<text x="640" y="86" font-size="18" fill="#5B6170">一张卡，城里几百家店通用</text>
+<text x="880" y="172" font-size="22" font-weight="700" fill="#1D2230" text-anchor="middle">签约商户</text>
+<text x="880" y="200" font-size="17" fill="#5B6170" text-anchor="middle">商店、牙医都有</text>
+<text x="690" y="448" font-size="22" font-weight="700" fill="#1D2230" text-anchor="middle">持卡人</text>
+<rect x="1036" y="418" width="68" height="42" rx="21" fill="#D4FF3A"/>
+<text x="1070" y="448" font-size="22" font-weight="700" fill="#1D2230" text-anchor="middle">银行</text>
+<!-- 单据 -->
+<g stroke="#1D2230" stroke-width="1.4" fill="none" opacity=".75">
+<path d="M708 412L842 222" marker-end="url(#ap)"/>
+<path d="M918 222L1052 412" marker-end="url(#ap)"/>
+<path d="M1024 428H742" marker-end="url(#ap)"/>
+</g>
+<!-- 钱 -->
+<g stroke="#4B33C9" stroke-width="1.8" fill="none">
+<path d="M1030 414L897 226" marker-end="url(#am)"/>
+<path d="M742 462H1024" marker-end="url(#am)"/>
+</g>
+<g font-size="18" fill="#1D2230">
+<text x="758" y="300" text-anchor="end">刷卡时</text>
+<text x="758" y="326" text-anchor="end">压印签购单</text>
+<text x="1000" y="300">交回签购单</text>
+<text x="880" y="414" text-anchor="middle">每月一张账单</text>
+</g>
+<g font-size="18" fill="#4B33C9">
+<text x="948" y="326" text-anchor="end">付货款</text>
+<text x="948" y="352" text-anchor="end">扣下约 4%</text>
+<text x="880" y="500" text-anchor="middle">付清，或只付一个最低数</text>
+<text x="880" y="528" text-anchor="middle">没付完的余额按月计息</text>
+</g>
+</g>
 </svg>

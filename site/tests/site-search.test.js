@@ -46,7 +46,8 @@ test('故事：每篇故事都有一条总条目和各小节条目，都指向�
     const es = SIDX.filter(e => e.id === st.id);
     assert.ok(es.some(e => e.href === st.href && e.title === st.t), st.id + ' 缺总条目');
     assert.ok(es.length >= 4, st.id + ' 小节太少');
-    const pg = flat(h) + '|' + flat(h.replace(/<h2[^>]*>[\s\S]*?<\/h2>/g, ' '));
+    const nf = h.replace(/<figure\b[\s\S]*?<\/figure>/g, ' '); // 索引不收图，图前后的两段在索引里是连着的
+    const pg = flat(h) + '|' + flat(nf) + '|' + flat(nf.replace(/<h2[^>]*>[\s\S]*?<\/h2>/g, ' '));
     for (const e of es) {
       const [p, frag] = e.href.split('#');
       assert.equal(p, st.href);
