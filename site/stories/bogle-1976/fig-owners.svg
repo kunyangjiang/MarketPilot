@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 600" role="img">
+<defs>
+<marker id="ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#1D2230" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#4B33C9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<g font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif">
+<!-- 左：一般的基金公司 -->
+<text x="40" y="52" font-size="26" font-weight="700" fill="#1D2230">一般的基金公司</text>
+<text x="40" y="86" font-size="18" fill="#5B6170">同一笔费用，伺候两个主人</text>
+<g transform="translate(60 0)">
+<g font-size="22" font-weight="700" fill="#1D2230" text-anchor="middle">
+<text x="200" y="166">基金持有人</text>
+<text x="200" y="290">基金</text>
+<text x="200" y="414">管理公司</text>
+<text x="200" y="538">管理公司的股东</text>
+</g>
+<path d="M200 184V262" stroke="#1D2230" stroke-width="1.4" fill="none" opacity=".75" marker-end="url(#ap)"/>
+<g stroke="#4B33C9" stroke-width="1.8" fill="none">
+<path d="M200 308V386" marker-end="url(#am)"/>
+<path d="M200 432V510" marker-end="url(#am)"/>
+</g>
+<g font-size="18" fill="#1D2230">
+<text x="222" y="230">买基金的钱</text>
+<text x="222" y="342" fill="#4B33C9" font-weight="600">管理费</text>
+<text x="222" y="368" fill="#5B6170">按基金资产的一个比例</text>
+<text x="222" y="466" fill="#4B33C9" font-weight="600">利润</text>
+<text x="222" y="492" fill="#5B6170">收得越多，分得越多</text>
+</g>
+</g>
+<path d="M580 40V560" stroke="#DDD8CD" stroke-width="1.5"/>
+<!-- 右：先锋 -->
+<text x="640" y="52" font-size="26" font-weight="700" fill="#1D2230">先锋，1975 年起</text>
+<text x="640" y="86" font-size="18" fill="#5B6170">公司归它服务的基金所有</text>
+<g font-size="22" font-weight="700" fill="#1D2230" text-anchor="middle">
+<text x="870" y="166">基金持有人</text>
+<text x="760" y="290">基金</text>
+<text x="870" y="290">基金</text>
+<text x="980" y="290">基金</text>
+</g>
+<rect x="804" y="384" width="132" height="44" rx="22" fill="#D4FF3A"/>
+<text x="870" y="414" font-size="22" font-weight="700" fill="#1D2230" text-anchor="middle">先锋公司</text>
+<g stroke="#1D2230" stroke-width="1.4" fill="none" opacity=".75">
+<path d="M846 182L774 264" marker-end="url(#ap)"/>
+<path d="M870 184V262" marker-end="url(#ap)"/>
+<path d="M894 182L966 264" marker-end="url(#ap)"/>
+</g>
+<g stroke="#1D2230" stroke-width="1.4" fill="none" opacity=".75" stroke-dasharray="5 5">
+<path d="M770 306L836 380" marker-end="url(#ap)"/>
+<path d="M870 308V378" marker-end="url(#ap)"/>
+<path d="M970 306L904 380" marker-end="url(#ap)"/>
+</g>
+<text x="990" y="342" font-size="18" fill="#1D2230">共同出资</text><text x="990" y="368" font-size="18" fill="#1D2230">共同拥有</text>
+<path d="M736 306C690 360 720 404 796 406" stroke="#4B33C9" stroke-width="1.8" fill="none" marker-end="url(#am)"/>
+<text x="640" y="372" font-size="18" fill="#4B33C9" font-weight="600">只付成本</text>
+<g font-size="18" fill="#5B6170">
+<text x="870" y="480" text-anchor="middle">没有外部股东要分红</text>
+<text x="870" y="506" text-anchor="middle">省下的费用留在基金里</text>
+</g>
+</g>
+</svg>

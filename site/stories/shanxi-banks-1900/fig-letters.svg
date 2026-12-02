@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 640" role="img">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#5F6878" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#B4532A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<g font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif">
+<!-- 各埠回信，寄向总号 -->
+<g stroke="#5F6878" stroke-width="1.4" fill="none" opacity="0.8">
+<path d="M150 226 Q330 190 500 200" marker-end="url(#ah)"/>
+<path d="M377 275 Q450 236 506 210" marker-end="url(#ah)"/>
+<path d="M160 372 Q340 270 504 214" marker-end="url(#ah)"/>
+<path d="M270 402 Q420 300 508 218" marker-end="url(#ah)"/>
+<path d="M529 383 Q540 300 531 226" marker-end="url(#ah)"/>
+<path d="M626 375 Q600 290 546 222" marker-end="url(#ah)"/>
+<path d="M580 572 Q640 380 540 228" marker-end="url(#ah)"/>
+<path d="M750 211 Q650 190 562 196" marker-end="url(#ah)"/>
+<path d="M989 102 Q760 120 560 186" marker-end="url(#ah)"/>
+<path d="M1044 72 Q790 80 558 180" marker-end="url(#ah)"/>
+</g>
+<!-- 北京：倡议 -->
+<path d="M708 132 Q630 150 562 182" stroke="#B4532A" stroke-width="3.2" fill="none" marker-end="url(#aa)"/>
+
+<!-- 城市点 -->
+<g fill="#1D2230">
+<circle cx="142" cy="226" r="6"/><circle cx="377" cy="275" r="6"/><circle cx="156" cy="372" r="6"/><circle cx="267" cy="402" r="6"/>
+<circle cx="529" cy="383" r="6"/><circle cx="626" cy="375" r="7"/><circle cx="580" cy="577" r="6"/><circle cx="750" cy="211" r="6"/>
+<circle cx="989" cy="102" r="6"/><circle cx="1044" cy="72" r="6"/>
+</g>
+<circle cx="722" cy="124" r="10" fill="#ffffff" stroke="#B4532A" stroke-width="3.2"/>
+<circle cx="529" cy="196" r="22" fill="#B4532A"/>
+<circle cx="529" cy="196" r="31" fill="none" stroke="#B4532A" stroke-width="1.4"/>
+
+<!-- 标签 -->
+<g font-size="21" font-weight="700" fill="#1D2230">
+<text x="142" y="258" text-anchor="middle">兰州</text>
+<text x="377" y="307" text-anchor="middle">西安</text>
+<text x="156" y="404" text-anchor="middle">成都</text>
+<text x="267" y="434" text-anchor="middle">重庆</text>
+<text x="514" y="415" text-anchor="end">沙市</text>
+<text x="644" y="381">汉口</text>
+<text x="600" y="584">广东</text>
+<text x="768" y="217">济南</text>
+<text x="1007" y="108">营口</text>
+<text x="1062" y="78">奉天</text>
+</g>
+<text x="644" y="407" font-size="17" fill="#5F6878">二十二家分号联名</text>
+<text x="742" y="120" font-size="23" font-weight="700" fill="#B4532A">北京</text>
+<text x="742" y="148" font-size="17" fill="#5F6878">1908 年春起倡议</text>
+<text x="742" y="171" font-size="17" fill="#5F6878">去信四次，面陈两次</text>
+<text x="492" y="142" font-size="23" font-weight="700" fill="#1D2230" text-anchor="end">总号</text>
+<text x="492" y="168" font-size="17" fill="#5F6878" text-anchor="end">平遥、祁县、太谷</text>
+
+<!-- 说明 -->
+<g>
+<text x="760" y="470" font-size="22" font-weight="700" fill="#1D2230">各埠回信：赞成</text>
+<text x="760" y="502" font-size="18" fill="#5F6878">多数主张只招华股，不招洋股</text>
+<path d="M760 528H1100" stroke="#DDD8CD" stroke-width="1.5"/>
+<text x="760" y="562" font-size="22" font-weight="700" fill="#B4532A">总号：没有议定</text>
+<text x="760" y="594" font-size="18" fill="#5F6878">「如各埠再来函劝，毋庸审议」</text>
+</g>
+<text x="40" y="620" font-size="15" fill="#5F6878">各地位置只示意方位</text>
+</g>
+</svg>

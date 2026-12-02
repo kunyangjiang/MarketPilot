@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 760" role="img">
+<g font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif">
+<path d="M78 690H604" stroke="#1D2230" stroke-width="1.4" opacity="0.7"/>
+<text x="66" y="697.7" font-size="22" fill="#5B6170" text-anchor="end">0%</text>
+<path d="M78 568H604" stroke="#1D2230" stroke-width="0.8" opacity="0.18"/>
+<text x="66" y="575.7" font-size="22" fill="#5B6170" text-anchor="end">20%</text>
+<path d="M78 385H604" stroke="#1D2230" stroke-width="0.8" opacity="0.18"/>
+<text x="66" y="392.7" font-size="22" fill="#5B6170" text-anchor="end">50%</text>
+<path d="M78 263H604" stroke="#1D2230" stroke-width="0.8" opacity="0.18"/>
+<text x="66" y="270.7" font-size="22" fill="#5B6170" text-anchor="end">70%</text>
+<path d="M78 80H604" stroke="#1D2230" stroke-width="0.8" opacity="0.18"/>
+<text x="66" y="87.7" font-size="22" fill="#5B6170" text-anchor="end">100%</text>
+<rect x="78" y="80" width="115.7" height="610" fill="#C0502D" opacity=".06"/>
+<path d="M193.7 70V690" stroke="#1D2230" stroke-width="1.6" stroke-dasharray="5 5"/>
+<text x="203.7" y="84" font-size="22" font-weight="700" fill="#1D2230">他下单</text>
+<text x="203.7" y="112.6" font-size="19.8" fill="#5B6170">星期一下午一点</text>
+<path d="M78.0 690.0 L146.4 665.6 L193.7 568.0 L235.8 507.0 L327.9 385.0 L419.9 263.0 L511.9 159.3 L604.0 80.0" fill="none" stroke="#1D2230" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M78.0 690.0 L146.4 354.5 L193.7 263.0 L235.8 226.4 L327.9 165.4 L419.9 122.7 L511.9 98.3 L604.0 80.0" fill="none" stroke="#C0502D" stroke-width="3.2" stroke-linejoin="round"/>
+<circle cx="193.7" cy="568.0" r="6" fill="#1D2230"/>
+<circle cx="193.7" cy="263.0" r="6" fill="#C0502D"/>
+<text x="181.7" y="251.0" font-size="27.5" font-weight="700" fill="#C0502D" text-anchor="end">七成</text>
+<text x="207.7" y="605.4" font-size="27.5" font-weight="700" fill="#1D2230">两成</text>
+<path d="M300 560h34" stroke="#C0502D" stroke-width="3.2"/><text x="344" y="567.7" font-size="22" fill="#1D2230">最近十三个星期</text>
+<path d="M300 599.6h34" stroke="#1D2230" stroke-width="2.6"/><text x="344" y="607.3000000000001" font-size="22" fill="#1D2230">以前</text>
+<text x="78.0" y="725.2" font-size="19.8" fill="#5B6170" text-anchor="middle">消息</text>
+<text x="235.8" y="725.2" font-size="19.8" fill="#5B6170" text-anchor="middle">周一</text>
+<text x="419.9" y="725.2" font-size="19.8" fill="#5B6170" text-anchor="middle">周三</text>
+<text x="604.0" y="725.2" font-size="19.8" fill="#5B6170" text-anchor="middle">周五</text>
+<text x="78" y="56" font-size="19.8" fill="#5B6170">供货商股价的「慢一拍」，已经走完的比例</text>
+</g>
+</svg>

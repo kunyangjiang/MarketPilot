@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 900" role="img">
+<g font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif">
+<!-- 北京 -->
+<circle cx="52" cy="60" r="13" fill="#ffffff" stroke="#B4532A" stroke-width="3.5"/>
+<text x="88" y="70" font-size="30" font-weight="700" fill="#B4532A">北京：倡议</text>
+<text x="88" y="108" font-size="23" fill="#5F6878">1908 年春起给总号去信四次，</text>
+<text x="88" y="140" font-size="23" fill="#5F6878">面陈两次；冬天再请各埠帮着劝</text>
+<path d="M52 78V176" stroke="#B4532A" stroke-width="3.5"/>
+<path d="M43 166L52 176L61 166" fill="none" stroke="#B4532A" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+
+<!-- 各埠 -->
+<text x="88" y="222" font-size="30" font-weight="700" fill="#1D2230">各埠回信：赞成</text>
+<g font-size="24" fill="#1D2230">
+<text x="88" y="270">汉口（二十二家分号联名）</text>
+<text x="88" y="310">营口　奉天　济南</text>
+<text x="88" y="350">成都　重庆　西安　兰州</text>
+<text x="88" y="390">沙市　广东</text>
+</g>
+<text x="88" y="434" font-size="23" fill="#5F6878">多数主张只招华股，不招洋股</text>
+<g fill="#1D2230"><circle cx="52" cy="262" r="6"/><circle cx="52" cy="302" r="6"/><circle cx="52" cy="342" r="6"/><circle cx="52" cy="382" r="6"/></g>
+<path d="M52 400V520" stroke="#5F6878" stroke-width="2"/>
+<path d="M43 510L52 520L61 510" fill="none" stroke="#5F6878" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+
+<!-- 总号 -->
+<circle cx="52" cy="570" r="22" fill="#B4532A"/>
+<circle cx="52" cy="570" r="31" fill="none" stroke="#B4532A" stroke-width="1.4"/>
+<text x="100" y="566" font-size="30" font-weight="700" fill="#1D2230">总号：没有议定</text>
+<text x="100" y="604" font-size="23" fill="#5F6878">平遥、祁县、太谷</text>
+<path d="M100 640H600" stroke="#DDD8CD" stroke-width="1.5"/>
+<text x="100" y="686" font-size="23" fill="#5F6878">领头的一位总号执事说：</text>
+<text x="100" y="726" font-size="24" fill="#B4532A">「如各埠再来函劝，</text>
+<text x="100" y="764" font-size="24" fill="#B4532A">毋庸审议」</text>
+<text x="100" y="830" font-size="20" fill="#5F6878">据李宏龄 1917 年的记述</text>
+</g>
+</svg>

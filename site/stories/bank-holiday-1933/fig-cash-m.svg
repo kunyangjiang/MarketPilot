@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 820">
+<g font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif">
+<path d="M70 760.0H620" stroke="#DDD8CD" stroke-width="1.2"/>
+<text x="58" y="767.2" font-size="20" fill="#5B6170" text-anchor="end">50</text>
+<path d="M70 642.0H620" stroke="#DDD8CD" stroke-width="1.2"/>
+<text x="58" y="649.2" font-size="20" fill="#5B6170" text-anchor="end">55</text>
+<path d="M70 524.0H620" stroke="#DDD8CD" stroke-width="1.2"/>
+<text x="58" y="531.2" font-size="20" fill="#5B6170" text-anchor="end">60</text>
+<path d="M70 406.0H620" stroke="#DDD8CD" stroke-width="1.2"/>
+<text x="58" y="413.2" font-size="20" fill="#5B6170" text-anchor="end">65</text>
+<path d="M70 288.0H620" stroke="#DDD8CD" stroke-width="1.2"/>
+<text x="58" y="295.2" font-size="20" fill="#5B6170" text-anchor="end">70</text>
+<path d="M70 170.0H620" stroke="#DDD8CD" stroke-width="1.2"/>
+<text x="58" y="177.2" font-size="20" fill="#5B6170" text-anchor="end">75</text>
+<text x="58" y="148" font-size="20" fill="#5B6170" text-anchor="end">亿美元</text>
+<path d="M70 760.0H620" stroke="#1D2230" stroke-width="1.4"/>
+<path d="M70.0 760.0v8" stroke="#1D2230" stroke-width="1.2"/>
+<text x="76.0" y="792.0" font-size="20" fill="#5B6170">1 月</text>
+<path d="M164.7 760.0v8" stroke="#1D2230" stroke-width="1.2"/>
+<text x="170.7" y="792.0" font-size="20" fill="#5B6170">2 月</text>
+<path d="M250.3 760.0v8" stroke="#1D2230" stroke-width="1.2"/>
+<text x="256.3" y="792.0" font-size="20" fill="#5B6170">3 月</text>
+<path d="M345.0 760.0v8" stroke="#1D2230" stroke-width="1.2"/>
+<text x="351.0" y="792.0" font-size="20" fill="#5B6170">4 月</text>
+<path d="M436.7 760.0v8" stroke="#1D2230" stroke-width="1.2"/>
+<text x="442.7" y="792.0" font-size="20" fill="#5B6170">5 月</text>
+<path d="M531.4 760.0v8" stroke="#1D2230" stroke-width="1.2"/>
+<text x="537.4" y="792.0" font-size="20" fill="#5B6170">6 月</text>
+<path d="M204.4 450.0V760.0" stroke="#1D2230" stroke-width="1" stroke-dasharray="4 5" opacity=".55"/>
+<text x="196.4" y="474.0" font-size="20" fill="#1D2230" text-anchor="end">2/14</text>
+<text x="196.4" y="500.0" font-size="20" fill="#1D2230" text-anchor="end">密歇根</text>
+<text x="196.4" y="526.0" font-size="20" fill="#1D2230" text-anchor="end">停业</text>
+<path d="M265.6 20.0V760.0" stroke="#1D2230" stroke-width="1" stroke-dasharray="4 5" opacity=".55"/>
+<text x="257.6" y="44.0" font-size="20" fill="#1D2230" text-anchor="end">3/6 全国</text>
+<text x="257.6" y="70.0" font-size="20" fill="#1D2230" text-anchor="end">银行假日</text>
+<path d="M286.9 82.0V760.0" stroke="#1D2230" stroke-width="1" stroke-dasharray="4 5" opacity=".55"/>
+<text x="294.9" y="106.0" font-size="20" fill="#1D2230">3/13 起</text>
+<text x="294.9" y="132.0" font-size="20" fill="#1D2230">分批重开</text>
+<path d="M79.2 670.3L100.6 689.2L121.9 684.5L143.3 684.5L164.7 672.7L186.1 649.1L207.5 627.8L228.9 594.8L250.3 422.5L271.7 229.0L293.1 292.7L314.4 448.5L335.8 507.5L357.2 531.1L378.6 557.0L400.0 575.9L421.4 592.4L442.8 601.9L464.2 601.9L485.6 625.5L506.9 639.6L528.3 634.9L549.7 646.7L571.1 656.2L592.5 663.2L613.9 668.0" fill="none" stroke="#B5462F" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="186.1" cy="649.1" r="5.5" fill="#B5462F"/>
+<circle cx="271.7" cy="229.0" r="5.5" fill="#B5462F"/>
+<circle cx="335.8" cy="507.5" r="5.5" fill="#B5462F"/>
+<text x="176.1" y="627.1" font-size="24" font-weight="700" fill="#B5462F" text-anchor="end">54.7 亿</text>
+<text x="283.7" y="217.0" font-size="24" font-weight="700" fill="#B5462F">72.5 亿</text>
+<text x="351.8" y="463.5" font-size="24" font-weight="700" fill="#B5462F">60.7 亿</text>
+<text x="351.8" y="489.5" font-size="20" font-weight="400" fill="#5B6170">月底前存回 11.8 亿</text>
+</g>
+</svg>

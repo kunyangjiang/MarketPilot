@@ -48,6 +48,18 @@ module.exports = {
         }
       ]
     },
+    N11: {
+      photos: [
+        {
+          kind: 'photo', label: '原件', after: '公告的理由写得很直白',
+          src: 'https://upload.wikimedia.org/wikipedia/commons/a/a3/Washington%2C_D.C._-_Bank_Holiday_Proclamation_%28Speech_File_612%29_of_March_6%2C_1933_-_DPLA_-_67fd04856d868d7263bcf6b628f679eb_%28page_3%29.jpg', w: 1172, h: 1498,
+          page: 'https://commons.wikimedia.org/wiki/File:Washington,_D.C._-_Bank_Holiday_Proclamation_(Speech_File_612)_of_March_6,_1933_-_DPLA_-_67fd04856d868d7263bcf6b628f679eb_(page_3).jpg',
+          who: '罗斯福总统图书馆（美国国家档案馆 122178358）', lic: '美国政府作品，公有领域',
+          alt: '一页打字稿，上方原来打的标题被划掉，旁边手写 Proclamation by the President；下面是几段以 WHEREAS 开头的条文，讲囤积黄金和现金、国外的外汇投机、国家紧急状态，以及 1917 年法律第 5(b) 条',
+          caption: '第 2039 号公告的打字稿第 1 页。原来打的标题被划掉，改成手写的「总统公告」'
+        }
+      ]
+    },
     F03: {
       docs: [
         { start: '接受沈立：', group: 'sheet', label: '阿珊发来的表格' },

@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9B897"/><stop offset="1" stop-color="#A8936F"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6F86A6"/><stop offset=".55" stop-color="#D9B98C"/><stop offset="1" stop-color="#EFCB8E"/></linearGradient>
+<linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7E8C62"/><stop offset="1" stop-color="#5F6C48"/></linearGradient>
+<linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55623F"/><stop offset="1" stop-color="#404B30"/></linearGradient>
+<linearGradient id="desk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B4A30"/><stop offset="1" stop-color="#3E2A1C"/></linearGradient>
+<linearGradient id="deskEdge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A3222"/><stop offset="1" stop-color="#2A1D14"/></linearGradient>
+<radialGradient id="lampGlow" cx="0.5" cy="0.2" r="0.8"><stop offset="0" stop-color="#FFE7A8" stop-opacity=".55"/><stop offset="1" stop-color="#FFE7A8" stop-opacity="0"/></radialGradient>
+<linearGradient id="pad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E58C"/><stop offset="1" stop-color="#E9D271"/></linearGradient>
+<linearGradient id="page" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#EDE3CC"/><stop offset=".48" stop-color="#F7F0DE"/><stop offset=".5" stop-color="#D8CCB0"/><stop offset=".52" stop-color="#F7F0DE"/><stop offset="1" stop-color="#E6DBC2"/></linearGradient>
+<linearGradient id="machine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E968A"/><stop offset="1" stop-color="#5E665C"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C8B58E"/><stop offset="1" stop-color="#9C8661"/></linearGradient>
+</defs>
+
+<!-- 墙 -->
+<rect width="1600" height="900" fill="url(#wall)"/>
+<rect x="0" y="560" width="1600" height="14" fill="#8E7A58" opacity=".6"/>
+
+<!-- 窗外：宾夕法尼亚的傍晚 -->
+<rect x="880" y="96" width="620" height="470" fill="url(#sky)"/>
+<path d="M880 420C980 380 1080 392 1180 372C1280 352 1400 372 1500 350V566H880Z" fill="url(#hill1)"/>
+<path d="M880 470C1000 440 1100 458 1220 436C1340 414 1430 446 1500 430V566H880Z" fill="url(#hill2)"/>
+<!-- 远处的石头谷仓 -->
+<g opacity=".85">
+<rect x="1250" y="398" width="70" height="42" fill="#8C7B66"/>
+<path d="M1244 400L1285 372L1326 400Z" fill="#5E4C3E"/>
+<rect x="1278" y="416" width="14" height="24" fill="#4A3B30"/>
+</g>
+<!-- 树 -->
+<g fill="#3B4630">
+<ellipse cx="960" cy="438" rx="44" ry="56"/><rect x="956" y="470" width="8" height="40"/>
+<ellipse cx="1012" cy="452" rx="30" ry="40"/>
+<ellipse cx="1420" cy="410" rx="52" ry="64"/><rect x="1416" y="450" width="9" height="50"/>
+</g>
+<!-- 窗框 -->
+<g fill="none" stroke="#EDE3CC" stroke-width="18">
+<rect x="880" y="96" width="620" height="470"/>
+</g>
+<g stroke="#EDE3CC" stroke-width="10">
+<path d="M1190 96V566M880 330H1500"/>
+</g>
+<rect x="866" y="566" width="648" height="20" fill="#E2D6BC"/>
+<rect x="866" y="586" width="648" height="8" fill="#B9AB8E"/>
+
+<!-- 墙上的版画：海战中的风帆战舰 -->
+<rect x="170" y="120" width="380" height="300" fill="#3A2A1E"/>
+<rect x="190" y="140" width="340" height="260" fill="#EFE5CC"/>
+<rect x="212" y="162" width="296" height="216" fill="url(#sea)"/>
+<g fill="#5A4632" opacity=".85">
+<path d="M240 330C300 322 420 322 480 330L470 346C400 352 320 352 252 346Z"/>
+<rect x="312" y="216" width="3" height="112"/><rect x="356" y="196" width="3" height="132"/><rect x="400" y="222" width="3" height="106"/>
+</g>
+<g fill="#F3EAD4" stroke="#8A7556" stroke-width="1.2">
+<path d="M290 236Q314 246 338 236L334 270Q314 278 294 270Z"/>
+<path d="M286 276Q314 288 342 276L338 312Q314 320 290 312Z"/>
+<path d="M332 214Q358 226 384 214L380 252Q358 262 336 252Z"/>
+<path d="M328 258Q358 272 388 258L384 300Q358 310 332 300Z"/>
+<path d="M380 240Q402 250 424 240L420 274Q402 282 384 274Z"/>
+<path d="M378 280Q402 292 426 280L422 314Q402 322 382 314Z"/>
+</g>
+<g fill="#7A6447" opacity=".5">
+<ellipse cx="460" cy="250" rx="40" ry="16"/><ellipse cx="250" cy="200" rx="34" ry="12"/>
+</g>
+<path d="M212 352C260 344 300 360 350 350C400 340 450 356 508 348V378H212Z" fill="#8A7454" opacity=".6"/>
+
+<!-- 台灯 -->
+<g>
+<path d="M520 626L590 450" stroke="#2F3A33" stroke-width="10" stroke-linecap="round"/>
+<path d="M590 450L700 400" stroke="#2F3A33" stroke-width="10" stroke-linecap="round"/>
+<circle cx="590" cy="450" r="10" fill="#26302A"/>
+<path d="M666 360L760 404L728 452L640 418Z" fill="#2F4A3B"/>
+<path d="M640 418L728 452L712 462L632 430Z" fill="#FFE7A8"/>
+<ellipse cx="520" cy="632" rx="56" ry="14" fill="#26302A"/>
+</g>
+<!-- 灯光 -->
+<path d="M634 432L712 462L960 700H430Z" fill="#FFE7A8" opacity=".1"/>
+<ellipse cx="690" cy="700" rx="330" ry="96" fill="#FFE7A8" opacity=".16"/>
+
+<!-- 书桌 -->
+<path d="M0 610H1600V900H0Z" fill="url(#desk)"/>
+<path d="M0 610H1600V622H0Z" fill="#7A5638"/>
+<g stroke="#5A3D28" stroke-width="2" opacity=".35" fill="none">
+<path d="M0 680C300 672 700 690 1100 676S1500 690 1600 684"/>
+<path d="M0 760C400 750 800 772 1200 756S1500 768 1600 762"/>
+<path d="M0 840C300 832 900 852 1300 836"/>
+</g>
+
+<!-- 一摞年鉴 -->
+<g>
+<rect x="110" y="560" width="330" height="58" fill="#2F4636"/><rect x="110" y="560" width="330" height="8" fill="#3E5A46"/>
+<rect x="128" y="502" width="300" height="58" fill="#6B2D2A"/><rect x="128" y="502" width="300" height="8" fill="#84403A"/>
+<rect x="118" y="446" width="316" height="56" fill="#263A56"/><rect x="118" y="446" width="316" height="8" fill="#334C6E"/>
+<rect x="136" y="394" width="288" height="52" fill="#5A4A2E"/><rect x="136" y="394" width="288" height="8" fill="#6E5C3A"/>
+<g fill="#C9A85A">
+<rect x="150" y="582" width="250" height="3"/><rect x="150" y="598" width="250" height="3"/>
+<rect x="166" y="524" width="230" height="3"/><rect x="166" y="540" width="230" height="3"/>
+<rect x="156" y="466" width="244" height="3"/><rect x="156" y="482" width="244" height="3"/>
+<rect x="172" y="412" width="220" height="3"/><rect x="172" y="428" width="220" height="3"/>
+</g>
+<g font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#E3C982" text-anchor="end">
+<text x="430" y="596">1945</text><text x="420" y="538">1955</text><text x="428" y="480">1965</text><text x="416" y="425">1974</text>
+</g>
+</g>
+
+<!-- 摊开的年鉴 -->
+<g>
+<path d="M480 720L560 640H900L860 720Z" fill="#2B1F16" opacity=".35"/>
+<path d="M470 706L548 628H888L846 706Z" fill="url(#page)"/>
+<g stroke="#9C8F74" stroke-width="1.4" opacity=".7">
+<path d="M560 646H700M556 656H698M552 666H694M548 676H690M544 686H686M540 696H682"/>
+<path d="M710 646H870M706 656H866M702 666H862M698 676H858M694 686H854M690 696H850"/>
+</g>
+<g stroke="#9C8F74" stroke-width="1" opacity=".5">
+<path d="M610 640L590 702M650 640L632 702M760 640L742 702M810 640L794 702"/>
+</g>
+</g>
+
+<!-- 黄色便笺本 -->
+<g>
+<path d="M930 650L1196 626L1222 852L946 878Z" fill="#2B1F16" opacity=".35"/>
+<path d="M920 640L1186 616L1210 842L938 866Z" fill="url(#pad)"/>
+<path d="M920 640L1186 616L1189 642L923 666Z" fill="#A8432F"/>
+<g stroke="#8FA6C4" stroke-width="1.3" opacity=".8">
+<path d="M926 700L1192 676M928 726L1194 702M931 752L1197 728M933 778L1199 754M936 804L1202 780M938 830L1204 806"/>
+</g>
+<path d="M968 662L990 860" stroke="#D27C7C" stroke-width="1.4" opacity=".8"/>
+<g font-family="'Segoe Script', 'Bradley Hand', 'Comic Sans MS', cursive" fill="#28324A" transform="rotate(-5.2 1060 740)">
+<text x="1000" y="712" font-size="22">1945–1975</text>
+<text x="1000" y="748" font-size="22">S&amp;P 500</text>
+<text x="1124" y="748" font-size="22">10.1%</text>
+<text x="1000" y="784" font-size="22">avg. fund</text>
+<text x="1132" y="784" font-size="22">8.7%</text>
+<path d="M1100 798H1190" stroke="#28324A" stroke-width="2" fill="none"/>
+<text x="1136" y="826" font-size="22">1.4</text>
+</g>
+<!-- 铅笔 -->
+<g transform="rotate(-28 1120 860)">
+<rect x="1060" y="852" width="190" height="14" fill="#E2B33A"/>
+<rect x="1250" y="852" width="20" height="14" fill="#C8B8A0"/>
+<rect x="1270" y="852" width="14" height="14" fill="#D97A73"/>
+<path d="M1060 852L1036 859L1060 866Z" fill="#E8CFA4"/>
+<path d="M1044 856.5L1036 859L1044 861.5Z" fill="#2A2A2A"/>
+</g>
+</g>
+
+<!-- 手摇加法机和纸带 -->
+<g>
+<path d="M1250 760L1500 740L1520 800L1262 820Z" fill="#1F1610" opacity=".4"/>
+<path d="M1254 650L1478 634L1500 780L1262 800Z" fill="url(#machine)"/>
+<path d="M1254 650L1478 634L1474 610L1270 624Z" fill="#A9B0A3"/>
+<g fill="#E9E3D2">
+<circle cx="1300" cy="690" r="9"/><circle cx="1330" cy="688" r="9"/><circle cx="1360" cy="686" r="9"/><circle cx="1390" cy="684" r="9"/><circle cx="1420" cy="682" r="9"/>
+<circle cx="1302" cy="718" r="9"/><circle cx="1332" cy="716" r="9"/><circle cx="1362" cy="714" r="9"/><circle cx="1392" cy="712" r="9"/><circle cx="1422" cy="710" r="9"/>
+<circle cx="1304" cy="746" r="9"/><circle cx="1334" cy="744" r="9"/><circle cx="1364" cy="742" r="9"/><circle cx="1394" cy="740" r="9"/><circle cx="1424" cy="738" r="9"/>
+</g>
+<path d="M1490 690L1540 660" stroke="#3E443C" stroke-width="10" stroke-linecap="round"/>
+<circle cx="1544" cy="656" r="12" fill="#2C302A"/>
+<!-- 纸卷 -->
+<rect x="1310" y="590" width="120" height="30" rx="15" fill="#F1EBDD"/>
+<path d="M1316 606C1280 612 1256 640 1246 690L1236 800" fill="none" stroke="#F1EBDD" stroke-width="24" opacity=".95"/>
+<g stroke="#9A927F" stroke-width="1.5" opacity=".7"><path d="M1236 704H1256M1234 724H1254M1232 744H1252M1231 764H1250"/></g>
+</g>
+
+<!-- 咖啡杯 -->
+<g>
+<ellipse cx="770" cy="812" rx="62" ry="16" fill="#1F1610" opacity=".4"/>
+<path d="M722 742H806L798 808Q764 820 730 808Z" fill="#E9E2D0"/>
+<ellipse cx="764" cy="742" rx="42" ry="10" fill="#4A2E1C"/>
+<path d="M806 756Q836 760 828 784Q822 798 800 794" fill="none" stroke="#E9E2D0" stroke-width="8"/>
+</g>
+
+<!-- 傍晚的光 -->
+<rect width="1600" height="900" fill="#F2B86A" opacity=".06"/>
+</svg>

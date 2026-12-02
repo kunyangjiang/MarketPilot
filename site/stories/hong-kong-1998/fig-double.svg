@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 640" role="img" aria-labelledby="dp-t">
+<title id="dp-t">双边操控：先借好港元、做空期指，再卖出港元推高利率，让股价下跌，期指空单获利；政府入市买进股票和期指，把这条链的最后一环反过来</title>
+<defs>
+<marker id="ak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#1D2230" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#4B33C9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<g font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif">
+<!-- 准备 -->
+<text x="40" y="50" font-size="24" font-weight="700" fill="#1D2230">先做好两件事</text>
+<text x="40" y="96" font-size="21" font-weight="600" fill="#1D2230">借进港元，300 多亿</text>
+<text x="40" y="126" font-size="18" fill="#5B6170">一两年期，利率已经定住；每天利息约 400 万港元</text>
+<text x="640" y="96" font-size="21" font-weight="600" fill="#1D2230">做空恒指期货，约 8 万张</text>
+<text x="640" y="126" font-size="18" fill="#5B6170">恒指每跌一点，每张赚 50 港元</text>
+<path d="M40 162H1120" stroke="#DDD8CD" stroke-width="1.5"/>
+<!-- 两头的标签 -->
+<text x="40" y="206" font-size="18" fill="#5B6170">汇市这一头</text>
+<path d="M40 218H620" stroke="#5B6170" stroke-width="1" opacity=".6"/>
+<text x="700" y="206" font-size="18" fill="#5B6170">股市这一头</text>
+<path d="M700 218H1120" stroke="#5B6170" stroke-width="1" opacity=".6"/>
+<!-- 链条 -->
+<g font-size="22" font-weight="700" fill="#1D2230" text-anchor="middle">
+<text x="120" y="290">大笔卖出港元</text>
+<text x="360" y="276">银行的港元</text><text x="360" y="304">结余变少</text>
+<text x="560" y="290">利率上升</text>
+<text x="780" y="290">股价下跌</text>
+<text x="1010" y="276">期指空单</text><text x="1010" y="304">赚钱</text>
+</g>
+<g stroke="#1D2230" stroke-width="1.4" fill="none" opacity=".8">
+<path d="M206 283H282" marker-end="url(#ak)"/>
+<path d="M440 283H496" marker-end="url(#ak)"/>
+<path d="M624 283H700" marker-end="url(#ak)"/>
+<path d="M860 283H926" marker-end="url(#ak)"/>
+</g>
+<text x="360" y="342" font-size="18" fill="#5B6170" text-anchor="middle">货币发行局</text><text x="360" y="368" font-size="18" fill="#5B6170" text-anchor="middle">照规矩收紧</text>
+<text x="560" y="342" font-size="18" fill="#5B6170" text-anchor="middle">对借好钱的一方</text><text x="560" y="368" font-size="18" fill="#5B6170" text-anchor="middle">影响不大</text>
+<text x="1010" y="342" font-size="18" fill="#5B6170" text-anchor="middle">恒指每跌 1,000 点</text>
+<text x="1010" y="368" font-size="18" fill="#5B6170" text-anchor="middle">约赚 40 亿港元</text>
+<!-- 政府入市 -->
+<path d="M40 430H1120" stroke="#DDD8CD" stroke-width="1.5"/>
+<text x="40" y="478" font-size="24" font-weight="700" fill="#4B33C9">1998 年 8 月 14 日至 28 日：政府入市</text>
+<g font-size="22" font-weight="700" fill="#4B33C9" text-anchor="middle">
+<text x="300" y="556">用外汇基金买进</text><text x="300" y="584">恒指成分股和期指</text>
+<text x="780" y="570">指数被推高</text>
+<text x="1010" y="570">空单亏钱</text>
+</g>
+<g stroke="#4B33C9" stroke-width="1.6" fill="none">
+<path d="M410 563H700" marker-end="url(#aa)"/>
+<path d="M860 563H936" marker-end="url(#aa)"/>
+<path d="M780 540V318" stroke-dasharray="6 6" marker-end="url(#aa)"/>
+</g>
+<text x="796" y="410" font-size="18" fill="#4B33C9">把这一环反过来</text>
+</g>
+</svg>

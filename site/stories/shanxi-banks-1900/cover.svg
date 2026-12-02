@@ -1,0 +1,231 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2338"/><stop offset="0.55" stop-color="#3a3f58"/><stop offset="1" stop-color="#7a6468"/></linearGradient>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a130f"/><stop offset="1" stop-color="#2b1f17"/></linearGradient>
+<linearGradient id="desk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3a22"/><stop offset="0.25" stop-color="#3f2817"/><stop offset="1" stop-color="#1c120b"/></linearGradient>
+<linearGradient id="deskedge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5230"/><stop offset="1" stop-color="#2a1a0f"/></linearGradient>
+<linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efe2c4"/><stop offset="1" stop-color="#c9b48c"/></linearGradient>
+<linearGradient id="paper2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6d6b2"/><stop offset="1" stop-color="#b59d74"/></linearGradient>
+<linearGradient id="roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c3040"/><stop offset="1" stop-color="#1c1f2b"/></linearGradient>
+<linearGradient id="brick" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4a55"/><stop offset="1" stop-color="#2e2e38"/></linearGradient>
+<linearGradient id="frame" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b2516"/><stop offset="0.5" stop-color="#4e321d"/><stop offset="1" stop-color="#341f12"/></linearGradient>
+<linearGradient id="vig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05070c" stop-opacity="0.5"/><stop offset="0.3" stop-color="#05070c" stop-opacity="0"/><stop offset="0.8" stop-color="#05070c" stop-opacity="0"/><stop offset="1" stop-color="#05070c" stop-opacity="0.55"/></linearGradient>
+<linearGradient id="vigx" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#05070c" stop-opacity="0.55"/><stop offset="0.25" stop-color="#05070c" stop-opacity="0"/><stop offset="0.8" stop-color="#05070c" stop-opacity="0"/><stop offset="1" stop-color="#05070c" stop-opacity="0.45"/></linearGradient>
+<radialGradient id="lamp" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffd58e" stop-opacity="0.75"/><stop offset="0.4" stop-color="#ffb860" stop-opacity="0.28"/><stop offset="1" stop-color="#ffb860" stop-opacity="0"/></radialGradient>
+<radialGradient id="flame" cx="0.5" cy="0.6" r="0.5"><stop offset="0" stop-color="#fff6d8"/><stop offset="0.5" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff9a3a" stop-opacity="0"/></radialGradient>
+<radialGradient id="far" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffcf86" stop-opacity="0.7"/><stop offset="1" stop-color="#ffcf86" stop-opacity="0"/></radialGradient>
+<filter id="b8" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+<filter id="b3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="11" stitchTiles="stitch"/><feColorMatrix type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 0.07"/></filter>
+<pattern id="tiles" width="22" height="14" patternUnits="userSpaceOnUse"><rect width="22" height="14" fill="#262a38"/><path d="M0 13 Q11 4 22 13" fill="none" stroke="#3a3f52" stroke-width="2"/></pattern>
+<pattern id="bricks" width="48" height="20" patternUnits="userSpaceOnUse"><rect width="48" height="20" fill="url(#brick)"/><path d="M0 19.5H48M24 0V10M0 10H48M0 10V20M48 10V20" stroke="#24242c" stroke-width="1.2"/></pattern>
+</defs>
+
+<!-- 室内墙面 -->
+<rect width="1600" height="900" fill="url(#wall)"/>
+<g stroke="#3a2a1e" stroke-width="2" opacity="0.5">
+<path d="M0 120H1600M0 330H640"/>
+</g>
+
+<!-- 窗外：黄昏的院子 -->
+<g>
+<rect x="700" y="70" width="800" height="500" fill="url(#sky)"/>
+<!-- 对面厢房 -->
+<rect x="700" y="300" width="800" height="270" fill="url(#bricks)"/>
+<path d="M690 300 Q900 262 1100 252 Q1300 262 1510 296 L1510 318 L690 318 Z" fill="url(#tiles)"/>
+<path d="M690 300 Q900 262 1100 252 Q1300 262 1510 296" fill="none" stroke="#151823" stroke-width="7"/>
+<rect x="690" y="314" width="820" height="10" fill="#151823"/>
+<!-- 屋脊兽头只作剪影 -->
+<path d="M700 296 q-10 -18 4 -24 q6 10 -4 24z" fill="#151823"/>
+<path d="M1500 292 q10 -18 -4 -24 q-6 10 4 24z" fill="#151823"/>
+<!-- 对面亮灯的窗 -->
+<rect x="860" y="380" width="150" height="140" fill="#e8a858"/>
+<rect x="1200" y="380" width="150" height="140" fill="#b9874a"/>
+<g stroke="#5a3c22" stroke-width="3">
+<path d="M860 415H1010M860 450H1010M860 485H1010M897 380V520M935 380V520M972 380V520"/>
+<path d="M1200 415H1350M1200 450H1350M1200 485H1350M1237 380V520M1275 380V520M1312 380V520"/>
+</g>
+<ellipse cx="935" cy="450" rx="140" ry="110" fill="url(#far)" opacity="0.6"/>
+<rect x="1060" y="400" width="90" height="170" fill="#1d1a20"/>
+<!-- 院中一根灯笼 -->
+<path d="M1420 324 V352" stroke="#151823" stroke-width="2"/>
+<ellipse cx="1420" cy="372" rx="17" ry="22" fill="#d9773a"/>
+<ellipse cx="1420" cy="372" rx="40" ry="40" fill="url(#far)" opacity="0.7"/>
+<!-- 一个伙计的背影，提着食盒 -->
+<g fill="#121219">
+<ellipse cx="1150" cy="476" rx="13" ry="15"/>
+<path d="M1130 492 Q1150 484 1170 492 L1176 570 L1124 570 Z"/>
+<rect x="1172" y="520" width="22" height="18" rx="3"/>
+</g>
+<!-- 窗外的冷光 -->
+<rect x="700" y="70" width="800" height="500" fill="#8090c0" opacity="0.06"/>
+</g>
+
+<!-- 窗棂 -->
+<g>
+<rect x="680" y="50" width="840" height="20" fill="url(#frame)"/>
+<rect x="680" y="570" width="840" height="26" fill="url(#frame)"/>
+<rect x="680" y="50" width="20" height="546" fill="url(#frame)"/>
+<rect x="1500" y="50" width="20" height="546" fill="url(#frame)"/>
+<rect x="1090" y="50" width="20" height="546" fill="url(#frame)"/>
+<g stroke="#3b2516" stroke-width="7" fill="none">
+<path d="M700 170H1090M700 270H1090M700 370H1090M700 470H1090M830 70V570M960 70V570"/>
+<path d="M1110 170H1500M1110 270H1500M1110 370H1500M1110 470H1500M1240 70V570M1370 70V570"/>
+</g>
+<g stroke="#3b2516" stroke-width="4" fill="none">
+<path d="M765 70V570M895 70V570M1025 70V570M1175 70V570M1305 70V570M1435 70V570"/>
+<path d="M700 120H1090M700 220H1090M700 320H1090M700 420H1090M700 520H1090"/>
+<path d="M1110 120H1500M1110 220H1500M1110 320H1500M1110 420H1500M1110 520H1500"/>
+</g>
+<g stroke="#6b4a2c" stroke-width="1.2" opacity="0.6" fill="none">
+<path d="M700 168H1090M700 268H1090M700 368H1090M700 468H1090M1110 168H1500M1110 268H1500M1110 368H1500M1110 468H1500"/>
+</g>
+</g>
+
+<!-- 左边：账簿架与信格 -->
+<g>
+<rect x="40" y="60" width="560" height="560" fill="#24180f"/>
+<rect x="40" y="60" width="560" height="14" fill="#4a301b"/>
+<rect x="40" y="606" width="560" height="14" fill="#4a301b"/>
+<rect x="40" y="60" width="14" height="560" fill="#3e2816"/>
+<rect x="586" y="60" width="14" height="560" fill="#3e2816"/>
+<g fill="#4a301b"><rect x="54" y="200" width="532" height="10"/><rect x="54" y="340" width="532" height="10"/><rect x="54" y="480" width="532" height="10"/></g>
+<!-- 第一层：信格 -->
+<g fill="#1a110a" stroke="#4a301b" stroke-width="5">
+<rect x="58" y="78" width="84" height="118"/><rect x="146" y="78" width="84" height="118"/><rect x="234" y="78" width="84" height="118"/><rect x="322" y="78" width="84" height="118"/><rect x="410" y="78" width="84" height="118"/><rect x="498" y="78" width="84" height="118"/>
+</g>
+<g fill="#d8c69e">
+<rect x="70" y="118" width="22" height="76" transform="rotate(-6 81 156)"/><rect x="96" y="124" width="20" height="70"/><rect x="118" y="132" width="16" height="62" fill="#c4ad82"/>
+<rect x="160" y="140" width="22" height="54"/><rect x="186" y="128" width="20" height="66" fill="#c4ad82"/>
+<rect x="250" y="112" width="24" height="82"/><rect x="278" y="120" width="22" height="74" transform="rotate(5 289 157)" fill="#c4ad82"/>
+<rect x="340" y="150" width="20" height="44"/>
+<rect x="424" y="118" width="22" height="76" fill="#c4ad82"/><rect x="450" y="126" width="20" height="68"/><rect x="472" y="140" width="16" height="54" fill="#b89f74"/>
+<rect x="512" y="132" width="24" height="62"/><rect x="540" y="138" width="20" height="56" fill="#c4ad82"/>
+</g>
+<g fill="#a8323a"><rect x="96" y="140" width="20" height="4"/><rect x="250" y="130" width="24" height="4"/><rect x="450" y="150" width="20" height="4"/></g>
+<!-- 第二、三、四层：账簿 -->
+<g>
+<g fill="#7d6a4a"><rect x="62" y="236" width="40" height="102"/><rect x="104" y="230" width="44" height="108" fill="#8a7553"/><rect x="150" y="240" width="38" height="98"/><rect x="190" y="228" width="46" height="110" fill="#6e5c40"/><rect x="238" y="236" width="42" height="102" fill="#8a7553"/><rect x="282" y="232" width="40" height="106"/><rect x="324" y="242" width="44" height="96" fill="#6e5c40"/><rect x="370" y="230" width="42" height="108" fill="#8a7553"/></g>
+<path d="M430 338 L470 248 L508 254 L470 338 Z" fill="#7d6a4a"/>
+<rect x="520" y="300" width="60" height="38" fill="#6e5c40"/>
+<g fill="#e9dcbc" opacity="0.85"><rect x="70" y="250" width="22" height="34"/><rect x="113" y="246" width="24" height="34"/><rect x="158" y="254" width="22" height="34"/><rect x="200" y="244" width="24" height="34"/><rect x="246" y="250" width="24" height="34"/><rect x="290" y="248" width="22" height="34"/><rect x="334" y="256" width="24" height="34"/><rect x="380" y="246" width="22" height="34"/></g>
+<g stroke="#2a2017" stroke-width="2" opacity="0.7"><path d="M81 256V278M125 252V274M169 260V282M212 250V272M258 256V278M301 254V276M346 262V284M391 252V274"/></g>
+<g fill="#6e5c40"><rect x="62" y="372" width="520" height="22"/><rect x="66" y="396" width="510" height="22" fill="#7d6a4a"/><rect x="62" y="420" width="516" height="22" fill="#5f4f37"/><rect x="70" y="444" width="500" height="34" fill="#7d6a4a"/></g>
+<g stroke="#3a2d1e" stroke-width="1.5" opacity="0.6"><path d="M62 383H582M66 407H576M62 431H578M70 460H570"/></g>
+<g fill="#8a7553"><rect x="62" y="500" width="44" height="104"/><rect x="108" y="508" width="40" height="96" fill="#6e5c40"/><rect x="150" y="496" width="46" height="108"/><rect x="198" y="512" width="40" height="92" fill="#7d6a4a"/></g>
+<g fill="#3b2a1a"><rect x="250" y="520" width="140" height="84" rx="4"/></g>
+<rect x="258" y="528" width="124" height="68" rx="3" fill="#4a3522"/>
+<circle cx="320" cy="562" r="7" fill="#8f6a3a"/>
+<g fill="#6e5c40"><rect x="400" y="504" width="42" height="100"/><rect x="444" y="510" width="40" height="94" fill="#8a7553"/><rect x="486" y="500" width="44" height="104" fill="#5f4f37"/><rect x="532" y="514" width="44" height="90"/></g>
+</g>
+</g>
+
+<!-- 灯光照亮的大片区域 -->
+<ellipse cx="760" cy="700" rx="760" ry="330" fill="url(#lamp)"/>
+
+<!-- 桌面 -->
+<rect x="0" y="628" width="1600" height="272" fill="url(#desk)"/>
+<rect x="0" y="622" width="1600" height="12" fill="url(#deskedge)"/>
+<g stroke="#2a1a0e" stroke-width="2" opacity="0.5" fill="none">
+<path d="M0 690 Q400 682 800 694 T1600 688"/><path d="M0 760 Q500 770 900 756 T1600 766"/><path d="M0 840 Q300 830 700 846 T1600 836"/>
+</g>
+<g stroke="#8a5e36" stroke-width="1.2" opacity="0.35" fill="none">
+<path d="M120 660 Q420 654 720 664"/><path d="M900 718 Q1200 710 1500 722"/>
+</g>
+
+<!-- 油灯 -->
+<g>
+<ellipse cx="760" cy="636" rx="58" ry="12" fill="#120b06" opacity="0.6"/>
+<path d="M724 632 Q760 640 796 632 L784 610 Q760 616 736 610 Z" fill="#6b5a44"/>
+<rect x="752" y="560" width="16" height="52" fill="#7a6650"/>
+<path d="M722 562 Q760 576 798 562 Q790 548 760 546 Q730 548 722 562 Z" fill="#8a7458"/>
+<path d="M758 544 Q760 538 762 544 Z" fill="#2a2017"/>
+<ellipse cx="760" cy="524" rx="9" ry="20" fill="url(#flame)"/>
+<ellipse cx="760" cy="520" rx="110" ry="110" fill="url(#lamp)" opacity="0.9"/>
+</g>
+
+<!-- 一叠号信，用绳子捆着 -->
+<g transform="rotate(-4 380 720)">
+<ellipse cx="380" cy="768" rx="170" ry="16" fill="#0e0805" opacity="0.5"/>
+<rect x="230" y="690" width="300" height="74" fill="url(#paper2)"/>
+<rect x="226" y="680" width="300" height="16" fill="#d9c8a2"/>
+<rect x="232" y="696" width="300" height="16" fill="#cdbb93"/>
+<rect x="228" y="712" width="300" height="16" fill="#e0d0ab"/>
+<rect x="234" y="728" width="300" height="16" fill="#c8b58b"/>
+<rect x="230" y="744" width="300" height="18" fill="#d6c49d"/>
+<path d="M330 676 V766 M226 716 H534" stroke="#7a3b2a" stroke-width="4"/>
+<circle cx="330" cy="716" r="6" fill="#6a2e20"/>
+<!-- 最上面一封：红色封签，竖排墨迹只作笔画示意 -->
+<rect x="250" y="652" width="230" height="30" fill="#f0e4c8"/>
+<rect x="356" y="652" width="16" height="30" fill="#b23a3a"/>
+<g stroke="#2a2017" stroke-width="2.4" stroke-linecap="round" opacity="0.8"><path d="M282 660h18M286 667h12M290 674h10M410 660h22M414 668h16M412 675h20"/></g>
+</g>
+
+<!-- 打开的账簿 -->
+<g>
+<ellipse cx="1040" cy="780" rx="230" ry="18" fill="#0e0805" opacity="0.5"/>
+<path d="M820 700 Q930 688 1040 704 L1040 790 Q930 776 820 786 Z" fill="url(#paper)"/>
+<path d="M1040 704 Q1150 688 1260 700 L1260 786 Q1150 776 1040 790 Z" fill="#e3d3ae"/>
+<path d="M1040 704 L1040 790" stroke="#8a7553" stroke-width="2"/>
+<g stroke="#2a2017" stroke-width="1.8" opacity="0.55" stroke-linecap="round">
+<path d="M850 710v24M864 709v32M878 708v18M892 707v28M906 706v22M920 706v30M934 706v16M948 707v26M962 708v20M976 709v30M990 710v24M1004 711v18M1018 712v28"/>
+<path d="M850 748v20M864 750v26M878 744v24M892 748v16M906 744v28M920 750v18M934 746v24M948 748v20M962 744v26M976 750v14M990 746v22M1004 748v18M1018 752v20"/>
+<path d="M1064 712v26M1078 711v18M1092 710v30M1106 709v22M1120 708v26M1134 708v18M1148 708v28M1162 709v20M1176 710v24M1190 711v16M1204 712v28M1218 713v20M1232 714v24"/>
+</g>
+<g stroke="#a8323a" stroke-width="1.4" opacity="0.6"><path d="M842 742 Q930 734 1036 746"/><path d="M1044 746 Q1150 734 1256 742"/></g>
+</g>
+
+<!-- 算盘 -->
+<g transform="rotate(3 1360 740)">
+<ellipse cx="1370" cy="800" rx="170" ry="14" fill="#0e0805" opacity="0.5"/>
+<rect x="1220" y="688" width="300" height="104" rx="6" fill="#3a2414"/>
+<rect x="1230" y="698" width="280" height="84" fill="#1a110a"/>
+<rect x="1230" y="724" width="280" height="6" fill="#3a2414"/>
+<g stroke="#8a6a44" stroke-width="2"><path d="M1246 698V782M1266 698V782M1286 698V782M1306 698V782M1326 698V782M1346 698V782M1366 698V782M1386 698V782M1406 698V782M1426 698V782M1446 698V782M1466 698V782M1486 698V782"/></g>
+<g fill="#6b3d22">
+<ellipse cx="1246" cy="704" rx="8" ry="4.5"/><ellipse cx="1246" cy="713" rx="8" ry="4.5"/><ellipse cx="1266" cy="704" rx="8" ry="4.5"/><ellipse cx="1266" cy="719" rx="8" ry="4.5"/><ellipse cx="1286" cy="704" rx="8" ry="4.5"/><ellipse cx="1286" cy="713" rx="8" ry="4.5"/><ellipse cx="1306" cy="704" rx="8" ry="4.5"/><ellipse cx="1306" cy="713" rx="8" ry="4.5"/><ellipse cx="1326" cy="704" rx="8" ry="4.5"/><ellipse cx="1326" cy="719" rx="8" ry="4.5"/><ellipse cx="1346" cy="704" rx="8" ry="4.5"/><ellipse cx="1346" cy="713" rx="8" ry="4.5"/><ellipse cx="1366" cy="704" rx="8" ry="4.5"/><ellipse cx="1366" cy="713" rx="8" ry="4.5"/><ellipse cx="1386" cy="704" rx="8" ry="4.5"/><ellipse cx="1386" cy="719" rx="8" ry="4.5"/><ellipse cx="1406" cy="704" rx="8" ry="4.5"/><ellipse cx="1406" cy="713" rx="8" ry="4.5"/><ellipse cx="1426" cy="704" rx="8" ry="4.5"/><ellipse cx="1426" cy="713" rx="8" ry="4.5"/><ellipse cx="1446" cy="704" rx="8" ry="4.5"/><ellipse cx="1446" cy="719" rx="8" ry="4.5"/><ellipse cx="1466" cy="704" rx="8" ry="4.5"/><ellipse cx="1466" cy="713" rx="8" ry="4.5"/><ellipse cx="1486" cy="704" rx="8" ry="4.5"/><ellipse cx="1486" cy="713" rx="8" ry="4.5"/>
+</g>
+<g fill="#7a4628">
+<ellipse cx="1246" cy="738" rx="8" ry="5"/><ellipse cx="1246" cy="748" rx="8" ry="5"/><ellipse cx="1246" cy="768" rx="8" ry="5"/><ellipse cx="1246" cy="776" rx="8" ry="5"/>
+<ellipse cx="1266" cy="740" rx="8" ry="5"/><ellipse cx="1266" cy="758" rx="8" ry="5"/><ellipse cx="1266" cy="768" rx="8" ry="5"/><ellipse cx="1266" cy="776" rx="8" ry="5"/>
+<ellipse cx="1286" cy="738" rx="8" ry="5"/><ellipse cx="1286" cy="748" rx="8" ry="5"/><ellipse cx="1286" cy="758" rx="8" ry="5"/><ellipse cx="1286" cy="776" rx="8" ry="5"/>
+<ellipse cx="1306" cy="758" rx="8" ry="5"/><ellipse cx="1306" cy="768" rx="8" ry="5"/><ellipse cx="1306" cy="776" rx="8" ry="5"/><ellipse cx="1306" cy="738" rx="8" ry="5"/>
+<ellipse cx="1326" cy="738" rx="8" ry="5"/><ellipse cx="1326" cy="748" rx="8" ry="5"/><ellipse cx="1326" cy="768" rx="8" ry="5"/><ellipse cx="1326" cy="776" rx="8" ry="5"/>
+<ellipse cx="1346" cy="758" rx="8" ry="5"/><ellipse cx="1346" cy="768" rx="8" ry="5"/><ellipse cx="1346" cy="776" rx="8" ry="5"/><ellipse cx="1346" cy="738" rx="8" ry="5"/>
+<ellipse cx="1366" cy="738" rx="8" ry="5"/><ellipse cx="1366" cy="748" rx="8" ry="5"/><ellipse cx="1366" cy="758" rx="8" ry="5"/><ellipse cx="1366" cy="776" rx="8" ry="5"/>
+<ellipse cx="1386" cy="758" rx="8" ry="5"/><ellipse cx="1386" cy="768" rx="8" ry="5"/><ellipse cx="1386" cy="776" rx="8" ry="5"/><ellipse cx="1386" cy="738" rx="8" ry="5"/>
+<ellipse cx="1406" cy="738" rx="8" ry="5"/><ellipse cx="1406" cy="748" rx="8" ry="5"/><ellipse cx="1406" cy="768" rx="8" ry="5"/><ellipse cx="1406" cy="776" rx="8" ry="5"/>
+<ellipse cx="1426" cy="738" rx="8" ry="5"/><ellipse cx="1426" cy="758" rx="8" ry="5"/><ellipse cx="1426" cy="768" rx="8" ry="5"/><ellipse cx="1426" cy="776" rx="8" ry="5"/>
+<ellipse cx="1446" cy="748" rx="8" ry="5"/><ellipse cx="1446" cy="758" rx="8" ry="5"/><ellipse cx="1446" cy="768" rx="8" ry="5"/><ellipse cx="1446" cy="776" rx="8" ry="5"/>
+<ellipse cx="1466" cy="738" rx="8" ry="5"/><ellipse cx="1466" cy="748" rx="8" ry="5"/><ellipse cx="1466" cy="768" rx="8" ry="5"/><ellipse cx="1466" cy="776" rx="8" ry="5"/>
+<ellipse cx="1486" cy="738" rx="8" ry="5"/><ellipse cx="1486" cy="758" rx="8" ry="5"/><ellipse cx="1486" cy="768" rx="8" ry="5"/><ellipse cx="1486" cy="776" rx="8" ry="5"/>
+</g>
+</g>
+
+<!-- 砚台、笔、印盒 -->
+<g>
+<ellipse cx="640" cy="812" rx="70" ry="12" fill="#0e0805" opacity="0.5"/>
+<rect x="580" y="772" width="120" height="38" rx="8" fill="#22232a"/>
+<ellipse cx="640" cy="784" rx="44" ry="9" fill="#0d0e12"/>
+<path d="M560 742 L720 724" stroke="#3a2a1a" stroke-width="8" stroke-linecap="round"/>
+<path d="M548 744 L568 741" stroke="#141010" stroke-width="10" stroke-linecap="round"/>
+<rect x="150" y="810" width="70" height="44" rx="6" fill="#7a1f24"/>
+<rect x="156" y="816" width="58" height="10" rx="3" fill="#9b2c30"/>
+</g>
+
+<!-- 一张空白汇票，红色边框，只作纹样 -->
+<g transform="rotate(-8 1110 846)">
+<ellipse cx="1110" cy="880" rx="130" ry="10" fill="#0e0805" opacity="0.45"/>
+<rect x="990" y="810" width="240" height="66" fill="#f1e3c6"/>
+<rect x="998" y="816" width="224" height="54" fill="none" stroke="#b8343a" stroke-width="3"/>
+<rect x="1006" y="822" width="208" height="42" fill="none" stroke="#b8343a" stroke-width="1.2"/>
+<g stroke="#b8343a" stroke-width="1" opacity="0.7"><path d="M1014 830h40M1014 836h34M1014 842h40M1014 848h30M1014 854h38M1170 830h36M1176 836h30M1170 842h36M1176 848h30M1170 854h36"/></g>
+<rect x="1090" y="826" width="40" height="32" fill="none" stroke="#b8343a" stroke-width="2"/>
+<rect x="1100" y="834" width="20" height="16" fill="#b8343a" opacity="0.55"/>
+</g>
+
+<!-- 暗角与颗粒 -->
+<rect width="1600" height="900" fill="url(#vig)"/>
+<rect width="1600" height="900" fill="url(#vigx)"/>
+<rect width="1600" height="900" filter="url(#grain)"/>
+</svg>
