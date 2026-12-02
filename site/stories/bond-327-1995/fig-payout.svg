@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 500" role="img">
+<g font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif">
+<text x="40" y="44" font-size="19" fill="#5B6170">每 100 元面值，1995 年 7 月 1 日到期一次还本付息</text>
+<!-- 上：原来的算法 -->
+<text x="40" y="104" font-size="23" font-weight="700" fill="#1D2230">1993 年 7 月以后：三年都按 9.5%，另加保值贴补</text>
+<rect x="40" y="124" width="160" height="46" fill="#E4E0D6"/>
+<rect x="200" y="124" width="133" height="46" fill="#C9CCD4"/>
+<rect x="333" y="124" width="266" height="46" fill="#AEB3BF"/>
+<rect x="599.5" y="124.5" width="199" height="45" fill="none" stroke="#1D2230" stroke-width="1.2" stroke-dasharray="5 4"/>
+<g font-size="19" fill="#1D2230" text-anchor="middle">
+<text x="120" y="154">本金 100</text><text x="266.5" y="154">9.5</text><text x="466" y="154">9.5 ＋ 9.5</text><text x="699" y="154" fill="#5B6170">保值贴补</text>
+</g>
+<text x="822" y="155" font-size="22" font-weight="700" fill="#1D2230">128.50 元 ＋ 贴补</text>
+<!-- 下：1995 年公告 -->
+<text x="40" y="250" font-size="23" font-weight="700" fill="#1D2230">1995 年 2 月 24 日财政部公告：后两年改按 12.24%，另加保值贴补</text>
+<rect x="40" y="270" width="160" height="46" fill="#E4E0D6"/>
+<rect x="200" y="270" width="133" height="46" fill="#C9CCD4"/>
+<rect x="333" y="270" width="266" height="46" fill="#AEB3BF"/>
+<rect x="599" y="270" width="77" height="46" fill="#4B33C9"/>
+<rect x="676.5" y="270.5" width="199" height="45" fill="none" stroke="#1D2230" stroke-width="1.2" stroke-dasharray="5 4"/>
+<g font-size="19" fill="#1D2230" text-anchor="middle">
+<text x="120" y="300">本金 100</text><text x="266.5" y="300">9.5</text><text x="466" y="300">12.24 ＋ 12.24</text><text x="776" y="300" fill="#5B6170">保值贴补</text>
+</g>
+<text x="899" y="301" font-size="22" font-weight="700" fill="#1D2230">133.98 元 ＋ 贴补</text>
+<!-- 差额 -->
+<path d="M599 176V224M676 176V224" stroke="#4B33C9" stroke-width="1.2" stroke-dasharray="3 4"/>
+<path d="M599 340V350H676V340" fill="none" stroke="#4B33C9" stroke-width="1.6"/>
+<text x="637.5" y="382" font-size="22" font-weight="700" fill="#4B33C9" text-anchor="middle">多 5.48 元</text>
+<g font-size="18" fill="#5B6170">
+<text x="40" y="438">第一年的 9.5 元两种算法相同；保值贴补按兑付时人民银行公布的 7 月份贴补率计，两种算法下大致相同，图上画成一样长</text>
+<text x="40" y="468">利息长度按比例，本金未按比例</text>
+</g>
+</g>
+</svg>

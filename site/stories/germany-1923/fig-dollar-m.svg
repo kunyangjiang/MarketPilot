@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 820">
+<g font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif">
+<path d="M104 578.5H600" stroke="#DDD8CD" stroke-width="1.2"/>
+<text x="92" y="587.6" font-size="22" fill="#5B6170" text-anchor="end">1 千</text>
+<path d="M104 416.9H600" stroke="#DDD8CD" stroke-width="1.2"/>
+<text x="92" y="426.0" font-size="22" fill="#5B6170" text-anchor="end">100 万</text>
+<path d="M104 255.4H600" stroke="#DDD8CD" stroke-width="1.2"/>
+<text x="92" y="264.5" font-size="22" fill="#5B6170" text-anchor="end">10 亿</text>
+<path d="M104 93.8H600" stroke="#DDD8CD" stroke-width="1.2"/>
+<text x="92" y="102.9" font-size="22" fill="#5B6170" text-anchor="end">1 万亿</text>
+<path d="M104 706.4H600" stroke="#1D2230" stroke-width="1.2" stroke-dasharray="5 6" opacity=".6"/>
+<text x="112" y="696.4" font-size="22" fill="#1D2230">战前：1 美元 = 4.2 马克</text>
+<path d="M104 740H600" stroke="#1D2230" stroke-width="1.4"/>
+<path d="M104.0 740v10" stroke="#1D2230" stroke-width="1.2"/>
+<path d="M125.6 740v5" stroke="#1D2230" stroke-width="1.2"/>
+<path d="M147.1 740v5" stroke="#1D2230" stroke-width="1.2"/>
+<path d="M168.7 740v5" stroke="#1D2230" stroke-width="1.2"/>
+<path d="M190.3 740v5" stroke="#1D2230" stroke-width="1.2"/>
+<path d="M211.8 740v5" stroke="#1D2230" stroke-width="1.2"/>
+<path d="M233.4 740v5" stroke="#1D2230" stroke-width="1.2"/>
+<path d="M255.0 740v5" stroke="#1D2230" stroke-width="1.2"/>
+<path d="M276.5 740v5" stroke="#1D2230" stroke-width="1.2"/>
+<path d="M298.1 740v5" stroke="#1D2230" stroke-width="1.2"/>
+<path d="M319.7 740v5" stroke="#1D2230" stroke-width="1.2"/>
+<path d="M341.2 740v5" stroke="#1D2230" stroke-width="1.2"/>
+<path d="M362.8 740v10" stroke="#1D2230" stroke-width="1.2"/>
+<path d="M384.3 740v5" stroke="#1D2230" stroke-width="1.2"/>
+<path d="M405.9 740v5" stroke="#1D2230" stroke-width="1.2"/>
+<path d="M427.5 740v5" stroke="#1D2230" stroke-width="1.2"/>
+<path d="M449.0 740v5" stroke="#1D2230" stroke-width="1.2"/>
+<path d="M470.6 740v5" stroke="#1D2230" stroke-width="1.2"/>
+<path d="M492.2 740v5" stroke="#1D2230" stroke-width="1.2"/>
+<path d="M513.7 740v5" stroke="#1D2230" stroke-width="1.2"/>
+<path d="M535.3 740v5" stroke="#1D2230" stroke-width="1.2"/>
+<path d="M556.9 740v5" stroke="#1D2230" stroke-width="1.2"/>
+<path d="M578.4 740v5" stroke="#1D2230" stroke-width="1.2"/>
+<path d="M600.0 740v5" stroke="#1D2230" stroke-width="1.2"/>
+<text x="104" y="778" font-size="22" fill="#1D2230">1922 年 1 月</text>
+<text x="362.7826086956522" y="778" font-size="22" fill="#1D2230">1923 年 1 月</text>
+<text x="600" y="778" font-size="22" fill="#1D2230" text-anchor="end">12 月</text>
+<rect x="384.3" y="40" width="43.1" height="700" fill="#4B33C9" opacity=".07"/>
+<path d="M104.0 617.1L125.6 615.2L147.1 607.9L168.7 607.3L190.3 607.4L211.8 605.3L233.4 595.0L255.0 575.5L276.5 569.5L298.1 551.4L319.7 532.4L341.2 531.1L362.8 510.9L384.3 500.6L405.9 507.1L427.5 503.7L449.0 488.1L470.6 468.5L492.2 441.2L513.7 381.1L535.3 309.5L556.9 179.9L578.4 75.5L600.0 60.3" fill="none" stroke="#4B33C9" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="104.0" cy="617.1" r="4" fill="#4B33C9"/>
+<circle cx="125.6" cy="615.2" r="4" fill="#4B33C9"/>
+<circle cx="147.1" cy="607.9" r="4" fill="#4B33C9"/>
+<circle cx="168.7" cy="607.3" r="4" fill="#4B33C9"/>
+<circle cx="190.3" cy="607.4" r="4" fill="#4B33C9"/>
+<circle cx="211.8" cy="605.3" r="4" fill="#4B33C9"/>
+<circle cx="233.4" cy="595.0" r="4" fill="#4B33C9"/>
+<circle cx="255.0" cy="575.5" r="4" fill="#4B33C9"/>
+<circle cx="276.5" cy="569.5" r="4" fill="#4B33C9"/>
+<circle cx="298.1" cy="551.4" r="4" fill="#4B33C9"/>
+<circle cx="319.7" cy="532.4" r="4" fill="#4B33C9"/>
+<circle cx="341.2" cy="531.1" r="4" fill="#4B33C9"/>
+<circle cx="362.8" cy="510.9" r="4" fill="#4B33C9"/>
+<circle cx="384.3" cy="500.6" r="4" fill="#4B33C9"/>
+<circle cx="405.9" cy="507.1" r="4" fill="#4B33C9"/>
+<circle cx="427.5" cy="503.7" r="4" fill="#4B33C9"/>
+<circle cx="449.0" cy="488.1" r="4" fill="#4B33C9"/>
+<circle cx="470.6" cy="468.5" r="4" fill="#4B33C9"/>
+<circle cx="492.2" cy="441.2" r="4" fill="#4B33C9"/>
+<circle cx="513.7" cy="381.1" r="4" fill="#4B33C9"/>
+<circle cx="535.3" cy="309.5" r="4" fill="#4B33C9"/>
+<circle cx="556.9" cy="179.9" r="4" fill="#4B33C9"/>
+<circle cx="578.4" cy="75.5" r="4" fill="#4B33C9"/>
+<circle cx="600.0" cy="60.3" r="4" fill="#4B33C9"/>
+<text x="331.2" y="517.1" font-size="26" font-weight="700" fill="#1D2230" text-anchor="end">7,589</text>
+<text x="482.2" y="429.2" font-size="26" font-weight="700" fill="#1D2230" text-anchor="end">35 万</text>
+<text x="590.0" y="44.3" font-size="26" font-weight="700" fill="#1D2230" text-anchor="end">4.2 万亿</text>
+<text x="405.9" y="553.1" font-size="22" fill="#5B6170" text-anchor="middle">2—4 月</text>
+<text x="405.9" y="581.1" font-size="22" fill="#5B6170" text-anchor="middle">国家银行托市</text>
+<text x="547.3" y="339.5" font-size="22" fill="#5B6170" text-anchor="start">9 月结束</text>
+<text x="547.3" y="367.5" font-size="22" fill="#5B6170" text-anchor="start">消极抵抗</text>
+<text x="548.9" y="94.3" font-size="22" fill="#5B6170" text-anchor="end">11 月 20 日起</text>
+<text x="548.9" y="122.3" font-size="22" fill="#5B6170" text-anchor="end">不再变动</text>
+</g>
+</svg>

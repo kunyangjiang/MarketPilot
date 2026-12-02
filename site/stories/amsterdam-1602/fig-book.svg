@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 640" role="img">
+<defs>
+<marker id="ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#1D2230" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#A8432A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<g font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif">
+<!-- 过户 -->
+<text x="40" y="52" font-size="26" font-weight="700" fill="#1D2230">过户：在簿子里</text>
+<text x="40" y="86" font-size="18" fill="#5B6170">今天成交，今天过户</text>
+<text x="40" y="160" font-size="21" font-weight="600" fill="#1D2230">买卖双方谈好价钱</text>
+<path d="M60 178V232" stroke="#1D2230" stroke-width="1.4" fill="none" opacity=".75" marker-end="url(#ap)"/>
+<text x="40" y="266" font-size="21" font-weight="600" fill="#1D2230">一起去东印度大楼</text>
+<text x="40" y="296" font-size="18" fill="#5B6170">两名董事核对：卖方账上确有这笔股份</text>
+<path d="M60 314V368" stroke="#1D2230" stroke-width="1.4" fill="none" opacity=".75" marker-end="url(#ap)"/>
+<!-- 账簿 -->
+<path d="M40 380H500" stroke="#1D2230" stroke-width="1.4"/>
+<path d="M40 444H500" stroke="#1D2230" stroke-width="1.4"/>
+<path d="M270 380V444" stroke="#1D2230" stroke-width="1" opacity=".5"/>
+<text x="54" y="420" font-size="19" fill="#1D2230">卖方的账户　− 股份</text>
+<text x="284" y="420" font-size="19" fill="#1D2230">买方的账户　＋ 股份</text>
+<text x="40" y="478" font-size="17" fill="#5B6170">公司的股本账簿。簿记员 0.6 盾，印花税 2.2 盾</text>
+
+<path d="M580 40V420" stroke="#DDD8CD" stroke-width="1.5"/>
+
+<!-- 远期 -->
+<text x="640" y="52" font-size="26" font-weight="700" fill="#1D2230">远期：在簿子外</text>
+<text x="640" y="86" font-size="18" fill="#5B6170">今天定价，到期再交割</text>
+<text x="640" y="160" font-size="21" font-weight="600" fill="#1D2230">今天：双方签一份合约</text>
+<text x="640" y="190" font-size="18" fill="#5B6170">账簿上什么也不记</text>
+<path d="M660 208V262" stroke="#1D2230" stroke-width="1.4" fill="none" opacity=".75" marker-end="url(#ap)"/>
+<text x="640" y="296" font-size="21" font-weight="600" fill="#1D2230">约定的到期日</text>
+<g font-size="18" fill="#1D2230">
+<text x="660" y="330">交股份（这时卖方必须有）</text>
+<text x="660" y="358">或者按市价付差价</text>
+</g>
+<text x="640" y="400" font-size="17" fill="#5B6170">卖方订约时可以一股也没有</text>
+
+<!-- 1610 年禁令 -->
+<path d="M40 530H1120" stroke="#A8432A" stroke-width="1.2" opacity=".5"/>
+<text x="40" y="570" font-size="21" font-weight="700" fill="#A8432A">1610 年 2 月 27 日的禁令</text>
+<text x="40" y="604" font-size="18" fill="#1D2230">远期要在一个月内登记进账簿，卖方的股份转入专门的期货账户；不登记的，买方可以宣告无效</text>
+<path d="M860 418C860 470 700 450 520 432" stroke="#A8432A" stroke-width="1.8" fill="none" marker-end="url(#am)"/>
+<text x="872" y="470" font-size="18" fill="#A8432A">把远期拉回簿子里</text>
+</g>
+</svg>

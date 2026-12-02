@@ -28,6 +28,26 @@ module.exports = {
         }
       ]
     },
+    N01: {
+      photos: [
+        {
+          kind: 'photo', label: '原件', after: '如今常被说成现存最早的一张东印度公司股票',
+          src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/VOC_aandeel_9_september_1606.jpg/1280px-VOC_aandeel_9_september_1606.jpg', w: 1280, h: 932,
+          page: 'https://commons.wikimedia.org/wiki/File:VOC_aandeel_9_september_1606.jpg',
+          who: '东印度公司恩克赫伊森分部（西弗里斯兰档案馆藏）', lic: '公有领域',
+          alt: '一页 17 世纪的手写凭据，褐色墨迹，纸边发黄，下方有签名',
+          caption: '恩克赫伊森分部开给彼得·哈门松的凭据，1606 年 9 月 9 日'
+        },
+        {
+          kind: 'photo', after: '阿姆斯特丹的交易所大楼开张',
+          src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Vogelvluchtgezicht_op_de_Beurs_van_Hendrik_de_Keyser_te_Amsterdam_Byrsa_Amsterodamensis_%28titel_op_object%29%2C_RP-P-1880-A-3841.jpg/1280px-Vogelvluchtgezicht_op_de_Beurs_van_Hendrik_de_Keyser_te_Amsterdam_Byrsa_Amsterodamensis_%28titel_op_object%29%2C_RP-P-1880-A-3841.jpg', w: 1280, h: 1056,
+          page: 'https://commons.wikimedia.org/wiki/File:Vogelvluchtgezicht_op_de_Beurs_van_Hendrik_de_Keyser_te_Amsterdam_Byrsa_Amsterodamensis_(titel_op_object),_RP-P-1880-A-3841.jpg',
+          who: '克拉斯·扬松·菲斯海尔（荷兰国立博物馆藏）', lic: 'CC0', via: 'Wikimedia Commons',
+          alt: '铜版画：从高处俯看阿姆斯特丹交易所，一圈带拱廊的石砌回廊围着长方形的露天庭院，院里挤满商人',
+          caption: '阿姆斯特丹交易所，1611 年开张。股份在后排的一根柱子旁边买卖'
+        }
+      ]
+    },
     F03: {
       docs: [
         { start: '接受沈立：', group: 'sheet', label: '阿珊发来的表格' },

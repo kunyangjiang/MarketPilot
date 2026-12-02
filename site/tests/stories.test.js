@@ -169,7 +169,7 @@ test.describe('浏览器', () => {
   test('栏目页：按纪实、虚构两组列出全部故事，每篇有插画、类型和链接', async () => {
     await viewport(1280, 900, false);
     await load('/#stories');
-    const r = await evaluate(`await new Promise(r=>setTimeout(r,400)); return { items: [...document.querySelectorAll('#st-list .st-item')].map(a=>({href:a.getAttribute('href'), t:a.querySelector('b').textContent, k:a.querySelector('.st-t').textContent, img:a.querySelector('img').complete && a.querySelector('img').naturalWidth>0})), groups: [...document.querySelectorAll('.st-gh')].map(h=>h.textContent), def: document.querySelector('.shero .def').textContent }`);
+    const r = await evaluate(`await new Promise(r=>setTimeout(r,400)); for (const i of document.querySelectorAll('#st-list img')) { i.scrollIntoView(); await i.decode().catch(()=>{}); } return { items: [...document.querySelectorAll('#st-list .st-item')].map(a=>({href:a.getAttribute('href'), t:a.querySelector('b').textContent, k:a.querySelector('.st-t').textContent, img:a.querySelector('img').complete && a.querySelector('img').naturalWidth>0})), groups: [...document.querySelectorAll('.st-gh')].map(h=>h.textContent), def: document.querySelector('.shero .def').textContent }`);
     assert.deepEqual(r.items.map(x => x.href), [...ST.list.map(s => s.href)]);
     assert.deepEqual(r.items.map(x => x.k), [...ST.list.map(s => s.label)]);
     assert.ok(r.items.every(x => x.img), '有插画没加载出来');

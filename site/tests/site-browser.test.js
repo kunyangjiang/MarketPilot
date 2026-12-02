@@ -358,7 +358,7 @@ for (const M of MOUNTS) {
       assert.ok(await evaluate(`const i=document.getElementById('s-p1'); return /Paul_Strand/.test(i.src) && i.complete && i.naturalWidth > 0`), '故事开场照片没有加载');
       assert.match(r.txt, /真实的金融史，和以金融市场为背景的虚构故事/);
       assert.ok(!/筹备|开发中|写作中|敬请期待|即将/.test(r.txt), '故事页有状态文字');
-      assert.ok(!/占位|示意|故事标题|悬疑|科幻|分钟|新栏目/.test(r.txt), '故事页有虚构的占位内容');
+      assert.ok(!/占位|示意|故事标题|悬疑|科幻|约\s*\d+\s*分钟|新栏目/.test(r.txt), '故事页有虚构的占位内容');
       assert.equal(r.cur, '故事');
       assert.deepEqual(r.links, [...STORIES.list.map(x => x.href), 'https://commons.wikimedia.org/wiki/File:Paul_Strand,_Wall_Street,_New_York_City,_1915.jpg'], '故事栏目只应有各篇故事和照片来源链接');
       if (M === '/') await shot(`site-${dev}-stories`, true);

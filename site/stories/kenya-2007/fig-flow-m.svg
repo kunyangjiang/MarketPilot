@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 1020">
+<defs>
+<marker id="ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#1D2230" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#4B33C9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<g font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif">
+<!-- 城里 -->
+<text x="30" y="44" font-size="28" font-weight="700" fill="#1D2230">城里 · 基贝拉</text>
+<text x="130" y="130" font-size="24" font-weight="700" fill="#1D2230" text-anchor="middle">寄钱的人</text>
+<text x="480" y="130" font-size="24" font-weight="700" fill="#1D2230" text-anchor="middle">城里的代理店</text>
+<path d="M232 104H372" stroke="#1D2230" stroke-width="1.4" fill="none" opacity=".75" marker-end="url(#ap)"/>
+<path d="M372 148H232" stroke="#4B33C9" stroke-width="1.8" fill="none" marker-end="url(#am)"/>
+<text x="302" y="92" font-size="19" fill="#1D2230" text-anchor="middle">现金 1,000</text>
+<text x="302" y="178" font-size="19" fill="#4B33C9" text-anchor="middle">余额 1,000</text>
+<text x="480" y="210" font-size="19" fill="#5B6170" text-anchor="middle">现金多了，余额少了</text>
+<!-- 手机之间 -->
+<path d="M130 196V560" stroke="#4B33C9" stroke-width="1.8" fill="none" marker-end="url(#am)"/>
+<text x="156" y="350" font-size="21" fill="#4B33C9">一条短信：</text>
+<text x="156" y="380" font-size="21" fill="#4B33C9">余额 1,000 发过去</text>
+<text x="156" y="418" font-size="19" fill="#5B6170">纸币一张也没有坐车</text>
+<!-- 村里 -->
+<text x="610" y="530" font-size="28" font-weight="700" fill="#1D2230" text-anchor="end">村里 · 布库拉</text>
+<text x="130" y="612" font-size="24" font-weight="700" fill="#1D2230" text-anchor="middle">收钱的人</text>
+<text x="480" y="612" font-size="24" font-weight="700" fill="#1D2230" text-anchor="middle">村里的代理店</text>
+<path d="M232 586H372" stroke="#4B33C9" stroke-width="1.8" fill="none" marker-end="url(#am)"/>
+<path d="M372 630H232" stroke="#1D2230" stroke-width="1.4" fill="none" opacity=".75" marker-end="url(#ap)"/>
+<text x="302" y="574" font-size="19" fill="#4B33C9" text-anchor="middle">余额 1,000</text>
+<text x="302" y="660" font-size="19" fill="#1D2230" text-anchor="middle">现金 1,000</text>
+<text x="480" y="692" font-size="19" fill="#5B6170" text-anchor="middle">现金少了，余额多了</text>
+<!-- 银行 -->
+<rect x="170" y="790" width="300" height="48" rx="24" fill="#D4FF3A"/>
+<text x="320" y="822" font-size="23" font-weight="700" fill="#1D2230" text-anchor="middle">银行里的信托账户</text>
+<text x="320" y="874" font-size="19" fill="#1D2230" text-anchor="middle">所有人手机里的余额加起来，</text>
+<text x="320" y="902" font-size="19" fill="#1D2230" text-anchor="middle">等于这个账户里的钱</text>
+<g font-size="18" fill="#5B6170" text-anchor="middle">
+<text x="320" y="950">城里的店把多收的现金存进银行，买回余额；</text>
+<text x="320" y="978">村里的店现金不够，就卖回余额，进城到银行取</text>
+</g>
+<path d="M480 712V780" stroke="#1D2230" stroke-width="1.4" fill="none" opacity=".75" stroke-dasharray="5 5" marker-end="url(#ap)" marker-start="url(#ap)"/>
+</g>
+</svg>

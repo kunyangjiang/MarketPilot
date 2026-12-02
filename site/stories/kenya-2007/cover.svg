@@ -1,0 +1,286 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="kv-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#A9C3CF"/>
+      <stop offset="0.42" stop-color="#D9DDCF"/>
+      <stop offset="0.78" stop-color="#F2DEB4"/>
+      <stop offset="1" stop-color="#F4CF96"/>
+    </linearGradient>
+    <radialGradient id="kv-sun" cx="0.08" cy="0.46" r="0.62">
+      <stop offset="0" stop-color="#FFF1C8" stop-opacity="0.95"/>
+      <stop offset="0.3" stop-color="#FBD995" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#FBD995" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="kv-hill1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#AEB7A6"/>
+      <stop offset="1" stop-color="#C5C4A8"/>
+    </linearGradient>
+    <linearGradient id="kv-hill2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8E9C78"/>
+      <stop offset="1" stop-color="#A9A77A"/>
+    </linearGradient>
+    <linearGradient id="kv-field" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8C9454"/>
+      <stop offset="1" stop-color="#6E7440"/>
+    </linearGradient>
+    <linearGradient id="kv-ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B98A5C"/>
+      <stop offset="1" stop-color="#9A6A42"/>
+    </linearGradient>
+    <linearGradient id="kv-road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D19A68"/>
+      <stop offset="1" stop-color="#B9764A"/>
+    </linearGradient>
+    <linearGradient id="kv-wallup" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F0DDB5"/>
+      <stop offset="1" stop-color="#D9C39A"/>
+    </linearGradient>
+    <linearGradient id="kv-walllow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5E8F62"/>
+      <stop offset="1" stop-color="#46744D"/>
+    </linearGradient>
+    <linearGradient id="kv-roof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9C6B4B"/>
+      <stop offset="1" stop-color="#7A513A"/>
+    </linearGradient>
+    <linearGradient id="kv-inside" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2E2621"/>
+      <stop offset="1" stop-color="#4A3A2C"/>
+    </linearGradient>
+    <linearGradient id="kv-ray" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0" stop-color="#FFF0C4" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#FFF0C4" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="kv-haze" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6E2B8" stop-opacity="0"/>
+      <stop offset="1" stop-color="#F6E2B8" stop-opacity="0.6"/>
+    </linearGradient>
+    <radialGradient id="kv-lamp" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFD98A" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#FFD98A" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="kv-blur6" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="kv-blur2"><feGaussianBlur stdDeviation="2"/></filter>
+    <filter id="kv-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="11" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.09  0 0 0 0 0.08  0 0 0 0 0.10  0 0 0 1.4 -0.45"/>
+    </filter>
+    <!-- one maize plant, origin at its foot -->
+    <g id="kv-maize">
+      <path d="M0,0 C1,-40 -1,-80 1,-120" stroke="#5F6A35" stroke-width="3" fill="none"/>
+      <path d="M0,-30 C-14,-44 -30,-46 -42,-40 C-28,-40 -16,-36 0,-26 z" fill="#6E7A3C"/>
+      <path d="M0,-52 C16,-66 32,-66 44,-58 C30,-60 16,-56 0,-48 z" fill="#7C8744"/>
+      <path d="M1,-76 C-12,-92 -28,-96 -38,-92 C-24,-90 -12,-84 1,-72 z" fill="#6E7A3C"/>
+      <path d="M1,-96 C12,-108 24,-110 32,-106 C22,-104 12,-100 1,-92 z" fill="#7C8744"/>
+      <path d="M1,-120 l-6,-16 M1,-120 l2,-18 M1,-120 l8,-14" stroke="#C9A85A" stroke-width="2" fill="none"/>
+    </g>
+  </defs>
+
+  <!-- 1 sky -->
+  <rect width="1600" height="900" fill="url(#kv-sky)"/>
+  <rect width="1600" height="900" fill="url(#kv-sun)"/>
+  <g fill="#FFFFFF" opacity="0.32">
+    <path d="M760,110 C860,96 1010,100 1160,112 C1060,122 880,124 760,110 z"/>
+    <path d="M1120,176 C1220,166 1360,170 1500,182 C1400,190 1220,190 1120,176 z"/>
+  </g>
+
+  <!-- 2 far hills -->
+  <path d="M0,430 C120,392 240,386 380,404 C520,420 620,380 780,372 C940,364 1060,398 1200,392 C1340,386 1460,360 1600,372 L1600,500 L0,500 z" fill="url(#kv-hill1)" opacity="0.85"/>
+  <path d="M0,466 C160,440 300,446 460,456 C640,468 760,440 920,436 C1080,432 1220,452 1380,446 C1480,442 1560,432 1600,434 L1600,610 L0,610 z" fill="url(#kv-hill2)" opacity="0.9"/>
+  <!-- distant eucalyptus line -->
+  <g fill="#7C8A68" opacity="0.75">
+    <path d="M1440,446 c-6,-40 4,-70 14,-96 c10,26 18,56 10,96 z"/>
+    <path d="M1478,446 c-8,-52 6,-92 18,-124 c12,34 20,74 8,124 z"/>
+    <path d="M1520,446 c-6,-36 4,-64 12,-86 c10,24 16,52 8,86 z"/>
+    <path d="M140,456 c-6,-30 4,-52 12,-72 c8,20 14,44 6,72 z"/>
+  </g>
+  <rect x="0" y="380" width="1600" height="140" fill="url(#kv-haze)"/>
+
+  <!-- 3 maize field (left, mid-ground) -->
+  <path d="M0,500 C200,488 420,492 640,506 L760,560 L0,600 z" fill="url(#kv-field)"/>
+  <g opacity="0.75">
+    <use href="#kv-maize" transform="translate(30,520) scale(0.55)"/>
+    <use href="#kv-maize" transform="translate(80,516) scale(0.55)"/>
+    <use href="#kv-maize" transform="translate(132,518) scale(0.55)"/>
+    <use href="#kv-maize" transform="translate(186,514) scale(0.55)"/>
+    <use href="#kv-maize" transform="translate(240,516) scale(0.55)"/>
+    <use href="#kv-maize" transform="translate(296,514) scale(0.55)"/>
+    <use href="#kv-maize" transform="translate(350,518) scale(0.55)"/>
+    <use href="#kv-maize" transform="translate(404,516) scale(0.55)"/>
+    <use href="#kv-maize" transform="translate(458,520) scale(0.55)"/>
+    <use href="#kv-maize" transform="translate(512,522) scale(0.55)"/>
+    <use href="#kv-maize" transform="translate(566,526) scale(0.55)"/>
+  </g>
+  <g>
+    <use href="#kv-maize" transform="translate(10,580) scale(0.8)"/>
+    <use href="#kv-maize" transform="translate(76,574) scale(0.8)"/>
+    <use href="#kv-maize" transform="translate(146,578) scale(0.8)"/>
+    <use href="#kv-maize" transform="translate(214,572) scale(0.8)"/>
+    <use href="#kv-maize" transform="translate(286,576) scale(0.8)"/>
+    <use href="#kv-maize" transform="translate(356,574) scale(0.8)"/>
+    <use href="#kv-maize" transform="translate(428,578) scale(0.8)"/>
+    <use href="#kv-maize" transform="translate(498,584) scale(0.8)"/>
+  </g>
+
+  <!-- 4 ground plane -->
+  <path d="M0,596 L760,560 C900,556 1200,560 1600,566 L1600,900 L0,900 z" fill="url(#kv-ground)"/>
+  <!-- red laterite road, curving from bottom-left toward the shop -->
+  <path d="M230,900 C330,810 520,712 760,648 C880,618 980,606 1060,604 L1150,606 C1060,618 960,640 880,668 C740,720 620,800 560,900 z" fill="url(#kv-road)"/>
+  <g stroke="#A8673E" stroke-width="2" fill="none" opacity="0.5">
+    <path d="M340,880 C440,792 600,716 820,660"/>
+    <path d="M470,880 C560,796 690,724 900,662"/>
+  </g>
+  <!-- stones and tufts -->
+  <g fill="#8E5E3A" opacity="0.7">
+    <ellipse cx="420" cy="812" rx="10" ry="4"/><ellipse cx="700" cy="760" rx="8" ry="3"/>
+    <ellipse cx="560" cy="860" rx="12" ry="4"/><ellipse cx="900" cy="690" rx="6" ry="2.5"/>
+  </g>
+  <g stroke="#7E7A3E" stroke-width="2.5" fill="none" stroke-linecap="round">
+    <path d="M110,760 l-6,-20 M114,760 l2,-24 M118,760 l10,-18"/>
+    <path d="M760,860 l-6,-18 M764,860 l2,-22 M768,860 l9,-16"/>
+    <path d="M1300,760 l-6,-18 M1304,760 l2,-22 M1308,760 l9,-16"/>
+    <path d="M1490,840 l-7,-22 M1494,840 l2,-26 M1498,840 l11,-20"/>
+  </g>
+
+  <!-- 5 banana plants left of the shop -->
+  <g>
+    <path d="M840,610 C838,560 842,520 846,488" stroke="#6E7C46" stroke-width="10" fill="none"/>
+    <path d="M846,492 C810,470 770,466 742,480 C774,478 806,486 844,500 z" fill="#6F8A45"/>
+    <path d="M846,490 C860,450 880,430 906,424 C888,442 872,462 852,496 z" fill="#7D9750"/>
+    <path d="M846,494 C836,456 816,432 792,420 C806,444 820,466 840,500 z" fill="#5F7A3C"/>
+    <path d="M848,500 C884,488 912,494 930,510 C904,504 878,502 850,506 z" fill="#6F8A45"/>
+  </g>
+
+  <!-- 6 the shop -->
+  <!-- shadow under eaves on ground -->
+  <path d="M880,604 L1430,604 L1520,628 L900,628 z" fill="#6E4A30" opacity="0.35"/>
+  <!-- walls -->
+  <rect x="890" y="430" width="520" height="174" fill="url(#kv-wallup)"/>
+  <rect x="890" y="528" width="520" height="76" fill="url(#kv-walllow)"/>
+  <rect x="890" y="524" width="520" height="6" fill="#3C6142"/>
+  <!-- worn patches -->
+  <g fill="#C9AE82" opacity="0.55">
+    <path d="M910,450 c20,-6 40,4 34,18 c-10,10 -30,6 -34,-18 z"/>
+    <path d="M1340,470 c16,-4 30,6 24,16 c-8,8 -22,4 -24,-16 z"/>
+  </g>
+  <g fill="#7FA77F" opacity="0.4">
+    <path d="M920,560 c14,-6 26,2 22,12 c-8,6 -20,2 -22,-12 z"/>
+    <path d="M1360,566 c12,-4 22,4 18,12 c-8,6 -16,2 -18,-12 z"/>
+  </g>
+  <!-- side shutter window -->
+  <rect x="918" y="462" width="54" height="50" fill="#7B5A3E"/>
+  <path d="M918,462 L945,462 L945,512 L918,512 z" fill="#8C6A4A"/>
+  <path d="M945,462 L972,462 L972,512 L945,512 z" fill="#6F5037"/>
+  <!-- open shop front -->
+  <rect x="1000" y="450" width="250" height="154" fill="url(#kv-inside)"/>
+  <!-- shelves inside, goods without labels -->
+  <g>
+    <rect x="1006" y="486" width="238" height="5" fill="#5A4636"/>
+    <rect x="1006" y="522" width="238" height="5" fill="#5A4636"/>
+    <g fill="#8A7A62">
+      <rect x="1014" y="468" width="18" height="18"/><rect x="1036" y="472" width="14" height="14"/>
+      <rect x="1056" y="466" width="22" height="20"/><rect x="1084" y="470" width="16" height="16"/>
+      <rect x="1190" y="468" width="20" height="18"/><rect x="1216" y="472" width="20" height="14"/>
+    </g>
+    <g fill="#A29070">
+      <rect x="1014" y="504" width="26" height="18"/><rect x="1046" y="506" width="22" height="16"/>
+      <rect x="1176" y="502" width="28" height="20"/><rect x="1210" y="506" width="26" height="16"/>
+    </g>
+    <!-- sacks of maize flour and sugar -->
+    <path d="M1012,604 c-4,-30 2,-46 22,-50 c22,-2 30,14 26,50 z" fill="#D9CBAA"/>
+    <path d="M1060,604 c-4,-26 2,-40 20,-44 c20,-2 26,12 22,44 z" fill="#CBBB96"/>
+  </g>
+  <!-- oil lamp glow inside -->
+  <circle cx="1130" cy="500" r="60" fill="url(#kv-lamp)" opacity="0.55"/>
+  <circle cx="1130" cy="498" r="5" fill="#FFE7A8"/>
+  <!-- counter -->
+  <rect x="1108" y="550" width="142" height="54" fill="#8B6340"/>
+  <rect x="1104" y="544" width="150" height="8" fill="#A47852"/>
+  <g stroke="#6F4E33" stroke-width="2"><path d="M1108,566 H1250 M1108,584 H1250"/></g>
+  <!-- a phone and a few notes on the counter -->
+  <rect x="1150" y="536" width="12" height="8" rx="2" fill="#2B2B2E"/>
+  <rect x="1170" y="538" width="22" height="6" fill="#C9C3A2"/>
+  <!-- shopkeeper behind the counter, back-lit silhouette, no face -->
+  <path d="M1196,544 c-2,-30 6,-50 22,-56 c-4,-6 -4,-18 4,-22 c10,-4 18,4 16,14 c-2,6 -6,8 -8,10 c14,8 18,26 16,54 z" fill="#2A211C"/>
+  <!-- door on the right -->
+  <rect x="1290" y="462" width="70" height="142" fill="#6C4B33"/>
+  <rect x="1296" y="468" width="58" height="130" fill="#7D593E"/>
+  <circle cx="1346" cy="536" r="3" fill="#C9A86A"/>
+  <!-- blank painted sign board -->
+  <rect x="1010" y="428" width="230" height="20" fill="#3F6E82"/>
+  <rect x="1010" y="428" width="230" height="3" fill="#5B8BA0"/>
+  <g stroke="#E9DFC6" stroke-width="2" opacity="0.35"><path d="M1030,438 H1110 M1130,438 H1220"/></g>
+  <!-- veranda posts -->
+  <rect x="988" y="420" width="10" height="184" fill="#6B4A31"/>
+  <rect x="1252" y="420" width="10" height="184" fill="#6B4A31"/>
+  <rect x="1412" y="420" width="10" height="184" fill="#5E412B"/>
+  <!-- corrugated iron roof -->
+  <path d="M876,374 L1424,374 L1452,422 L856,422 z" fill="url(#kv-roof)"/>
+  <g stroke="#6A4532" stroke-width="2" opacity="0.6">
+    <path d="M890,376 L878,420 M920,376 L910,420 M950,376 L942,420 M980,376 L974,420 M1010,376 L1006,420 M1040,376 L1038,420 M1070,376 L1070,420 M1100,376 L1102,420 M1130,376 L1134,420 M1160,376 L1166,420 M1190,376 L1198,420 M1220,376 L1230,420 M1250,376 L1262,420 M1280,376 L1294,420 M1310,376 L1326,420 M1340,376 L1358,420 M1370,376 L1390,420 M1400,376 L1422,420"/>
+  </g>
+  <g fill="#B9764A" opacity="0.45">
+    <path d="M1040,378 L1100,378 L1106,420 L1044,420 z"/>
+    <path d="M1300,378 L1340,378 L1352,420 L1312,420 z"/>
+  </g>
+  <rect x="856" y="420" width="596" height="6" fill="#5C3D2B"/>
+  <!-- eaves shadow on the wall -->
+  <rect x="890" y="426" width="520" height="22" fill="#3A2A20" opacity="0.25"/>
+  <!-- bench and a leaning bicycle -->
+  <rect x="1270" y="586" width="120" height="8" fill="#7A5638"/>
+  <rect x="1278" y="594" width="6" height="12" fill="#5E412B"/><rect x="1376" y="594" width="6" height="12" fill="#5E412B"/>
+  <g stroke="#2E2A26" stroke-width="3" fill="none">
+    <circle cx="1446" cy="590" r="20"/>
+    <circle cx="1520" cy="590" r="20"/>
+    <path d="M1446,590 L1474,562 L1508,562 L1520,590 M1474,562 L1486,590 L1446,590 M1486,590 L1508,562 M1470,556 L1480,556 M1508,562 L1504,550 L1514,548"/>
+  </g>
+  <rect x="1466" y="552" width="20" height="5" rx="2" fill="#2E2A26"/>
+  <!-- low sun washing across the wall -->
+  <path d="M0,300 L1600,520 L1600,600 L0,420 z" fill="url(#kv-ray)" opacity="0.45"/>
+
+  <!-- 7 the woman walking to the shop, seen from behind -->
+  <!-- long shadow to the right -->
+  <path d="M612,812 C700,820 820,822 900,814 C820,808 700,804 612,806 z" fill="#5E3A22" opacity="0.4" filter="url(#kv-blur2)"/>
+  <g>
+    <!-- legs -->
+    <path d="M598,812 L602,760 L612,760 L610,812 z" fill="#3A2A22"/>
+    <path d="M622,808 L626,762 L636,762 L632,808 z" fill="#33251E"/>
+    <ellipse cx="604" cy="813" rx="10" ry="4" fill="#2A1E18"/>
+    <ellipse cx="629" cy="809" rx="10" ry="4" fill="#2A1E18"/>
+    <!-- wrap skirt (kanga) -->
+    <path d="M590,668 C584,700 582,740 586,770 L650,770 C654,738 650,700 642,668 z" fill="#B5502E"/>
+    <g stroke="#E8B04A" stroke-width="3" fill="none" opacity="0.9">
+      <path d="M588,700 C606,704 626,704 646,700"/>
+      <path d="M586,740 C606,744 628,744 650,740"/>
+    </g>
+    <g fill="#2F4D6E" opacity="0.85">
+      <circle cx="600" cy="720" r="4"/><circle cx="618" cy="722" r="4"/><circle cx="636" cy="720" r="4"/>
+      <circle cx="608" cy="756" r="4"/><circle cx="628" cy="756" r="4"/>
+    </g>
+    <!-- blouse / upper body -->
+    <path d="M592,672 C588,640 594,612 606,600 L630,600 C642,612 646,640 642,672 z" fill="#E7C36A"/>
+    <path d="M630,600 C642,612 646,640 642,672 L626,672 C630,644 628,620 624,600 z" fill="#C9A452"/>
+    <!-- left arm hanging, holding a phone -->
+    <path d="M594,612 C584,634 580,660 582,690 L592,690 C592,664 596,640 602,620 z" fill="#4A3226"/>
+    <rect x="577" y="686" width="12" height="20" rx="3" fill="#1E1F22"/>
+    <rect x="579" y="689" width="8" height="8" fill="#8FC9A8" opacity="0.8"/>
+    <!-- right arm -->
+    <path d="M640,612 C650,634 652,660 648,684 L640,684 C640,662 638,640 632,622 z" fill="#3F2B21"/>
+    <!-- neck and head wrap -->
+    <rect x="610" y="584" width="14" height="18" fill="#4A3226"/>
+    <path d="M598,580 C596,556 608,540 618,540 C632,540 642,554 638,580 C628,588 608,588 598,580 z" fill="#2F4D6E"/>
+    <path d="M604,548 C616,540 630,544 636,556 C626,552 614,552 604,558 z" fill="#3F6488"/>
+  </g>
+  <!-- rim light from the low sun on her left side -->
+  <path d="M590,668 C584,700 582,740 586,770" stroke="#FFD99A" stroke-width="2" fill="none" opacity="0.7"/>
+  <path d="M598,580 C596,556 608,540 618,540" stroke="#FFD99A" stroke-width="2" fill="none" opacity="0.7"/>
+
+  <!-- 8 foreground maize, out of focus, framing the left edge -->
+  <g opacity="0.9">
+    <use href="#kv-maize" transform="translate(30,940) scale(2.4)"/>
+    <use href="#kv-maize" transform="translate(150,960) scale(2.1)"/>
+  </g>
+
+  <!-- 9 grain -->
+  <rect width="1600" height="900" filter="url(#kv-grain)" opacity="0.28"/>
+</svg>

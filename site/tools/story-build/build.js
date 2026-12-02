@@ -204,7 +204,7 @@ function build(s) {
 <main id="main">
 <article class="story" id="story-text" tabindex="-1" aria-labelledby="s-title">
 <header class="s-open">
-${cover ? '<figure class="s-cover"><img src="' + esc(cover.file) + '" alt="' + esc(cover.alt) + '" width="1600" height="900" fetchpriority="high">' + '<figcaption><span class="s-fl">插画</span>' + inline(cover.caption) + (CONFIG.illusNote[nf ? 'nf' : 'fic'] ? '<span class="s-fn">' + esc(CONFIG.illusNote[nf ? 'nf' : 'fic']) + '</span>' : '') + '</figcaption></figure>' : ''}
+${cover ? '<figure class="s-cover"><img src="' + esc(cover.file) + '" alt="' + esc(cover.alt) + '" width="1600" height="900" fetchpriority="high">' + '<figcaption><span class="s-fl">插画</span>' + inline(cover.caption) + ((cover.note || CONFIG.illusNote[nf ? 'nf' : 'fic']) ? '<span class="s-fn">' + esc(cover.note || CONFIG.illusNote[nf ? 'nf' : 'fic']) + '</span>' : '') + '</figcaption></figure>' : ''}
 <div class="s-head">
 <nav class="s-crumb" aria-label="位置"><a href="../../#stories">故事</a><span aria-hidden="true">/</span>${esc(s.label)}</nav>
 <h1 id="s-title">${esc(s.t)}</h1>
