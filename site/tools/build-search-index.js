@@ -1,6 +1,7 @@
 /* 生成站内搜索索引 assets/search-index.js（无依赖，Node 18+）。
  * 只读已发布的课程页面（site/lessons/<课号>/index.html）的读者可见正文：
- *   开场（标题、核心问题、学习目标）＋ <article> 里每一个带 id 的 <section>。
+ *   开场（标题、核心问题、学习目标）＋ <article> 里每一个带 id 的 <section>；
+ * 以及故事页（site/stories/<slug>/index.html）：标题、导语和每个带小标题的小节（图不收）。故事页有改动后同样要重新生成。
  * 不读课文原稿、核验记录、交互方案等 Markdown 文件，也不读设计样稿。
  * 课程页有改动后运行：  node site/tools/build-search-index.js
  * tests/site-search.test.js 会重新生成一遍并与磁盘上的文件逐字比较，索引过期即失败。 */
@@ -62,6 +63,25 @@ function lessonEntries(id, stageLabel) {
   return out;
 }
 
+/* 故事页（stories/<slug>/index.html）：标题与导语一条，每个带小标题的 <section> 一条；图（svg、插画说明）不收 */
+function storyEntries(st) {
+  const html = fs.readFileSync(path.join(SITE, st.href, 'index.html'), 'utf8').replace(/\r/g, '');
+  const a = html.indexOf('<div class="s-body">'), b = html.indexOf('<footer class="s-end">');
+  if (a < 0 || b < 0) throw new Error(st.id + '：故事页结构不对');
+  const body = html.slice(a, b).replace(/<figure\b[\s\S]*?<\/figure>/g, ' ');
+  const first = text((body.match(/<p>([\s\S]*?)<\/p>/) || ['', ''])[1]);
+  const out = [{ id: st.id, sec: '', kind: 'story', title: st.t, where: '故事 · ' + st.label, text: st.deck + ' ' + first, href: st.href }];
+  const re = /<section\b[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g;
+  let m;
+  while ((m = re.exec(body))) {
+    const [, sec, inner] = m;
+    const h = pick(inner, /<h2[^>]*>([\s\S]*?)<\/h2>/);
+    if (!h) continue;
+    out.push({ id: st.id, sec, kind: 'story', title: h, where: '故事 · ' + st.t, text: text(inner.replace(/<h2[^>]*>[\s\S]*?<\/h2>/, ' ')), href: st.href + '#' + sec });
+  }
+  return out;
+}
+
 function build() {
   global.window = {};
   delete require.cache[require.resolve('../assets/catalog.js')];
@@ -72,7 +92,13 @@ function build() {
   for (const l of MP.lessons.filter(x => x.readable)) {
     entries.push(...lessonEntries(l.id, '课程 · ' + l.stage.id + ' ' + l.stage.name + ' · 第 ' + Number(l.id.slice(4)) + ' 课'));
   }
-  return '/* 自动生成，请勿手改。来源：site/lessons/<课号>/index.html 的读者可见正文。\n' +
+  global.window = {};
+  delete require.cache[require.resolve('../assets/stories.js')];
+  require('../assets/stories.js');
+  const ST = global.window.MP_STORIES;
+  delete global.window;
+  for (const st of ST.list) entries.push(...storyEntries(st));
+  return '/* 自动生成，请勿手改。来源：site/lessons/<课号>/index.html 与 site/stories/<slug>/index.html 的读者可见正文。\n' +
     ' * 重新生成：node site/tools/build-search-index.js */\n' +
     'window.MP_SEARCH = ' + JSON.stringify(entries, null, 1) + ';\n';
 }

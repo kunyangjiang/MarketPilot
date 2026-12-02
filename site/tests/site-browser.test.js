@@ -133,7 +133,7 @@ const badRequests = () => {
 };
 const overflow = () => evaluate('return document.documentElement.scrollWidth - document.documentElement.clientWidth');
 const screen = () => evaluate('return [...document.querySelectorAll("[data-screen]")].filter(s=>!s.hidden).map(s=>s.dataset.screen).join(",")');
-global.window = {}; require('../assets/catalog.js'); const CAT = global.window.MP; delete global.window;
+global.window = {}; require('../assets/catalog.js'); require('../assets/stories.js'); const CAT = global.window.MP, STORIES = global.window.MP_STORIES; delete global.window;
 const SHELL_FRAGS = new Set(['home', 'courses', 'stories', 'main', 'layer-1', 'layer-2', 'layer-3', 'layer-4', ...CAT.stages.map(s => s.id), ...CAT.lessons.map(l => l.id)]);
 const STALE = /design-exploration|proto-v4|#(lesson|preview|panel|story|about|sources)$/;
 
@@ -330,11 +330,11 @@ for (const M of MOUNTS) {
       r = await evaluate(`return [...document.querySelectorAll('#s-list li')].map(li=>[li.querySelector('.ty').textContent, li.dataset.href, li.textContent])`);
       assert.ok(r[0][1] === 'lessons/S09-03/', JSON.stringify(r[0]));
       assert.ok(r.every(x => !STALE.test(x[1])));
-      // 61 课都有课程页：搜「投资」的结果全部来自课程页，不再有只按标题出现的目录条目；S11-02、S11-03 能按正文找到
+      // 61 课都有课程页：搜「投资」的结果全部来自课程页或故事页，不再有只按标题出现的目录条目；S11-02、S11-03 能按正文找到
       await load(M + '?search=' + encodeURIComponent('投资'));
       r = await evaluate(`return [...document.querySelectorAll('#s-list li')].map(li=>({ty:li.querySelector('.ty').textContent, href:li.dataset.href, cls:li.className}))`);
       assert.ok(r.length > 3, JSON.stringify(r));
-      assert.ok(r.every(x => /^(课程|小节)$/.test(x.ty) && x.cls !== 'plan' && /^lessons\/S\d\d-\d\d\//.test(x.href)), JSON.stringify(r));
+      assert.ok(r.every(x => x.cls !== 'plan' && (/^(课程|小节)$/.test(x.ty) && /^lessons\/S\d\d-\d\d\//.test(x.href) || x.ty === '故事' && /^stories\/[a-z0-9-]+\//.test(x.href))), JSON.stringify(r));
       assert.ok(['S11-02', 'S11-03'].every(id => r.some(x => x.href.startsWith('lessons/' + id + '/'))), JSON.stringify(r.map(x => x.href)));
       // 从课程页的搜索按钮进入
       await load(M + 'lessons/S09-03/');
@@ -348,19 +348,19 @@ for (const M of MOUNTS) {
       assert.ok(await evaluate('return document.getElementById("search").open'), 'Ctrl K 没有打开搜索');
     });
 
-    test(`[${tag} ${dev}] 故事：栏目开场是 Paul Strand《华尔街》宽幅照片；没有状态标签、封面、占位作品`, async () => {
+    test(`[${tag} ${dev}] 故事：栏目开场是 Paul Strand《华尔街》宽幅照片；下面列出已写好的故事；没有状态标签和占位作品`, async () => {
       await viewport(vw, vh, mob);
       await load(M + '#stories');
       assert.equal(await screen(), 'stories');
       assert.ok(await overflow() <= 0);
       const r = await evaluate(`const s=document.querySelector('[data-screen=stories]'); return {img:s.querySelectorAll('img').length, txt:s.textContent, cur:document.querySelector('.mainnav a[aria-current]').textContent, links:[...s.querySelectorAll('a')].map(a=>a.getAttribute('href'))}`);
-      assert.equal(r.img, 1);
+      assert.equal(r.img, 1 + STORIES.list.length);
       assert.ok(await evaluate(`const i=document.getElementById('s-p1'); return /Paul_Strand/.test(i.src) && i.complete && i.naturalWidth > 0`), '故事开场照片没有加载');
-      assert.match(r.txt, /以金融市场为背景的原创虚构作品/);
+      assert.match(r.txt, /真实的金融史，和以金融市场为背景的虚构故事/);
       assert.ok(!/筹备|开发中|写作中|敬请期待|即将/.test(r.txt), '故事页有状态文字');
       assert.ok(!/占位|示意|故事标题|悬疑|科幻|分钟|新栏目/.test(r.txt), '故事页有虚构的占位内容');
       assert.equal(r.cur, '故事');
-      assert.deepEqual(r.links, ['https://commons.wikimedia.org/wiki/File:Paul_Strand,_Wall_Street,_New_York_City,_1915.jpg'], '故事页只应有照片来源链接');
+      assert.deepEqual(r.links, [...STORIES.list.map(x => x.href), 'https://commons.wikimedia.org/wiki/File:Paul_Strand,_Wall_Street,_New_York_City,_1915.jpg'], '故事栏目只应有各篇故事和照片来源链接');
       if (M === '/') await shot(`site-${dev}-stories`, true);
     });
   }
@@ -379,7 +379,7 @@ for (const M of MOUNTS) {
 
   test(`[${tag}] 链接普查：首页、目录、故事、各课里的所有站内链接都能打开，锚点都存在，没有指向样稿的旧链接`, async () => {
     await viewport(1280, 900, false);
-    const pages = [M, M + 'lessons/S01-01/', M + 'lessons/S01-02/', M + 'lessons/S01-03/', M + 'lessons/S01-04/', M + 'lessons/S01-05/', M + 'lessons/S01-06/', M + 'lessons/S02-01/', M + 'lessons/S02-02/', M + 'lessons/S02-03/', M + 'lessons/S02-04/', M + 'lessons/S02-05/', M + 'lessons/S03-01/', M + 'lessons/S03-02/', M + 'lessons/S03-03/', M + 'lessons/S03-04/', M + 'lessons/S03-05/', M + 'lessons/S03-06/', M + 'lessons/S03-07/', M + 'lessons/S04-01/', M + 'lessons/S04-02/', M + 'lessons/S04-03/', M + 'lessons/S04-04/', M + 'lessons/S04-05/', M + 'lessons/S04-06/', M + 'lessons/S05-01/', M + 'lessons/S05-02/', M + 'lessons/S05-03/', M + 'lessons/S05-04/', M + 'lessons/S06-01/', M + 'lessons/S06-02/', M + 'lessons/S06-03/', M + 'lessons/S06-04/', M + 'lessons/S07-01/', M + 'lessons/S07-02/', M + 'lessons/S07-03/', M + 'lessons/S07-04/', M + 'lessons/S07-05/', M + 'lessons/S08-01/', M + 'lessons/S08-02/', M + 'lessons/S08-03/', M + 'lessons/S08-04/', M + 'lessons/S08-05/', M + 'lessons/S09-01/', M + 'lessons/S09-02/', M + 'lessons/S09-03/', M + 'lessons/S09-04/', M + 'lessons/S09-05/', M + 'lessons/S09-06/', M + 'lessons/S09-07/', M + 'lessons/S09-08/', M + 'lessons/S10-01/', M + 'lessons/S10-02/', M + 'lessons/S10-03/', M + 'lessons/S10-04/', M + 'lessons/S10-05/', M + 'lessons/S10-06/', M + 'lessons/S10-07/', M + 'lessons/S11-01/', M + 'lessons/S11-02/', M + 'lessons/S11-03/', M + 'lessons/S11-04/'];
+    const pages = [M, M + 'lessons/S01-01/', M + 'lessons/S01-02/', M + 'lessons/S01-03/', M + 'lessons/S01-04/', M + 'lessons/S01-05/', M + 'lessons/S01-06/', M + 'lessons/S02-01/', M + 'lessons/S02-02/', M + 'lessons/S02-03/', M + 'lessons/S02-04/', M + 'lessons/S02-05/', M + 'lessons/S03-01/', M + 'lessons/S03-02/', M + 'lessons/S03-03/', M + 'lessons/S03-04/', M + 'lessons/S03-05/', M + 'lessons/S03-06/', M + 'lessons/S03-07/', M + 'lessons/S04-01/', M + 'lessons/S04-02/', M + 'lessons/S04-03/', M + 'lessons/S04-04/', M + 'lessons/S04-05/', M + 'lessons/S04-06/', M + 'lessons/S05-01/', M + 'lessons/S05-02/', M + 'lessons/S05-03/', M + 'lessons/S05-04/', M + 'lessons/S06-01/', M + 'lessons/S06-02/', M + 'lessons/S06-03/', M + 'lessons/S06-04/', M + 'lessons/S07-01/', M + 'lessons/S07-02/', M + 'lessons/S07-03/', M + 'lessons/S07-04/', M + 'lessons/S07-05/', M + 'lessons/S08-01/', M + 'lessons/S08-02/', M + 'lessons/S08-03/', M + 'lessons/S08-04/', M + 'lessons/S08-05/', M + 'lessons/S09-01/', M + 'lessons/S09-02/', M + 'lessons/S09-03/', M + 'lessons/S09-04/', M + 'lessons/S09-05/', M + 'lessons/S09-06/', M + 'lessons/S09-07/', M + 'lessons/S09-08/', M + 'lessons/S10-01/', M + 'lessons/S10-02/', M + 'lessons/S10-03/', M + 'lessons/S10-04/', M + 'lessons/S10-05/', M + 'lessons/S10-06/', M + 'lessons/S10-07/', M + 'lessons/S11-01/', M + 'lessons/S11-02/', M + 'lessons/S11-03/', M + 'lessons/S11-04/', ...STORIES.list.map(x => M + x.href)];
     const seen = new Map();
     for (const pg of pages) {
       await load(pg);

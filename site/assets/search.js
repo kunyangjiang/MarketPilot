@@ -9,7 +9,7 @@
   const MP = window.MP;
   const $ = id => document.getElementById(id);
   const IDX = [];
-  (window.MP_SEARCH || []).forEach(e => IDX.push({ type: 'c', ty: e.sec ? '小节' : '课程', title: e.title, where: e.where, text: e.text, href: e.href }));
+  (window.MP_SEARCH || []).forEach(e => IDX.push({ type: 'c', ty: e.kind === 'story' ? '故事' : e.sec ? '小节' : '课程', title: e.title, where: e.where, text: e.text, href: e.href }));
   MP.lessons.filter(l => !l.readable).forEach(l => IDX.push({
     type: 'p', ty: '目录', title: l.id + ' ' + l.t,
     where: l.stage.id + ' ' + l.stage.name,

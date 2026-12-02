@@ -73,6 +73,8 @@
 | `lessons/S11-03/` | S11-03 如何区分真正的投资能力、市场风险暴露和运气？ |
 | `lessons/S11-04/` | S11-04 面对一次真实的市场冲击，你应该如何拆解整个金融故事？ |
 
+| `stories/fresno-1958/`、`stories/shenzhen-1992/`、`stories/asia-1997/`、`stories/he-was-right/` | 四篇故事（纪实三篇、虚构一篇） |
+
 课程页的面包屑回到 `../../#层级` 和 `../../#阶段`。从目录打开一课时，地址会先换成该课所在的阶段，所以按浏览器的"返回"会回到这个阶段。
 
 ## 课程页
@@ -94,9 +96,24 @@ S01-01 至 S01-06、S02-01、S02-03 至 S11-04 的页面由课文稿生成，不
 
 课文标题前的课号和标题里的英文直引号，组装工具会自动处理（课号去掉，引号换成「」）。
 
+## 故事
+
+故事栏目的目录在 `assets/stories.js`（顺序、标题、导语、类型、地址）。`index.html#stories` 按「纪实」「虚构」两组列出；故事页的「下一篇」、搜索索引和发布目录都从这里读。
+
+故事页由 `tools/story-build/build.js` 生成，不要直接改 `index.html`。生成时读三样东西：定稿正文 `stories/<编号>/<编号> 正文.md`（仓库根目录下，只读不改），插画与图解清单 `site/stories/<slug>/figures.json`，以及 `tools/story-build/config.js`（资料图片和正文里排成「文件」样式的段落）。插画是本站绘制的 SVG，用 `<img>` 引用；图解的 SVG 会内联进页面，好让页面字体生效，窄屏换成 `-m.svg` 版本。资料图片只放权利已核实的，热链 Commons，登记在 `docs/照片来源与权利记录.md`「故事」一节。数据图由 `stories/<编号>/<编号> 图表生成.js` 从数据文件生成。
+
+改了正文、图或配置之后：
+
+```bash
+node site/tools/story-build/build.js
+node site/tools/build-search-index.js
+```
+
+版式在 `assets/story.css`（单栏、衬线正文、整幅插画，和课程页不同），阅读进度线在 `assets/story.js`。`tests/stories.test.js` 检查页面是否最新、正文是否一字不差、类型和虚构声明、图的替代文字与来源，并在真实浏览器里测栏目页、四篇故事的桌面和手机版式、键盘和「下一篇」、搜索。
+
 ## 搜索索引
 
-`assets/search-index.js` 由 `tools/build-search-index.js` 生成。生成脚本只读正式课程页的读者可见正文：开场的标题、核心问题和学习目标，以及 `<article>` 里每个带 id 的小节。以下内容不收：带 `hidden` 属性的元素（小题的提示与答案、沙盘的揭晓，免得搜索摘要提前透露答案）、只在「自由实验」模式出现的 `free-only` 控件、`<noscript>`、图的表格视图（`details.tbl`，只有数字）。它不读课文原稿、核验记录或设计样稿。
+`assets/search-index.js` 由 `tools/build-search-index.js` 生成。生成脚本只读正式课程页和故事页的读者可见正文（故事只收标题、导语和各小节正文）。课程页收的是：开场的标题、核心问题和学习目标，以及 `<article>` 里每个带 id 的小节。以下内容不收：带 `hidden` 属性的元素（小题的提示与答案、沙盘的揭晓，免得搜索摘要提前透露答案）、只在「自由实验」模式出现的 `free-only` 控件、`<noscript>`、图的表格视图（`details.tbl`，只有数字）。它不读课文原稿、核验记录或设计样稿。
 
 **课程页改动后必须重新生成。** `tests/site-search.test.js` 会把索引和课程页对比，索引过期测试就会失败。
 
@@ -141,6 +158,8 @@ node --test "site/tests/*.test.js" "lessons/S09-03/preflight/*.test.js"
 | `tests/engine.test.js`、`content-fidelity.test.js`、`browser.test.js` | S02-02 |
 | `tests/s02-batch01-*.test.js` | S02-01、S02-03、S02-04（内容与数字；真实浏览器中的交互、键盘、减少动态效果、打印、手机） |
 | `tests/lessons-s0205-s1104-browser.test.js` | S02-05 至 S11-04（真实浏览器，桌面 1280 与手机 390：无报错、无横向滚动、图都在、分步图走完并重来、小题提示与答案、减少动态效果） |
+| `tests/stories.test.js` | 故事：页面由定稿正文生成且最新、正文一字不差、类型与虚构声明、图的替代文字和资料图片来源；真实浏览器里的栏目页、桌面与手机版式、键盘、「下一篇」、搜索 |
+| `tests/bubble-lab.test.js` | 泡沫实验室 |
 | `tests/s0903-*.test.js`、`lessons/S09-03/preflight/*.test.js` | S09-03（含时间线来源代号与图中来源的对照） |
 
 截图写到 `shots/`。
@@ -154,12 +173,15 @@ node --test "site/tests/*.test.js" "lessons/S09-03/preflight/*.test.js"
 | `assets/shell.css` | 首页、目录、故事、搜索的样式，搬自统一样稿 |
 | `assets/catalog.js` | 61 课目录数据和已写好的课的清单 |
 | `assets/photos.js` | 外壳用到的 9 张照片及其来源 |
+| `assets/stories.js`、`assets/story.css`、`assets/story.js` | 故事目录、故事页版式、阅读进度线 |
+| `stories/<slug>/` | 故事页（生成）、插画与图解 |
 | `404.html` | 找不到页面时显示 |
 | `assets/search-index.js` | 搜索索引（自动生成） |
 | `assets/shell.js`、`assets/search.js`、`assets/totop.js` | 路由与渲染、搜索、回到顶部 |
 | `tools/build-search-index.js` | 生成搜索索引 |
 | `tools/build-dist.js` | 生成发布目录 |
 | `tools/lesson-build/` | 由课文稿生成除 S02-02 以外各课的课程页 |
+| `tools/story-build/` | 由定稿正文生成故事页 |
 | `engine/`、`lessons/` | 各课页面；`engine/` 是 S02-02 的撮合引擎（S02-03 也调用它） |
 | `tests/`、`tools/`、`shots/` | 开发用，**不应发布** |
 

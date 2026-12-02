@@ -1,0 +1,264 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="ct-wall" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F2E2C0"/>
+      <stop offset="0.5" stop-color="#E4D3B2"/>
+      <stop offset="1" stop-color="#C9BBA0"/>
+    </linearGradient>
+    <linearGradient id="ct-window" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF7E2"/>
+      <stop offset="1" stop-color="#F8E2AE"/>
+    </linearGradient>
+    <linearGradient id="ct-top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D9D2BE"/>
+      <stop offset="1" stop-color="#EFE7D2"/>
+    </linearGradient>
+    <linearGradient id="ct-front" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9CC2AE"/>
+      <stop offset="1" stop-color="#7EA592"/>
+    </linearGradient>
+    <linearGradient id="ct-beam" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF1C4" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#FFF1C4" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ct-chrome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F4F2EC"/>
+      <stop offset="0.5" stop-color="#A9ADB2"/>
+      <stop offset="1" stop-color="#D8DADB"/>
+    </linearGradient>
+    <linearGradient id="ct-metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6B6F74"/>
+      <stop offset="1" stop-color="#43464B"/>
+    </linearGradient>
+    <radialGradient id="ct-spot" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFF0C2" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#FFF0C2" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="ct-blur6" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="ct-blur2"><feGaussianBlur stdDeviation="2"/></filter>
+    <filter id="ct-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.07  0 0 0 0 0.09  0 0 0 0 0.15  0 0 0 1.4 -0.45"/>
+    </filter>
+  </defs>
+
+  <!-- 1 back wall -->
+  <rect width="1600" height="900" fill="url(#ct-wall)"/>
+
+  <!-- 2 shop window with venetian blinds (left) -->
+  <rect x="30" y="40" width="360" height="430" fill="#A98F6E"/>
+  <rect x="44" y="54" width="332" height="416" fill="url(#ct-window)"/>
+  <!-- hazy street beyond: far awning and palm, very pale -->
+  <g opacity="0.35">
+    <path d="M44,330 L376,320 L376,470 L44,470 z" fill="#D8C49A"/>
+    <path d="M250,330 C252,260 248,200 254,150" stroke="#B9AE8A" stroke-width="5" fill="none"/>
+    <path d="M254,152 c-24,4 -40,14 -46,26 c18,-8 32,-10 46,-10 c-12,10 -20,22 -22,34 c10,-14 20,-22 26,-24 c10,10 20,20 22,34 c2,-16 -6,-28 -16,-36 c16,0 30,6 40,14 c-6,-16 -24,-26 -46,-26 z" fill="#B9AE8A"/>
+  </g>
+  <!-- blind slats -->
+  <g fill="#E9D7B4">
+    <rect x="44" y="54" width="332" height="9"/><rect x="44" y="80" width="332" height="9"/>
+    <rect x="44" y="106" width="332" height="9"/><rect x="44" y="132" width="332" height="9"/>
+    <rect x="44" y="158" width="332" height="9"/><rect x="44" y="184" width="332" height="9"/>
+  </g>
+  <g fill="#CDB993">
+    <rect x="44" y="62" width="332" height="2"/><rect x="44" y="88" width="332" height="2"/>
+    <rect x="44" y="114" width="332" height="2"/><rect x="44" y="140" width="332" height="2"/>
+    <rect x="44" y="166" width="332" height="2"/><rect x="44" y="192" width="332" height="2"/>
+  </g>
+  <rect x="200" y="40" width="20" height="430" fill="#A98F6E"/>
+  <!-- window glow bleeding onto wall -->
+  <rect x="20" y="30" width="380" height="450" fill="#FFF1C8" opacity="0.45" filter="url(#ct-blur6)"/>
+
+  <!-- 3 shelves on the right wall -->
+  <g>
+    <rect x="1000" y="70" width="600" height="14" fill="#9C8466"/>
+    <rect x="1000" y="84" width="600" height="5" fill="#6F5C47"/>
+    <rect x="1000" y="220" width="600" height="14" fill="#9C8466"/>
+    <rect x="1000" y="234" width="600" height="5" fill="#6F5C47"/>
+    <rect x="1000" y="370" width="600" height="14" fill="#9C8466"/>
+    <rect x="1000" y="384" width="600" height="5" fill="#6F5C47"/>
+  </g>
+  <!-- goods: plain boxes, tins and jars, no labels -->
+  <g opacity="0.85">
+    <rect x="1020" y="12" width="70" height="58" fill="#D8A48E"/><rect x="1068" y="12" width="22" height="58" fill="#B9877A"/>
+    <rect x="1100" y="26" width="56" height="44" fill="#BFD6C8"/><rect x="1138" y="26" width="18" height="44" fill="#9DB8A8"/>
+    <rect x="1170" y="18" width="80" height="52" fill="#EFE3C6"/><rect x="1226" y="18" width="24" height="52" fill="#CDBE9F"/>
+    <rect x="1270" y="30" width="50" height="40" fill="#C9B47E"/>
+    <rect x="1340" y="14" width="74" height="56" fill="#D8A48E"/><rect x="1390" y="14" width="24" height="56" fill="#B9877A"/>
+    <rect x="1430" y="28" width="60" height="42" fill="#BFD6C8"/>
+    <rect x="1510" y="20" width="80" height="50" fill="#EFE3C6"/>
+    <rect x="1020" y="160" width="40" height="60" rx="6" fill="#B8C3C2"/><rect x="1066" y="160" width="40" height="60" rx="6" fill="#B8C3C2"/><rect x="1112" y="160" width="40" height="60" rx="6" fill="#B8C3C2"/>
+    <rect x="1170" y="150" width="90" height="70" fill="#E8B9A2"/><rect x="1236" y="150" width="24" height="70" fill="#C99A84"/>
+    <rect x="1280" y="172" width="66" height="48" fill="#EFE3C6"/>
+    <rect x="1360" y="156" width="54" height="64" fill="#A9C9B6"/>
+    <rect x="1430" y="166" width="40" height="54" rx="8" fill="#D9C28C"/><rect x="1476" y="166" width="40" height="54" rx="8" fill="#D9C28C"/>
+    <rect x="1530" y="150" width="70" height="70" fill="#D8A48E"/>
+    <rect x="1020" y="306" width="96" height="64" fill="#EFE3C6"/>
+    <rect x="1130" y="316" width="60" height="54" fill="#BFD6C8"/>
+    <rect x="1440" y="300" width="80" height="70" fill="#E8B9A2"/>
+    <rect x="1530" y="316" width="60" height="54" fill="#C9B47E"/>
+  </g>
+  <!-- shelf haze: push back -->
+  <rect x="1000" y="0" width="600" height="400" fill="#E9DDC4" opacity="0.35"/>
+
+  <!-- 4 onlookers at the end of the counter: soft silhouettes, leaning in -->
+  <g filter="url(#ct-blur2)">
+    <!-- man with hat -->
+    <path d="M1380,560 L1384,330 C1386,300 1404,282 1430,280 L1470,282 C1494,286 1506,304 1506,330 L1510,560 z" fill="#6E6A6C"/>
+    <path d="M1420,284 C1418,262 1424,244 1442,240 C1460,240 1470,256 1468,282 z" fill="#6E6A6C"/>
+    <path d="M1412,248 C1420,236 1468,234 1478,246 L1470,228 C1462,216 1428,216 1420,228 z" fill="#5A5658"/>
+    <path d="M1404,250 L1488,246 L1486,252 L1406,256 z" fill="#5A5658"/>
+    <path d="M1384,330 C1386,300 1404,282 1430,280 L1428,560 L1380,560 z" fill="#8B8077"/>
+    <!-- woman, a little nearer, head tilted toward the counter -->
+    <path d="M1490,560 L1500,360 C1504,330 1526,316 1552,318 C1580,320 1598,340 1600,370 L1600,560 z" fill="#86757A"/>
+    <ellipse cx="1544" cy="290" rx="24" ry="28" transform="rotate(-14 1544 290)" fill="#6B5A5C"/>
+    <path d="M1500,360 C1504,330 1526,316 1552,318 L1540,560 L1490,560 z" fill="#A18E86"/>
+  </g>
+  <!-- rim light from the window on the onlookers -->
+  <g fill="#FCE6B4" opacity="0.6">
+    <path d="M1384,332 C1386,302 1404,284 1428,282 L1426,288 C1406,292 1392,306 1390,332 z"/>
+    <path d="M1500,362 C1504,332 1526,318 1550,320 L1548,326 C1528,328 1510,340 1506,362 z"/>
+  </g>
+
+  <!-- 5 shop assistant: torso behind the counter, head out of frame -->
+  <g>
+    <!-- vest/shirt torso -->
+    <path d="M610,-10 L990,-10 C1000,120 1004,300 998,480 L602,480 C596,300 600,120 610,-10 z" fill="#F4EEE2"/>
+    <!-- vest -->
+    <path d="M660,-10 L800,140 L940,-10 C956,150 962,320 958,480 L642,480 C638,320 644,150 660,-10 z" fill="#7F8D96"/>
+    <path d="M800,140 L940,-10 C956,150 962,320 958,480 L800,480 z" fill="#66737C"/>
+    <g fill="#D9D6CE"><circle cx="800" cy="210" r="5"/><circle cx="800" cy="290" r="5"/><circle cx="800" cy="370" r="5"/></g>
+    <!-- shadow side of shirt -->
+    <path d="M940,-10 L990,-10 C1000,120 1004,300 998,480 L958,480 C962,320 956,150 940,-10 z" fill="#D2CBBE"/>
+    <!-- right arm (viewer's left): rolled sleeve down to the imprinter handle -->
+    <path d="M606,20 C578,120 562,240 558,358 L622,356 C612,250 626,150 652,70 z" fill="#F4EEE2"/>
+    <path d="M556,360 L622,356 L626,388 L554,392 z" fill="#E6DFD0"/>
+    <!-- left arm (viewer's right), resting toward the till -->
+    <path d="M994,20 C1020,130 1030,250 1030,350 L968,346 C978,250 972,150 950,80 z" fill="#D2CBBE"/>
+    <path d="M968,346 L1030,350 L1028,380 L966,378 z" fill="#C4BCAE"/>
+  </g>
+  <!-- warm light on the left of the clerk -->
+  <path d="M610,-10 L624,-10 C616,120 612,300 616,480 L602,480 C596,300 600,120 610,-10 z" fill="#FFF0C8" opacity="0.75"/>
+
+  <!-- 6 counter top -->
+  <path d="M0,470 L1600,470 L1600,790 L0,790 z" fill="url(#ct-top)"/>
+  <rect x="0" y="470" width="1600" height="6" fill="#BFB59E"/>
+  <!-- sunbeams falling on the counter through the blinds -->
+  <g filter="url(#ct-blur6)">
+    <path d="M60,476 L330,476 L760,790 L300,790 z" fill="url(#ct-beam)"/>
+    <path d="M330,476 L380,476 L860,790 L780,790 z" fill="#FFF1C4" opacity="0.18"/>
+  </g>
+  <ellipse cx="470" cy="716" rx="230" ry="70" fill="url(#ct-spot)"/>
+  <!-- counter front: mint panel with chrome trim -->
+  <rect x="0" y="790" width="1600" height="12" fill="url(#ct-chrome)"/>
+  <rect x="0" y="802" width="1600" height="98" fill="url(#ct-front)"/>
+  <g stroke="#8DB4A0" stroke-width="2"><line x1="0" y1="840" x2="1600" y2="840"/><line x1="0" y1="846" x2="1600" y2="846"/></g>
+
+  <!-- 7 the till (generic 1950s cash register, no lettering) -->
+  <g>
+    <ellipse cx="1210" cy="602" rx="170" ry="16" fill="#8A8068" opacity="0.35"/>
+    <!-- drawer base -->
+    <path d="M1050,520 L1370,520 L1380,600 L1040,600 z" fill="#E6DCC6"/>
+    <path d="M1300,520 L1370,520 L1380,600 L1310,600 z" fill="#BDB29C"/>
+    <rect x="1040" y="596" width="340" height="8" fill="#A99E88"/>
+    <rect x="1150" y="556" width="90" height="10" rx="4" fill="url(#ct-chrome)"/>
+    <!-- sloping keyboard body -->
+    <path d="M1080,380 L1340,380 L1368,520 L1052,520 z" fill="#EFE6D2"/>
+    <path d="M1290,380 L1340,380 L1368,520 L1306,520 z" fill="#C8BDA6"/>
+    <!-- keys: rows of round keys -->
+    <g fill="#5B5F66">
+      <circle cx="1100" cy="406" r="9"/><circle cx="1128" cy="406" r="9"/><circle cx="1156" cy="406" r="9"/><circle cx="1184" cy="406" r="9"/><circle cx="1212" cy="406" r="9"/><circle cx="1240" cy="406" r="9"/><circle cx="1268" cy="406" r="9"/>
+      <circle cx="1096" cy="436" r="10"/><circle cx="1126" cy="436" r="10"/><circle cx="1156" cy="436" r="10"/><circle cx="1186" cy="436" r="10"/><circle cx="1216" cy="436" r="10"/><circle cx="1246" cy="436" r="10"/><circle cx="1276" cy="436" r="10"/>
+      <circle cx="1092" cy="468" r="10"/><circle cx="1124" cy="468" r="10"/><circle cx="1156" cy="468" r="10"/><circle cx="1188" cy="468" r="10"/><circle cx="1220" cy="468" r="10"/><circle cx="1252" cy="468" r="10"/><circle cx="1284" cy="468" r="10"/>
+      <circle cx="1088" cy="500" r="11"/><circle cx="1122" cy="500" r="11"/><circle cx="1156" cy="500" r="11"/><circle cx="1190" cy="500" r="11"/><circle cx="1224" cy="500" r="11"/><circle cx="1258" cy="500" r="11"/><circle cx="1292" cy="500" r="11"/>
+    </g>
+    <g fill="#F4F0E6" opacity="0.7">
+      <circle cx="1097" cy="403" r="3"/><circle cx="1125" cy="403" r="3"/><circle cx="1153" cy="403" r="3"/><circle cx="1093" cy="433" r="3"/><circle cx="1123" cy="433" r="3"/><circle cx="1089" cy="465" r="3"/><circle cx="1085" cy="497" r="3"/>
+    </g>
+    <!-- crank on the side -->
+    <path d="M1368,470 L1404,462 L1408,474 L1372,482 z" fill="url(#ct-chrome)"/>
+    <circle cx="1408" cy="468" r="9" fill="#2E3034"/>
+    <!-- top housing with display window and pop-up flags -->
+    <path d="M1100,300 L1320,300 L1340,380 L1080,380 z" fill="#E6DCC6"/>
+    <path d="M1280,300 L1320,300 L1340,380 L1296,380 z" fill="#BDB29C"/>
+    <rect x="1130" y="316" width="150" height="40" rx="4" fill="#3E4247"/>
+    <g fill="#EDE6D4"><rect x="1144" y="296" width="26" height="22"/><rect x="1200" y="300" width="26" height="18"/></g>
+    <path d="M1100,300 C1120,286 1300,286 1320,300 z" fill="url(#ct-chrome)"/>
+  </g>
+
+  <!-- clerk's forearms, resting over the counter -->
+    <path d="M560,390 C566,440 590,500 636,540 L668,516 C640,480 620,430 618,388 z" fill="#D8B597"/>
+    <path d="M618,388 C620,430 640,480 668,516 L656,528 C628,490 612,440 610,390 z" fill="#B48F72"/>
+    <path d="M968,378 L1028,380 C1030,420 1028,460 1022,494 L984,494 C980,456 972,414 968,378 z" fill="#B48F72"/>
+    <path d="M968,378 L984,378 C990,420 996,460 1000,494 L984,494 C980,456 972,414 968,378 z" fill="#C9A487"/>
+    <path d="M978,490 C990,480 1020,482 1030,494 C1034,506 1024,516 1010,516 L990,516 C976,514 970,502 978,490 z" fill="#B48F72"/>
+  <!-- 8 imprinter on the counter -->
+  <g>
+    <ellipse cx="760" cy="676" rx="210" ry="18" fill="#7D7461" opacity="0.4"/>
+    <!-- base plate -->
+    <path d="M560,600 C560,588 570,580 584,580 L934,580 C948,580 958,588 958,600 L962,660 C962,670 954,676 942,676 L578,676 C566,676 558,670 558,660 z" fill="url(#ct-metal)"/>
+    <path d="M558,656 L962,656 L962,660 C962,670 954,676 942,676 L578,676 C566,676 558,670 558,660 z" fill="#2E3034"/>
+    <!-- bed -->
+    <rect x="600" y="592" width="320" height="56" rx="4" fill="#8E9297"/>
+    <!-- sales slip set on the bed: blank, faint rules only -->
+    <rect x="620" y="596" width="282" height="50" fill="#FBF8EF"/>
+    <rect x="620" y="596" width="282" height="8" fill="#E6E1D3"/>
+    <g stroke="#D9D6CE" stroke-width="1.2">
+      <line x1="632" y1="614" x2="890" y2="614"/>
+      <line x1="632" y1="624" x2="890" y2="624"/>
+      <line x1="632" y1="634" x2="890" y2="634"/>
+      <line x1="760" y1="608" x2="760" y2="642"/>
+    </g>
+    <!-- rails -->
+    <rect x="574" y="584" width="372" height="7" rx="3" fill="url(#ct-chrome)"/>
+    <rect x="574" y="649" width="372" height="7" rx="3" fill="url(#ct-chrome)"/>
+    <!-- roller carriage, pulled to the left -->
+    <rect x="636" y="578" width="30" height="84" rx="6" fill="url(#ct-chrome)"/>
+    <rect x="636" y="578" width="10" height="84" rx="4" fill="#FFFFFF" opacity="0.6"/>
+    <!-- handle -->
+    <path d="M646,582 L652,546 L664,546 L660,582 z" fill="#2E3034"/>
+    <rect x="636" y="530" width="44" height="20" rx="9" fill="#24262A"/>
+    <!-- sun glint on base -->
+    <path d="M584,582 L700,582" stroke="#FFF6DC" stroke-width="2" opacity="0.8"/>
+  </g>
+  <!-- clerk's hand closing on the handle -->
+  <path d="M630,520 C646,508 672,510 684,524 C690,534 684,546 672,548 L640,548 C626,546 620,532 630,520 z" fill="#D8B597"/>
+  <path d="M640,548 L672,548 C684,546 690,534 684,524 C686,540 676,552 660,552 z" fill="#B48F72"/>
+
+  <!-- 9 the card on the counter, in the patch of sun: blank plastic with embossed digits only -->
+  <g transform="rotate(-7 470 720)">
+    <rect x="398" y="682" width="152" height="86" rx="7" fill="#7A715D" opacity="0.35" transform="translate(6 7)"/>
+    <rect x="398" y="682" width="152" height="86" rx="7" fill="#F6F0E0"/>
+    <rect x="398" y="682" width="152" height="86" rx="7" fill="none" stroke="#D8CFB8" stroke-width="1.5"/>
+    <!-- embossed number row: raised bumps with light top, dark bottom -->
+    <g fill="#CFC5AC">
+      <rect x="414" y="728" width="5" height="9" rx="1.5"/><rect x="423" y="728" width="5" height="9" rx="1.5"/><rect x="432" y="728" width="5" height="9" rx="1.5"/><rect x="441" y="728" width="5" height="9" rx="1.5"/>
+      <rect x="456" y="728" width="5" height="9" rx="1.5"/><rect x="465" y="728" width="5" height="9" rx="1.5"/><rect x="474" y="728" width="5" height="9" rx="1.5"/>
+      <rect x="489" y="728" width="5" height="9" rx="1.5"/><rect x="498" y="728" width="5" height="9" rx="1.5"/><rect x="507" y="728" width="5" height="9" rx="1.5"/><rect x="516" y="728" width="5" height="9" rx="1.5"/>
+      <rect x="414" y="746" width="4" height="7" rx="1.5"/><rect x="421" y="746" width="4" height="7" rx="1.5"/><rect x="428" y="746" width="4" height="7" rx="1.5"/><rect x="435" y="746" width="4" height="7" rx="1.5"/><rect x="442" y="746" width="4" height="7" rx="1.5"/>
+      <rect x="452" y="746" width="4" height="7" rx="1.5"/><rect x="459" y="746" width="4" height="7" rx="1.5"/><rect x="466" y="746" width="4" height="7" rx="1.5"/><rect x="473" y="746" width="4" height="7" rx="1.5"/><rect x="480" y="746" width="4" height="7" rx="1.5"/><rect x="487" y="746" width="4" height="7" rx="1.5"/>
+    </g>
+    <g fill="#FFFFFF">
+      <rect x="414" y="728" width="5" height="3" rx="1.5"/><rect x="423" y="728" width="5" height="3" rx="1.5"/><rect x="432" y="728" width="5" height="3" rx="1.5"/><rect x="441" y="728" width="5" height="3" rx="1.5"/>
+      <rect x="456" y="728" width="5" height="3" rx="1.5"/><rect x="465" y="728" width="5" height="3" rx="1.5"/><rect x="474" y="728" width="5" height="3" rx="1.5"/>
+      <rect x="489" y="728" width="5" height="3" rx="1.5"/><rect x="498" y="728" width="5" height="3" rx="1.5"/><rect x="507" y="728" width="5" height="3" rx="1.5"/><rect x="516" y="728" width="5" height="3" rx="1.5"/>
+    </g>
+    <!-- sheen across the plastic -->
+    <path d="M398,700 L440,682 L470,682 L398,716 z" fill="#FFFFFF" opacity="0.55"/>
+  </g>
+
+  <!-- 10 customer's hand entering from the lower left, fingertips on the card -->
+  <g>
+    <!-- sleeve: salmon cardigan with cream cuff -->
+    <path d="M120,900 C170,850 250,800 330,762 L362,800 C290,840 230,880 200,900 z" fill="#E3A58E"/>
+    <path d="M200,900 C230,880 290,840 362,800 L350,786 C280,824 220,868 186,900 z" fill="#C88A75"/>
+    <path d="M326,758 L346,750 L374,790 L358,800 z" fill="#F3E7CE"/>
+    <!-- hand -->
+    <path d="M346,752 C366,738 392,728 414,726 C426,726 430,734 422,740 L404,748 C418,746 430,752 426,760 C420,770 398,782 378,790 L362,798 z" fill="#E2BFA0"/>
+    <path d="M362,798 L378,790 C398,782 420,770 426,760 C420,776 396,790 370,800 z" fill="#BF9878"/>
+  </g>
+
+  <!-- warm global wash, grain -->
+  <rect width="1600" height="900" fill="#FFD89A" opacity="0.05"/>
+  <rect width="1600" height="900" filter="url(#ct-grain)" opacity="0.06"/>
+</svg>

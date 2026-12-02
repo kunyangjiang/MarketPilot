@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 990" role="img">
+<path d="M52 56V852" stroke="#4B33C9" stroke-width="3.5"/>
+<path d="M43 210.5L52 220.5L61 210.5" fill="none" stroke="#4B33C9" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M43 461L52 471L61 461" fill="none" stroke="#4B33C9" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M43 642.5L52 652.5L61 642.5" fill="none" stroke="#4B33C9" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M43 790L52 800L61 790" fill="none" stroke="#4B33C9" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="52" cy="56" r="17" fill="#ffffff" stroke="#111827" stroke-width="3"/>
+<text x="52" y="64" text-anchor="middle" font-size="22" font-weight="700" fill="#111827">1</text>
+<text x="96" y="66" font-size="28" font-weight="700" fill="#111827">凭身份证买表</text>
+<text x="96" y="104" font-size="23" fill="#5F6878">每张 100 元，一张身份证买</text>
+<text x="96" y="137" font-size="23" fill="#5F6878">一张，一人最多 10 张</text>
+<text x="114" y="176" font-size="22" fill="#5F6878"><tspan font-weight="700" fill="#B4532A">8 月 9 日</tspan>：全市开始卖表</text>
+<path d="M98 152V185" stroke="#B4532A" stroke-width="3"/>
+<text x="114" y="213" font-size="22" fill="#5F6878"><tspan font-weight="700" fill="#B4532A">8 月 10 日夜</tspan>：增发兑换券</text>
+<text x="114" y="244" font-size="22" fill="#5F6878">一张换 10 张表</text>
+<path d="M98 189V253" stroke="#B4532A" stroke-width="3"/>
+<circle cx="52" cy="325" r="17" fill="#D4FF3A" stroke="#111827" stroke-width="3"/>
+<text x="52" y="333" text-anchor="middle" font-size="22" font-weight="700" fill="#111827">2</text>
+<text x="96" y="335" font-size="28" font-weight="700" fill="#111827">填好表，交回去</text>
+<text x="96" y="373" font-size="23" fill="#5F6878">截止之前交回，交回的表</text>
+<text x="96" y="406" font-size="23" fill="#5F6878">才能参加抽签</text>
+<text x="114" y="445" font-size="22" fill="#5F6878"><tspan font-weight="700" fill="#B4532A">8 月 10 日下午</tspan>：收表截止推迟</text>
+<text x="114" y="476" font-size="22" fill="#5F6878">到次日上午 11 点</text>
+<path d="M98 421V485" stroke="#B4532A" stroke-width="3"/>
+<circle cx="52" cy="557" r="17" fill="#ffffff" stroke="#111827" stroke-width="3"/>
+<text x="52" y="565" text-anchor="middle" font-size="22" font-weight="700" fill="#111827">3</text>
+<text x="96" y="567" font-size="28" font-weight="700" fill="#111827">电脑抽签</text>
+<text x="96" y="605" font-size="23" fill="#5F6878">中签率 10%，大约十张中一张</text>
+<circle cx="52" cy="688" r="17" fill="#ffffff" stroke="#111827" stroke-width="3"/>
+<text x="52" y="696" text-anchor="middle" font-size="22" font-weight="700" fill="#111827">4</text>
+<text x="96" y="698" font-size="28" font-weight="700" fill="#111827">中签的表认购</text>
+<text x="96" y="736" font-size="23" fill="#5F6878">一张中签表，按事先定好的</text>
+<text x="96" y="769" font-size="23" fill="#5F6878">价格认购 1,000 股</text>
+<circle cx="52" cy="852" r="17" fill="#ffffff" stroke="#111827" stroke-width="3"/>
+<text x="52" y="860" text-anchor="middle" font-size="22" font-weight="700" fill="#111827">5</text>
+<text x="96" y="862" font-size="28" font-weight="700" fill="#111827">新股上市</text>
+<text x="96" y="900" font-size="23" fill="#5F6878">可以买卖；以往上市后的价格</text>
+<text x="96" y="933" font-size="23" fill="#5F6878">常远高于发行价</text>
+</svg>

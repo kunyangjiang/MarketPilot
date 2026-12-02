@@ -36,13 +36,17 @@ function localRefs(html, rootOk) {
   return out;
 }
 
-/* 入口：首页，加上目录里每一节可阅读的课（它们的链接由 shell.js 生成，静态 HTML 里看不到） */
+/* 入口：首页，加上目录里每一节可阅读的课和每一篇故事（它们的链接由 shell.js 生成，静态 HTML 里看不到） */
 function entries() {
   global.window = {};
   delete require.cache[require.resolve('../assets/catalog.js')];
   require('../assets/catalog.js');
   const MP = global.window.MP; delete global.window;
-  return [...ENTRIES, ...Object.values(MP.readable).map(r => path.posix.join(r.href, 'index.html'))];
+  global.window = {};
+  delete require.cache[require.resolve('../assets/stories.js')];
+  require('../assets/stories.js');
+  const ST = global.window.MP_STORIES; delete global.window;
+  return [...ENTRIES, ...Object.values(MP.readable).map(r => path.posix.join(r.href, 'index.html')), ...ST.list.map(s => path.posix.join(s.href, 'index.html'))];
 }
 
 function collect() {

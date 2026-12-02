@@ -60,6 +60,17 @@
 
   /* ===== 故事 ===== */
   img('s-p1', 'strand1915', '50% 84%'); $('s-p1cap').textContent = PH.strand1915.cap;
+  /* 故事目录（assets/stories.js）：纪实在前，虚构在后；每篇一张开篇插画、类型、地点年代、标题、导语 */
+  const ST = window.MP_STORIES;
+  if (ST) {
+    const item = x => '<a class="st-item" href="' + x.href + '"><span class="st-img"><img src="' + x.href + 'cover.svg" alt="" loading="lazy" width="1600" height="900"></span>' +
+      '<span class="st-tx"><span class="st-k"><span class="st-t t-' + x.type + '">' + esc(x.label) + '</span>' + esc(x.when) + '</span><b>' + esc(x.t) + '</b><span class="st-d">' + esc(x.deck) + '</span></span></a>';
+    const groups = [['nf', '金融史', '纪实', x => x.type === 'nf'], ['fic', '小说', '虚构', x => x.type !== 'nf']];
+    $('st-list').innerHTML = groups.map(([k, lab, name, f]) => {
+      const xs = ST.list.filter(f);
+      return xs.length ? '<section class="st-group" aria-labelledby="stg-' + k + '"><h2 class="st-gh" id="stg-' + k + '"><span class="lab">' + lab + '</span>' + name + '<small>' + xs.length + ' 篇</small></h2><div class="st-grid">' + xs.map(item).join('') + '</div></section>' : '';
+    }).join('');
+  }
   $('s-cr').innerHTML = PH.credits(['strand1915']);
 
   /* ===== 课程目录 ===== */

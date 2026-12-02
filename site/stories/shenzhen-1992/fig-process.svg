@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 430" role="img">
+<path d="M110 250H1050" stroke="#4B33C9" stroke-width="3"/>
+<path d="M225.5 242L235.5 250L225.5 258" fill="none" stroke="#4B33C9" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M460.5 242L470.5 250L460.5 258" fill="none" stroke="#4B33C9" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M695.5 242L705.5 250L695.5 258" fill="none" stroke="#4B33C9" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M930.5 242L940.5 250L930.5 258" fill="none" stroke="#4B33C9" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="110" cy="250" r="13" fill="#ffffff" stroke="#111827" stroke-width="2.5"/>
+<text x="110" y="256" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">1</text>
+<text x="110" y="302" text-anchor="middle" font-size="20" font-weight="700" fill="#111827">凭身份证买表</text>
+<text x="110" y="334" text-anchor="middle" font-size="18" fill="#5F6878">每张 100 元</text>
+<text x="110" y="360" text-anchor="middle" font-size="18" fill="#5F6878">一张身份证买一张</text>
+<text x="110" y="386" text-anchor="middle" font-size="18" fill="#5F6878">一人最多 10 张</text>
+<circle cx="345" cy="250" r="13" fill="#D4FF3A" stroke="#111827" stroke-width="2.5"/>
+<text x="345" y="256" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">2</text>
+<text x="345" y="302" text-anchor="middle" font-size="20" font-weight="700" fill="#111827">填好表，交回去</text>
+<text x="345" y="334" text-anchor="middle" font-size="18" fill="#5F6878">截止之前交回</text>
+<text x="345" y="360" text-anchor="middle" font-size="18" fill="#5F6878">交回的表才能</text>
+<text x="345" y="386" text-anchor="middle" font-size="18" fill="#5F6878">参加抽签</text>
+<circle cx="580" cy="250" r="13" fill="#ffffff" stroke="#111827" stroke-width="2.5"/>
+<text x="580" y="256" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">3</text>
+<text x="580" y="302" text-anchor="middle" font-size="20" font-weight="700" fill="#111827">电脑抽签</text>
+<text x="580" y="334" text-anchor="middle" font-size="18" fill="#5F6878">中签率 10%</text>
+<text x="580" y="360" text-anchor="middle" font-size="18" fill="#5F6878">大约十张中一张</text>
+<circle cx="815" cy="250" r="13" fill="#ffffff" stroke="#111827" stroke-width="2.5"/>
+<text x="815" y="256" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">4</text>
+<text x="815" y="302" text-anchor="middle" font-size="20" font-weight="700" fill="#111827">中签的表认购</text>
+<text x="815" y="334" text-anchor="middle" font-size="18" fill="#5F6878">一张中签表</text>
+<text x="815" y="360" text-anchor="middle" font-size="18" fill="#5F6878">按事先定好的价格</text>
+<text x="815" y="386" text-anchor="middle" font-size="18" fill="#5F6878">认购 1,000 股</text>
+<circle cx="1050" cy="250" r="13" fill="#ffffff" stroke="#111827" stroke-width="2.5"/>
+<text x="1050" y="256" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">5</text>
+<text x="1050" y="302" text-anchor="middle" font-size="20" font-weight="700" fill="#111827">新股上市</text>
+<text x="1050" y="334" text-anchor="middle" font-size="18" fill="#5F6878">可以买卖</text>
+<text x="1050" y="360" text-anchor="middle" font-size="18" fill="#5F6878">以往上市后的价格</text>
+<text x="1050" y="386" text-anchor="middle" font-size="18" fill="#5F6878">常远高于发行价</text>
+<path d="M110 172V232" stroke="#5F6878" stroke-width="1.5" stroke-dasharray="3 4"/>
+<text x="124" y="186" font-size="16" fill="#5F6878"><tspan font-weight="700" fill="#B4532A">8 月 9 日</tspan>：全市开始卖表</text>
+<path d="M110 66V232" stroke="#5F6878" stroke-width="1.5" stroke-dasharray="3 4"/>
+<text x="124" y="80" font-size="16" fill="#5F6878"><tspan font-weight="700" fill="#B4532A">8 月 10 日夜</tspan>：增发兑换券</text>
+<text x="124" y="104" font-size="16" fill="#5F6878">一张换 10 张表</text>
+<path d="M345 116V232" stroke="#5F6878" stroke-width="1.5" stroke-dasharray="3 4"/>
+<text x="359" y="130" font-size="16" fill="#5F6878"><tspan font-weight="700" fill="#B4532A">8 月 10 日下午</tspan>：收表截止</text>
+<text x="359" y="154" font-size="16" fill="#5F6878">推迟到次日上午 11 点</text>
+</svg>

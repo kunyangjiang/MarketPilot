@@ -15,8 +15,10 @@ const SITE = path.resolve(__dirname, '..');
 const { build, OUT, dropHidden, dropTables, dropFigures } = require('../tools/build-search-index.js');
 const ctx = { window: {} }; vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(SITE, 'assets/catalog.js'), 'utf8'), ctx);
+vm.runInContext(fs.readFileSync(path.join(SITE, 'assets/stories.js'), 'utf8'), ctx);
 vm.runInContext(fs.readFileSync(OUT, 'utf8'), ctx);
-const MP = ctx.window.MP, IDX = ctx.window.MP_SEARCH;
+const MP = ctx.window.MP, ALL = ctx.window.MP_SEARCH, ST = ctx.window.MP_STORIES;
+const IDX = ALL.filter(e => e.kind !== 'story'), SIDX = ALL.filter(e => e.kind === 'story');
 
 test('索引是新鲜的：与从当前课程页重新生成的结果逐字相同', () => {
   assert.equal(fs.readFileSync(OUT, 'utf8'), build(), '课程页改过但索引没有重新生成：运行 node site/tools/build-search-index.js');
@@ -35,6 +37,25 @@ test('每条结果都指向正式课程页，锚点在页面中存在', () => {
     assert.ok(IDX.some(e => e.id === id && e.href === MP.readable[id].href), id + ' 缺课程条目');
     assert.ok(IDX.filter(e => e.id === id).length >= 5, id + ' 小节太少');
   }
+});
+
+test('故事：每篇故事都有一条总条目和各小节条目，都指向故事页，锚点存在，文字来自故事页正文', () => {
+  const KEEP = /[^\p{L}\p{N}]/gu, flat = h => h.replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;|&#\d+;/g, '').replace(KEEP, '');
+  for (const st of ST.list) {
+    const h = fs.readFileSync(path.join(SITE, st.href, 'index.html'), 'utf8');
+    const es = SIDX.filter(e => e.id === st.id);
+    assert.ok(es.some(e => e.href === st.href && e.title === st.t), st.id + ' 缺总条目');
+    assert.ok(es.length >= 4, st.id + ' 小节太少');
+    const pg = flat(h) + '|' + flat(h.replace(/<h2[^>]*>[\s\S]*?<\/h2>/g, ' '));
+    for (const e of es) {
+      const [p, frag] = e.href.split('#');
+      assert.equal(p, st.href);
+      if (frag) assert.ok(h.includes('id="' + frag + '"'), e.href + ' 的锚点不存在');
+      const t = e.text.replace(KEEP, '');
+      for (let i = 0; i + 10 <= t.length && i < 2000; i += 97) assert.ok(pg.includes(t.slice(i, i + 10)) || flat(st.deck).includes(t.slice(i, i + 10)), e.href + ' 的文字不在故事页里：' + t.slice(i, i + 10));
+    }
+  }
+  assert.equal(new Set(SIDX.map(e => e.id)).size, ST.list.length);
 });
 
 test('索引文字都来自课程页正文；不含草稿、审阅或样稿的字样', () => {
