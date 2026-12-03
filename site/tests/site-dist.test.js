@@ -50,3 +50,16 @@ test('保护措施：每个页面都有 noindex；不能输出到 site/ 里面�
   assert.throws(() => D.build(path.join(D.SITE, 'dist')), /不能在 site\//);
   assert.throws(() => D.localRefs('<a href="/x/">'), /根相对路径/);
 });
+
+test('Pilot 母站桥接：每个发布的页面都在 <head> 里内联同一份桥接脚本，页头标志前有同一个「回 Pilot」入口', () => {
+  const PB = require('../tools/pilot-bridge/inline.js');
+  assert.equal(PB.HREF, 'https://pilot-hub.pages.dev/?from=MarketPilot');
+  for (const f of A.files.filter(x => x.file.endsWith('.html'))) {
+    const html = fs.readFileSync(path.join(A.out, f.file), 'utf8').replace(/\r/g, '');
+    const head = html.slice(0, html.indexOf('</head>'));
+    assert.equal(head.split(PB.HEAD).length, 2, f.file + '：<head> 里的桥接脚本不是最新的，或不止一份');
+    assert.ok(head.indexOf(PB.HEAD) < head.search(/<link rel="stylesheet"|<link href="[^"]*" rel="stylesheet"|<style>/), f.file + '：桥接脚本应在样式表之前');
+    const top = html.indexOf('<header class="top"><div class="w">'), at = html.indexOf(PB.ENTRY), logo = html.indexOf('<a class="logo"');
+    assert.ok(top >= 0 && top < at && at < logo && !html.slice(at + PB.ENTRY.length, logo).trim(), f.file + '：页头标志前缺少「回 Pilot」入口');
+  }
+});

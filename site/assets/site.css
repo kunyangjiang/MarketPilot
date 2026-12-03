@@ -34,6 +34,11 @@ header.top .w{display:flex;align-items:center;gap:20px;height:68px}
 .sbtn{display:flex;align-items:center;gap:8px;background:var(--card);border:0;border-radius:999px;padding:8px 14px;font:500 14px var(--zh);color:var(--ink2);text-decoration:none}
 .sbtn svg{width:18px;height:18px}
 .sbtn:hover{color:var(--ink)}
+/* 回 Pilot 母站（入口由 tools/pilot-bridge/inline.js 生成）：页头最左，和搜索按钮同一种白色胶囊；手机上只留图标 */
+.pilot{position:relative;flex:none;display:flex;align-items:center;gap:6px;min-height:36px;background:var(--card);border-radius:999px;padding:0 15px 0 12px;font:700 14px var(--sans);letter-spacing:-.01em;color:var(--ink2);text-decoration:none}
+.pilot svg{width:17px;height:17px}
+.pilot::before{content:"";position:absolute;inset:-2px} /* 和搜索按钮一样高，点按范围 40px */
+.pilot:hover{color:var(--ink)}
 
 /* ---------- 照片 + 热点 ---------- */
 .shot{position:relative;border-radius:24px;overflow:hidden;background:#ccc}
@@ -115,10 +120,12 @@ footer.site a{color:var(--ink2)}
 }
 @media (max-width:760px){
   .w{padding:0 16px}
-  header.top .w{gap:10px;height:60px}
+  header.top .w{gap:6px;height:60px}
   .logo{font-size:17px}.logo i{width:16px;height:16px;border-width:4px}
-  .mainnav a{padding:5px 11px;font-size:14px}
+  .mainnav a{padding:5px 8px;font-size:14px}
   .sbtn span{display:none}.sbtn{padding:8px}
+  .pilot{width:34px;min-height:34px;padding:0;justify-content:center}.pilot span{display:none}
+  .pilot::before{inset:-3px}
   .lhero{grid-template-columns:1fr}
   .lhero .l{padding:22px 20px}
   .lhero h1{font-size:30px}
@@ -128,6 +135,11 @@ footer.site a{color:var(--ink2)}
   .notesR{grid-column:1}
   body{font-size:16.5px}
   .totop{right:16px;bottom:20px;width:48px;height:48px}.totop .ring{width:58px;height:58px}
+}
+@media (max-width:400px){ /* 窄手机：页头多了回 Pilot 的图标，收紧一点，360px 宽也放得下一行 */
+  header.top .w{gap:4px}
+  .logo{font-size:15px;gap:7px}.logo i{width:14px;height:14px}
+  .mainnav{gap:2px}.mainnav a{padding:5px 6px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

@@ -273,7 +273,7 @@ for (const M of MOUNTS) {
           nav:[...document.querySelectorAll('header.top a')].map(a=>a.getAttribute('href'))}`);
         assert.ok(p.h1.length > 5);
         assert.deepEqual(p.crumb.map(c => c[1]), ['../../#courses', '../../#' + layer, '../../#' + stage]);
-        assert.deepEqual(p.nav, ['../../', '../../', '../../#courses', '../../#stories', '../../?search=']);
+        assert.deepEqual(p.nav, ['https://pilot-hub.pages.dev/?from=MarketPilot', '../../', '../../', '../../#courses', '../../#stories', '../../?search=']);
         assert.ok(await overflow() <= 0, id + ' 横向溢出');
         // 浏览器"返回"：回到目录离开时的样子——地址是该课所在的阶段，阶段仍展开，刚才点的那一课还在屏幕上原来的位置
         await cdp('Runtime.evaluate', { expression: 'history.back()' }); await sleep(300); await settle(); await sleep(800);
@@ -422,7 +422,7 @@ for (const M of MOUNTS) {
       await load(M + 'lessons/S99-99/deep/page');
       const r = await evaluate(`return {h1:document.querySelector('h1').textContent, links:[...document.querySelectorAll('a')].map(a=>[a.textContent,a.getAttribute('href')]), robots:document.querySelector('meta[name=robots]').content, txt:document.body.innerText, of:document.documentElement.scrollWidth-document.documentElement.clientWidth}`);
       assert.equal(r.h1, '找不到这个页面');
-      assert.deepEqual(r.links, [['MarketPilot', '/'], ['回到首页', '/'], ['浏览课程目录', '/#courses']]);
+      assert.deepEqual(r.links, [['Pilot', 'https://pilot-hub.pages.dev/?from=MarketPilot'], ['MarketPilot', '/'], ['回到首页', '/'], ['浏览课程目录', '/#courses']]);
       assert.equal(r.robots, 'noindex');
       assert.ok(!/开发|测试|路由|Cloudflare|筹备/.test(r.txt));
       assert.ok(r.of <= 0, '404 页横向溢出');

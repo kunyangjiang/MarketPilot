@@ -17,6 +17,7 @@ const path = require('node:path');
 const SITE = path.resolve(__dirname, '..', '..');
 const REPO = path.resolve(SITE, '..');
 const CONFIG = require('./config.js');
+const PB = require('../pilot-bridge/inline.js'); // 母站桥接脚本与「回 Pilot」入口，六个站共用一份写法
 
 function loadGlobal(file, key) {
   global.window = {};
@@ -181,6 +182,7 @@ function build(s) {
 <title>${esc(s.t)} · 故事 · MarketPilot</title>
 <meta name="description" content="${esc(s.label + '：' + s.deck)}">
 <meta name="robots" content="noindex">
+${PB.HEAD}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="${FONT}" rel="stylesheet">
@@ -192,6 +194,7 @@ function build(s) {
 <a class="skip" href="#story-text">跳到正文</a>
 
 <header class="top"><div class="w">
+  ${PB.ENTRY}
   <a class="logo" href="../../"><i></i>MarketPilot</a>
   <nav class="mainnav" aria-label="主导航">
     <a href="../../">首页</a>

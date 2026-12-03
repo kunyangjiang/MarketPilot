@@ -182,6 +182,7 @@ node --test "site/tests/*.test.js" "lessons/S09-03/preflight/*.test.js"
 | `tools/build-dist.js` | 生成发布目录 |
 | `tools/lesson-build/` | 由课文稿生成除 S02-02 以外各课的课程页 |
 | `tools/story-build/` | 由定稿正文生成故事页 |
+| `tools/pilot-bridge/` | Pilot 母站桥接：`bridge.js` 内联进每一页的 `<head>`，页头最左放「回 Pilot」入口。课程页、故事页生成时带上；首页、404、S02-02、泡沫实验室用 `node site/tools/pilot-bridge/inline.js` 同步 |
 | `engine/`、`lessons/` | 各课页面；`engine/` 是 S02-02 的撮合引擎（S02-03 也调用它） |
 | `tests/`、`tools/`、`shots/` | 开发用，**不应发布** |
 

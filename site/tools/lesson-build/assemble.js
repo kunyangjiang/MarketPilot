@@ -9,6 +9,7 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const { convert } = require('./md2html');
+const PB = require('../pilot-bridge/inline.js'); // 母站桥接脚本与「回 Pilot」入口，六个站共用一份写法
 const ROOT = path.resolve(__dirname, '..', '..', '..');
 const id = process.argv[2];
 if (!/^S\d\d-\d\d$/.test(id || '')) throw new Error('用法：node site/tools/lesson-build/assemble.js <课号> [输出目录]');
@@ -36,6 +37,7 @@ const html = `<!doctype html>
 <title>${h1} · ${id} · MarketPilot</title>
 <meta name="description" content="${cfg.desc}">
 <meta name="robots" content="noindex">
+${PB.HEAD}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -47,6 +49,7 @@ const html = `<!doctype html>
 <a class="skip" href="#lesson-body">跳到正文</a>
 
 <header class="top"><div class="w">
+  ${PB.ENTRY}
   <a class="logo" href="../../"><i></i>MarketPilot</a>
   <nav class="mainnav" aria-label="主导航">
     <a href="../../">首页</a>
