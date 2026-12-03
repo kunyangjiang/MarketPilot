@@ -13,7 +13,6 @@
   const lessonNo = id => Number(id.slice(4));
 
   /* ===== 首页 ===== */
-  $('h-intro').textContent = MP.lessons.length + ' 课，按四个层级展开。每一课都从一个具体的故事开始，落到一个可以验证的机制上。';
   img('h-p1', 'tuna', '40% 50%');
   $('h-all').textContent = '全部 ' + MP.lessons.length + ' 课 →';
   const cover = {
