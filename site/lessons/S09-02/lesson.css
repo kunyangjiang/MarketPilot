@@ -158,26 +158,30 @@ article .quiz .qhint,article .quiz .qans{margin:10px 0 0;padding:10px 12px;borde
 .pf-steps li em{font-style:normal;font-weight:700}
 
 /* ---------- 本课的图 ---------- */
-/* ---------- 开场：形式 D，同一本账的两种结局 ---------- */
-.hb{margin:0;border-radius:24px;border:1.5px solid var(--ink);background:var(--card);padding:24px 28px 20px;display:flex;flex-direction:column;justify-content:center;gap:12px}
-.hb-hd{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;flex-wrap:wrap;border-bottom:2.5px solid var(--ink);padding-bottom:8px;font:900 22px/1.4 var(--serif)}
-.hb-k{font:700 11px var(--zh);border:1.5px dashed var(--vio2);color:var(--vio2);border-radius:999px;padding:2px 10px}
-.hb svg{display:block;width:100%;height:auto}
-.hb svg text{font:600 13px var(--zh);fill:var(--ink)}
-.hb rect.dep{fill:var(--card);stroke:var(--ink);stroke-width:2}
-.hb rect.cash{fill:var(--ink)}
-.hb rect.loan{fill:var(--pale);stroke:var(--ink);stroke-width:1.5}
-.hb rect.gone{fill:none;stroke:var(--vio2);stroke-width:2;stroke-dasharray:6 4}
-.hb svg text.sl{font:700 13px var(--zh)}
-.hb svg text.sv{font:700 12.5px var(--mono)}
-.hb svg text.cash{fill:#fff}
-.hb svg text.gone{fill:var(--vio2)}
-.hb svg text.rl{font:800 15px var(--zh)}
-.hb svg text.rs{font:600 12.5px var(--zh);fill:var(--ink2)}
-.hb .owe{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 4}
-.hbn{display:none!important}
-.hb-say{margin:2px 0 0;font:700 17px/1.7 var(--zh)}
-.hb-src{margin:0;align-self:flex-start;border:1.5px dashed var(--ink2);border-radius:8px;padding:5px 10px;font:500 12.5px/1.6 var(--zh);color:var(--ink2)}
+/* ---------- 开场：历史照片铺底，本课开头的数字压在暗部，照片说明在底部遮幅里（版式沿用 S09-03、S10-06） ---------- */
+figure.ph{margin:0;position:relative;border-radius:24px;background:var(--dark);color:#EDEAE2;overflow:hidden;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end;padding:28px 30px}
+figure.ph::before{content:"";position:absolute;left:0;right:0;top:0;height:22px;background:#000}
+figure.ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:#000}
+figure.ph .ph-date{font:600 13px var(--mono);letter-spacing:.12em;color:#A9A598;margin:0 0 10px}
+figure.ph .ph-big{font:900 clamp(24px,2.8vw,36px)/1.4 var(--serif);margin:0 0 14px;letter-spacing:.01em}
+figure.ph .ph-big em{font-style:normal;border-bottom:3px solid var(--lime)}
+figure.ph .ph-sub{font:500 14px/1.7 var(--zh);color:#C9C5BA;margin:0 0 30px;max-width:30em}
+figure.ph.has-photo{min-height:420px}
+figure.ph .ph-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%;filter:grayscale(1) contrast(1.08) brightness(.9);transform:scale(1.06)} /* 放大一点，裁掉扫描底片的白边 */
+figure.ph .ph-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,14,16,.94) 0%,rgba(13,14,16,.82) 42%,rgba(13,14,16,.35) 78%,rgba(13,14,16,.15) 100%)}
+figure.ph.has-photo::before,figure.ph.has-photo::after{z-index:1}
+figure.ph.has-photo>p{position:relative;z-index:2}
+figure.ph.has-photo .ph-sub{margin-bottom:38px}
+figure.ph .ph-cap{position:absolute;z-index:3;left:30px;right:30px;bottom:3px;font:400 11px/16px var(--zh);color:#A9A598}
+figure.ph .ph-cap a{color:inherit;text-decoration:underline;text-decoration-color:rgba(169,165,152,.45);text-underline-offset:2px}
+figure.ph .ph-cap a:hover{color:#EDEAE2}
+@media (max-width:760px){
+  figure.ph{min-height:260px;padding:24px 20px}
+  figure.ph.has-photo{min-height:400px}
+  figure.ph.has-photo .ph-sub{margin-bottom:50px}
+  figure.ph .ph-cap{left:20px;right:20px;bottom:2px;font-size:10.5px;line-height:15px}
+  figure.ph.has-photo::after{height:36px}
+}
 
 /* 表格视图 */
 details.tbl{margin:12px 0 0}
@@ -254,15 +258,6 @@ article .t3s table.bs td.n{font-size:13px}
 
 /* ---------- 宽度 ---------- */
 @media (max-width:760px){
-  .hb{padding:14px 12px 12px;gap:8px}
-  .hb-hd{font-size:18px}
-  .hbw{display:none!important}
-  .hbn{display:block!important}
-  .hb svg text.rl{font-size:14px}
-  .hb svg text.sl{font-size:12px}
-  .hb svg text.sv{font-size:11px}
-  .hb-say{font-size:14.5px;line-height:1.6}
-  .hb-src{font-size:11.5px}
   .chw{display:none!important}
   .chn{display:block!important}
   .outs.big,.outs.q4{grid-template-columns:1fr 1fr}
@@ -270,7 +265,7 @@ article .t3s table.bs td.n{font-size:13px}
   .f2-grid{gap:2px}
   .nticks{font-size:10.5px}
 }
-@media print{ .hb{break-inside:avoid} details.tbl summary{display:none} }
+@media print{ details.tbl summary{display:none} }
 .sg .seg{border-radius:18px}
 .outs dd small{display:block;font:600 12px/1.5 var(--zh);color:var(--ink2)}
 @media (max-width:760px){

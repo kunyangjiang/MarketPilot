@@ -8,6 +8,7 @@ module.exports = {
   desc: 'MarketPilot S02-04：成交、清算、结算的区别，中央对手方、净额结算、T+1 与保证金，以及两个「T+1」的不同。',
   scripts: ['data.js'],
   hero: `    <figure class="shot" style="margin:0">
+      <span class="hkind">历史照片</span>
       <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Littered_floor_of_Stock_Exchange_after_market_session%2C_New_York_City_LCCN94509160.jpg/1280px-Littered_floor_of_Stock_Exchange_after_market_session%2C_New_York_City_LCCN94509160.jpg"
            alt="1920 年纽约证券交易所收盘之后，交易大厅的地板上满是纸片" style="object-position:50% 60%;transform:scale(1.12)">
       <div class="hot" style="left:12%;top:34%"><span><small>成交之后</small>钱和股票的交换，这时才开始</span></div>

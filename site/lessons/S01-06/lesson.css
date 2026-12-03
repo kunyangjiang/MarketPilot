@@ -171,34 +171,30 @@ article .quiz .qhint,article .quiz .qans{margin:10px 0 0;padding:10px 12px;borde
 .pf details.tbl .tblw{margin:8px 0 0;overflow-x:auto}
 .pf details.tbl table.bs{font-size:14px}
 
-/* ---------- 开场：一个高过上限的数 ---------- */
-.h6{margin:0;position:relative;height:460px;border-radius:24px;background:var(--dark);color:#fff;overflow:hidden}
-.h6-date{position:absolute;left:28px;top:24px;font:700 12px var(--sans);letter-spacing:.14em;color:var(--ink3)}
-.h6-plot{position:absolute;left:28px;right:28px;top:56px;bottom:40px}
-.h6-out{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:flex-end;transform:translateY(-100%);border-bottom:2px solid #fff;padding-bottom:4px}
-.h6-out b{font:900 96px/1 var(--serif);letter-spacing:-.02em;color:#fff}
-.h6-out span{font:600 14px var(--zh);color:#E7E9EE;margin-top:6px}
-.h6-gap{position:absolute;right:30%;width:0;border-left:2px dashed var(--lime)}
-.h6-gap span{position:absolute;left:10px;top:50%;transform:translateY(-50%);white-space:nowrap;font:700 15px var(--mono);color:var(--lime)}
-.h6-box{position:absolute;left:0;right:22%;border:3px solid var(--lime);border-radius:4px;background:rgba(212,255,58,.08)}
-.h6-box .bu,.h6-box .bl{position:absolute;left:12px;font:700 17px var(--mono);color:var(--lime)}
-.h6-box .bu{top:8px}
-.h6-box .bl{bottom:8px}
-.h6-box .bt{position:absolute;right:14px;top:50%;transform:translateY(-50%);font:700 16px var(--zh);color:#fff}
+/* ---------- 开场：历史照片铺底，本课开头的数字压在暗部，照片说明在底部遮幅里（版式沿用 S09-03、S10-06） ---------- */
+figure.ph{margin:0;position:relative;border-radius:24px;background:var(--dark);color:#EDEAE2;overflow:hidden;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end;padding:28px 30px}
+figure.ph::before{content:"";position:absolute;left:0;right:0;top:0;height:22px;background:#000}
+figure.ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:#000}
+figure.ph .ph-date{font:600 13px var(--mono);letter-spacing:.12em;color:#A9A598;margin:0 0 10px}
+figure.ph .ph-big{font:900 clamp(24px,2.8vw,36px)/1.4 var(--serif);margin:0 0 14px;letter-spacing:.01em}
+figure.ph .ph-big em{font-style:normal;border-bottom:3px solid var(--lime)}
+figure.ph .ph-sub{font:500 14px/1.7 var(--zh);color:#C9C5BA;margin:0 0 30px;max-width:30em}
+figure.ph.has-photo{min-height:420px}
+figure.ph .ph-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;filter:grayscale(1) contrast(1.08) brightness(.9);transform:scale(1.06)} /* 放大一点，裁掉扫描底片的白边 */
+figure.ph .ph-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,14,16,.94) 0%,rgba(13,14,16,.82) 42%,rgba(13,14,16,.35) 78%,rgba(13,14,16,.15) 100%)}
+figure.ph.has-photo::before,figure.ph.has-photo::after{z-index:1}
+figure.ph.has-photo>p{position:relative;z-index:2}
+figure.ph.has-photo .ph-sub{margin-bottom:38px}
+figure.ph .ph-cap{position:absolute;z-index:3;left:30px;right:30px;bottom:3px;font:400 11px/16px var(--zh);color:#A9A598}
+figure.ph .ph-cap a{color:inherit;text-decoration:underline;text-decoration-color:rgba(169,165,152,.45);text-underline-offset:2px}
+figure.ph .ph-cap a:hover{color:#EDEAE2}
 @media (max-width:760px){
-  .h6{height:320px;order:-1}
-  .h6-date{left:18px;top:16px}
-  .h6-plot{left:18px;right:18px;top:44px;bottom:26px}
-  .h6-out b{font-size:60px}
-  .h6-out span{font-size:12.5px}
-  .h6-box{right:16%}
-  .h6-gap{right:20%}
-  .h6-gap span{font-size:13px}
-  .h6-box .bu,.h6-box .bl{font-size:14px;left:8px}
-  .h6-box .bu{top:5px}.h6-box .bl{bottom:5px}
-  .h6-box .bt{font-size:13.5px;right:8px}
+  figure.ph{min-height:260px;padding:24px 20px}
+  figure.ph.has-photo{min-height:400px}
+  figure.ph.has-photo .ph-sub{margin-bottom:50px}
+  figure.ph .ph-cap{left:20px;right:20px;bottom:2px;font-size:10.5px;line-height:15px}
+  figure.ph.has-photo::after{height:36px}
 }
-@media print{.h6{height:300px}}
 
 /* ---------- 图 1：竖直刻度 ---------- */
 .f1{padding:18px 14px 14px}

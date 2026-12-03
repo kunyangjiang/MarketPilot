@@ -32,6 +32,7 @@ function blockTable(n) {
 /* ---------- 开场：形式 A，1907 年华尔街人群照（权利记录见 docs/照片来源与权利记录.md） ---------- */
 const NYPL = 'https://old-digitalcollections.nypl.org/items/510d47dd-5b2c-a3d9-e040-e00a18064a99';
 const hero = `    <figure class="ph has-photo" aria-labelledby="ph-sub">
+      <span class="hkind">历史照片</span>
       <img class="ph-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/1907_Panic.png/960px-1907_Panic.png" alt="华尔街上挤满了人，右侧是带柱廊的国库分署大楼">
       <span class="ph-shade" aria-hidden="true"></span>
       <p class="ph-date">1907 · 10 · 22　星期二</p>

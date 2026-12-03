@@ -13,6 +13,7 @@ const tbl = (sum, inner) => `<details class="tbl"><summary>${sum}</summary><div 
 const PHOTO = 'https://upload.wikimedia.org/wikipedia/commons/9/9d/Morgenthau_Bretton_Woods_opening_1944.jpg';
 const PAGE = 'https://commons.wikimedia.org/wiki/File:Morgenthau_Bretton_Woods_opening_1944.jpg';
 const hero = `    <figure class="ph has-photo" aria-labelledby="ph-sub">
+      <span class="hkind">历史照片</span>
       <img class="ph-img" src="${PHOTO}" width="706" height="572" alt="会场里坐满了代表，一个人站在台前讲话">
       <span class="ph-shade" aria-hidden="true"></span>
       <p class="ph-date">1944　布雷顿森林</p>

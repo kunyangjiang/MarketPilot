@@ -272,7 +272,7 @@ test('开场照片：照片铺满开场、文字压在上层、照片说明在�
   const get = () => evaluate(HERO);
   const pub = await get();
   assert.ok(!/待核实|预留|内部审阅|版权/.test(pub.txt + pub.credits), '不应出现审阅或版权状态文字');
-  assert.deepEqual(pub.kids, ['img.ph-img', 'span.ph-shade', 'p.ph-date', 'p.ph-big', 'p.ph-sub', 'figcaption.ph-cap']);
+  assert.deepEqual(pub.kids, ['span.hkind', 'img.ph-img', 'span.ph-shade', 'p.ph-date', 'p.ph-big', 'p.ph-sub', 'figcaption.ph-cap']);
   assert.ok(pub.loaded, '开场照片没有加载'); assert.ok(pub.fills, '照片没有铺满开场');
   assert.ok(pub.alt.length >= 8 && !/尼克博克|10 月 22/.test(pub.alt));
   assert.equal(pub.href, 'https://old-digitalcollections.nypl.org/items/510d47dd-5b2c-a3d9-e040-e00a18064a99');

@@ -10,6 +10,7 @@ const FILE = 'Bagehot_-_Lombard_Street%2C_1873_-_5747415.tif';
 const IMG = 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/' + FILE + '/lossy-page1-960px-' + FILE + '.jpg';
 const PAGE = 'https://commons.wikimedia.org/wiki/File:Bagehot_-_Lombard_Street,_1873_-_5747415.tif';
 const hero = `    <figure class="lb" aria-labelledby="lb-cap">
+      <span class="hkind">书影</span>
       <div class="lb-img"><img src="${IMG}" width="960" height="1555"
            alt="一本旧书的扉页，印着 LOMBARD STREET: A DESCRIPTION OF THE MONEY MARKET，作者 WALTER BAGEHOT，出版者 Henry S. King &amp; Co.，伦敦，1873"></div>
       <div class="lb-side">

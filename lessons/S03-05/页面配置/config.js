@@ -5,6 +5,10 @@ const box = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', '..', '..', 'site', 'lessons', 'S03-05', 'data.js'), 'utf8'), box);
 const D = box.window.S0305Data, pct = D.pct;
 
+/* ---------- 开场：铸币厂金库里的金条（权利记录见 docs/照片来源与权利记录.md）；照片上叠的是本课开头的思想实验 ---------- */
+const PHOTO = 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Photograph_of_a_vault_with_gold_bars_-_NARA_-_296609.jpg/1280px-Photograph_of_a_vault_with_gold_bars_-_NARA_-_296609.jpg';
+const PAGE = 'https://commons.wikimedia.org/wiki/File:Photograph_of_a_vault_with_gold_bars_-_NARA_-_296609.jpg';
+
 const ctrl = '<div class="pf-ctrl"><button type="button" data-a="prev">上一步</button><button type="button" class="pri" data-a="next">下一步</button><button type="button" data-a="again">重来</button><span class="cnt"></span></div>';
 
 
@@ -45,18 +49,16 @@ module.exports = {
   goal: '能区分资产具有经济价值的原因与投资者实际获得回报的方式，并说明消费需求会影响价格，但不会直接成为持有者的回报',
   desc: 'MarketPilot S03-05：黄金不付息、不分红，持有还要付保管费，价格从哪里来。看金子的去向、一桶原油、实物与期货的一年账，以及 1934 年金元重新定义。',
   scripts: ['data.js'],
-  hero: `    <figure class="vt" aria-labelledby="vt-cap">
-      <div class="vt-hd">
-        <svg class="vt-bar" viewBox="0 0 120 70" aria-hidden="true"><path d="M22 14h76l14 40H8z" fill="var(--lime)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><path d="M22 14l-4 12h84l-4-12" fill="none" stroke="var(--ink)" stroke-width="2.5"/><text x="60" y="46" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14" fill="var(--ink)">1 oz</text></svg>
-        <div><p class="vt-k">思想实验 · 保险库里的一盎司金</p><p class="vt-n">$4,000</p></div>
-      </div>
-      <p class="vt-l">十年里，每一年它给你寄来的钱</p>
-      <ol class="vt-y" aria-label="十年里每一年收到的钱">${Array.from({ length: 10 }, (_, i) => `<li><span>第 ${i + 1} 年</span><b>$0</b></li>`).join('')}</ol>
-      <p class="vt-fee">不付利息，不分红，没有人向你交租。保管费要你来付，多半还要买保险</p>
-      <p class="vt-q">十年后赚没赚钱，只取决于一件事：那时有人愿意出多少钱把它买走</p>
-      <figcaption id="vt-cap">$4,000 是为了好算取的整数，不是哪一天的真实报价</figcaption>
+  hero: `    <figure class="ph has-photo" aria-labelledby="ph-sub">
+      <span class="hkind">历史照片</span>
+      <img class="ph-img" src="${PHOTO}" width="1280" height="997" alt="金库里沿墙码到顶的金条，屋顶吊着一盏灯">
+      <span class="ph-shade" aria-hidden="true"></span>
+      <p class="ph-date">思想实验 · 保险库里的一盎司金</p>
+      <p class="ph-big">花 $4,000 买下，放十年<br>每一年它寄给你的钱：<em>$0</em></p>
+      <p class="ph-sub" id="ph-sub">不付利息，不分红，保管费还要你来付。十年后赚没赚钱，只取决于那时有人愿意出多少钱把它买走</p>
+      <figcaption class="ph-cap"><a href="${PAGE}" rel="noopener">旧金山铸币厂金库里的金条，约 1935 年 · 美国铸币局 · 美国国家档案馆</a></figcaption>
     </figure>`,
-  credits: `  <p class="credits"><b>说明</b> 开场与各图均为原创排版。黄金消费构成：美国地质调查局《矿产品摘要》（数据来自世界黄金协会），只在正文中引用 · 课内的金额、油价与回报都是假设的教学数字，不是任何一天的报价</p>`,
+  credits: `  <p class="credits"><b>图片来源</b> 开场：旧金山铸币厂金库里的金条，约 1935 年 · 美国铸币局摄 · 美国国家档案馆，NAID 296609 · 公有领域 · <a href="${PAGE}">Wikimedia Commons</a>。照片只作缩放、裁切和去色。<b>说明</b> 各图均为原创排版。黄金消费构成：美国地质调查局《矿产品摘要》（数据来自世界黄金协会），只在正文中引用 · 课内的金额、油价与回报都是假设的教学数字，不是任何一天的报价</p>`,
   notes: `      <div><b>读图</b><span class="sw" style="border-top:8px solid var(--lime)"></span>荧光：这一步、收到的钱<br><span class="sw" style="border-top:8px solid var(--vio)"></span>紫色：付出的、亏掉的</div>
       <div><b>史实与模型</b>开场的金条、图 1 的油价、图 2 的租金与金价都是假设的整数，只为看清结构，不是哪一天的真实报价。正文里 1933 至 1934 年的数字、美国地质调查局的消费构成和外汇局的储备数字是真实记录，图里不出现</div>`,
   figs: {

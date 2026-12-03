@@ -2,22 +2,25 @@
 const ctrl = (p, n) => '<div class="pf-ctrl"><button type="button" data-a="prev">' + (p || '上一步') + '</button><button type="button" class="pri" data-a="next">' + (n || '下一步') + '</button><button type="button" data-a="again">重来</button><span class="cnt"></span></div>';
 const TOU_EFFR = '<p class="pf-tou" lang="en">The Effective Federal Funds Rate is subject to the Terms of Use posted at newyorkfed.org. The New York Fed is not responsible for publication of the EFFR by MarketPilot, does not sanction or endorse any particular republication, and has no liability for your use.</p>';
 const TOU_BOTH = '<p class="pf-tou" lang="en">The Effective Federal Funds Rate and SOFR are subject to the Terms of Use posted at newyorkfed.org. The New York Fed is not responsible for publication of the EFFR and SOFR by MarketPilot, does not sanction or endorse any particular republication, and has no liability for your use.</p>\n  <p class="pf-tou" lang="en">The Secured Overnight Financing Rate (SOFR) Data are calculated using data provided under a license granted to the New York Fed by DTCC Solutions LLC (“Solutions”), an affiliate of The Depository Trust &amp; Clearing Corporation.</p>';
+/* ---------- 开场：1937 年联储理事会开会（权利记录见 docs/照片来源与权利记录.md）；照片上叠的是本课开头的数字 ---------- */
+const PHOTO = 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Discuss_stock_market_situation._Washington%2C_D.C.%2C_Oct._19._The_Board_of_governors_of_the_Federal_Reserve_System_met_today_to_discuss_the_current_slump_in_the_stock_market._The_board%2C_with_LCCN2016872460.jpg/1280px-Discuss_stock_market_situation._Washington%2C_D.C.%2C_Oct._19._The_Board_of_governors_of_the_Federal_Reserve_System_met_today_to_discuss_the_current_slump_in_the_stock_market._The_board%2C_with_LCCN2016872460.jpg';
+const PAGE = 'https://commons.wikimedia.org/wiki/File:Discuss_stock_market_situation._Washington,_D.C.,_Oct._19._The_Board_of_governors_of_the_Federal_Reserve_System_met_today_to_discuss_the_current_slump_in_the_stock_market._The_board,_with_LCCN2016872460.jpg';
 module.exports = {
   md: require('path').join(__dirname, '..', 'S01-06 课文 v1 候选.md'),
   n: 6,
   q: '政策利率通过什么渠道变成市场利率？',
   goal: '能说明央行如何让隔夜利率落在目标区间，以及为什么长端利率不由央行直接决定',
   desc: 'MarketPilot S01-06：美联储定的是联邦基金利率的目标区间，靠几个自己挂出的利率把隔夜利率留在框里；框一动，短端当天跟上，长端由市场定价。',
-  hero: `    <figure class="h6" aria-labelledby="h6-cap">
-      <div class="h6-date">2026 年 11 月 12 日</div>
-      <div class="h6-plot" aria-hidden="true">
-        <div class="h6-out" style="top:29.47%"><b>4.32%</b><span>3 个月期国债收益率</span></div>
-        <div class="h6-gap" style="top:29.47%;height:33.69%"><span>高出 0.32</span></div>
-        <div class="h6-box" style="top:63.16%;height:26.31%"><span class="bu">4.00%</span><span class="bt">联储的目标区间</span><span class="bl">3.75%</span></div>
-      </div>
-      <figcaption id="h6-cap" class="sr">2026 年 11 月 12 日，联储的目标区间是 3.75% 到 4.00%，3 个月期国债收益率是 4.32%，比区间上限高出 0.32 个百分点</figcaption>
+  hero: `    <figure class="ph has-photo" aria-labelledby="ph-sub">
+      <span class="hkind">历史照片</span>
+      <img class="ph-img" src="${PHOTO}" width="1280" height="1019" alt="1937 年联储理事会的委员围着会议桌开会，墙上挂着手绘的走势图">
+      <span class="ph-shade" aria-hidden="true"></span>
+      <p class="ph-date">2026 年 11 月 12 日</p>
+      <p class="ph-big">联储的框：<em>3.75%–4.00%</em><br>3 个月期国债：<em>4.32%</em></p>
+      <p class="ph-sub" id="ph-sub">比框的上限还高出 0.32 个百分点。联储只盯着一个隔夜利率，其余的利率由谁来定？</p>
+      <figcaption class="ph-cap"><a href="${PAGE}" rel="noopener">联储理事会开会讨论股市下跌，华盛顿，1937 年 10 月 19 日 · Harris &amp; Ewing · 美国国会图书馆</a></figcaption>
     </figure>`,
-  credits: `  <p class="credits">开场与图均为原创；利率数据来自联储理事会与纽约联储，见各图下方</p>`,
+  credits: `  <p class="credits"><b>图片来源</b> 开场：联储理事会开会讨论股市下跌，华盛顿，1937 年 10 月 19 日 · Harris &amp; Ewing 摄 · 美国国会图书馆，LCCN 2016872460 · 公有领域 · <a href="${PAGE}">Wikimedia Commons</a>。照片只作缩放、裁切和去色；叠在上面的是本课开头 2026 年 11 月 12 日的数字。课内各图为原创；利率数据来自联储理事会与纽约联储，见各图下方。</p>`,
   notes: `      <div><b>读图</b><span class="sw" style="border-top:3px solid var(--ink)"></span>墨黑：联储挂出的利率<br><span class="sw" style="border-top:3px solid var(--vio)"></span>紫色：不由联储挂出的利率<br><span class="sw" style="border-top:8px solid var(--lime)"></span>荧光：区间、此刻这一步<br><span class="sw" style="border-top:2px dashed var(--ink2)"></span>虚线：联储只能影响</div>
       <div><b>数字</b>图上的利率都是公布值，单位是年利率（%），变化单位是百分点。图 3 的刻度中间断开，好放下 5.25%</div>`,
   figs: {

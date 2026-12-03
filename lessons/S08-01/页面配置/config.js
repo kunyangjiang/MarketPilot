@@ -13,6 +13,7 @@ const IMG = 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/' + FILE 
 const PAGE = 'https://commons.wikimedia.org/wiki/File:' + FILE;
 const NGA = 'https://purl.org/nga/collection/artobject/30435';
 const hero = `    <figure class="ss" aria-labelledby="ss-cap">
+      <span class="hkind">版画</span>
       <div class="ss-img"><img src="${IMG}" width="960" height="766"
            alt="霍加斯 1721 年的讽刺版画《南海计划》：伦敦街头，人群围着一架旋转木马式的转轮，背景有一根高柱"></div>
       <div class="ss-side">

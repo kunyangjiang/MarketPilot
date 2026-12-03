@@ -133,3 +133,8 @@ footer.site a{color:var(--ink2)}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* 课程页开场的史料图像：左上角标明是什么（历史照片、版画、报纸、书影、彩色明信片）。只有用真实史料开场的课才有 */
+.lhero .hkind{position:absolute;z-index:4;top:14px;left:14px;font:700 11.5px/1 var(--zh);letter-spacing:.1em;color:#EDEAE2;background:rgba(13,14,16,.74);padding:6px 11px;border-radius:999px;pointer-events:none}
+.lhero figure.ph .hkind{top:34px;left:24px}
+.lhero figure:has(>.hkind){position:relative}

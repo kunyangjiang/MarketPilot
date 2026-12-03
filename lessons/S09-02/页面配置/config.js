@@ -5,48 +5,17 @@ const box = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', '..', '..', 'site', 'lessons', 'S09-02', 'data.js'), 'utf8'), box);
 const D = box.window.S0902Data, usd = D.usd;
 
-/* ---------- 开场：形式 D，原创教学图。同一本账：大家都等能分出多少，大家都挤只剩多少 ---------- */
-function heroSvg(narrow) {
-  const f = n => Math.round(n * 10) / 10;
-  const W = narrow ? 340 : 640, X0 = narrow ? 0 : 160, X1 = W, MAX = 120000;
-  const x = v => X0 + v / MAX * (X1 - X0);
-  const H = narrow ? 46 : 46, rows = narrow ? [22, 104, 186] : [10, 82, 154];
-  const by = r => narrow ? rows[r] + 8 : rows[r];
-  const g = [];
-  const seg = (r, a, b, cls, l1, l2, at) => {
-    const x0 = x(a), w = x(b) - x(a), y = by(r), cx = at === undefined ? x0 + w / 2 : x(at);
-    g.push(`<rect class="${cls}" x="${f(x0)}" y="${y}" width="${f(w)}" height="${H}" rx="4"/>`);
-    if (l2) {
-      g.push(`<text class="sl ${cls}" x="${f(cx)}" y="${y + 19}" text-anchor="middle">${l1}</text>`);
-      g.push(`<text class="sv ${cls}" x="${f(cx)}" y="${y + 36}" text-anchor="middle">${l2}</text>`);
-    } else g.push(`<text class="sl ${cls}" x="${f(cx)}" y="${y + 28}" text-anchor="middle">${l1}</text>`);
-  };
-  const lab = (r, a, b) => {
-    if (narrow) g.push(`<text class="rl" x="0" y="${rows[r] - 2}"><tspan class="rk">${a}</tspan>　${b}</text>`);
-    else g.push(`<text class="rl" x="0" y="${by(r) + 16}"><tspan class="rk">${a}</tspan></text><text class="rs" x="0" y="${by(r) + 39}">${b}</text>`);
-  };
-  const owe = D.DEP * D.P, loanBack = D.LOAN * D.G0, sold = D.LOAN * D.S;
-  lab(0, '欠储户', narrow ? `${D.DEP} 位 × ${usd(D.P)}` : `${D.DEP} 位 × ${usd(D.P)}`);
-  seg(0, 0, owe, 'dep', `存款 ${usd(owe)}`);
-  lab(1, '大家都等', `一年后分出 ${usd(D.calmTotal)}`);
-  seg(1, 0, D.CASH, 'cash', '现金', usd(D.CASH));
-  seg(1, D.CASH, D.CASH + loanBack, 'loan', narrow ? `贷款到期 ${usd(loanBack)}` : `贷款到期收回 ${usd(loanBack)}`);
-  lab(2, '大家都挤', `今天只付得出 ${usd(D.runTotal)}`);
-  seg(2, 0, D.CASH, 'cash', '现金', usd(D.CASH));
-  seg(2, D.CASH, D.CASH + sold, 'loan', narrow ? `七五折卖出 ${usd(sold)}` : `贷款七五折卖出 ${usd(sold)}`);
-  seg(2, D.runTotal, D.calmTotal, "gone", "蒸发", usd(D.lost), (D.runTotal + owe) / 2);
-  const xo = x(owe);
-  g.push(`<line class="owe" x1="${f(xo)}" x2="${f(xo)}" y1="${by(0) + H}" y2="${by(2) + H + 6}"/>`);
-  const Ht = by(2) + H + 8;
-  return `<svg class="${narrow ? 'hbn' : 'hbw'}" viewBox="0 0 ${W} ${Ht}" aria-hidden="true">${g.join('')}</svg>`;
-}
-const hero = `    <figure class="hb" aria-labelledby="hb-hd">
-      <div class="hb-hd"><span id="hb-hd">同一本账，两种结局</span><span class="hb-k">原创示意 · 数字为本课假设</span></div>
-      ${heroSvg(false)}
-      ${heroSvg(true)}
-      <p class="sr">示意图：桥头银行欠 ${D.DEP} 位储户共 ${usd(D.DEP * D.P)}。大家都等，现金 ${usd(D.CASH)} 加贷款到期收回的 ${usd(D.LOAN * D.G0)}，一年后能分出 ${usd(D.calmTotal)}；大家今天都来取，贷款只能七五折卖出 ${usd(D.LOAN * D.S)}，一共只付得出 ${usd(D.runTotal)}，${usd(D.lost)} 蒸发了</p>
-      <p class="hb-say">账一点没变，变的只是大家对彼此的预期</p>
-      <p class="hb-src">桥头银行是本课虚构的极简银行，账面与七五折都是教学假设</p>
+/* ---------- 开场：1912 年纽约一家小银行门前的挤兑（权利记录见 docs/照片来源与权利记录.md）；照片上叠的是本课的同一本账 ---------- */
+const PHOTO = 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Run_on_East_Side_Bank%2C_N.Y._2-16-12_LCCN2014690119.jpg/1280px-Run_on_East_Side_Bank%2C_N.Y._2-16-12_LCCN2014690119.jpg';
+const PAGE = 'https://commons.wikimedia.org/wiki/File:Run_on_East_Side_Bank,_N.Y._2-16-12_LCCN2014690119.jpg';
+const hero = `    <figure class="ph has-photo" aria-labelledby="ph-sub">
+      <span class="hkind">历史照片</span>
+      <img class="ph-img" src="${PHOTO}" width="1280" height="945" alt="1912 年纽约一家小银行门前挤满了等着取钱的人，警察在门口维持秩序">
+      <span class="ph-shade" aria-hidden="true"></span>
+      <p class="ph-date">同一本账，两种结局</p>
+      <p class="ph-big">大家都等：一年后分出 <em>${usd(D.calmTotal)}</em><br>大家今天都来取：只付得出 <em>${usd(D.runTotal)}</em></p>
+      <p class="ph-sub" id="ph-sub">账一点没变，变的只是大家对彼此的预期。本课的桥头银行是虚构的，数字都是教学假设</p>
+      <figcaption class="ph-cap"><a href="${PAGE}" rel="noopener">纽约东区银行门前的挤兑，1912 年 2 月 16 日 · Bain News Service · 美国国会图书馆</a></figcaption>
     </figure>`;
 
 /* ---------- 共用：双线图的骨架 ---------- */
@@ -152,7 +121,7 @@ module.exports = {
   desc: 'MarketPilot S09-02：一家只有 100 位储户的桥头银行，账没有问题，为什么门口的队伍会让人人都想去排队。先到先得与贷款贱卖、40 人的门槛、平静与挤兑两个都稳的局面；挤兑来自恐慌还是坏消息；把两者合在一起的模型；存款保险与暂停兑付改变了什么。',
   scripts: ['data.js'],
   hero,
-  credits: `  <p class="credits"><b>图片来源</b> 开场与课内各图为原创示意；桥头银行的账面、七五折、到期收回率、取钱人数与保险保证额都是本课的教学假设。</p>`,
+  credits: `  <p class="credits"><b>图片来源</b> 开场：纽约东区银行（Adolf Mandel 开设）门前的挤兑，1912 年 2 月 16 日 · Bain News Service · 美国国会图书馆，LCCN 2014690119 · 公有领域 · <a href="${PAGE}">Wikimedia Commons</a>。照片只作缩放、裁切和去色，只作开场氛围。课内各图为原创示意；桥头银行的账面、七五折、到期收回率、取钱人数与保险保证额都是本课的教学假设。</p>`,
   notes: `      <div><b>读图</b><span class="sw" style="border-top:3px solid var(--ink)"></span>实线：取的人<br><span class="sw" style="border-top:3px dashed var(--vio2)"></span>虚线：等到贷款到期的人<br><span class="sw" style="border-top:8px solid var(--lime)"></span>荧光：选中的这一档<br><span class="sw" style="border-top:8px solid var(--pale)"></span>浅紫：保险补上的部分</div>
       <div><b>史实与模型</b>开场和三张图都是同一家虚构的桥头银行，账面、七五折、到期收回率和保险保证额都是假设。结构参照戴蒙德与迪布维格 1983 年的模型改编，数字不是原文的，也不是对真实银行的估计</div>`,
   figs: { 1: fig1, 2: fig2, 3: fig3 }

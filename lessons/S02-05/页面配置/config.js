@@ -78,6 +78,7 @@ module.exports = {
   desc: 'MarketPilot S02-05：卖空是先借股票卖出、以后买回归还，融资买入是它的镜像。确认可借与交收失败，卖空账户的账，追缴与召回，逼空，以及 1923 年 Piggly Wiggly 的囤积。',
   scripts: ['data.js'],
   hero: `    <figure class="clip" aria-labelledby="clip-cap">
+      <span class="hkind">报纸</span>
       <div class="clip-img"><img src="${CLIP}" width="760" height="1070"
            alt="1923 年 3 月 20 日《晚星报》头版局部，标题为 51-POINT ADVANCE IN PIGGLY WIGGLY，意为 Piggly Wiggly 上涨 51 点"></div>
       <div class="clip-side">
