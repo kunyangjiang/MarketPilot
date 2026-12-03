@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 1112" role="img">
+<defs>
+<marker id="ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#1D2230" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#B5452B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<g font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif">
+<!-- 伦敦 -->
+<text x="320" y="56" font-size="32" font-weight="700" fill="#1D2230" text-anchor="middle">伦敦</text>
+<text x="320" y="92" font-size="22" fill="#5B6170" text-anchor="middle">巴林集团：结算、司库、管理层</text>
+<!-- 钱 下行 / 报表 上行 -->
+<path d="M200 120V250" stroke="#B5452B" stroke-width="2.2" fill="none" marker-end="url(#am)"/>
+<g font-size="21" fill="#B5452B" text-anchor="end">
+<text x="184" y="178">汇款</text>
+<text x="184" y="206">说是替客户垫的</text>
+</g>
+<path d="M440 250V120" stroke="#1D2230" stroke-width="1.8" fill="none" opacity=".8" marker-end="url(#ap)"/>
+<path d="M428 176L452 192" stroke="#1D2230" stroke-width="2.2"/>
+<g font-size="21" fill="#1D2230">
+<text x="460" y="178">每日报表</text>
+<text x="460" y="206">88888 被拿掉</text>
+</g>
+<!-- 新加坡公司 -->
+<text x="320" y="300" font-size="22" fill="#5B6170" text-anchor="middle">新加坡期货子公司</text>
+<text x="170" y="352" font-size="30" font-weight="700" fill="#1D2230" text-anchor="middle">前台</text>
+<g font-size="21" fill="#1D2230" text-anchor="middle">
+<text x="170" y="392">下单交易</text>
+<text x="170" y="424">名义上做两地套利</text>
+<text x="170" y="456">实际在押指数方向</text>
+</g>
+<path d="M320 326V472" stroke="#DDD8CD" stroke-width="1.5"/>
+<text x="470" y="352" font-size="30" font-weight="700" fill="#1D2230" text-anchor="middle">后台</text>
+<g font-size="21" fill="#1D2230" text-anchor="middle">
+<text x="470" y="392">结算、记账、对账</text>
+<text x="470" y="424">每天向伦敦报数</text>
+<text x="470" y="456">也替 88888 记账</text>
+</g>
+<path d="M60 490V504H580V490" fill="none" stroke="#B5452B" stroke-width="2.2"/>
+<path d="M320 504V518" stroke="#B5452B" stroke-width="2.2"/>
+<text x="320" y="552" font-size="26" font-weight="700" fill="#B5452B" text-anchor="middle">两头都归里森管</text>
+<!-- 交易所 -->
+<path d="M200 590V720" stroke="#B5452B" stroke-width="2.2" fill="none" marker-end="url(#am)"/>
+<text x="184" y="662" font-size="21" fill="#B5452B" text-anchor="end">交保证金</text>
+<path d="M440 720V590" stroke="#1D2230" stroke-width="1.8" fill="none" opacity=".8" marker-end="url(#ap)"/>
+<text x="460" y="662" font-size="21" fill="#1D2230">亏了就要追加</text>
+<text x="320" y="772" font-size="30" font-weight="700" fill="#1D2230" text-anchor="middle">新加坡国际金融交易所</text>
+<text x="320" y="808" font-size="22" fill="#5B6170" text-anchor="middle">按全部仓位收保证金，88888 也在内</text>
+<!-- 月底 -->
+<path d="M40 850H600" stroke="#DDD8CD" stroke-width="1.5"/>
+<text x="40" y="900" font-size="26" font-weight="700" fill="#1D2230">每到月底</text>
+<text x="40" y="938" font-size="22" fill="#1D2230">卖出期权，收进权利金，</text>
+<text x="40" y="968" font-size="22" fill="#1D2230">把 88888 的余额抹成零</text>
+<text x="40" y="1022" font-size="26" font-weight="700" fill="#1D2230">1994 年底</text>
+<text x="40" y="1060" font-size="22" fill="#1D2230">抹不平了：记一笔假期权交易，</text>
+<text x="40" y="1090" font-size="22" fill="#1D2230">对审计说是一笔应收款</text>
+</g>
+</svg>

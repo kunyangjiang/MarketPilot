@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 600">
+<g font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif">
+<path d="M120 530.0H1100" stroke="#1D2230" stroke-width="1.4"/>
+<text x="108" y="536.8" font-size="18" fill="#5B6170" text-anchor="end">0</text>
+<path d="M120 440.9H1100" stroke="#DDD8CD" stroke-width="1.2"/>
+<text x="108" y="447.7" font-size="18" fill="#5B6170" text-anchor="end">100 亿</text>
+<path d="M120 351.8H1100" stroke="#DDD8CD" stroke-width="1.2"/>
+<text x="108" y="358.7" font-size="18" fill="#5B6170" text-anchor="end">200 亿</text>
+<path d="M120 262.7H1100" stroke="#DDD8CD" stroke-width="1.2"/>
+<text x="108" y="269.6" font-size="18" fill="#5B6170" text-anchor="end">300 亿</text>
+<path d="M120 173.6H1100" stroke="#DDD8CD" stroke-width="1.2"/>
+<text x="108" y="180.5" font-size="18" fill="#5B6170" text-anchor="end">400 亿</text>
+<path d="M120 84.5H1100" stroke="#DDD8CD" stroke-width="1.2"/>
+<text x="108" y="91.4" font-size="18" fill="#5B6170" text-anchor="end">500 亿</text>
+<path d="M120.0 530v8" stroke="#1D2230" stroke-width="1.2"/>
+<text x="120.0" y="559.6" font-size="18" fill="#5B6170" text-anchor="middle">1959</text>
+<path d="M201.7 530v8" stroke="#1D2230" stroke-width="1.2"/>
+<text x="201.7" y="559.6" font-size="18" fill="#5B6170" text-anchor="middle">1960</text>
+<path d="M283.3 530v8" stroke="#1D2230" stroke-width="1.2"/>
+<text x="283.3" y="559.6" font-size="18" fill="#5B6170" text-anchor="middle">1961</text>
+<path d="M365.0 530v8" stroke="#1D2230" stroke-width="1.2"/>
+<text x="365.0" y="559.6" font-size="18" fill="#5B6170" text-anchor="middle">1962</text>
+<path d="M446.7 530v8" stroke="#1D2230" stroke-width="1.2"/>
+<text x="446.7" y="559.6" font-size="18" fill="#5B6170" text-anchor="middle">1963</text>
+<path d="M528.3 530v8" stroke="#1D2230" stroke-width="1.2"/>
+<text x="528.3" y="559.6" font-size="18" fill="#5B6170" text-anchor="middle">1964</text>
+<path d="M610.0 530v8" stroke="#1D2230" stroke-width="1.2"/>
+<text x="610.0" y="559.6" font-size="18" fill="#5B6170" text-anchor="middle">1965</text>
+<path d="M691.7 530v8" stroke="#1D2230" stroke-width="1.2"/>
+<text x="691.7" y="559.6" font-size="18" fill="#5B6170" text-anchor="middle">1966</text>
+<path d="M773.3 530v8" stroke="#1D2230" stroke-width="1.2"/>
+<text x="773.3" y="559.6" font-size="18" fill="#5B6170" text-anchor="middle">1967</text>
+<path d="M855.0 530v8" stroke="#1D2230" stroke-width="1.2"/>
+<text x="855.0" y="559.6" font-size="18" fill="#5B6170" text-anchor="middle">1968</text>
+<path d="M936.7 530v8" stroke="#1D2230" stroke-width="1.2"/>
+<text x="936.7" y="559.6" font-size="18" fill="#5B6170" text-anchor="middle">1969</text>
+<path d="M1018.3 530v8" stroke="#1D2230" stroke-width="1.2"/>
+<text x="1018.3" y="559.6" font-size="18" fill="#5B6170" text-anchor="middle">1970</text>
+<path d="M1100.0 530v8" stroke="#1D2230" stroke-width="1.2"/>
+<text x="1100.0" y="559.6" font-size="18" fill="#5B6170" text-anchor="middle">1971</text>
+<path d="M1069.4 34V530" stroke="#1D2230" stroke-width="1.2" stroke-dasharray="5 6" opacity=".7"/>
+<text x="1059.4" y="138.0" font-size="18" fill="#1D2230" text-anchor="end">1971 年 8 月 15 日</text>
+<text x="1059.4" y="160.5" font-size="18" fill="#1D2230" text-anchor="end">停止兑换</text>
+<path d="M120.0 356.2L201.7 371.4L283.3 379.0L365.0 386.9L446.7 391.1L528.3 392.2L610.0 407.0L691.7 412.1L773.3 422.5L855.0 433.0L936.7 424.3L1018.3 431.4" fill="none" stroke="#1D2230" stroke-width="3" stroke-linejoin="round"/>
+<path d="M1018.3 431.4L1100.0 439.1" fill="none" stroke="#1D2230" stroke-width="3" stroke-dasharray="7 6"/>
+<circle cx="120.0" cy="356.2" r="3.6" fill="#1D2230"/>
+<circle cx="201.7" cy="371.4" r="3.6" fill="#1D2230"/>
+<circle cx="283.3" cy="379.0" r="3.6" fill="#1D2230"/>
+<circle cx="365.0" cy="386.9" r="3.6" fill="#1D2230"/>
+<circle cx="446.7" cy="391.1" r="3.6" fill="#1D2230"/>
+<circle cx="528.3" cy="392.2" r="3.6" fill="#1D2230"/>
+<circle cx="610.0" cy="407.0" r="3.6" fill="#1D2230"/>
+<circle cx="691.7" cy="412.1" r="3.6" fill="#1D2230"/>
+<circle cx="773.3" cy="422.5" r="3.6" fill="#1D2230"/>
+<circle cx="855.0" cy="433.0" r="3.6" fill="#1D2230"/>
+<circle cx="936.7" cy="424.3" r="3.6" fill="#1D2230"/>
+<circle cx="1018.3" cy="431.4" r="3.6" fill="#1D2230"/>
+<circle cx="1100.0" cy="439.1" r="3.6" fill="#1D2230"/>
+<path d="M120.0 439.8L201.7 431.2L283.3 424.6L365.0 414.9L446.7 401.5L528.3 389.4L610.0 389.0L691.7 397.3L773.3 367.9L855.0 375.5L936.7 387.5L1018.3 318.2" fill="none" stroke="#B8661E" stroke-width="3" stroke-linejoin="round"/>
+<path d="M1018.3 318.2L1100.0 78.7" fill="none" stroke="#B8661E" stroke-width="3" stroke-dasharray="7 6"/>
+<circle cx="120.0" cy="439.8" r="3.6" fill="#B8661E"/>
+<circle cx="201.7" cy="431.2" r="3.6" fill="#B8661E"/>
+<circle cx="283.3" cy="424.6" r="3.6" fill="#B8661E"/>
+<circle cx="365.0" cy="414.9" r="3.6" fill="#B8661E"/>
+<circle cx="446.7" cy="401.5" r="3.6" fill="#B8661E"/>
+<circle cx="528.3" cy="389.4" r="3.6" fill="#B8661E"/>
+<circle cx="610.0" cy="389.0" r="3.6" fill="#B8661E"/>
+<circle cx="691.7" cy="397.3" r="3.6" fill="#B8661E"/>
+<circle cx="773.3" cy="367.9" r="3.6" fill="#B8661E"/>
+<circle cx="855.0" cy="375.5" r="3.6" fill="#B8661E"/>
+<circle cx="936.7" cy="387.5" r="3.6" fill="#B8661E"/>
+<circle cx="1018.3" cy="318.2" r="3.6" fill="#B8661E"/>
+<circle cx="1100.0" cy="78.7" r="3.6" fill="#B8661E"/>
+<text x="120.0" y="342.2" font-size="22" font-weight="700" fill="#1D2230" text-anchor="start">195 亿</text>
+<text x="120.0" y="471.8" font-size="22" font-weight="700" fill="#B8661E" text-anchor="start">101 亿</text>
+<text x="1006.3" y="308.2" font-size="22" font-weight="700" fill="#B8661E" text-anchor="end">238 亿</text>
+<text x="1012.3" y="465.4" font-size="22" font-weight="700" fill="#1D2230" text-anchor="end">111 亿</text>
+<text x="1059.4" y="86.4" font-size="22" font-weight="700" fill="#B8661E" text-anchor="end">507 亿（1971 年底）</text>
+<text x="1094.0" y="473.1" font-size="22" font-weight="700" fill="#1D2230" text-anchor="end">102 亿</text>
+<text x="201.7" y="338.5" font-size="18" fill="#1D2230">美国的黄金（按每盎司 35 美元计）</text>
+<text x="634.5" y="316.2" font-size="18" fill="#B8661E">外国官方机构持有的美元债权</text>
+<path d="M528.3 379.4V284.1" stroke="#5B6170" stroke-width="1"/>
+<text x="528.3" y="253.6" font-size="18" fill="#5B6170" text-anchor="middle">1964 年底</text>
+<text x="528.3" y="276.1" font-size="18" fill="#5B6170" text-anchor="middle">欠条第一次多过金子</text>
+</g>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 1060" role="img">
+<defs>
+<marker id="ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#1D2230" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#A33A24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<g font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif">
+<!-- 上：1719 年秋 -->
+<text x="24" y="44" font-size="30" font-weight="700" fill="#1D2230">1719 年秋</text>
+<text x="24" y="80" font-size="22" fill="#5B6170">国王的债，变成公司的股票</text>
+<text x="320" y="150" font-size="26" font-weight="700" fill="#1D2230" text-anchor="middle">国王</text>
+<text x="100" y="400" font-size="26" font-weight="700" fill="#1D2230" text-anchor="middle">国债持有人</text>
+<text x="540" y="400" font-size="26" font-weight="700" fill="#1D2230" text-anchor="middle">印度公司</text>
+<g stroke="#1D2230" stroke-width="1.6" fill="none" opacity=".75">
+<path d="M292 164L118 366" marker-end="url(#ap)"/>
+<path d="M176 392H462" marker-end="url(#ap)"/>
+<path d="M522 366L348 164" marker-end="url(#ap)"/>
+</g>
+<g stroke="#A33A24" stroke-width="2" fill="none">
+<path d="M462 418H176" marker-end="url(#am)"/>
+</g>
+<g font-size="21" fill="#1D2230">
+<text x="196" y="250" text-anchor="end">① 按面值</text>
+<text x="196" y="278" text-anchor="end">赎回，开凭单</text>
+<text x="319" y="378" text-anchor="middle">② 拿凭单认购</text>
+<text x="444" y="250">③ 凭单交回</text>
+<text x="444" y="278">算作贷款</text>
+</g>
+<text x="319" y="450" font-size="21" fill="#A33A24" text-anchor="middle">股票</text>
+<g font-size="20" fill="#5B6170">
+<text x="24" y="498">转一圈：债主成了股东，国王只欠公司一家；</text>
+<text x="24" y="526">年息从平均约 4.5% 降到 3%</text>
+</g>
+<path d="M24 566H616" stroke="#DDD8CD" stroke-width="1.5"/>
+<!-- 下：1720 年 3 月 5 日起 -->
+<text x="24" y="620" font-size="30" font-weight="700" fill="#1D2230">1720 年 3 月 5 日起</text>
+<text x="24" y="656" font-size="22" fill="#5B6170">股票随时可以换成钞票</text>
+<text x="90" y="812" font-size="26" font-weight="700" fill="#1D2230" text-anchor="middle">股东</text>
+<rect x="412" y="780" width="196" height="50" rx="25" fill="none" stroke="#A33A24" stroke-width="2"/>
+<text x="510" y="814" font-size="26" font-weight="700" fill="#1D2230" text-anchor="middle">公司的柜台</text>
+<g stroke="#1D2230" stroke-width="1.6" fill="none" opacity=".75">
+<path d="M136 782C220 726 320 726 404 782" marker-end="url(#ap)"/>
+</g>
+<g stroke="#A33A24" stroke-width="2" fill="none">
+<path d="M404 834C320 890 220 890 136 834" marker-end="url(#am)"/>
+</g>
+<text x="270" y="722" font-size="21" fill="#1D2230" text-anchor="middle">交一股</text>
+<text x="270" y="918" font-size="21" fill="#A33A24" text-anchor="middle">领 9,000 里弗尔新钞票</text>
+<text x="270" y="946" font-size="19" fill="#5B6170" text-anchor="middle">（也可以拿钞票换股票）</text>
+<g font-size="20" fill="#5B6170">
+<text x="24" y="990">3 月到 5 月底，公司买回 27% 的股票，花了约 12 亿</text>
+<text x="24" y="1018">早在 2 月 27 日，家里的金银币已不许超过 500 里弗尔</text>
+</g>
+</g>
+</svg>

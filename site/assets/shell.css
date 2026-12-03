@@ -201,6 +201,7 @@ dialog.search::backdrop{background:rgba(13,14,16,.55);backdrop-filter:blur(3px)}
 .st-t{font-weight:700;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
 .st-t::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 2px var(--ink)}
 .st-t.t-fic::before{background:var(--bg)}
+.st-t.t-hist::before{background:linear-gradient(90deg,var(--lime) 50%,var(--bg) 50%)}
 .st-tx b{display:block;font:900 24px/1.4 var(--serif);margin-top:8px}
 .st-item:hover b{text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:4px;text-underline-offset:5px}
 .st-d{display:block;margin-top:6px;font:400 15px/1.75 var(--zh);color:var(--ink2)}

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 700" role="img">
+<defs>
+<marker id="ak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#1D2230" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#4B33C9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<g font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif">
+<!-- 三方 -->
+<g font-size="24" font-weight="700" fill="#1D2230" text-anchor="middle">
+<text x="190" y="52">储户</text><text x="580" y="52">银行</text><text x="970" y="52">借款人</text>
+</g>
+<text x="40" y="112" font-size="18" fill="#5B6170">原来</text>
+<g stroke="#1D2230" stroke-width="1.4" fill="none" opacity=".75">
+<path d="M262 106H508" marker-end="url(#ak)"/>
+<path d="M652 106H898" marker-end="url(#ak)"/>
+</g>
+<g font-size="20" fill="#1D2230" text-anchor="middle">
+<text x="385" y="94">存 1 万美元</text>
+<text x="775" y="94">借出 1 万美元</text>
+</g>
+<path d="M40 150H1120" stroke="#DDD8CD" stroke-width="1.5"/>
+<text x="40" y="186" font-size="18" fill="#5B6170">2002 年 2 月 3 日，第 214 号法令</text>
+<!-- 换算 -->
+<text x="190" y="246" font-size="20" fill="#5B6170" text-anchor="middle">按 1 美元换 1.4 比索</text>
+<text x="190" y="290" font-size="32" font-weight="700" fill="#4B33C9" text-anchor="middle">1.4 万比索</text>
+<text x="190" y="320" font-size="18" fill="#5B6170" text-anchor="middle">银行欠储户的</text>
+<text x="970" y="246" font-size="20" fill="#5B6170" text-anchor="middle">按 1 美元换 1 比索</text>
+<text x="970" y="290" font-size="32" font-weight="700" fill="#1D2230" text-anchor="middle">1 万比索</text>
+<text x="970" y="320" font-size="18" fill="#5B6170" text-anchor="middle">借款人欠银行的</text>
+<g font-size="20" fill="#1D2230" text-anchor="middle">
+<text x="580" y="250">要还 1.4 万</text>
+<text x="580" y="280">能收回 1 万</text>
+<text x="580" y="318" font-weight="700">差 4,000 比索</text>
+</g>
+<path d="M580 392V336" stroke="#4B33C9" stroke-width="1.8" fill="none" marker-end="url(#aa)"/>
+<text x="600" y="380" font-size="18" fill="#4B33C9">财政部发债补上（法令第七条）</text>
+<path d="M40 420H1120" stroke="#DDD8CD" stroke-width="1.5"/>
+<text x="40" y="456" font-size="18" fill="#5B6170">储户的 1.4 万比索，按当时的汇率折成美元</text>
+<!-- 条 -->
+<g font-size="19" fill="#1D2230">
+<text x="40" y="512">法令的换算价 1.4</text>
+<text x="40" y="572">2 月 11 日放开，1.8</text>
+<text x="40" y="632">3 月 25 日，约 4</text>
+</g>
+<rect x="300" y="492" width="620" height="28" fill="#1D2230" opacity=".18"/>
+<rect x="300" y="552" width="482" height="28" fill="#4B33C9" opacity=".55"/>
+<rect x="300" y="612" width="217" height="28" fill="#4B33C9"/>
+<g font-size="20" font-weight="700" fill="#1D2230">
+<text x="936" y="513">1 万美元</text>
+<text x="798" y="573">约 7,800 美元</text>
+<text x="533" y="633">约 3,500 美元</text>
+</g>
+</g>
+</svg>

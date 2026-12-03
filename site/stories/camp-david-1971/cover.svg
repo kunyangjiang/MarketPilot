@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1714"/><stop offset=".6" stop-color="#2e2219"/><stop offset="1" stop-color="#3a2a1d"/></linearGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2a1d"/><stop offset="1" stop-color="#140f0c"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1424"/><stop offset=".7" stop-color="#1c2a40"/><stop offset="1" stop-color="#2c3a4c"/></linearGradient>
+<radialGradient id="fireglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb35a" stop-opacity=".75"/><stop offset=".35" stop-color="#e07a2c" stop-opacity=".32"/><stop offset="1" stop-color="#b0501c" stop-opacity="0"/></radialGradient>
+<radialGradient id="flame" cx=".5" cy=".85" r=".7"><stop offset="0" stop-color="#fff2c4"/><stop offset=".35" stop-color="#ffc35c"/><stop offset=".75" stop-color="#e8702a"/><stop offset="1" stop-color="#a83a14" stop-opacity="0"/></radialGradient>
+<linearGradient id="stone" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2e2620"/><stop offset=".5" stop-color="#55463a"/><stop offset="1" stop-color="#2a221d"/></linearGradient>
+<linearGradient id="chairL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1a1210"/><stop offset=".8" stop-color="#3a2418"/><stop offset="1" stop-color="#6a3a20"/></linearGradient>
+<linearGradient id="chairR" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#1a1210"/><stop offset=".8" stop-color="#3a2418"/><stop offset="1" stop-color="#6a3a20"/></linearGradient>
+<linearGradient id="rug" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a2e22"/><stop offset="1" stop-color="#2a1612"/></linearGradient>
+<linearGradient id="table" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a4428"/><stop offset="1" stop-color="#2e1c12"/></linearGradient>
+<linearGradient id="vig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07070a" stop-opacity=".55"/><stop offset=".25" stop-color="#07070a" stop-opacity="0"/><stop offset=".8" stop-color="#07070a" stop-opacity="0"/><stop offset="1" stop-color="#07070a" stop-opacity=".6"/></linearGradient>
+<radialGradient id="vigside" cx=".6" cy=".55" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+<filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+<filter id="blur2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5"/></filter>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="71" stitchTiles="stitch"/><feColorMatrix type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 0.08"/></filter>
+</defs>
+<!-- 墙：木板 -->
+<rect width="1600" height="900" fill="url(#wall)"/>
+<g stroke="#120d0a" stroke-width="3" opacity=".55">
+<path d="M80 0V640M170 0V640M260 0V640M350 0V640M440 0V640M530 0V640M620 0V640M710 0V640M800 0V640M890 0V640M1290 0V640M1380 0V640M1470 0V640M1560 0V640"/>
+</g>
+<!-- 天花横梁 -->
+<rect x="0" y="0" width="1600" height="46" fill="#120d0a"/>
+<rect x="0" y="46" width="1600" height="10" fill="#2a1e15"/>
+<!-- 窗：夏夜山林 -->
+<g>
+<rect x="120" y="140" width="520" height="380" fill="#0d0a08"/>
+<rect x="136" y="156" width="488" height="348" fill="url(#sky)"/>
+<g fill="#dfe6f2" opacity=".8">
+<circle cx="190" cy="190" r="1.6"/><circle cx="260" cy="214" r="1.2"/><circle cx="330" cy="178" r="1.8"/><circle cx="410" cy="232" r="1.1"/><circle cx="470" cy="190" r="1.5"/><circle cx="560" cy="210" r="1.3"/><circle cx="600" cy="176" r="1"/><circle cx="380" cy="200" r="1"/><circle cx="520" cy="250" r="1.2"/><circle cx="220" cy="250" r="1"/>
+</g>
+<!-- 远山 -->
+<path d="M136 380 L200 352 L270 366 L340 334 L420 356 L500 330 L580 350 L624 342 V504 H136Z" fill="#1a2433"/>
+<!-- 树林剪影 -->
+<path d="M136 504 V420 l14-40 l10 30 l12-62 l14 58 l10-34 l12 48 l16-70 l14 66 l10-30 l14 44 l18-78 l16 72 l12-36 l14 50 l16-60 l12 56 l14-30 l14 40 l18-84 l16 80 l12-44 l14 54 l16-58 l14 52 l12-30 l12 36 l16-72 l16 68 l12-40 l14 50 l16-64 l14 60 l10-26 l14 40 l14-50 l14 46 l14-28 l12 30 V504Z" fill="#0b111b"/>
+<!-- 萤火 -->
+<g fill="#e8f08a"><circle cx="250" cy="470" r="2.4" opacity=".8"/><circle cx="420" cy="448" r="2" opacity=".6"/><circle cx="530" cy="482" r="2.2" opacity=".7"/></g>
+<g fill="#e8f08a" filter="url(#blur2)" opacity=".5"><circle cx="250" cy="470" r="6"/><circle cx="420" cy="448" r="5"/><circle cx="530" cy="482" r="6"/></g>
+<!-- 窗棂 -->
+<g fill="#0d0a08"><rect x="373" y="156" width="14" height="348"/><rect x="136" y="322" width="488" height="12"/></g>
+<!-- 玻璃上映着炉火 -->
+<rect x="110" y="520" width="540" height="18" fill="#2a1e15"/>
+<rect x="110" y="536" width="540" height="6" fill="#0d0a08"/>
+</g>
+<!-- 窗帘 -->
+<path d="M84 120 C100 260 96 420 108 600 L150 600 C138 430 142 260 128 120Z" fill="#3a2a22"/>
+<path d="M676 120 C660 260 664 420 652 600 L610 600 C622 430 618 260 632 120Z" fill="#3a2a22"/>
+<path d="M610 600 C622 430 618 260 632 120 L652 120 C640 260 640 430 630 600Z" fill="#6a4a34" opacity=".55"/>
+<rect x="70" y="112" width="620" height="10" rx="4" fill="#120d0a"/>
+<!-- 地板与地毯 -->
+<rect x="0" y="640" width="1600" height="260" fill="url(#floor)"/>
+<g stroke="#120d0a" stroke-width="2" opacity=".45"><path d="M0 680H1600M0 730H1600M0 790H1600M0 860H1600"/></g>
+<rect x="0" y="632" width="1600" height="10" fill="#1a120d"/>
+<!-- 壁炉的光 -->
+<ellipse cx="1110" cy="560" rx="620" ry="380" fill="url(#fireglow)"/>
+<!-- 石砌壁炉 -->
+<g>
+<rect x="900" y="56" width="420" height="590" fill="url(#stone)"/>
+<g fill="#000" opacity=".18">
+<path d="M900 120H1320M900 190H1320M900 260H1320M900 330H1320"/>
+</g>
+<g stroke="#2a221d" stroke-width="3" fill="none" opacity=".7">
+<path d="M900 110 H1320 M900 180 H1320 M900 250 H1320 M900 320 H1320 M900 390 H1320"/>
+<path d="M980 56V110 M1090 56V110 M1200 56V110 M940 110V180 M1050 110V180 M1160 110V180 M1270 110V180 M990 180V250 M1110 180V250 M1230 180V250 M950 250V320 M1070 250V320 M1180 250V320 M1290 250V320 M1010 320V390 M1130 320V390 M1250 320V390"/>
+</g>
+<g><rect x="903" y="59" width="74" height="48" rx="4" fill="#d8b890" opacity="0.05"/><rect x="983" y="59" width="104" height="48" rx="4" fill="#3a2a1c" opacity="0.11"/><rect x="1093" y="59" width="104" height="48" rx="4" fill="#000" opacity="0.12"/><rect x="1203" y="59" width="114" height="48" rx="4" fill="#000" opacity="0.08"/><rect x="903" y="113" width="34" height="64" rx="4" fill="#000" opacity="0.13"/><rect x="943" y="113" width="104" height="64" rx="4" fill="#000" opacity="0.04"/><rect x="1053" y="113" width="104" height="64" rx="4" fill="#3a2a1c" opacity="0.08"/><rect x="1163" y="113" width="104" height="64" rx="4" fill="#000" opacity="0.05"/><rect x="1273" y="113" width="44" height="64" rx="4" fill="#3a2a1c" opacity="0.05"/><rect x="903" y="183" width="84" height="64" rx="4" fill="#000" opacity="0.13"/><rect x="993" y="183" width="114" height="64" rx="4" fill="#000" opacity="0.10"/><rect x="1113" y="183" width="114" height="64" rx="4" fill="#3a2a1c" opacity="0.04"/><rect x="1233" y="183" width="84" height="64" rx="4" fill="#000" opacity="0.04"/><rect x="903" y="253" width="44" height="64" rx="4" fill="#000" opacity="0.07"/><rect x="953" y="253" width="114" height="64" rx="4" fill="#000" opacity="0.09"/><rect x="1073" y="253" width="104" height="64" rx="4" fill="#d8b890" opacity="0.03"/><rect x="1183" y="253" width="104" height="64" rx="4" fill="#000" opacity="0.05"/><rect x="1293" y="253" width="24" height="64" rx="4" fill="#000" opacity="0.08"/><rect x="903" y="323" width="104" height="64" rx="4" fill="#000" opacity="0.10"/><rect x="1013" y="323" width="114" height="64" rx="4" fill="#000" opacity="0.09"/><rect x="1133" y="323" width="114" height="64" rx="4" fill="#3a2a1c" opacity="0.12"/><rect x="1253" y="323" width="64" height="64" rx="4" fill="#3a2a1c" opacity="0.10"/></g>
+<!-- 壁炉台 -->
+<rect x="880" y="392" width="460" height="24" fill="#2a1a10"/>
+<rect x="880" y="414" width="460" height="6" fill="#120c08"/>
+<!-- 炉台上的座钟和烛台 -->
+<rect x="1080" y="346" width="60" height="46" rx="6" fill="#2a1a10"/>
+<circle cx="1110" cy="368" r="15" fill="#c8b48a" opacity=".85"/>
+<path d="M1110 368 L1110 357 M1110 368 L1118 371" stroke="#2a1a10" stroke-width="2"/>
+<rect x="950" y="360" width="10" height="32" fill="#8a6a40"/><rect x="1260" y="360" width="10" height="32" fill="#8a6a40"/>
+<!-- 炉膛 -->
+<path d="M960 640 V500 Q1110 430 1260 500 V640Z" fill="#100a07"/>
+<path d="M985 640 V512 Q1110 452 1235 512 V640Z" fill="#1c120c"/>
+<ellipse cx="1110" cy="600" rx="150" ry="70" fill="#ff9a3c" opacity=".35" filter="url(#blur)"/>
+<!-- 火焰 -->
+<path d="M1040 612 C1030 570 1060 556 1056 520 C1078 548 1074 572 1086 584 C1090 548 1104 530 1112 492 C1124 532 1150 556 1140 590 C1154 578 1160 560 1168 546 C1180 580 1176 604 1168 614Z" fill="url(#flame)"/>
+<path d="M1076 614 C1070 590 1090 580 1092 556 C1104 576 1102 590 1112 598 C1116 578 1126 568 1130 552 C1142 580 1140 600 1134 614Z" fill="#fff0b8" opacity=".85"/>
+<!-- 柴 -->
+<rect x="1020" y="610" width="180" height="20" rx="10" fill="#3a2212" transform="rotate(-4 1110 620)"/>
+<rect x="1040" y="618" width="160" height="18" rx="9" fill="#2a180c" transform="rotate(5 1110 626)"/>
+<path d="M1030 626 h160" stroke="#ff8a3a" stroke-width="2" opacity=".6"/>
+<!-- 炉前地面的石台 -->
+<rect x="930" y="636" width="360" height="16" fill="#4a3c32"/>
+</g>
+<!-- 右侧墙上的一幅画框 -->
+<rect x="1380" y="200" width="150" height="190" fill="#120d0a"/>
+<rect x="1392" y="212" width="126" height="166" fill="#3a3028"/>
+<path d="M1392 330 L1430 300 L1462 318 L1518 280 V378 H1392Z" fill="#2a2420"/>
+<!-- 地毯 -->
+<path d="M560 900 L760 690 L1480 690 L1600 820 V900Z" fill="url(#rug)"/>
+<path d="M590 900 L776 704 L1466 704 L1584 830" fill="none" stroke="#a0623a" stroke-width="3" opacity=".45"/>
+<!-- 火光照在地毯上 -->
+<ellipse cx="1110" cy="720" rx="360" ry="60" fill="#ffb35a" opacity=".16" filter="url(#blur)"/>
+<!-- 茶几 -->
+<g>
+<path d="M700 760 L1000 760 L1030 790 L670 790Z" fill="url(#table)"/>
+<rect x="670" y="790" width="360" height="16" fill="#1e130c"/>
+<rect x="690" y="806" width="14" height="70" fill="#1a110a"/><rect x="996" y="806" width="14" height="70" fill="#1a110a"/>
+<!-- 黄色便笺本 -->
+<path d="M760 770 L860 764 L872 786 L768 792Z" fill="#e8d27a"/>
+<path d="M764 776 L862 770 M766 781 L864 775 M767 786 L866 780" stroke="#9aa6c0" stroke-width="1" opacity=".7"/>
+<path d="M760 770 L860 764 L862 768 L761 774Z" fill="#b84a3a"/>
+<path d="M800 788 L880 772" stroke="#d4a24a" stroke-width="3" stroke-linecap="round"/>
+<!-- 烟斗与烟灰缸 -->
+<ellipse cx="930" cy="776" rx="30" ry="9" fill="#5a5a60"/>
+<ellipse cx="930" cy="774" rx="22" ry="6" fill="#2a2a30"/>
+<path d="M906 770 Q930 760 954 768" stroke="#3a2212" stroke-width="5" fill="none" stroke-linecap="round"/>
+<rect x="948" y="756" width="12" height="16" rx="3" fill="#4a2a14"/>
+<!-- 电话 -->
+<path d="M690 778 L740 778 L748 768 L684 768Z" fill="#c9bfa8"/>
+<rect x="696" y="760" width="40" height="10" rx="5" fill="#b0a690"/>
+</g>
+<!-- 前景两把扶手椅的背影 -->
+<g>
+<path d="M300 900 C290 780 300 700 360 680 C420 664 500 670 540 690 C580 710 590 790 580 900Z" fill="url(#chairL)"/>
+<path d="M270 900 C262 820 272 770 300 760 C320 754 332 780 334 900Z" fill="#140e0b"/>
+<path d="M540 690 C580 710 590 790 580 900 L566 900 C572 800 566 730 532 700Z" fill="#c06a30" opacity=".35"/>
+</g>
+<g>
+<path d="M1600 900 V700 C1560 690 1480 700 1450 730 C1420 760 1418 840 1424 900Z" fill="url(#chairR)"/>
+<path d="M1450 730 C1420 760 1418 840 1424 900 L1440 900 C1436 840 1440 770 1466 740Z" fill="#c06a30" opacity=".4"/>
+</g>
+<!-- 落地灯（没开） -->
+<path d="M820 640 V420" stroke="#1a120d" stroke-width="6"/>
+<path d="M780 420 L860 420 L846 370 L794 370Z" fill="#4a3a2c"/>
+<ellipse cx="820" cy="642" rx="34" ry="8" fill="#1a120d"/>
+<rect width="1600" height="900" fill="url(#vig)"/>
+<rect width="1600" height="900" fill="url(#vigside)"/>
+<rect width="1600" height="900" filter="url(#grain)" opacity=".9"/>
+</svg>
