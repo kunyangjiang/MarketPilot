@@ -260,7 +260,7 @@ for (const M of MOUNTS) {
       assert.deepEqual(errorsSeen(), []);
     });
 
-    test(`[${tag} ${dev}] 目录 → 课程页 → 返回：回到该课所在阶段；课程页面包屑回到阶段`, async () => {
+    test(`[${tag} ${dev}] 目录 → 课程页 → 返回：回到离开时的位置，阶段仍展开；课程页面包屑回到阶段`, async () => {
       await viewport(vw, vh, mob);
       for (const [id, stage, layer] of [['S01-03', 'S01', 'layer-1'], ['S02-02', 'S02', 'layer-1'], ['S09-03', 'S09', 'layer-3']]) {
         await load(M + '#courses');
@@ -275,13 +275,13 @@ for (const M of MOUNTS) {
         assert.deepEqual(p.crumb.map(c => c[1]), ['../../#courses', '../../#' + layer, '../../#' + stage]);
         assert.deepEqual(p.nav, ['../../', '../../', '../../#courses', '../../#stories', '../../?search=']);
         assert.ok(await overflow() <= 0, id + ' 横向溢出');
-        // 浏览器"返回"：回到目录，地址是该课所在的阶段
-        await cdp('Runtime.evaluate', { expression: 'history.back()' }); await sleep(300); await settle();
+        // 浏览器"返回"：回到目录离开时的样子——地址是该课所在的阶段，阶段仍展开，刚才点的那一课还在屏幕上原来的位置
+        await cdp('Runtime.evaluate', { expression: 'history.back()' }); await sleep(300); await settle(); await sleep(800);
         assert.equal(await here(), origin + M + '#' + stage);
         assert.equal(await screen(), 'courses');
-        assert.equal(await evaluate(`return document.querySelectorAll('.cl-stage[open]').length`), 0, '返回后阶段应收起');
-        const t = await evaluate(`return document.getElementById('${stage}').getBoundingClientRect().top`);
-        assert.ok(t >= 0 && t < vh * 0.6, '返回后没有停在 ' + stage + '：' + t);
+        assert.deepEqual(await evaluate(`return [...document.querySelectorAll('.cl-stage[open]')].map(d=>d.id)`), [stage], '返回后阶段应仍展开');
+        const t = await evaluate(`const b=document.getElementById('${id}').getBoundingClientRect(); return [b.top, b.bottom]`);
+        assert.ok(t[0] >= 0 && t[1] <= vh, '返回后刚才点的 ' + id + ' 不在屏幕上：' + t); // 逐像素的位置由 scroll-memory.test.js 检查
         // 面包屑里的阶段链接
         await load(M + 'lessons/' + id + '/');
         await clickNav(`.crumb a[href="../../#${stage}"]`);

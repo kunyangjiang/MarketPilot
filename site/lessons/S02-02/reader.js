@@ -61,7 +61,7 @@
     const head = sec.querySelector('h2,h3') || sec;
     if (!head.hasAttribute('tabindex')) head.setAttribute('tabindex', '-1');
     sec.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' });
-    history.replaceState(null, '', '#' + id);
+    history.replaceState(history.state, '', '#' + id);
     const focusIt = () => head.focus({ preventScroll: true });
     if (reduce.matches) focusIt(); else setTimeout(focusIt, 450);
   }));

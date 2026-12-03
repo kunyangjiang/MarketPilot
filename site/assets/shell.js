@@ -93,10 +93,10 @@
   }).join('');
   $('c-jump').innerHTML = MP.layers.map((L, i) => '<a href="#layer-' + (i + 1) + '">' + MP.layerLabel(i) + ' · ' + esc(L.name) + '</a>').join('');
   $('c-cr').innerHTML = PH.credits(['abbottRoof', ...bands]);
-  /* 从目录进入一课前，把当前地址换成该课所在的阶段：读完按"返回"会回到这个阶段（阶段保持收起） */
+  /* 从目录进入一课前，把当前地址换成该课所在的阶段：按「返回」时回到离开时的位置和展开状态（见 totop.js）；存储不可用时至少回到这个阶段 */
   $('c-list').addEventListener('click', e => {
     const a = e.target.closest('a[data-stage]');
-    if (a) history.replaceState(null, '', '#' + a.dataset.stage);
+    if (a) history.replaceState(history.state, '', '#' + a.dataset.stage);
   });
 
 
@@ -114,23 +114,27 @@
     return { scr: 'home' };
   }
   MP.route = route;
+  /* 按「返回 / 前进」回到一条记过位置的浏览记录（见 totop.js 的位置记忆）：不收起阶段、不重新定位，交给位置记忆恢复原样 */
+  const backTo = () => { try { const k = history.state && history.state.mpk; return !!(k && JSON.parse(sessionStorage.getItem('mp.pos') || '{}')[k]); } catch (x) { return false; } };
   function show(e) {
-    const r = route(location.hash);
+    const nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0] || {}).type;
+    const r = route(location.hash), back = backTo() && (e || nav === 'back_forward' || nav === 'reload'); // 页面载入时只有返回、前进和刷新才算回来
     const first = !e || e.type === 'pageshow'; // 直接打开带 # 的地址：立即定位；页内点击：沿用页面的平滑滚动（减少动态效果时为立即）
     document.querySelectorAll('[data-screen]').forEach(s => { s.hidden = s.dataset.screen !== r.scr; });
     document.querySelectorAll('.mainnav a').forEach(a => a.toggleAttribute('aria-current', a.dataset.sec === r.scr));
     document.title = TITLE[r.scr];
     document.querySelectorAll('.cl-stage li.hit').forEach(li => li.classList.remove('hit'));
-    /* 阶段默认全部收起：刷新、返回都一样。只有指向某一课的地址（如 #S02-02）才展开它所在的阶段，好让那一行看得见 */
-    if (!e || e.type === 'pageshow') document.querySelectorAll('.cl-stage[open]').forEach(d => { if (d.id !== (r.lesson && r.stage)) d.open = false; });
-    if (r.lesson) $(r.stage).open = true;
+    /* 新打开的目录，阶段默认全部收起；只有指向某一课的地址（如 #S02-02）才展开它所在的阶段，好让那一行看得见。返回、刷新时保持离开时的展开状态 */
+    if (!back && (!e || e.type === 'pageshow')) document.querySelectorAll('.cl-stage[open]').forEach(d => { if (d.id !== (r.lesson && r.stage)) d.open = false; });
+    if (r.lesson && !back) $(r.stage).open = true;
     if (r.lesson) $(r.lesson).classList.add('hit');
+    if (back) return;
     const t = r.target && $(r.target);
     if (t) requestAnimationFrame(() => t.scrollIntoView(first ? { block: 'start', behavior: 'instant' } : { block: 'start' }));
     else window.scrollTo({ top: 0, behavior: 'instant' });
   }
   addEventListener('hashchange', show);
-  /* 从课程页按「返回」时浏览器可能直接恢复旧页面（连同展开状态）：重新按地址收起 */
+  /* 从课程页按「返回」时浏览器可能直接恢复旧页面：记过位置的保持原样，否则按地址重新整理 */
   addEventListener('pageshow', e => { if (e.persisted) show(e); });
   /* "跳到正文"不改地址（否则会切回首页），只把焦点移到当前栏目 */
   document.querySelector('.skip').addEventListener('click', e => {

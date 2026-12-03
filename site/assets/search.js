@@ -76,6 +76,6 @@
   if (P.has('search')) {
     openSearch(P.get('search'));
     /* 打开后把 ?search= 从地址里去掉，刷新页面时不会再次弹出 */
-    history.replaceState(null, '', location.pathname + location.hash);
+    history.replaceState(history.state, '', location.pathname + location.hash);
   }
 })();
