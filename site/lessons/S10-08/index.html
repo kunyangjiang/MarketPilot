@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>为什么美国年年逆差，美元却还是全世界最想要的钱？ · S10-08 · MarketPilot</title>
+<meta name="description" content="MarketPilot S10-08：一笔美元货款怎样回到美国，经常账户和金融账户为什么总要对上，逆差是不是吃亏，特里芬 1959 年在国会说的双重两难，黄金退场以后难题还在不在，以及中国站在这道难题的另一头。">
+<meta name="robots" content="noindex">
+<script id="pilot-bridge">
+/* Pilot 母站桥接（放在 <head> 里尽早执行，内联）。
+   从母站进来（地址带 ?via=pilot）：屏幕先是母站的钴蓝两扇幕、中间一条亮线，亮线收起、两扇幕从中线上下拉开。
+   回母站：两扇幕从上下合到中线、亮线展开，再跳到母站并带上 ?from=站名，母站据此回到这个频道。
+   每个站只改 NAME 一处；HUB 是母站地址。 */
+(function () {
+  var HUB = 'https://pilot-hub.pages.dev/', NAME = 'MarketPilot', C = '#1A28B0', L = '#F4F5FF';
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var href = HUB + '?from=' + NAME;
+  var css = '.pb{position:fixed;inset:0;z-index:2147483646;pointer-events:none}' +
+    '.pb i{position:absolute;left:0;right:0;height:50.5%;background:' + C + ';transition:transform .82s cubic-bezier(.76,0,.18,1)}' +
+    '.pb i:first-child{top:0}.pb i:nth-child(2){bottom:0}' +
+    '.pb b{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:' + L + ';box-shadow:0 0 18px 2px rgba(244,245,255,.55);transition:transform .46s cubic-bezier(.6,0,.2,1),opacity .46s}' +
+    '.pb.open i:first-child{transform:translateY(-101%)}.pb.open i:nth-child(2){transform:translateY(101%)}' +
+    '.pb.open b{transform:scaleX(0);opacity:0}' +
+    '.pb.open i{transition-delay:.16s}.pb:not(.open) b{transition-delay:.5s}';
+  function mount(open) {
+    var st = document.getElementById('pb-css');
+    if (!st) { st = document.createElement('style'); st.id = 'pb-css'; st.textContent = css; (document.head || document.documentElement).appendChild(st); }
+    var el = document.createElement('div'); el.className = 'pb' + (open ? ' open' : ''); el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = '<i></i><i></i><b></b>'; document.documentElement.appendChild(el); return el;
+  }
+  /* 进站 */
+  var q = new URLSearchParams(location.search);
+  if (q.get('via') === 'pilot') {
+    q.delete('via'); var s = q.toString();
+    try { history.replaceState(history.state, '', location.pathname + (s ? '?' + s : '') + location.hash); } catch (e) {}
+    if (!reduce) {
+      var el = mount(false), done = false;
+      var open = function () { if (done) return; done = true; requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('open'); setTimeout(function () { el.remove(); }, 1200); }); }); };
+      addEventListener('load', function () { setTimeout(open, 60); });
+      setTimeout(open, 1400);
+    }
+  }
+  /* 回母站 */
+  function back(e) {
+    if (e) { if (e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); }
+    if (reduce) { location.href = href; return; }
+    var el = mount(true); el.getBoundingClientRect();
+    requestAnimationFrame(function () { el.classList.remove('open'); });
+    setTimeout(function () { location.href = href; }, 1020);
+  }
+  /* 从母站按浏览器后退回来时，页面可能还停在合幕的样子 */
+  addEventListener('pageshow', function (e) { if (e.persisted) { var p = document.querySelectorAll('.pb'); for (var i = 0; i < p.length; i++) p[i].remove(); } });
+  window.PilotBridge = { hub: HUB, href: href, back: back };
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2212%22 fill=%22%23D4FF3A%22 stroke=%22%23111827%22 stroke-width=%227%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<a class="skip" href="#lesson-body">跳到正文</a>
+
+<header class="top"><div class="w">
+  <a class="pilot" href="https://pilot-hub.pages.dev/?from=MarketPilot" onclick="PilotBridge.back(event)" aria-label="返回 Pilot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span>Pilot</span></a>
+  <a class="logo" href="../../"><i></i>MarketPilot</a>
+  <nav class="mainnav" aria-label="主导航">
+    <a href="../../">首页</a>
+    <a href="../../#courses" aria-current="page">课程</a>
+    <a href="../../#stories">故事</a>
+  </nav>
+  <a class="sbtn" href="../../?search=" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>搜索</span></a>
+</div>
+<div class="rprog" aria-hidden="true"><i id="rprog"></i></div>
+</header>
+
+<main class="w" id="main">
+  <div class="crumb"><a href="../../#courses">课程</a><span>/</span><a href="../../#layer-4">第四层 现代市场与独立判断</a><span>/</span><a href="../../#S10">S10 现代市场结构与全球联系</a><span>/</span>第 8 课</div>
+
+  <section class="lhero" aria-labelledby="lesson-title">
+    <div class="card l">
+      <div class="lab">MarketPilot · S10 现代市场结构与全球联系 · 第 8 课</div>
+      <h1 id="lesson-title">为什么美国年年逆差，美元却还是全世界最想要的钱？</h1>
+      <p class="q">一国的贸易账和资金账为什么总要对上？一种货币要当全世界的储备，发行国要付出什么代价？</p>
+      <p class="goal"><b>学习目标</b>能用「两本账必然对上」说明顺差国为什么一定在对外放款；能讲清特里芬难题在金本位下的原始形式，以及它在今天是否还成立的争议</p>
+    </div>
+    <figure class="pr" aria-labelledby="pr-cap">
+      <div class="pr-doc" lang="en">
+        <p class="pr-org">Joint Economic Committee · Hearings</p>
+        <p class="pr-meta"><span>Statement of Robert Triffin</span><span>October 28, 1959</span></p>
+        <p class="pr-p">Circumstances are undoubtedly different today. Yet two problems are inescapable:</p>
+        <p class="pr-p">The first is that the elimination of our overall balance of payments deficits would … deprive thereby the rest of the world of the <mark>major source by far—two-thirds to three-fourths—</mark>from which the international liquidity requirements of an expanding world economy have been met in recent years …</p>
+        <p class="pr-p">The second is that the <mark>huge legacy of short-term foreign indebtedness</mark> already inherited by us from the past is likely to place a heavy handicap on sound policies for economic growth and stability in this country.</p>
+        <p class="pr-p">… Can we find a way out of the <mark>double dilemma</mark> which I have just mentioned?</p>
+      </div>
+      <div class="pr-side">
+        <p class="pr-k">两个躲不开的问题<small>特里芬在国会作证，1959 年 10 月 28 日下午</small></p>
+        <dl class="pr-n">
+          <div><dt>止住美元流出</dt><dd>⅔–¾<span>世界新增储备的来源就断了</span></dd></div>
+          <div><dt>不止住</dt><dd>短期外债<span>越积越多，束缚美国自己</span></dd></div>
+        </dl>
+        <p class="pr-t">他管这叫「双重两难」</p>
+        <figcaption id="pr-cap"><a href="https://fraser.stlouisfed.org/title/employment-growth-price-levels-1242/part-9a--constructive-suggestions-reconciling-simultaneously-obtaining-three-objectives-maximum-employment-adequate-rate-growth-substantial-stability-price-level-3631">国会联合经济委员会听证记录，第 2931 页 · 原文节选，重新排版</a></figcaption>
+      </div>
+    </figure>
+  </section>
+
+  <div class="card reader">
+    <nav class="ltoc" aria-label="本课章节">
+      <div class="lab">本课 6 节</div>
+      <ol id="toc">
+        <li><a href="#s1"><span class="n">01</span>一百万美元的回程</a></li>
+        <li><a href="#s2"><span class="n">02</span>两本账，永远对得上</a></li>
+        <li><a href="#s3"><span class="n">03</span>逆差就是吃亏吗</a></li>
+        <li><a href="#s4"><span class="n">04</span>1959 年 10 月 28 日下午</a></li>
+        <li><a href="#s5"><span class="n">05</span>没有黄金以后，难题还在吗</a></li>
+        <li><a href="#s6"><span class="n">06</span>中国站在另一头</a></li>
+        <li><a href="#keys"><span class="n">··</span>本课要点</a></li>
+        <li><a href="#srcs"><span class="n">··</span>来源</a></li>
+      </ol>
+    </nav>
+
+    <article id="lesson-body" tabindex="-1">
+<section id="s1" aria-labelledby="h-s1"><h2 id="h-s1" tabindex="-1"><span class="hn">第 01 节</span>一百万美元的回程</h2>
+<p>宁波的海晏电器做电水壶，这个月给美国一家连锁超市发了一批货，货款 100 万美元，已经打到海晏在国内银行开的美元账户上。</p>
+<p>海晏要发工资、付房租，用的都是人民币，于是把这 100 万美元卖给银行，换回人民币。到这里，海晏的事办完了。可那 100 万美元还在，它总得落到谁手里。</p>
+<p>银行可能把它卖给一家要从美国进口芯片的公司；也可能在银行之间的外汇市场上卖掉，一路卖到中国人民银行手里，成为国家外汇储备的一部分。不管落在谁手里，结局都差不多：没有人会把一大笔美元现钞锁在保险柜里。它会被存进一家美国银行，或者买成美国国债，或者买成美国公司的股票和债券。</p>
+<figure class="pf" id="fig1" aria-labelledby="fig1-t">
+  <figcaption class="pf-hd"><span class="flab">图 1</span><span id="fig1-t">一百万美元的回程</span><span class="kind model">假设</span></figcaption>
+  <p class="pf-desc">海晏电器和这笔货款是本课的假设。点「下一步」，看这 100 万美元最后落在哪里</p>
+  <div class="pf-stage f1">
+    <svg class="f1w" viewBox="0 0 760 388" role="img" aria-label="海晏电器把电水壶卖给美国的超市，收到 100 万美元；美元卖给国内的银行换成人民币，再转到进口商、银行自己或人民银行手里，最后存进美国的银行或买成美国的国债、股票和债券"><defs><marker id="f1aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ah"/></marker></defs><rect class="rg" x="0" y="0" width="466" height="388" rx="16"/><text class="rgl" x="14" y="24">中国</text><rect class="rg" x="516" y="0" width="244" height="388" rx="16"/><text class="rgl" x="530" y="24">美国</text><g class="bx bx-hy" data-s="1"><rect x="24" y="40" width="180" height="56" rx="12"/><text class="" x="114" y="63" text-anchor="middle">海晏电器</text><text class="sub" x="114" y="84" text-anchor="middle">宁波</text></g><g class="bx bx-mk" data-s="1"><rect x="556" y="40" width="180" height="56" rx="12"/><text class="" x="646" y="73" text-anchor="middle">美国的连锁超市</text></g><g class="bx bx-bk" data-s="2"><rect x="24" y="160" width="180" height="52" rx="12"/><text class="" x="114" y="191" text-anchor="middle">国内的银行</text></g><g class="bx bx-h1" data-s="3"><rect x="10" y="268" width="140" height="56" rx="12"/><text class="" x="80" y="291" text-anchor="middle">进口芯片</text><text class="sub" x="80" y="312" text-anchor="middle">的公司</text></g><g class="bx bx-h2" data-s="3"><rect x="165" y="268" width="140" height="56" rx="12"/><text class="" x="235" y="291" text-anchor="middle">银行</text><text class="sub" x="235" y="312" text-anchor="middle">自己留着</text></g><g class="bx bx-h3" data-s="3"><rect x="320" y="268" width="140" height="56" rx="12"/><text class="" x="390" y="291" text-anchor="middle">人民银行</text><text class="sub" x="390" y="312" text-anchor="middle">外汇储备</text></g><g class="bx bx-us" data-s="4"><rect x="556" y="268" width="180" height="100" rx="12"/><text class="" x="646" y="303" text-anchor="middle">美国的资产</text><text class="sub" x="646" y="323" text-anchor="middle">存款 · 国债</text><text class="sub" x="646" y="343" text-anchor="middle">股票和债券</text></g><g class="aw goods" data-s="1"><polyline points="204,58 556,58" marker-end="url(#f1aw)"/><text x="380" y="50" text-anchor="middle">① 电水壶</text></g><g class="aw" data-s="1"><polyline points="556,82 204,82" marker-end="url(#f1aw)"/><text x="380" y="102" text-anchor="middle">① 100 万美元</text></g><g class="aw" data-s="2"><polyline points="84,96 84,160" marker-end="url(#f1aw)"/><text x="76" y="133" text-anchor="end">② 美元</text></g><g class="aw rmb" data-s="2"><polyline points="144,160 144,96" marker-end="url(#f1aw)"/><text x="152" y="133" text-anchor="start">② 人民币</text></g><g class="aw" data-s="3"><polyline points="114,212 80,268" marker-end="url(#f1aw)"/></g><g class="aw" data-s="3"><polyline points="114,212 235,268" marker-end="url(#f1aw)"/></g><g class="aw" data-s="3"><polyline points="114,212 390,268" marker-end="url(#f1aw)"/><text x="268" y="232" text-anchor="start">③ 美元转手</text></g><g class="aw" data-s="4"><polyline points="80,324 80,352"/></g><g class="aw" data-s="4"><polyline points="235,324 235,352"/></g><g class="aw" data-s="4"><polyline points="390,324 390,352"/></g><g class="aw" data-s="4"><polyline points="80,352 556,352" marker-end="url(#f1aw)"/><text x="318" y="376" text-anchor="middle">④ 存进美国的银行，买成美国的资产</text></g></svg>
+    <svg class="f1n" viewBox="0 0 340 574" role="img" aria-label="海晏电器把电水壶卖给美国的超市，收到 100 万美元；美元卖给国内的银行换成人民币，再转到进口商、银行自己或人民银行手里，最后存进美国的银行或买成美国的国债、股票和债券"><defs><marker id="f1an" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ah"/></marker></defs><text class="rgl" x="14" y="16">美国</text><text class="rgl" x="14" y="144">中国</text><text class="rgl" x="14" y="500">美国</text><g class="bx bx-mk" data-s="1"><rect x="70" y="22" width="200" height="48" rx="12"/><text class="" x="170" y="51" text-anchor="middle">美国的连锁超市</text></g><g class="bx bx-hy" data-s="1"><rect x="70" y="150" width="200" height="56" rx="12"/><text class="" x="170" y="173" text-anchor="middle">海晏电器</text><text class="sub" x="170" y="194" text-anchor="middle">宁波</text></g><g class="bx bx-bk" data-s="2"><rect x="70" y="262" width="200" height="48" rx="12"/><text class="" x="170" y="291" text-anchor="middle">国内的银行</text></g><g class="bx bx-h1" data-s="3"><rect x="10" y="370" width="100" height="56" rx="12"/><text class="" x="60" y="393" text-anchor="middle">进口芯片</text><text class="sub" x="60" y="414" text-anchor="middle">的公司</text></g><g class="bx bx-h2" data-s="3"><rect x="120" y="370" width="100" height="56" rx="12"/><text class="" x="170" y="393" text-anchor="middle">银行</text><text class="sub" x="170" y="414" text-anchor="middle">自己留着</text></g><g class="bx bx-h3" data-s="3"><rect x="230" y="370" width="100" height="56" rx="12"/><text class="" x="280" y="393" text-anchor="middle">人民银行</text><text class="sub" x="280" y="414" text-anchor="middle">外汇储备</text></g><g class="bx bx-us" data-s="4"><rect x="70" y="482" width="200" height="84" rx="12"/><text class="" x="170" y="509" text-anchor="middle">美国的资产</text><text class="sub" x="170" y="529" text-anchor="middle">存款 · 国债</text><text class="sub" x="170" y="549" text-anchor="middle">股票和债券</text></g><g class="aw goods" data-s="1"><polyline points="130,150 130,70" marker-end="url(#f1an)"/><text x="122" y="115" text-anchor="end">① 电水壶</text></g><g class="aw" data-s="1"><polyline points="210,70 210,150" marker-end="url(#f1an)"/><text x="218" y="115" text-anchor="start">① 100 万美元</text></g><g class="aw" data-s="2"><polyline points="130,206 130,262" marker-end="url(#f1an)"/><text x="122" y="239" text-anchor="end">② 美元</text></g><g class="aw rmb" data-s="2"><polyline points="210,262 210,206" marker-end="url(#f1an)"/><text x="218" y="239" text-anchor="start">② 人民币</text></g><g class="aw" data-s="3"><polyline points="170,310 60,370" marker-end="url(#f1an)"/><text x="96" y="334" text-anchor="end">③ 美元转手</text></g><g class="aw" data-s="3"><polyline points="170,310 170,370" marker-end="url(#f1an)"/></g><g class="aw" data-s="3"><polyline points="170,310 280,370" marker-end="url(#f1an)"/></g><g class="aw" data-s="4"><polyline points="60,426 60,452"/></g><g class="aw" data-s="4"><polyline points="280,426 280,452"/></g><g class="aw" data-s="4"><polyline points="60,452 280,452"/></g><g class="aw" data-s="4"><polyline points="170,426 170,482" marker-end="url(#f1an)"/><text x="178" y="472" text-anchor="start">④ 变成美国的资产</text></g></svg>
+    <div class="f1-sum" data-s="5">
+      <p><b>货物</b>走一趟，从中国到美国</p>
+      <p><b>美元</b>转一圈，回到美国，变成美国欠别人的债和美国的产权</p>
+    </div>
+  </div>
+  <div class="pf-now" aria-live="polite"></div>
+  <div class="pf-ctrl"><button type="button" data-a="prev">上一步</button><button type="button" class="pri" data-a="next">下一步</button><button type="button" data-a="again">重来</button><span class="cnt"></span></div>
+  <ol class="pf-steps"></ol>
+  <p class="pf-note">简化：真实的外汇储备有多种货币，也不全买国债；企业和银行也会留着美元。不管走哪条路，美元最后几乎都变成某种美国的资产</p>
+</figure>
+<p>看一眼整条路：电水壶去了美国，100 万美元来了中国，然后这 100 万美元又以"买美国的东西"的形式回到了美国。只不过这次买的不是电水壶，而是国债、存款、股票，也就是美国欠别人的债和美国的产权。</p>
+<p>一个国家卖出去的东西比买进来的多，叫<strong>贸易顺差</strong>；反过来叫<strong>贸易逆差</strong>。海晏这一笔，让中国多了一点顺差，让美国多了一点逆差。2025 年，美国全年的经常账户逆差是 1.18 万亿美元，约占美国 GDP 的 3.8%。</p>
+<p>照常识，一个家庭年年花的比挣的多，早该破产了。美国却没有，而且全世界的央行仍然把一半以上的外汇储备放在美元上。这一课要回答的就是：这笔账是怎么算的，又是什么时候开始让人担心的。</p>
+</section>
+
+<section id="s2" aria-labelledby="h-s2"><h2 id="h-s2" tabindex="-1"><span class="hn">第 02 节</span>两本账，永远对得上</h2>
+<p>国家之间的账，统计上分成两本。</p>
+<p>一本记的是买卖东西和服务，再加上跨国的工资、利息、汇款，叫<strong>经常账户</strong>（current account）。通俗地讲，就是"过日子的账"：卖了多少，买了多少，挣了多少利息，寄回家多少钱。</p>
+<p>另一本记的是买卖资产，叫<strong>金融账户</strong>（financial account）。买外国的国债、股票，在外国开工厂，给外国人放贷款，都记在这里。通俗地讲，就是"家底的账"。</p>
+<p>回到海晏那一笔。对中国来说，过日子的账上多了 100 万美元的出口；家底的账上，中国人手里多了 100 万美元的美国资产。对美国来说正好相反：过日子的账上多了 100 万美元的进口，家底的账上多欠了外国人 100 万美元。</p>
+<p>两本账记的是同一笔钱的两面，所以总要对上。国际货币基金组织（IMF）编的国际收支统计手册，把这件事写成一个等式：</p>
+<p><strong>经常账户差额 + 资本账户差额 = 金融账户差额</strong></p>
+<p>资本账户很小，记的是债务豁免、专利这类转让，大多数时候可以忽略。统计上永远会有对不上的零头，单列一项叫"误差与遗漏"。把这两样放一边，意思就很直白：<strong>顺差国一定在对外放款，逆差国一定在向外国借钱或卖资产。</strong> 中国年年顺差，就是年年在把钱借给世界；美国年年逆差，就是年年在向世界借钱。</p>
+<p>拿美国 2025 年的账算一遍。这一年，美国过日子的账上，买的比卖的多，经常账户逆差 1.18 万亿美元。那么在家底的账上，外国人这一年新买进的美国资产，就要比美国人新买进的外国资产多出大约这么多，差的只是那点资本账户和误差。这 1.18 万亿美元，有的是外国央行买的国债，有的是外国公司在美国建的工厂，有的是外国人买的美国公司股票。它们不是凭空借来的，每一笔都对应着一张美国的欠条或一份美国的产权。</p>
+<p>同一本手册还给了另一种看法。一个国家一年存下来的钱，要么投在国内，要么借给外国。所以：</p>
+<p><strong>经常账户差额 = 国内储蓄 − 国内投资</strong></p>
+<figure class="pf" id="fig2" aria-labelledby="fig2-t">
+  <figcaption class="pf-hd"><span class="flab">图 2</span><span id="fig2-t">两个国家，两本账</span><span class="kind model">假设</span></figcaption>
+  <p class="pf-desc">世界上只有甲、乙两国，只和对方做生意，数字是假设，单位「亿」。拖动滑块，看两本账怎样一起变</p>
+  <div class="ctl f2-ctl">
+    <span class="sg"><span class="sgl" id="fig2-m-l">从哪边看</span><span class="seg" role="radiogroup" aria-labelledby="fig2-m-l"><button type="button" role="radio" data-v="trade" aria-checked="true" tabindex="0">看买卖</button><button type="button" role="radio" data-v="save" aria-checked="false" tabindex="-1">看储蓄和投资</button></span></span>
+  </div>
+  <div class="f2-in" data-m="trade">
+    <label class="rg2" for="f2-x"><span class="rgt">甲国卖给乙国</span><input type="range" id="f2-x" min="0" max="200" step="10" value="120"><output for="f2-x" id="f2-x-o">120</output></label>
+    <label class="rg2" for="f2-m"><span class="rgt">甲国从乙国买</span><input type="range" id="f2-m" min="0" max="200" step="10" value="80"><output for="f2-m" id="f2-m-o">80</output></label>
+  </div>
+  <div class="f2-in" data-m="save" hidden>
+    <label class="rg2" for="f2-s"><span class="rgt">甲国的储蓄</span><input type="range" id="f2-s" min="0" max="200" step="10" value="120"><output for="f2-s" id="f2-s-o">120</output></label>
+    <label class="rg2" for="f2-i"><span class="rgt">甲国的投资</span><input type="range" id="f2-i" min="0" max="200" step="10" value="80"><output for="f2-i" id="f2-i-o">80</output></label>
+  </div>
+  <div class="f2-ledgers" aria-live="polite">
+    <div class="led" id="led-a"><p class="ledh">甲国</p>
+      <div class="lrow"><span class="lk">经常账户</span><span class="bar" aria-hidden="true"><i></i></span><b id="a-ca">—</b></div>
+      <div class="lrow"><span class="lk">金融账户</span><span class="bar" aria-hidden="true"><i></i></span><b id="a-fa">—</b></div>
+      <p class="lsay" id="a-say"></p></div>
+    <div class="led" id="led-b"><p class="ledh">乙国</p>
+      <div class="lrow"><span class="lk">经常账户</span><span class="bar" aria-hidden="true"><i></i></span><b id="b-ca">—</b></div>
+      <div class="lrow"><span class="lk">金融账户</span><span class="bar" aria-hidden="true"><i></i></span><b id="b-fa">—</b></div>
+      <p class="lsay" id="b-say"></p></div>
+  </div>
+  <p class="verdict" id="fig2-say"></p>
+  <p class="pf-note">资本账户和误差与遗漏都按 0。经常账户为正是顺差；金融账户为正，是这一年净增加了对外国的资产，也就是借给了外国。真实世界有很多国家，一国的顺差可以对着好几个国家的逆差</p>
+</figure>
+<p>存得比投得多的国家是顺差，投得比存得多的国家是逆差。美国的储蓄不算高，政府又常年花得比收得多，国内投资却不少，缺口只能从外国借。</p>
+<p>这里很容易多走一步：既然政府赤字会拉低储蓄，那财政赤字是不是就会造成贸易逆差？这种说法叫"双赤字"。手册自己就提醒，这些等式是会计上必然成立的关系，不说明谁导致谁。现实也不配合：1998 到 2000 年，美国联邦预算是盈余，经常账户逆差却在扩大。时任联储理事伯南克 2005 年说得更直接：1996 到 2000 年，逆差扩大了约 3,000 亿美元，而这段时间联邦预算是盈余。也有两者一起扩大的时候，比如 1980 年代初。所以准确的说法是，财政赤字和贸易逆差并不总是一起变。</p>
+<div class="quiz" id="q1" data-answer="1">
+  <p class="qq"><span class="qh">小题 1</span>某国一年的经常账户顺差是 500 亿美元，资本账户接近 0，误差与遗漏也很小。这一年，这个国家在对外做什么？</p>
+  <ul class="opts"><li>向外国净借入约 500 亿美元</li><li>对外净放款约 500 亿美元，比如买外国的债券</li><li>什么也没做，顺差只是多赚的钱</li><li>外汇储备一定增加 500 亿美元</li></ul>
+  <p class="qhint" hidden><b>提示：</b>卖东西多收来的外国钱，会变成什么？海晏的 100 万美元最后去了哪里？</p>
+  <p class="qans" hidden><b>答案：</b>B。顺差收来的外币总要变成对外国的资产，可能是储备，也可能是企业、银行、个人买的外国资产。D 错在"一定"：这些资产不一定都在央行手里。</p>
+</div>
+</section>
+
+<section id="s3" aria-labelledby="h-s3"><h2 id="h-s3" tabindex="-1"><span class="hn">第 03 节</span>逆差就是吃亏吗</h2>
+<p>听到"贸易逆差"，很多人的第一反应是：东西卖不出去，钱都流走了，吃亏了。可从两本账来看，事情至少还有另一种讲法。</p>
+<p>2005 年 3 月，伯南克在弗吉尼亚州的一次演讲里提出：美国的逆差，很大程度上不是美国自己造成的，而是被世界其他地方拉出来的。他说，贸易差额只是"狗尾巴"，摇它的是狗身子：1997 年亚洲金融危机以后，很多新兴市场国家吸取教训，拼命攒外汇储备，从借钱的一方变成了借钱给别人的一方；石油出口国赚得更多；人口老化的富国存钱多，国内又没有那么多值得投资的地方。他把这叫作全球<strong>储蓄过剩</strong>（saving glut）。1996 到 2003 年，发展中国家合起来，从 880 亿美元的逆差变成了 2,050 亿美元的顺差。</p>
+<p>这么多钱要找地方放，美国的资产最受欢迎，因为美元是储备货币，美国的金融市场又大又深。所谓"深"，意思是盘子够大，买卖的人够多：一家央行哪天要卖掉几百亿美元的美国国债，市场接得住，价格也不会被砸得太狠。手里攒了一大笔外汇的国家，最在乎的就是这一点，要用的时候能马上变现。钱涌进来，先推高了股价，后来压低了利率、推高了房价；美国人觉得自己更有钱，存得更少，花得更多，逆差就被拉大了。按这种讲法，逆差是<strong>结果</strong>，原因在海外。</p>
+<p>伯南克也说了两句常被省略的话：美国国内的因素"当然起了作用"；而且钱从穷国流向富国，本身不是一个健康的格局，因为按理应该反过来。所以这不是"逆差全怪外国"，而是提醒大家：逆差不一定说明东西卖不出去。</p>
+<p>不过，借钱总要还。把美国在海外的全部资产减去欠外国的全部负债，叫<strong>国际投资净头寸</strong>（net international investment position）。2026 年 6 月末，这个数是 −22.42 万亿美元：美国在外面有 46.97 万亿，欠外面 69.39 万亿。</p>
+<p>欠得这么多，利息是不是付得很惨？并没有。经济学家古兰沙和雷伊算过，1952 到 2004 年，美国海外资产的年收益扣除通胀约 5.72%，欠外国的负债只付约 3.61%，每年差出两个多点。他们把美国比作一家银行，后来又比作一家风险投资基金：借进来的多是安全、低息的国债和存款，投出去的更多是工厂和股票。不过他们也算出，这两个多点里，大部分并不是来自"借安全的、投风险的"这种搭配，而是来自同一类资产内部：同一类资产，美国付给外国人的回报，比美国从外国拿回的回报低。一种常见的解释是，为了持有美元资产，外国人愿意少要一点回报。1960 年代中期，法国财长德斯坦把美元的这种地位称为"过分的特权"（exorbitant privilege）。说白了，别人要辛辛苦苦挣美元，美国自己印就行。</p>
+<details class="more"><summary>展开：特权的另一面</summary><p>古兰沙、雷伊和戈维约 2010 年把数据延长到 2009 年，又补上了这件事的另一面。平时美国海外资产赚得多；可一到全球危机，美国持有的外国股票和直接投资大跌，外国人持有的美国国债反而涨价。账面上，美国等于给全世界赔了一笔保险。2007 到 2009 年，这笔"赔付"约合美国 GDP 的 19%。他们管这叫"过分的义务"。也有研究认为，修正统计口径以后，1994 到 2005 年间那段超额收益基本消失了。本课只读到这一观点的转述，所以只在这里提一句。</p></details>
+<div class="quiz" id="q2" data-answer="1">
+  <p class="qq"><span class="qh">小题 2</span>判断：美国的经常账户年年逆差，说明美国的产品在国际上卖不出去。</p>
+  <ul class="opts"><li class="add">对</li><li class="add">错</li></ul>
+  <p class="qhint" hidden><b>提示：</b>逆差还可能是哪一头拉出来的？伯南克说的"狗尾巴"指什么？</p>
+  <p class="qans" hidden><b>答案：</b>错。逆差等于国内储蓄少于投资，也等于外国在净买美国的资产。它可能是外国人抢着买美国资产的结果，不一定是出口不行的原因。两种情况都可能有，要看具体时期。</p>
+</div>
+</section>
+
+<section id="s4" aria-labelledby="h-s4"><h2 id="h-s4" tabindex="-1"><span class="hn">第 04 节</span>1959 年 10 月 28 日下午</h2>
+<p>两本账总能对上，美国也能一直借下去，那特里芬难题担心的是什么？要回到美元还和黄金绑在一起的年代。</p>
+<p>第二次世界大战以后，美国承诺：外国央行拿美元来，可以按每盎司 35 美元换成黄金。别的国家的货币再和美元定一个比价。这样一来，美元就像黄金的"兑换券"，各国央行愿意把美元当储备，因为它既能生息，又能随时换金子。</p>
+<p>1959 年 10 月 28 日，星期三下午两点半，美国国会联合经济委员会开听证会，参议员道格拉斯主持。坐在证人席上的，是经济学家特里芬。</p>
+<p>他先讲了一个当时很多人没注意的事实。那些年，美国卖给外国的货物一直比买的多。按 1973 年《总统经济报告》里的数字，1946 到 1970 年，美国货物贸易年年顺差，1960 年顺差 49 亿美元。可同一年，按当时的统计，美元总的流出比流入多了 37 亿。钱是从别的口子流出去的：美国企业到海外投资，政府对外援助，驻外美军在当地花钱，每年光军费一项就净流出 25 到 30 多亿美元。</p>
+<figure class="pf" id="fig3" aria-labelledby="fig3-t">
+  <figcaption class="pf-hd"><span class="flab">图 3</span><span id="fig3-t">贸易是顺差，美元还在流出</span><span class="kind">史料数据</span></figcaption>
+  <p class="pf-desc">美国，1950 到 1971 年，单位亿美元</p>
+  <div class="pf-stage f3">
+    <svg class="f3w" viewBox="0 0 760 360" role="img" aria-label="1950 到 1970 年，美国货物贸易差额年年在零线以上，1971 年降到负 27 亿；1960 到 1971 年，流动性口径的国际收支总差额年年在零线以下，1971 年是负 220 亿"><line class="gd" x1="52" x2="744" y1="314" y2="314"/><text class="ax" x="46" y="318" text-anchor="end">−80</text><line class="gd" x1="52" x2="744" y1="240.5" y2="240.5"/><text class="ax" x="46" y="244.5" text-anchor="end">−40</text><line class="zr" x1="52" x2="744" y1="167" y2="167"/><text class="ax" x="46" y="171" text-anchor="end">0</text><line class="gd" x1="52" x2="744" y1="93.5" y2="93.5"/><text class="ax" x="46" y="97.5" text-anchor="end">+40</text><line class="gd" x1="52" x2="744" y1="20" y2="20"/><text class="ax" x="46" y="24" text-anchor="end">+80</text><text class="ax" x="67.7" y="332" text-anchor="middle">1950</text><text class="ax" x="225" y="332" text-anchor="middle">1955</text><text class="ax" x="382.3" y="332" text-anchor="middle">1960</text><text class="ax" x="539.5" y="332" text-anchor="middle">1965</text><text class="ax" x="696.8" y="332" text-anchor="middle">1970</text><line class="ev" x1="360.9" x2="360.9" y1="16" y2="314"/><text class="evl" x="354.9" y="38.4" text-anchor="end">特里芬作证</text><rect class="mb" x="57.7" y="146.8" width="20" height="20.2"><title>1950 年货物贸易差额 +11 亿美元</title></rect><rect class="mb" x="89.2" y="110" width="20" height="57"><title>1951 年货物贸易差额 +31 亿美元</title></rect><rect class="mb" x="120.6" y="119.2" width="20" height="47.8"><title>1952 年货物贸易差额 +26 亿美元</title></rect><rect class="mb" x="152.1" y="141.3" width="20" height="25.7"><title>1953 年货物贸易差额 +14 亿美元</title></rect><rect class="mb" x="183.5" y="119.2" width="20" height="47.8"><title>1954 年货物贸易差额 +26 亿美元</title></rect><rect class="mb" x="215" y="113.7" width="20" height="53.3"><title>1955 年货物贸易差额 +29 亿美元</title></rect><rect class="mb" x="246.5" y="78.8" width="20" height="88.2"><title>1956 年货物贸易差额 +48 亿美元</title></rect><rect class="mb" x="277.9" y="51.2" width="20" height="115.8"><title>1957 年货物贸易差额 +63 亿美元</title></rect><rect class="mb" x="309.4" y="102.7" width="20" height="64.3"><title>1958 年货物贸易差额 +35 亿美元</title></rect><rect class="mb" x="340.8" y="146.8" width="20" height="20.2"><title>1959 年货物贸易差额 +11 亿美元</title></rect><rect class="mb" x="372.3" y="77" width="20" height="90"><title>1960 年货物贸易差额 +49 亿美元</title></rect><rect class="mb" x="403.7" y="64.1" width="20" height="102.9"><title>1961 年货物贸易差额 +56 亿美元</title></rect><rect class="mb" x="435.2" y="82.5" width="20" height="84.5"><title>1962 年货物贸易差额 +46 亿美元</title></rect><rect class="mb" x="466.6" y="71.5" width="20" height="95.6"><title>1963 年货物贸易差额 +52 亿美元</title></rect><rect class="mb" x="498.1" y="42.1" width="20" height="125"><title>1964 年货物贸易差额 +68 亿美元</title></rect><rect class="mb" x="529.5" y="77" width="20" height="90"><title>1965 年货物贸易差额 +49 亿美元</title></rect><rect class="mb" x="561" y="97.2" width="20" height="69.8"><title>1966 年货物贸易差额 +38 亿美元</title></rect><rect class="mb" x="592.5" y="97.2" width="20" height="69.8"><title>1967 年货物贸易差额 +38 亿美元</title></rect><rect class="mb" x="623.9" y="156" width="20" height="11"><title>1968 年货物贸易差额 +6 亿美元</title></rect><rect class="mb" x="655.4" y="156" width="20" height="11"><title>1969 年货物贸易差额 +6 亿美元</title></rect><rect class="mb" x="686.8" y="126.6" width="20" height="40.4"><title>1970 年货物贸易差额 +22 亿美元</title></rect><rect class="mb neg" x="718.3" y="167" width="20" height="49.6"><title>1971 年货物贸易差额 −27 亿美元</title></rect><polyline class="ql" points="382.3,235 413.7,209.3 445.2,220.3 476.6,216.6 508.1,216.6 539.5,212.9 571,207.4 602.5,253.4 633.9,196.4 665.4,279.1 696.8,238.7 728.3,314"/><circle class="qd" cx="382.3" cy="235" r="4"><title>1960 年总差额 −37 亿美元</title></circle><circle class="qd" cx="413.7" cy="209.3" r="4"><title>1961 年总差额 −23 亿美元</title></circle><circle class="qd" cx="445.2" cy="220.3" r="4"><title>1962 年总差额 −29 亿美元</title></circle><circle class="qd" cx="476.6" cy="216.6" r="4"><title>1963 年总差额 −27 亿美元</title></circle><circle class="qd" cx="508.1" cy="216.6" r="4"><title>1964 年总差额 −27 亿美元</title></circle><circle class="qd" cx="539.5" cy="212.9" r="4"><title>1965 年总差额 −25 亿美元</title></circle><circle class="qd" cx="571" cy="207.4" r="4"><title>1966 年总差额 −22 亿美元</title></circle><circle class="qd" cx="602.5" cy="253.4" r="4"><title>1967 年总差额 −47 亿美元</title></circle><circle class="qd" cx="633.9" cy="196.4" r="4"><title>1968 年总差额 −16 亿美元</title></circle><circle class="qd" cx="665.4" cy="279.1" r="4"><title>1969 年总差额 −61 亿美元</title></circle><circle class="qd" cx="696.8" cy="238.7" r="4"><title>1970 年总差额 −39 亿美元</title></circle><path class="qcut" d="M722.3,312L728.3,322L734.3,312z"><title>1971 年总差额 −220 亿美元，超出图的下边</title></path><text class="qcl" x="718.3" y="320" text-anchor="end">1971：−220</text></svg>
+    <svg class="f3n" viewBox="0 0 340 300" aria-hidden="true"><line class="gd" x1="36" x2="330" y1="262" y2="262"/><text class="ax" x="30" y="266" text-anchor="end">−80</text><line class="gd" x1="36" x2="330" y1="201" y2="201"/><text class="ax" x="30" y="205" text-anchor="end">−40</text><line class="zr" x1="36" x2="330" y1="140" y2="140"/><text class="ax" x="30" y="144" text-anchor="end">0</text><line class="gd" x1="36" x2="330" y1="79" y2="79"/><text class="ax" x="30" y="83" text-anchor="end">+40</text><line class="gd" x1="36" x2="330" y1="18" y2="18"/><text class="ax" x="30" y="22" text-anchor="end">+80</text><text class="ax" x="42.7" y="280" text-anchor="middle">1950</text><text class="ax" x="109.5" y="280" text-anchor="middle">1955</text><text class="ax" x="176.3" y="280" text-anchor="middle">1960</text><text class="ax" x="243.1" y="280" text-anchor="middle">1965</text><text class="ax" x="310" y="280" text-anchor="middle">1970</text><line class="ev" x1="167.3" x2="167.3" y1="14" y2="262"/><text class="evl" x="161.3" y="33.3" text-anchor="end">特里芬作证</text><rect class="mb" x="38.7" y="123.2" width="8" height="16.8"><title>1950 年货物贸易差额 +11 亿美元</title></rect><rect class="mb" x="52" y="92.7" width="8" height="47.3"><title>1951 年货物贸易差额 +31 亿美元</title></rect><rect class="mb" x="65.4" y="100.4" width="8" height="39.7"><title>1952 年货物贸易差额 +26 亿美元</title></rect><rect class="mb" x="78.8" y="118.7" width="8" height="21.3"><title>1953 年货物贸易差额 +14 亿美元</title></rect><rect class="mb" x="92.1" y="100.4" width="8" height="39.7"><title>1954 年货物贸易差额 +26 亿美元</title></rect><rect class="mb" x="105.5" y="95.8" width="8" height="44.2"><title>1955 年货物贸易差额 +29 亿美元</title></rect><rect class="mb" x="118.9" y="66.8" width="8" height="73.2"><title>1956 年货物贸易差额 +48 亿美元</title></rect><rect class="mb" x="132.2" y="43.9" width="8" height="96.1"><title>1957 年货物贸易差额 +63 亿美元</title></rect><rect class="mb" x="145.6" y="86.6" width="8" height="53.4"><title>1958 年货物贸易差额 +35 亿美元</title></rect><rect class="mb" x="159" y="123.2" width="8" height="16.8"><title>1959 年货物贸易差额 +11 亿美元</title></rect><rect class="mb" x="172.3" y="65.3" width="8" height="74.7"><title>1960 年货物贸易差额 +49 亿美元</title></rect><rect class="mb" x="185.7" y="54.6" width="8" height="85.4"><title>1961 年货物贸易差额 +56 亿美元</title></rect><rect class="mb" x="199" y="69.9" width="8" height="70.2"><title>1962 年货物贸易差额 +46 亿美元</title></rect><rect class="mb" x="212.4" y="60.7" width="8" height="79.3"><title>1963 年货物贸易差额 +52 亿美元</title></rect><rect class="mb" x="225.8" y="36.3" width="8" height="103.7"><title>1964 年货物贸易差额 +68 亿美元</title></rect><rect class="mb" x="239.1" y="65.3" width="8" height="74.7"><title>1965 年货物贸易差额 +49 亿美元</title></rect><rect class="mb" x="252.5" y="82.1" width="8" height="58"><title>1966 年货物贸易差额 +38 亿美元</title></rect><rect class="mb" x="265.9" y="82.1" width="8" height="58"><title>1967 年货物贸易差额 +38 亿美元</title></rect><rect class="mb" x="279.2" y="130.9" width="8" height="9.2"><title>1968 年货物贸易差额 +6 亿美元</title></rect><rect class="mb" x="292.6" y="130.9" width="8" height="9.2"><title>1969 年货物贸易差额 +6 亿美元</title></rect><rect class="mb" x="306" y="106.5" width="8" height="33.6"><title>1970 年货物贸易差额 +22 亿美元</title></rect><rect class="mb neg" x="319.3" y="140" width="8" height="41.2"><title>1971 年货物贸易差额 −27 亿美元</title></rect><polyline class="ql" points="176.3,196.4 189.7,175.1 203,184.2 216.4,181.2 229.8,181.2 243.1,178.1 256.5,173.6 269.9,211.7 283.2,164.4 296.6,233 310,199.5 323.3,262"/><circle class="qd" cx="176.3" cy="196.4" r="3"><title>1960 年总差额 −37 亿美元</title></circle><circle class="qd" cx="189.7" cy="175.1" r="3"><title>1961 年总差额 −23 亿美元</title></circle><circle class="qd" cx="203" cy="184.2" r="3"><title>1962 年总差额 −29 亿美元</title></circle><circle class="qd" cx="216.4" cy="181.2" r="3"><title>1963 年总差额 −27 亿美元</title></circle><circle class="qd" cx="229.8" cy="181.2" r="3"><title>1964 年总差额 −27 亿美元</title></circle><circle class="qd" cx="243.1" cy="178.1" r="3"><title>1965 年总差额 −25 亿美元</title></circle><circle class="qd" cx="256.5" cy="173.6" r="3"><title>1966 年总差额 −22 亿美元</title></circle><circle class="qd" cx="269.9" cy="211.7" r="3"><title>1967 年总差额 −47 亿美元</title></circle><circle class="qd" cx="283.2" cy="164.4" r="3"><title>1968 年总差额 −16 亿美元</title></circle><circle class="qd" cx="296.6" cy="233" r="3"><title>1969 年总差额 −61 亿美元</title></circle><circle class="qd" cx="310" cy="199.5" r="3"><title>1970 年总差额 −39 亿美元</title></circle><path class="qcut" d="M317.3,260L323.3,270L329.3,260z"><title>1971 年总差额 −220 亿美元，超出图的下边</title></path><text class="qcl" x="313.3" y="268" text-anchor="end">1971：−220</text></svg>
+    <ul class="f3-lg" aria-hidden="true"><li><i class="mb"></i>货物贸易差额</li><li><i class="ql"></i>国际收支总差额（流动性口径）</li></ul>
+  </div>
+  <details class="tbl"><summary>表格：逐年数字（单位：亿美元）</summary><div class="tblw"><table class="bs"><thead><tr><th>年</th><th>货物贸易差额</th><th>国际收支总差额（流动性口径）</th></tr></thead><tbody>
+    <tr><td class="n">1950</td><td class="n">+11</td><td class="n">—</td></tr>
+    <tr><td class="n">1951</td><td class="n">+31</td><td class="n">—</td></tr>
+    <tr><td class="n">1952</td><td class="n">+26</td><td class="n">—</td></tr>
+    <tr><td class="n">1953</td><td class="n">+14</td><td class="n">—</td></tr>
+    <tr><td class="n">1954</td><td class="n">+26</td><td class="n">—</td></tr>
+    <tr><td class="n">1955</td><td class="n">+29</td><td class="n">—</td></tr>
+    <tr><td class="n">1956</td><td class="n">+48</td><td class="n">—</td></tr>
+    <tr><td class="n">1957</td><td class="n">+63</td><td class="n">—</td></tr>
+    <tr><td class="n">1958</td><td class="n">+35</td><td class="n">—</td></tr>
+    <tr><td class="n">1959</td><td class="n">+11</td><td class="n">—</td></tr>
+    <tr><td class="n">1960</td><td class="n">+49</td><td class="n">−37</td></tr>
+    <tr><td class="n">1961</td><td class="n">+56</td><td class="n">−23</td></tr>
+    <tr><td class="n">1962</td><td class="n">+46</td><td class="n">−29</td></tr>
+    <tr><td class="n">1963</td><td class="n">+52</td><td class="n">−27</td></tr>
+    <tr><td class="n">1964</td><td class="n">+68</td><td class="n">−27</td></tr>
+    <tr><td class="n">1965</td><td class="n">+49</td><td class="n">−25</td></tr>
+    <tr><td class="n">1966</td><td class="n">+38</td><td class="n">−22</td></tr>
+    <tr><td class="n">1967</td><td class="n">+38</td><td class="n">−47</td></tr>
+    <tr><td class="n">1968</td><td class="n">+6</td><td class="n">−16</td></tr>
+    <tr><td class="n">1969</td><td class="n">+6</td><td class="n">−61</td></tr>
+    <tr><td class="n">1970</td><td class="n">+22</td><td class="n">−39</td></tr>
+    <tr><td class="n">1971</td><td class="n">−27</td><td class="n">−220</td></tr>
+  </tbody></table></div></details>
+  <p class="pf-note">数字按 1973 年《总统经济报告》表 C-87 当时公布的数，百万美元除以 100 后取整，后来的修订没有采用。流动性口径的总差额，这张表从 1960 年起才列。1971 年的总差额是 −220 亿，超出图的下边，用箭头标出</p>
+</figure>
+<p>流出去的美元，到了欧洲和日本的央行手里，成了它们的外汇储备。外汇储备是一个国家的应急钱：进口要付外币，外债要还外币，本国货币被人抛售、要守住汇率时，也得拿外币去接。贸易做得越大，这笔应急钱就得备得越多。战后世界的贸易越做越大，各国确实需要越来越多的储备，美元正好填上了这个需要。</p>
+<p>特里芬指出，麻烦就藏在这里。他在证词里说，如果美国把美元流出止住，世界就失去了储备增长的主要来源；他估计，那会断掉世界新增储备的三分之二到四分之三。可如果不止住，外国人手里能拿来换黄金的美元就会越积越多。照 1958 到 1959 年的速度，用不了多久，美国欠外国的短期美元就会超过美国全部的黄金。到那一天，35 美元一盎司的承诺就只剩下大家的信任；一旦有人怀疑，大家就会抢着去换，谁换得晚谁吃亏。</p>
+<p>这和银行挤兑是一个道理。一家银行的存款远多于它手里的现金，平时没事，因为大家不会同一天来取；可一旦有人担心取不出来，最理性的做法就是赶紧去取，而人人都这么做，担心就成了真的。美国就像一家全世界的银行：存款是外国央行手里的美元，库存现金是金库里的黄金。特里芬看到的是，这家银行的存款在一年年变多，库存却没有跟着变多，而且世界的贸易越发展，它就越不得不吸收更多的"存款"。</p>
+<p>止住，世界缺钱；不止，美元失信。特里芬在口头陈述里问委员们，能不能找到办法走出这个"双重两难"。"特里芬难题"这个名字，是后来别人替他起的。</p>
+<p>用一句话说：<strong>你要给世界提供足够的货币，美元就得源源不断地流出美国；可流出得越多，欠的就越多，别人就越怀疑你的货币还靠不靠谱。</strong> 注意，这里的"流出"不是贸易逆差。特里芬作证的那些年，美国的贸易明明是顺差。</p>
+<p>后来的事和他说的差不多。只算外国官方机构，到 1964 年底，它们手里的美元第一次超过了美国的黄金：157.86 亿美元对 154.71 亿美元。如果把外国的私人持有者也算上，这一刻在 1960 年底就已经过去了。1971 年，美国出现了将近八十年来第一次货物贸易逆差。同年 8 月 15 日，尼克松宣布停止用黄金兑换美元。那个周末发生了什么，故事栏目里的《1971：戴维营的周末》讲过。</p>
+<div class="quiz" id="q3" data-answer="1">
+  <p class="qq"><span class="qh">小题 3</span>特里芬 1959 年担心的到底是什么？</p>
+  <ul class="opts"><li>美国的贸易逆差越来越大</li><li>外国手里能换黄金的美元越积越多，终会超过美国的黄金</li><li>美国的通货膨胀太高</li><li>欧洲的货币太强</li></ul>
+  <p class="qhint" hidden><b>提示：</b>1959 年前后，美国的货物贸易是顺差还是逆差？外国央行手里的美元能拿去换什么？</p>
+  <p class="qans" hidden><b>答案：</b>B。A 是今天最常见的误解：特里芬作证时美国货物贸易年年顺差，美元是靠投资、援助和驻军开支流出去的。</p>
+</div>
+</section>
+
+<section id="s5" aria-labelledby="h-s5"><h2 id="h-s5" tabindex="-1"><span class="hn">第 05 节</span>没有黄金以后，难题还在吗</h2>
+<p>1971 年以后，美元不能再换黄金，可它仍然是世界上最主要的储备货币。2026 年第二季度末，全球外汇储备里，美元占 56.70%。没有了金库可以挤兑，特里芬难题还在不在？经济学家分成了两边。</p>
+<p><strong>一边说，还在，只是换了样子。</strong> 奥布斯特费尔德 2011 年的说法最清楚。今天各国央行的储备，主要是美国这类信用好的国家发的国债。这类东西叫<strong>安全资产</strong>（safe asset）：通俗地讲，就是到期一定还、要用时随时卖得掉、危机里也不怎么跌价的资产。央行拿储备不是为了赚钱，而是为了关键时刻能用，所以最看重的就是安全。储备要增长，世界就要更多的美国国债；美国国债要变多，靠的不是美国的国际收支逆差，而是美国<strong>政府</strong>不断借钱。新兴经济体长得比发行安全资产的那几个国家快，世界对安全资产的胃口就一直比供给长得快。供给要跟上，美国政府的债就得越借越多；借得越多，人们越要问美国财政能不能一直让人放心。黄金换成了美国财政的信用，两难还是那个两难。奥布斯特费尔德还特别说明，外国积累美元储备，本身并不需要美国有很大的经常账户逆差。</p>
+<p>法尔希和马焦里后来把这个想法做成了模型：领头的国家可以只发安全的量，也可以多发一些，赚更多的好处，代价是给一场信心崩塌留下了可能。</p>
+<p><strong>另一边说，这是误读。</strong> 博尔多和麦考利 2017 年在国际清算银行发表的论文，标题就问："特里芬：两难还是神话？"他们有两条理由：</p>
+<p>第一，今天流行的"储备货币国必须经常账户逆差"，和特里芬本人说的不是一回事，事实上也不成立。1973 到 1980 年，美国的经常账户累计还略有盈余，约 40 亿美元，可外国官方手里的美元照样增加了约 1,160 亿。美国可以一边从外国借短期的钱，一边对外做长期投资，美元照样流出去，用不着逆差。</p>
+<p>举个简化的例子。一家欧洲央行把 10 亿美元存进纽约的一家银行，存三个月；这家银行转手把这 10 亿美元贷给一家欧洲公司，期限五年。这一来一回，美国的经常账户纹丝不动，没有多卖一件货，也没有多买一件货；可在家底的账上，欧洲人手里多了 10 亿美元的美国存款，美国人手里多了 10 亿美元对欧洲的贷款。美元流到了世界上，美国却没有逆差。真实的世界里，这样的"借短贷长"每天都以很大的规模在发生。</p>
+<p>顺着这个道理，一种货币要当储备，并不需要发行国有经常账户逆差，人民币也一样。</p>
+<p>第二，"安全资产版"把需求和供给都想得太死。2014 年前后全球储备到顶，之后不增反减；储备少了，世界的货币和信贷并没有因此收缩，中国就是一个例子，后面会讲到。安全的美元资产也不只有美国国债，还有政府机构、国际组织和其他国家政府发的美元债。</p>
+<p>他们并不否认，拿一国货币当全世界的公共品，会有真实的冲突。他们不认同的是，今天还存在一个像当年黄金那样清楚的临界点。</p>
+<p>这场争论还没有定论。不过两边都同意一件事：<strong>特里芬当年担心的，从来不是贸易逆差。</strong></p>
+</section>
+
+<section id="s6" aria-labelledby="h-s6"><h2 id="h-s6" tabindex="-1"><span class="hn">第 06 节</span>中国站在另一头</h2>
+<p>美国是难题里欠债的一方，那谁是借钱给它的一方？回到海晏那 100 万美元。</p>
+<p>2025 年，中国的经常账户顺差约 7,350 亿美元。按两本账的道理，这么多顺差，就是中国在这一年对外净放款了这么多。其中一部分以外汇储备的形式放着：2026 年 11 月末，国家外汇储备是 33,841 亿美元。</p>
+<p>顺差和外汇储备不是一回事。两本账只保证顺差一定变成对外国的资产，没说这些资产一定落在央行手里。博尔多和麦考利举过一个例子：2014 年前后，中国的外汇储备在几年里少了大约一万亿美元，国内的货币和信贷却照样在增长。而按国家外汇管理局的数字，2014 到 2016 年，中国每年仍有 1,900 亿到 2,900 多亿美元的经常账户顺差。储备减少的同时还在顺差，两本账说明的只有一件事：央行以外的企业、银行和个人，那几年在大量对外买资产或还外债。持有外国资产的人，从央行换成了别人。</p>
+<p>这些储备里有多少美国国债，可以从美国那一头看一个大概。美国财政部有一个统计：2026 年 9 月末，中国内地持有约 5,639 亿美元美国国债，排在日本和英国之后。不过财政部自己说明，这个数按托管地统计，放在别国托管的美国证券可能记不到真正的持有人头上。所以它只能看个大概。</p>
+<p>这样看，特里芬难题也是中国的难题，只是站在另一头。美元要是不靠谱，吃亏的首先是手里拿着大量美元资产的国家。2009 年 3 月 23 日，时任人民银行行长周小川发表文章《关于改革国际货币体系的思考》，文中写道，理论上特里芬难题仍然存在。他建议扩大国际货币基金组织特别提款权（SDR）的作用，长远朝着一种不属于任何一个国家的储备货币去改。站在难题另一头的人，对这件事的感受最直接。</p>
+<aside class="cn" aria-label="中国对照"><b>中国对照 · 同一张账，正反两面</b><p><strong>经常账户</strong>：美国 2025 年逆差约 1.18 万亿美元；中国同年顺差约 7,350 亿美元。</p><p><strong>外汇储备</strong>：中国 2026 年 11 月末外汇储备 33,841 亿美元；美国自己就发行着最主要的储备货币。</p><p><strong>在全球储备里的分量</strong>：2026 年第二季度末，美元占全球外汇储备 56.70%，人民币占 2.11%。</p><p><strong>资本能否自由进出</strong>：美国的资本账户基本开放，外国人可以自由买卖美国国债和股票；中国对资本进出仍有管理。一国不能同时拥有固定汇率、资本自由流动和独立的货币政策，这条三元悖论，在讲美国利率怎样震动世界时细讲过。</p></aside>
+<p>人民币占 2.11%，和美元的 56.70% 差得很远。按博尔多和麦考利的说法，差距不在于中国没有逆差。一种货币要当全世界的储备，需要的不是逆差，而是全世界的人愿意持有它的资产，并且相信随时能把这些资产自由地买进卖出。</p>
+<p>那么，一个国家要做到这一点，要放开多少，又要承担多少别人的信心？从 1944 年布雷顿森林会议算起，美国回答这个问题已经八十多年了，答案还没有写完。</p>
+</section>
+
+
+<section id="keys" class="keys" aria-labelledby="h-keys"><h2 id="h-keys" tabindex="-1">本课要点</h2>
+<ul><li>国家之间的账分两本：经常账户记买卖东西，金融账户记买卖资产，两本总要对上。顺差国一定在对外放款，逆差国一定在借钱或卖资产。</li><li>逆差不等于吃亏：它可能是外国人抢着买美国资产拉出来的；美国欠外国 22 万多亿美元，海外资产的收益却一直比负债的成本高。</li><li>特里芬 1959 年担心的不是贸易逆差，而是外国手里能换黄金的美元终会超过美国的黄金；当时美国的货物贸易年年顺差。</li><li>黄金退场以后，难题是否换成了"美国财政能否一直让人放心"，经济学家还在争论；两边都同意，储备货币国不一定需要经常账户逆差。</li><li>中国站在难题的另一头：顺差、外汇储备和美元资产，让美元靠不靠谱也成了中国自己的问题。</li></ul></section>
+
+<section class="srcs" id="srcs" aria-labelledby="h-srcs"><h2 id="h-srcs" tabindex="-1">来源</h2>
+<ul><li>U.S. Bureau of Economic Analysis, "U.S. International Transactions, Year 2025: Historical Comparisons", June 24, 2026；"U.S. International Transactions and Investment Position, 2nd Quarter 2026", September 24, 2026.</li><li>国家外汇管理局：《中国国际收支平衡表时间序列（BPM6）》，2026 年 9 月 29 日更新；《2026 年 11 月末国家外汇储备规模》，2026 年 12 月 7 日.</li><li>U.S. Department of the Treasury, Treasury International Capital System, "Major Foreign Holders of Treasury Securities"（截至 2026 年 9 月）及 TIC FAQ 7.</li><li>Source: International Monetary Fund, Currency Composition of Official Foreign Exchange Reserves (COFER), https://data.imf.org/COFER （2026 年第二季度）.</li><li>International Monetary Fund, <em>Balance of Payments and International Investment Position Manual</em>, Sixth Edition (BPM6), 2009, §2.18, §14.4, §14.7, §14.12.</li><li>Ben S. Bernanke, "The Global Saving Glut and the U.S. Current Account Deficit", Sandridge Lecture, Virginia Association of Economists, Richmond, Virginia, March 10, 2005.</li><li>Pierre-Olivier Gourinchas and Hélène Rey, "From World Banker to World Venture Capitalist: U.S. External Adjustment and the Exorbitant Privilege", in Richard H. Clarida (ed.), <em>G7 Current Account Imbalances: Sustainability and Adjustment</em>, University of Chicago Press, 2007（本课读 2005 年 8 月修订的会议稿）.</li><li>Pierre-Olivier Gourinchas, Hélène Rey and Nicolas Govillot, "Exorbitant Privilege and Exorbitant Duty", Bank of Japan IMES Discussion Paper No. 2010-E-20, 2010.</li><li>U.S. Congress, Joint Economic Committee, <em>Employment, Growth, and Price Levels</em>, Hearings, Part 9A, 86th Congress, 1st Session, October 26–30, 1959, pp. 2905–2952（Robert Triffin 的书面与口头陈述；FRASER 扫描本）.</li><li>Robert Triffin, <em>Gold and the Dollar Crisis: The Future of Convertibility</em>, Yale University Press, 1960.</li><li><em>Economic Report of the President</em>, January 1973, Table C-87, "U.S. Balance of Payments, 1946–72".</li><li>U.S. Treasury Department, <em>Treasury Bulletin</em>, September 1973, Tables IFS-1 and IFS-2.</li><li>Maurice Obstfeld, "The International Monetary System: Living with Asymmetry", in Robert C. Feenstra and Alan M. Taylor (eds.), <em>Globalization in an Age of Crisis</em>, University of Chicago Press, 2013（本课读 2011 年 11 月的终稿）.</li><li>Emmanuel Farhi and Matteo Maggiori, "A Model of the International Monetary System", <em>Quarterly Journal of Economics</em> 133(1), 2018（本课读摘要）.</li><li>Michael D. Bordo and Robert N. McCauley, "Triffin: Dilemma or Myth?", BIS Working Paper No 684, December 2017；后刊于 <em>IMF Economic Review</em> 67(4), 2019.</li><li>Soyoung Kim and Nouriel Roubini, "Twin Deficit or Twin Divergence? Fiscal Policy, Current Account, and Real Exchange Rate in the U.S.", <em>Journal of International Economics</em> 74(2), 2008.</li><li>周小川：《关于改革国际货币体系的思考》，中国人民银行，2009 年 3 月 23 日.</li><li>海晏电器和它的那批电水壶是教学假设。</li></ul></section>
+    </article>
+
+    <aside class="notesR" aria-label="读图说明">
+      <div><b>读图</b><span class="sw" style="border-top:3px solid var(--ink)"></span>墨黑：美元的去向、货物贸易差额<br><span class="sw" style="border-top:8px solid var(--vio)"></span>紫色：货物、国际收支总差额<br><span class="sw" style="border-top:8px solid var(--lime)"></span>荧光：这一步</div>
+      <div><b>史实与模型</b>开场是特里芬 1959 年 10 月 28 日在国会作证的原文节选。图 3 是 1973 年官方公布的数字。图 1 的海晏电器、图 2 的甲乙两国都是本课的假设，不对应任何真实企业或国家</div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site"><div class="w">
+  <div class="row"><b style="color:var(--ink)">MarketPilot</b><span>S10-08</span></div>
+  <p class="credits"><b>图片来源</b> 开场：美国国会联合经济委员会听证记录 <i>Employment, Growth, and Price Levels</i>，第 9A 部分，1959 年，第 2931 页，特里芬的口头陈述，原文节选，按原文重新排版，没有改动文字 · <a href="https://fraser.stlouisfed.org/title/employment-growth-price-levels-1242/part-9a--constructive-suggestions-reconciling-simultaneously-obtaining-three-objectives-maximum-employment-adequate-rate-growth-substantial-stability-price-level-3631">FRASER，圣路易斯联储</a>。图 3 的数字来自 1973 年《总统经济报告》表 C-87 · <a href="https://fraser.stlouisfed.org/files/docs/publications/ERP/1973/ERP_1973.pdf">FRASER</a>。图 1、图 2 为原创示意，海晏电器和两国账本里的数字都是本课的假设。</p>
+</div></footer>
+
+<button class="totop" id="totop" type="button" aria-label="回到顶部" title="回到顶部（长按可拖动，双击复位）">
+  <svg class="ring" viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="31" r="28"/></svg>
+  <svg class="ico-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  <svg class="ico-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg>
+</button>
+<div class="totop-tip" id="totop-tip" role="status" aria-live="polite"></div>
+
+<script src="../../assets/totop.js"></script>
+<script src="data.js"></script>
+<script src="steps.js"></script>
+<script src="lesson.js"></script>
+<script src="../S02-02/reader.js"></script>
+</body>
+</html>
