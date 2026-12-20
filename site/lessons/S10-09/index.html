@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>国家借的钱，会不会还不起？ · S10-09 · MarketPilot</title>
+<meta name="description" content="MarketPilot S10-09：日本欠得多却没事，阿根廷欠得少却违约；财政赤字、基本赤字和债务率，利率和增长谁快决定的债务雪球，借本币、借外币和借欧元的区别，英国 2022 年几天里的国债风波，美国的债和中国政府债务的口径。">
+<meta name="robots" content="noindex">
+<script id="pilot-bridge">
+/* Pilot 母站桥接（放在 <head> 里尽早执行，内联）。
+   从母站进来（地址带 ?via=pilot）：屏幕先是母站的钴蓝两扇幕、中间一条亮线，亮线收起、两扇幕从中线上下拉开。
+   回母站：两扇幕从上下合到中线、亮线展开，再跳到母站并带上 ?from=站名，母站据此回到这个频道。
+   每个站只改 NAME 一处；HUB 是母站地址。 */
+(function () {
+  var HUB = 'https://pilot-hub.pages.dev/', NAME = 'MarketPilot', C = '#1A28B0', L = '#F4F5FF';
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var href = HUB + '?from=' + NAME;
+  var css = '.pb{position:fixed;inset:0;z-index:2147483646;pointer-events:none}' +
+    '.pb i{position:absolute;left:0;right:0;height:50.5%;background:' + C + ';transition:transform .82s cubic-bezier(.76,0,.18,1)}' +
+    '.pb i:first-child{top:0}.pb i:nth-child(2){bottom:0}' +
+    '.pb b{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:' + L + ';box-shadow:0 0 18px 2px rgba(244,245,255,.55);transition:transform .46s cubic-bezier(.6,0,.2,1),opacity .46s}' +
+    '.pb.open i:first-child{transform:translateY(-101%)}.pb.open i:nth-child(2){transform:translateY(101%)}' +
+    '.pb.open b{transform:scaleX(0);opacity:0}' +
+    '.pb.open i{transition-delay:.16s}.pb:not(.open) b{transition-delay:.5s}';
+  function mount(open) {
+    var st = document.getElementById('pb-css');
+    if (!st) { st = document.createElement('style'); st.id = 'pb-css'; st.textContent = css; (document.head || document.documentElement).appendChild(st); }
+    var el = document.createElement('div'); el.className = 'pb' + (open ? ' open' : ''); el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = '<i></i><i></i><b></b>'; document.documentElement.appendChild(el); return el;
+  }
+  /* 进站 */
+  var q = new URLSearchParams(location.search);
+  if (q.get('via') === 'pilot') {
+    q.delete('via'); var s = q.toString();
+    try { history.replaceState(history.state, '', location.pathname + (s ? '?' + s : '') + location.hash); } catch (e) {}
+    if (!reduce) {
+      var el = mount(false), done = false;
+      var open = function () { if (done) return; done = true; requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('open'); setTimeout(function () { el.remove(); }, 1200); }); }); };
+      addEventListener('load', function () { setTimeout(open, 60); });
+      setTimeout(open, 1400);
+    }
+  }
+  /* 回母站 */
+  function back(e) {
+    if (e) { if (e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); }
+    if (reduce) { location.href = href; return; }
+    var el = mount(true); el.getBoundingClientRect();
+    requestAnimationFrame(function () { el.classList.remove('open'); });
+    setTimeout(function () { location.href = href; }, 1020);
+  }
+  /* 从母站按浏览器后退回来时，页面可能还停在合幕的样子 */
+  addEventListener('pageshow', function (e) { if (e.persisted) { var p = document.querySelectorAll('.pb'); for (var i = 0; i < p.length; i++) p[i].remove(); } });
+  window.PilotBridge = { hub: HUB, href: href, back: back };
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2212%22 fill=%22%23D4FF3A%22 stroke=%22%23111827%22 stroke-width=%227%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<a class="skip" href="#lesson-body">跳到正文</a>
+
+<header class="top"><div class="w">
+  <a class="pilot" href="https://pilot-hub.pages.dev/?from=MarketPilot" onclick="PilotBridge.back(event)" aria-label="返回 Pilot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span>Pilot</span></a>
+  <a class="logo" href="../../"><i></i>MarketPilot</a>
+  <nav class="mainnav" aria-label="主导航">
+    <a href="../../">首页</a>
+    <a href="../../#courses" aria-current="page">课程</a>
+    <a href="../../#stories">故事</a>
+  </nav>
+  <a class="sbtn" href="../../?search=" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>搜索</span></a>
+</div>
+<div class="rprog" aria-hidden="true"><i id="rprog"></i></div>
+</header>
+
+<main class="w" id="main">
+  <div class="crumb"><a href="../../#courses">课程</a><span>/</span><a href="../../#layer-4">第四层 现代市场与独立判断</a><span>/</span><a href="../../#S10">S10 现代市场结构与全球联系</a><span>/</span>第 9 课</div>
+
+  <section class="lhero" aria-labelledby="lesson-title">
+    <div class="card l">
+      <div class="lab">MarketPilot · S10 现代市场结构与全球联系 · 第 9 课</div>
+      <h1 id="lesson-title">国家借的钱，会不会还不起？</h1>
+      <p class="q">政府债务什么时候会变成危机？借本国货币和借外国货币，为什么结局完全不同？</p>
+      <p class="goal"><b>学习目标</b>能用「利率和增长谁快」说明债务率会越滚越大还是越来越轻；能讲清借本币和借外币的区别，以及市场信心怎样在几天里改变一个国家的借钱成本</p>
+    </div>
+    <figure class="dh" aria-labelledby="dh-cap">
+      <div class="dh-in">
+        <p class="dh-k">政府欠的钱，量成几年的 GDP</p>
+        <div class="dh-ruler" aria-hidden="true"><span style="left:0">0</span><span style="left:33.333%">1 年</span><span style="left:66.667%">2 年</span><span style="left:100%">3 年</span></div>
+        <div class="dh-row jp">
+          <p class="dh-n"><b>日本</b><span>2024 年</span></p>
+          <span class="dh-bar jp" style="--w:71.20%"><i></i></span>
+          <p class="dh-v">213.6%</p>
+          <p class="dh-s"><span>10 年期国债利率</span><b>−0.015%</b><small>2019 年底：借钱还倒收一点利息</small></p>
+        </div>
+        <div class="dh-row ar">
+          <p class="dh-n"><b>阿根廷</b><span>2001 年</span></p>
+          <span class="dh-bar ar" style="--w:16.00%"><i></i></span>
+          <p class="dh-v">48%</p>
+          <p class="dh-s"><span>12 月 23 日</span><b>暂停偿还外债</b><small>一周后，这位临时总统辞职</small></p>
+        </div>
+      </div>
+      <figcaption id="dh-cap"><a href="https://www.imf.org/external/datamapper/GGXWDG_NGDP">一般政府总债务占 GDP · 国际货币基金组织《世界经济展望》2026 年 10 月</a> · 利率：日本财务省</figcaption>
+    </figure>
+  </section>
+
+  <div class="card reader">
+    <nav class="ltoc" aria-label="本课章节">
+      <div class="lab">本课 6 节</div>
+      <ol id="toc">
+        <li><a href="#s1"><span class="n">01</span>欠得多的没事，欠得少的出事</a></li>
+        <li><a href="#s2"><span class="n">02</span>政府的账怎么看</a></li>
+        <li><a href="#s3"><span class="n">03</span>雪球：利率和增长谁快</a></li>
+        <li><a href="#s4"><span class="n">04</span>借谁的钱，借什么钱</a></li>
+        <li><a href="#s5"><span class="n">05</span>信心几天就变</a></li>
+        <li><a href="#s6"><span class="n">06</span>美国和中国</a></li>
+        <li><a href="#keys"><span class="n">··</span>本课要点</a></li>
+        <li><a href="#srcs"><span class="n">··</span>来源</a></li>
+      </ol>
+    </nav>
+
+    <article id="lesson-body" tabindex="-1">
+<section id="s1" aria-labelledby="h-s1"><h2 id="h-s1" tabindex="-1"><span class="hn">第 01 节</span>欠得多的没事，欠得少的出事</h2>
+<p>2024 年，日本政府欠的钱，按国际货币基金组织的统计，是日本一年 GDP 的 213.6%。一个国家一年生产的所有东西加起来，要两年多才抵得上政府的债。</p>
+<p>可日本政府并不缺人借钱给它。很多年里，日本 10 年期国债的利率接近零：2019 年底是 −0.015%，借钱的一方不但不用付利息，还倒收了一点。</p>
+<p>把时间拨回 2001 年 12 月 23 日。阿根廷临时总统罗德里格斯·萨阿宣布，暂停偿还外债。按同一个统计，阿根廷政府那一年的债务约占 GDP 的 48%，还不到日本后来的四分之一。</p>
+<p>宣布之前，银行已经放假好几天，柜台关着门，人们排在门外取不出存款。一周以后，这位临时总统自己也辞职了。</p>
+<p>欠得多的，借钱几乎不花钱；欠得少的，还不起了。所以"欠了多少"本身说明不了问题。要看懂这件事，得先学会看政府的账。</p>
+</section>
+
+<section id="s2" aria-labelledby="h-s2"><h2 id="h-s2" tabindex="-1"><span class="hn">第 02 节</span>政府的账怎么看</h2>
+<p>政府一年收的钱，主要是税；花的钱，有工资、养老金、修路，也有还给债主的利息。花的比收的多，差额叫<strong>财政赤字</strong>。通俗地讲，就是今年的亏空。</p>
+<p>亏空要靠借钱来补，最常见的办法是发国债。年复一年借下来、还没还掉的总数，叫<strong>政府债务</strong>，可以理解为累计的欠条。赤字是一年的流量，债务是攒下来的存量，两者不是一回事。</p>
+<p>政府为什么要借钱？理由并不都是乱花钱。打仗、遇上大灾，一年里要花的钱远远超过一年能收的税，只能先借后还。经济不好的年份，税收少了，失业救济多了，赤字会自己变大；这时候硬要收支平衡，就得加税或者砍开支，反而让经济雪上加霜。修一条铁路、一座电站，好处要几十年才收得回来，让几代人一起分担，也说得过去。所以问题从来不是政府该不该借钱，而是借多少、借什么、借了以后靠什么还。</p>
+<p>看一个假设的国家。它一年的 GDP 是 10 万亿元，政府收入 3 万亿元，支出 3.3 万亿元，其中 0.2 万亿元是利息。这一年的财政赤字是 0.3 万亿元。</p>
+<p>经济学家还会把利息单独拿出来，看<strong>基本赤字</strong>（primary deficit），也就是不算利息的赤字。这个国家的基本赤字是 0.1 万亿元。为什么要这样拆？因为利息是过去借的债带来的，今天的政府改不了；不算利息的那部分，才反映今天的政府花得是不是比收得多。基本赤字为负，就叫<strong>基本盈余</strong>。</p>
+<p>最后，看债务时要和 GDP 比。这个国家累计欠了 6 万亿元，GDP 是 10 万亿元，<strong>债务率</strong>就是 60%。一个人欠 100 万元，要看他一年挣 10 万还是 1,000 万；国家也一样，GDP 大致相当于国家一年的收入，税从里面来。</p>
+<p>还有一件事常被忽略：政府的债，绝大多数并不是真的"还掉"的。一笔 10 年期国债到期了，政府通常会再发一笔新国债，用新借的钱把旧债还上，这叫<strong>借新还旧</strong>，金融上也叫<strong>展期</strong>。只要有人愿意接着借给它，到期的债就不是问题。真正的危险，是哪一天到期了，却没人愿意再借，或者只肯按高得多的利率借。后面会看到，几乎每一次政府债务危机，都是从这一刻开始的。</p>
+<div class="quiz" id="q1" data-answer="1">
+  <p class="qq"><span class="qh">小题 1</span>一个国家今年的 GDP 是 20 万亿元，政府收入 5 万亿元，支出 5.6 万亿元，其中利息 0.4 万亿元。它今年的基本赤字是多少？</p>
+  <ul class="opts"><li>0.6 万亿元</li><li>0.2 万亿元</li><li>0.4 万亿元</li><li>没有基本赤字，有基本盈余</li></ul>
+  <p class="qhint" hidden><b>提示：</b>基本赤字不算哪一项？先算出总赤字，再把它减掉。</p>
+  <p class="qans" hidden><b>答案：</b>B。总赤字是 5.6 − 5 = 0.6 万亿元，去掉 0.4 万亿元利息，不算利息的赤字是 0.2 万亿元。</p>
+</div>
+</section>
+
+<section id="s3" aria-labelledby="h-s3"><h2 id="h-s3" tabindex="-1"><span class="hn">第 03 节</span>雪球：利率和增长谁快</h2>
+<p>债务率是一个分数：上面是债，下面是 GDP。分子和分母每年都在变。</p>
+<p>分子这边，旧债要付利息，利息会让债变多；分母这边，经济在增长，物价在上涨，GDP 也在变大。哪边跑得快，决定了这个分数是变大还是变小。</p>
+<p>经济学家布兰查德 2019 年在美国经济学会会长演讲里写过这个关系。把他的式子整理一下，就是：</p>
+<p><strong>债务率今年的变化 ≈（利率 − 增长率）÷（1 + 增长率）× 去年的债务率 + 基本赤字率</strong></p>
+<p>这里的利率是政府借钱的利率，增长率是 GDP 按当年价格计算的增长率，两者都包含了通胀。</p>
+<p>套回那个 60% 的国家。假设利率 3%，增长率 5%：第一项是 −2% ÷ 1.05 × 60%，约 −1.1 个百分点。哪怕它每年还有 1% 的基本赤字，债务率仍然会慢慢往下走。反过来，利率 5%、增长率 3%：第一项变成约 +1.2 个百分点，再加 1% 的基本赤字，债务率一年涨两个多点。这就是<strong>雪球</strong>：利率高过增长，不靠盈余，债会自己越滚越大。</p>
+<figure class="pf" id="fig1" aria-labelledby="fig1-t">
+  <figcaption class="pf-hd"><span class="flab">图 1</span><span id="fig1-t">债务雪球</span><span class="kind model">假设</span></figcaption>
+  <p class="pf-desc">一个国家的债务率从 60% 起步。拖动滑块，看 30 年里它怎样走</p>
+  <div class="f1-in">
+    <label class="sb" for="f1-r"><span class="sbt">利率</span><input type="range" id="f1-r" min="0" max="10" step="0.5" value="3" aria-describedby="fig1-say"><output for="f1-r" id="f1-r-o">3%</output></label>
+    <label class="sb" for="f1-g"><span class="sbt">增长率</span><input type="range" id="f1-g" min="0" max="10" step="0.5" value="5" aria-describedby="fig1-say"><output for="f1-g" id="f1-g-o">5%</output></label>
+    <label class="sb" for="f1-x"><span class="sbt">基本赤字率</span><input type="range" id="f1-x" min="-3" max="4" step="0.5" value="1" aria-describedby="fig1-say"><output for="f1-x" id="f1-x-o">1%</output></label>
+  </div>
+  <div class="f1-pre" role="group" aria-label="试几组数">
+    <button type="button" data-p="3,5,1">利率低于增长</button>
+    <button type="button" data-p="5,3,1">利率高于增长</button>
+    <button type="button" data-p="5,3,-1.5">高利率，靠盈余</button>
+    <button type="button" data-p="2,9,0">利率被压低，通胀高</button>
+  </div>
+  <div class="pf-stage f1">
+    <svg id="f1-svg" role="img" aria-labelledby="fig1-say"></svg>
+  </div>
+  <div class="f1-out" aria-live="polite">
+    <p class="f1-big"><span>30 年后</span><b id="f1-end">—</b></p>
+    <p class="f1-yr" id="f1-yr"></p>
+  </div>
+  <p class="verdict" id="fig1-say"></p>
+  <p class="pf-note">按「债务率今年 =（1 + 利率）÷（1 + 增长率）× 去年的债务率 + 基本赤字率」逐年算。利率和增长率都按当年价格，包含通胀。基本赤字率为负，就是基本盈余。真实世界里三个数每年都在变，这里让它们 30 年不变</p>
+</figure>
+<p>布兰查德的结论在当时引起不小的争论。他算的是美国：过去几十年里，美国国债的利率大多数时候低于增长率。他写道，如果未来像过去一样，政府借新债还旧债、以后也不加税，可能是行得通的，直白地说，公共债务可能没有财政成本。不过他马上加了一句"如果"，并在演讲稿里承认，这是一个很大的"如果"；他也写明，自己的目的不是主张多借债。</p>
+<p>历史上有过债务率大幅下降的时候，但办法不是还钱。1946 年，美国公众持有的联邦债务是 GDP 的 106.1%；到 1974 年，只剩 23.2%。英国 1946—47 年度的债务接近 GDP 的 250%，到 1991—92 年度降到 24%。</p>
+<p>是增长把债"长"没了吗？没那么简单。经济学家莱因哈特和斯布兰恰研究了二战后的十几个国家，结论是：二战留下的债，很大程度上是靠<strong>金融抑制</strong>加上通胀消化掉的，战后强劲的增长也出了不小的力。金融抑制是指政府用规定把利率压在通胀以下，存钱的人和买国债的人拿到的实际回报是负的，等于交了一笔看不见的税。</p>
+<p>用一个算术看它怎么起作用。假设国债利率被压在 2%，物价每年涨 6%，经济每年实打实地增长 3%。按当年价格算，GDP 每年大约涨 9%，债却只按 2% 的利息往上加。就算政府一分钱都不还、每年收支刚好打平，债务率每年也会掉好几个百分点。十年、二十年下来，一笔看起来压得人喘不过气的债，就这样被"稀释"了。代价落在谁身上？落在拿着国债和存款的人身上：他们收回的钱，买得到的东西比借出去时少。</p>
+<p>2026 年，另有两位经济学家专门算了美国这一笔。按他们的估算，如果没有意料之外的通胀，也没有 1951 年以前联储把国债利率钉在低位，美国的债务率到 1974 年只会降到 74% 左右，而不是 23%。能算到"增长超过正常利率"名下的，只有一小部分。</p>
+<p>所以雪球的方向，取决于利率。而利率会变。美国 10 年期国债的利率，2020 年 8 月的月平均只有 0.65%，2023 年 10 月升到 4.80%。日本也是：10 年期国债利率 2025 年底是 2.066%，2026 年 12 月在 2.7% 上下。开头说日本借钱几乎不花钱，那是过去很多年的事，现在不是了。</p>
+<p>利率上去以后，债并不会一夜之间变贵，因为已经发出去的国债，利息在发行时就定好了。变贵是慢慢发生的：每有一笔旧债到期，政府借新还旧，新债就要按新的利率付息。一个国家的债期限越短，旧债换成新债越快，利率上升传到利息支出上也就越快。</p>
+<figure class="pf" id="fig2" aria-labelledby="fig2-t">
+  <figcaption class="pf-hd"><span class="flab">图 2</span><span id="fig2-t">美国的债务率，1940—2026</span><span class="kind">史料数据</span></figcaption>
+  <p class="pf-desc">联邦政府公众持有的债务占 GDP，财年末</p>
+  <div class="pf-stage f2">
+    <svg class="f2w" viewBox="0 0 760 330" role="img" aria-label="美国联邦政府公众持有债务占 GDP 的比例：二战期间急升，1946 财年 106.1%；此后一路下降，1974 财年 23.2%；1980 年代起回升，2008 年后和 2020 年两次跳升，2026 财年 100%"><line class="zr" x1="46" x2="740" y1="296" y2="296"/><text class="ax" x="40" y="300" text-anchor="end">0%</text><line class="gd" x1="46" x2="740" y1="227" y2="227"/><text class="ax" x="40" y="231" text-anchor="end">30%</text><line class="gd" x1="46" x2="740" y1="158" y2="158"/><text class="ax" x="40" y="162" text-anchor="end">60%</text><line class="gd" x1="46" x2="740" y1="89" y2="89"/><text class="ax" x="40" y="93" text-anchor="end">90%</text><line class="gd" x1="46" x2="740" y1="20" y2="20"/><text class="ax" x="40" y="24" text-anchor="end">120%</text><text class="ax" x="46" y="314" text-anchor="middle">1940</text><text class="ax" x="126.7" y="314" text-anchor="middle">1950</text><text class="ax" x="207.4" y="314" text-anchor="middle">1960</text><text class="ax" x="288.1" y="314" text-anchor="middle">1970</text><text class="ax" x="368.8" y="314" text-anchor="middle">1980</text><text class="ax" x="449.5" y="314" text-anchor="middle">1990</text><text class="ax" x="530.2" y="314" text-anchor="middle">2000</text><text class="ax" x="610.9" y="314" text-anchor="middle">2010</text><text class="ax" x="691.6" y="314" text-anchor="middle">2020</text><polyline class="dl" points="46,195.7 54.1,200.6 62.1,190.4 70.2,136.8 78.3,97.3 86.3,57 94.4,52 102.5,80 110.6,106 118.6,117.8 126.7,115.2 134.8,145.4 142.8,157.8 150.9,164.4 159,162.6 167,167.7 175.1,179.4 183.2,187.2 191.3,186.1 199.3,189.1 207.4,194.1 215.5,195.7 223.5,198.7 231.6,201.5 239.7,206.8 247.7,211.4 255.8,218.3 263.9,222.6 272,221.7 280,230.7 288.1,233.7 296.2,233.7 304.2,235.1 312.3,238 320.4,242.6 328.4,239.4 336.5,234.6 344.6,233.7 352.7,234.6 360.7,238.5 368.8,237.4 376.9,238 384.9,231.8 393,221.9 401.1,219.9 409.1,214.8 417.2,207.5 425.3,204.9 433.3,204.2 441.4,205.4 449.5,201.9 457.6,194.6 465.6,188.4 473.7,185.8 481.8,186.1 489.8,186.3 497.9,187.9 506,193.4 514,200.1 522.1,207.9 530.2,218.5 538.3,223.6 546.3,220.8 554.4,216.2 562.5,213.9 570.5,213.7 578.6,214.6 586.7,215 594.7,205.8 602.8,175.9 610.9,156.6 619,145.4 627,135 635.1,130.9 643.2,127.4 651.2,129.9 659.3,121.2 667.4,121.9 675.4,118.7 683.5,114.5 691.6,69.4 699.7,73.6 707.7,77.7 715.8,75.7 723.9,72 731.9,67.2"/><line class="dl26" x1="731.9" y1="67.2" x2="740" y2="66"/><circle class="dp" cx="46" cy="195.7" r="2.2"><title>1940 财年 43.6%</title></circle><circle class="dp" cx="54.1" cy="200.6" r="2.2"><title>1941 财年 41.5%</title></circle><circle class="dp" cx="62.1" cy="190.4" r="2.2"><title>1942 财年 45.9%</title></circle><circle class="dp" cx="70.2" cy="136.8" r="2.2"><title>1943 财年 69.2%</title></circle><circle class="dp" cx="78.3" cy="97.3" r="2.2"><title>1944 财年 86.4%</title></circle><circle class="dp" cx="86.3" cy="57" r="2.2"><title>1945 财年 103.9%</title></circle><circle class="dp" cx="94.4" cy="52" r="2.2"><title>1946 财年 106.1%</title></circle><circle class="dp" cx="102.5" cy="80" r="2.2"><title>1947 财年 93.9%</title></circle><circle class="dp" cx="110.6" cy="106" r="2.2"><title>1948 财年 82.6%</title></circle><circle class="dp" cx="118.6" cy="117.8" r="2.2"><title>1949 财年 77.5%</title></circle><circle class="dp" cx="126.7" cy="115.2" r="2.2"><title>1950 财年 78.6%</title></circle><circle class="dp" cx="134.8" cy="145.4" r="2.2"><title>1951 财年 65.5%</title></circle><circle class="dp" cx="142.8" cy="157.8" r="2.2"><title>1952 财年 60.1%</title></circle><circle class="dp" cx="150.9" cy="164.4" r="2.2"><title>1953 财年 57.2%</title></circle><circle class="dp" cx="159" cy="162.6" r="2.2"><title>1954 财年 58.0%</title></circle><circle class="dp" cx="167" cy="167.7" r="2.2"><title>1955 财年 55.8%</title></circle><circle class="dp" cx="175.1" cy="179.4" r="2.2"><title>1956 财年 50.7%</title></circle><circle class="dp" cx="183.2" cy="187.2" r="2.2"><title>1957 财年 47.3%</title></circle><circle class="dp" cx="191.3" cy="186.1" r="2.2"><title>1958 财年 47.8%</title></circle><circle class="dp" cx="199.3" cy="189.1" r="2.2"><title>1959 财年 46.5%</title></circle><circle class="dp" cx="207.4" cy="194.1" r="2.2"><title>1960 财年 44.3%</title></circle><circle class="dp" cx="215.5" cy="195.7" r="2.2"><title>1961 财年 43.6%</title></circle><circle class="dp" cx="223.5" cy="198.7" r="2.2"><title>1962 财年 42.3%</title></circle><circle class="dp" cx="231.6" cy="201.5" r="2.2"><title>1963 财年 41.1%</title></circle><circle class="dp" cx="239.7" cy="206.8" r="2.2"><title>1964 财年 38.8%</title></circle><circle class="dp" cx="247.7" cy="211.4" r="2.2"><title>1965 财年 36.8%</title></circle><circle class="dp" cx="255.8" cy="218.3" r="2.2"><title>1966 财年 33.8%</title></circle><circle class="dp" cx="263.9" cy="222.6" r="2.2"><title>1967 财年 31.9%</title></circle><circle class="dp" cx="272" cy="221.7" r="2.2"><title>1968 财年 32.3%</title></circle><circle class="dp" cx="280" cy="230.7" r="2.2"><title>1969 财年 28.4%</title></circle><circle class="dp" cx="288.1" cy="233.7" r="2.2"><title>1970 财年 27.1%</title></circle><circle class="dp" cx="296.2" cy="233.7" r="2.2"><title>1971 财年 27.1%</title></circle><circle class="dp" cx="304.2" cy="235.1" r="2.2"><title>1972 财年 26.5%</title></circle><circle class="dp" cx="312.3" cy="238" r="2.2"><title>1973 财年 25.2%</title></circle><circle class="dp" cx="320.4" cy="242.6" r="2.2"><title>1974 财年 23.2%</title></circle><circle class="dp" cx="328.4" cy="239.4" r="2.2"><title>1975 财年 24.6%</title></circle><circle class="dp" cx="336.5" cy="234.6" r="2.2"><title>1976 财年 26.7%</title></circle><circle class="dp" cx="344.6" cy="233.7" r="2.2"><title>1977 财年 27.1%</title></circle><circle class="dp" cx="352.7" cy="234.6" r="2.2"><title>1978 财年 26.7%</title></circle><circle class="dp" cx="360.7" cy="238.5" r="2.2"><title>1979 财年 25.0%</title></circle><circle class="dp" cx="368.8" cy="237.4" r="2.2"><title>1980 财年 25.5%</title></circle><circle class="dp" cx="376.9" cy="238" r="2.2"><title>1981 财年 25.2%</title></circle><circle class="dp" cx="384.9" cy="231.8" r="2.2"><title>1982 财年 27.9%</title></circle><circle class="dp" cx="393" cy="221.9" r="2.2"><title>1983 财年 32.2%</title></circle><circle class="dp" cx="401.1" cy="219.9" r="2.2"><title>1984 财年 33.1%</title></circle><circle class="dp" cx="409.1" cy="214.8" r="2.2"><title>1985 财年 35.3%</title></circle><circle class="dp" cx="417.2" cy="207.5" r="2.2"><title>1986 财年 38.5%</title></circle><circle class="dp" cx="425.3" cy="204.9" r="2.2"><title>1987 财年 39.6%</title></circle><circle class="dp" cx="433.3" cy="204.2" r="2.2"><title>1988 财年 39.9%</title></circle><circle class="dp" cx="441.4" cy="205.4" r="2.2"><title>1989 财年 39.4%</title></circle><circle class="dp" cx="449.5" cy="201.9" r="2.2"><title>1990 财年 40.9%</title></circle><circle class="dp" cx="457.6" cy="194.6" r="2.2"><title>1991 财年 44.1%</title></circle><circle class="dp" cx="465.6" cy="188.4" r="2.2"><title>1992 财年 46.8%</title></circle><circle class="dp" cx="473.7" cy="185.8" r="2.2"><title>1993 财年 47.9%</title></circle><circle class="dp" cx="481.8" cy="186.1" r="2.2"><title>1994 财年 47.8%</title></circle><circle class="dp" cx="489.8" cy="186.3" r="2.2"><title>1995 财年 47.7%</title></circle><circle class="dp" cx="497.9" cy="187.9" r="2.2"><title>1996 财年 47.0%</title></circle><circle class="dp" cx="506" cy="193.4" r="2.2"><title>1997 财年 44.6%</title></circle><circle class="dp" cx="514" cy="200.1" r="2.2"><title>1998 财年 41.7%</title></circle><circle class="dp" cx="522.1" cy="207.9" r="2.2"><title>1999 财年 38.3%</title></circle><circle class="dp" cx="530.2" cy="218.5" r="2.2"><title>2000 财年 33.7%</title></circle><circle class="dp" cx="538.3" cy="223.6" r="2.2"><title>2001 财年 31.5%</title></circle><circle class="dp" cx="546.3" cy="220.8" r="2.2"><title>2002 财年 32.7%</title></circle><circle class="dp" cx="554.4" cy="216.2" r="2.2"><title>2003 财年 34.7%</title></circle><circle class="dp" cx="562.5" cy="213.9" r="2.2"><title>2004 财年 35.7%</title></circle><circle class="dp" cx="570.5" cy="213.7" r="2.2"><title>2005 财年 35.8%</title></circle><circle class="dp" cx="578.6" cy="214.6" r="2.2"><title>2006 财年 35.4%</title></circle><circle class="dp" cx="586.7" cy="215" r="2.2"><title>2007 财年 35.2%</title></circle><circle class="dp" cx="594.7" cy="205.8" r="2.2"><title>2008 财年 39.2%</title></circle><circle class="dp" cx="602.8" cy="175.9" r="2.2"><title>2009 财年 52.2%</title></circle><circle class="dp" cx="610.9" cy="156.6" r="2.2"><title>2010 财年 60.6%</title></circle><circle class="dp" cx="619" cy="145.4" r="2.2"><title>2011 财年 65.5%</title></circle><circle class="dp" cx="627" cy="135" r="2.2"><title>2012 财年 70.0%</title></circle><circle class="dp" cx="635.1" cy="130.9" r="2.2"><title>2013 财年 71.8%</title></circle><circle class="dp" cx="643.2" cy="127.4" r="2.2"><title>2014 财年 73.3%</title></circle><circle class="dp" cx="651.2" cy="129.9" r="2.2"><title>2015 财年 72.2%</title></circle><circle class="dp" cx="659.3" cy="121.2" r="2.2"><title>2016 财年 76.0%</title></circle><circle class="dp" cx="667.4" cy="121.9" r="2.2"><title>2017 财年 75.7%</title></circle><circle class="dp" cx="675.4" cy="118.7" r="2.2"><title>2018 财年 77.1%</title></circle><circle class="dp" cx="683.5" cy="114.5" r="2.2"><title>2019 财年 78.9%</title></circle><circle class="dp" cx="691.6" cy="69.4" r="2.2"><title>2020 财年 98.5%</title></circle><circle class="dp" cx="699.7" cy="73.6" r="2.2"><title>2021 财年 96.7%</title></circle><circle class="dp" cx="707.7" cy="77.7" r="2.2"><title>2022 财年 94.9%</title></circle><circle class="dp" cx="715.8" cy="75.7" r="2.2"><title>2023 财年 95.8%</title></circle><circle class="dp" cx="723.9" cy="72" r="2.2"><title>2024 财年 97.4%</title></circle><circle class="dp" cx="731.9" cy="67.2" r="2.2"><title>2025 财年 99.5%</title></circle><circle class="dp" cx="740" cy="66" r="2.2"><title>2026 财年 100.0%</title></circle><circle class="mk" cx="94.4" cy="52" r="5.5"/><text class="mkl" x="104.4" y="42" text-anchor="start">1946：106.1%</text><circle class="mk" cx="320.4" cy="242.6" r="5.5"/><text class="mkl" x="320.4" y="264.6" text-anchor="middle">1974：23.2%</text><circle class="mk" cx="740" cy="66" r="5.5"/><text class="mkl" x="730" y="56" text-anchor="end">2026：100%</text></svg>
+    <svg class="f2n" viewBox="0 0 340 260" aria-hidden="true"><line class="zr" x1="34" x2="326" y1="228" y2="228"/><text class="ax" x="28" y="232" text-anchor="end">0%</text><line class="gd" x1="34" x2="326" y1="175" y2="175"/><text class="ax" x="28" y="179" text-anchor="end">30%</text><line class="gd" x1="34" x2="326" y1="122" y2="122"/><text class="ax" x="28" y="126" text-anchor="end">60%</text><line class="gd" x1="34" x2="326" y1="69" y2="69"/><text class="ax" x="28" y="73" text-anchor="end">90%</text><line class="gd" x1="34" x2="326" y1="16" y2="16"/><text class="ax" x="28" y="20" text-anchor="end">120%</text><text class="ax" x="34" y="246" text-anchor="middle">1940</text><text class="ax" x="101.9" y="246" text-anchor="middle">1960</text><text class="ax" x="169.8" y="246" text-anchor="middle">1980</text><text class="ax" x="237.7" y="246" text-anchor="middle">2000</text><text class="ax" x="305.6" y="246" text-anchor="middle">2020</text><polyline class="dl" points="34,151 37.4,154.7 40.8,146.9 44.2,105.7 47.6,75.4 51,44.4 54.4,40.6 57.8,62.1 61.2,82.1 64.6,91.1 68,89.1 71.3,112.3 74.7,121.8 78.1,126.9 81.5,125.5 84.9,129.4 88.3,138.4 91.7,144.4 95.1,143.6 98.5,145.9 101.9,149.7 105.3,151 108.7,153.3 112.1,155.4 115.5,159.5 118.9,163 122.3,168.3 125.7,171.6 129.1,170.9 132.5,177.8 135.9,180.1 139.3,180.1 142.7,181.2 146,183.5 149.4,187 152.8,184.5 156.2,180.8 159.6,180.1 163,180.8 166.4,183.8 169.8,183 173.2,183.5 176.6,178.7 180,171.1 183.4,169.5 186.8,165.6 190.2,160 193.6,158 197,157.5 200.4,158.4 203.8,155.7 207.2,150.1 210.6,145.3 214,143.4 217.3,143.6 220.7,143.7 224.1,145 227.5,149.2 230.9,154.3 234.3,160.3 237.7,168.5 241.1,172.4 244.5,170.2 247.9,166.7 251.3,164.9 254.7,164.8 258.1,165.5 261.5,165.8 264.9,158.7 268.3,135.8 271.7,120.9 275.1,112.3 278.5,104.3 281.9,101.2 285.3,98.5 288.7,100.4 292,93.7 295.4,94.3 298.8,91.8 302.2,88.6 305.6,54 309,57.2 312.4,60.3 315.8,58.8 319.2,55.9 322.6,52.2"/><line class="dl26" x1="322.6" y1="52.2" x2="326" y2="51.3"/><circle class="dp" cx="34" cy="151" r="1.6"><title>1940 财年 43.6%</title></circle><circle class="dp" cx="37.4" cy="154.7" r="1.6"><title>1941 财年 41.5%</title></circle><circle class="dp" cx="40.8" cy="146.9" r="1.6"><title>1942 财年 45.9%</title></circle><circle class="dp" cx="44.2" cy="105.7" r="1.6"><title>1943 财年 69.2%</title></circle><circle class="dp" cx="47.6" cy="75.4" r="1.6"><title>1944 财年 86.4%</title></circle><circle class="dp" cx="51" cy="44.4" r="1.6"><title>1945 财年 103.9%</title></circle><circle class="dp" cx="54.4" cy="40.6" r="1.6"><title>1946 财年 106.1%</title></circle><circle class="dp" cx="57.8" cy="62.1" r="1.6"><title>1947 财年 93.9%</title></circle><circle class="dp" cx="61.2" cy="82.1" r="1.6"><title>1948 财年 82.6%</title></circle><circle class="dp" cx="64.6" cy="91.1" r="1.6"><title>1949 财年 77.5%</title></circle><circle class="dp" cx="68" cy="89.1" r="1.6"><title>1950 财年 78.6%</title></circle><circle class="dp" cx="71.3" cy="112.3" r="1.6"><title>1951 财年 65.5%</title></circle><circle class="dp" cx="74.7" cy="121.8" r="1.6"><title>1952 财年 60.1%</title></circle><circle class="dp" cx="78.1" cy="126.9" r="1.6"><title>1953 财年 57.2%</title></circle><circle class="dp" cx="81.5" cy="125.5" r="1.6"><title>1954 财年 58.0%</title></circle><circle class="dp" cx="84.9" cy="129.4" r="1.6"><title>1955 财年 55.8%</title></circle><circle class="dp" cx="88.3" cy="138.4" r="1.6"><title>1956 财年 50.7%</title></circle><circle class="dp" cx="91.7" cy="144.4" r="1.6"><title>1957 财年 47.3%</title></circle><circle class="dp" cx="95.1" cy="143.6" r="1.6"><title>1958 财年 47.8%</title></circle><circle class="dp" cx="98.5" cy="145.9" r="1.6"><title>1959 财年 46.5%</title></circle><circle class="dp" cx="101.9" cy="149.7" r="1.6"><title>1960 财年 44.3%</title></circle><circle class="dp" cx="105.3" cy="151" r="1.6"><title>1961 财年 43.6%</title></circle><circle class="dp" cx="108.7" cy="153.3" r="1.6"><title>1962 财年 42.3%</title></circle><circle class="dp" cx="112.1" cy="155.4" r="1.6"><title>1963 财年 41.1%</title></circle><circle class="dp" cx="115.5" cy="159.5" r="1.6"><title>1964 财年 38.8%</title></circle><circle class="dp" cx="118.9" cy="163" r="1.6"><title>1965 财年 36.8%</title></circle><circle class="dp" cx="122.3" cy="168.3" r="1.6"><title>1966 财年 33.8%</title></circle><circle class="dp" cx="125.7" cy="171.6" r="1.6"><title>1967 财年 31.9%</title></circle><circle class="dp" cx="129.1" cy="170.9" r="1.6"><title>1968 财年 32.3%</title></circle><circle class="dp" cx="132.5" cy="177.8" r="1.6"><title>1969 财年 28.4%</title></circle><circle class="dp" cx="135.9" cy="180.1" r="1.6"><title>1970 财年 27.1%</title></circle><circle class="dp" cx="139.3" cy="180.1" r="1.6"><title>1971 财年 27.1%</title></circle><circle class="dp" cx="142.7" cy="181.2" r="1.6"><title>1972 财年 26.5%</title></circle><circle class="dp" cx="146" cy="183.5" r="1.6"><title>1973 财年 25.2%</title></circle><circle class="dp" cx="149.4" cy="187" r="1.6"><title>1974 财年 23.2%</title></circle><circle class="dp" cx="152.8" cy="184.5" r="1.6"><title>1975 财年 24.6%</title></circle><circle class="dp" cx="156.2" cy="180.8" r="1.6"><title>1976 财年 26.7%</title></circle><circle class="dp" cx="159.6" cy="180.1" r="1.6"><title>1977 财年 27.1%</title></circle><circle class="dp" cx="163" cy="180.8" r="1.6"><title>1978 财年 26.7%</title></circle><circle class="dp" cx="166.4" cy="183.8" r="1.6"><title>1979 财年 25.0%</title></circle><circle class="dp" cx="169.8" cy="183" r="1.6"><title>1980 财年 25.5%</title></circle><circle class="dp" cx="173.2" cy="183.5" r="1.6"><title>1981 财年 25.2%</title></circle><circle class="dp" cx="176.6" cy="178.7" r="1.6"><title>1982 财年 27.9%</title></circle><circle class="dp" cx="180" cy="171.1" r="1.6"><title>1983 财年 32.2%</title></circle><circle class="dp" cx="183.4" cy="169.5" r="1.6"><title>1984 财年 33.1%</title></circle><circle class="dp" cx="186.8" cy="165.6" r="1.6"><title>1985 财年 35.3%</title></circle><circle class="dp" cx="190.2" cy="160" r="1.6"><title>1986 财年 38.5%</title></circle><circle class="dp" cx="193.6" cy="158" r="1.6"><title>1987 财年 39.6%</title></circle><circle class="dp" cx="197" cy="157.5" r="1.6"><title>1988 财年 39.9%</title></circle><circle class="dp" cx="200.4" cy="158.4" r="1.6"><title>1989 财年 39.4%</title></circle><circle class="dp" cx="203.8" cy="155.7" r="1.6"><title>1990 财年 40.9%</title></circle><circle class="dp" cx="207.2" cy="150.1" r="1.6"><title>1991 财年 44.1%</title></circle><circle class="dp" cx="210.6" cy="145.3" r="1.6"><title>1992 财年 46.8%</title></circle><circle class="dp" cx="214" cy="143.4" r="1.6"><title>1993 财年 47.9%</title></circle><circle class="dp" cx="217.3" cy="143.6" r="1.6"><title>1994 财年 47.8%</title></circle><circle class="dp" cx="220.7" cy="143.7" r="1.6"><title>1995 财年 47.7%</title></circle><circle class="dp" cx="224.1" cy="145" r="1.6"><title>1996 财年 47.0%</title></circle><circle class="dp" cx="227.5" cy="149.2" r="1.6"><title>1997 财年 44.6%</title></circle><circle class="dp" cx="230.9" cy="154.3" r="1.6"><title>1998 财年 41.7%</title></circle><circle class="dp" cx="234.3" cy="160.3" r="1.6"><title>1999 财年 38.3%</title></circle><circle class="dp" cx="237.7" cy="168.5" r="1.6"><title>2000 财年 33.7%</title></circle><circle class="dp" cx="241.1" cy="172.4" r="1.6"><title>2001 财年 31.5%</title></circle><circle class="dp" cx="244.5" cy="170.2" r="1.6"><title>2002 财年 32.7%</title></circle><circle class="dp" cx="247.9" cy="166.7" r="1.6"><title>2003 财年 34.7%</title></circle><circle class="dp" cx="251.3" cy="164.9" r="1.6"><title>2004 财年 35.7%</title></circle><circle class="dp" cx="254.7" cy="164.8" r="1.6"><title>2005 财年 35.8%</title></circle><circle class="dp" cx="258.1" cy="165.5" r="1.6"><title>2006 财年 35.4%</title></circle><circle class="dp" cx="261.5" cy="165.8" r="1.6"><title>2007 财年 35.2%</title></circle><circle class="dp" cx="264.9" cy="158.7" r="1.6"><title>2008 财年 39.2%</title></circle><circle class="dp" cx="268.3" cy="135.8" r="1.6"><title>2009 财年 52.2%</title></circle><circle class="dp" cx="271.7" cy="120.9" r="1.6"><title>2010 财年 60.6%</title></circle><circle class="dp" cx="275.1" cy="112.3" r="1.6"><title>2011 财年 65.5%</title></circle><circle class="dp" cx="278.5" cy="104.3" r="1.6"><title>2012 财年 70.0%</title></circle><circle class="dp" cx="281.9" cy="101.2" r="1.6"><title>2013 财年 71.8%</title></circle><circle class="dp" cx="285.3" cy="98.5" r="1.6"><title>2014 财年 73.3%</title></circle><circle class="dp" cx="288.7" cy="100.4" r="1.6"><title>2015 财年 72.2%</title></circle><circle class="dp" cx="292" cy="93.7" r="1.6"><title>2016 财年 76.0%</title></circle><circle class="dp" cx="295.4" cy="94.3" r="1.6"><title>2017 财年 75.7%</title></circle><circle class="dp" cx="298.8" cy="91.8" r="1.6"><title>2018 财年 77.1%</title></circle><circle class="dp" cx="302.2" cy="88.6" r="1.6"><title>2019 财年 78.9%</title></circle><circle class="dp" cx="305.6" cy="54" r="1.6"><title>2020 财年 98.5%</title></circle><circle class="dp" cx="309" cy="57.2" r="1.6"><title>2021 财年 96.7%</title></circle><circle class="dp" cx="312.4" cy="60.3" r="1.6"><title>2022 财年 94.9%</title></circle><circle class="dp" cx="315.8" cy="58.8" r="1.6"><title>2023 财年 95.8%</title></circle><circle class="dp" cx="319.2" cy="55.9" r="1.6"><title>2024 财年 97.4%</title></circle><circle class="dp" cx="322.6" cy="52.2" r="1.6"><title>2025 财年 99.5%</title></circle><circle class="dp" cx="326" cy="51.3" r="1.6"><title>2026 财年 100.0%</title></circle><circle class="mk" cx="54.4" cy="40.6" r="4"/><text class="mkl" x="60.4" y="32.6" text-anchor="start">1946：106.1%</text><circle class="mk" cx="149.4" cy="187" r="4"/><text class="mkl" x="149.4" y="205" text-anchor="middle">1974：23.2%</text><circle class="mk" cx="326" cy="51.3" r="4"/><text class="mkl" x="320" y="43.3" text-anchor="end">2026：100%</text></svg>
+  </div>
+  <details class="tbl"><summary>表格：逐年数字（占 GDP，%）</summary><div class="tblw"><table class="bs"><thead><tr><th>财年</th><th>公众持有债务占 GDP</th></tr></thead><tbody>
+    <tr><td class="n">1940</td><td class="n">43.6</td></tr>
+    <tr><td class="n">1941</td><td class="n">41.5</td></tr>
+    <tr><td class="n">1942</td><td class="n">45.9</td></tr>
+    <tr><td class="n">1943</td><td class="n">69.2</td></tr>
+    <tr><td class="n">1944</td><td class="n">86.4</td></tr>
+    <tr><td class="n">1945</td><td class="n">103.9</td></tr>
+    <tr><td class="n">1946</td><td class="n">106.1</td></tr>
+    <tr><td class="n">1947</td><td class="n">93.9</td></tr>
+    <tr><td class="n">1948</td><td class="n">82.6</td></tr>
+    <tr><td class="n">1949</td><td class="n">77.5</td></tr>
+    <tr><td class="n">1950</td><td class="n">78.6</td></tr>
+    <tr><td class="n">1951</td><td class="n">65.5</td></tr>
+    <tr><td class="n">1952</td><td class="n">60.1</td></tr>
+    <tr><td class="n">1953</td><td class="n">57.2</td></tr>
+    <tr><td class="n">1954</td><td class="n">58.0</td></tr>
+    <tr><td class="n">1955</td><td class="n">55.8</td></tr>
+    <tr><td class="n">1956</td><td class="n">50.7</td></tr>
+    <tr><td class="n">1957</td><td class="n">47.3</td></tr>
+    <tr><td class="n">1958</td><td class="n">47.8</td></tr>
+    <tr><td class="n">1959</td><td class="n">46.5</td></tr>
+    <tr><td class="n">1960</td><td class="n">44.3</td></tr>
+    <tr><td class="n">1961</td><td class="n">43.6</td></tr>
+    <tr><td class="n">1962</td><td class="n">42.3</td></tr>
+    <tr><td class="n">1963</td><td class="n">41.1</td></tr>
+    <tr><td class="n">1964</td><td class="n">38.8</td></tr>
+    <tr><td class="n">1965</td><td class="n">36.8</td></tr>
+    <tr><td class="n">1966</td><td class="n">33.8</td></tr>
+    <tr><td class="n">1967</td><td class="n">31.9</td></tr>
+    <tr><td class="n">1968</td><td class="n">32.3</td></tr>
+    <tr><td class="n">1969</td><td class="n">28.4</td></tr>
+    <tr><td class="n">1970</td><td class="n">27.1</td></tr>
+    <tr><td class="n">1971</td><td class="n">27.1</td></tr>
+    <tr><td class="n">1972</td><td class="n">26.5</td></tr>
+    <tr><td class="n">1973</td><td class="n">25.2</td></tr>
+    <tr><td class="n">1974</td><td class="n">23.2</td></tr>
+    <tr><td class="n">1975</td><td class="n">24.6</td></tr>
+    <tr><td class="n">1976</td><td class="n">26.7</td></tr>
+    <tr><td class="n">1977</td><td class="n">27.1</td></tr>
+    <tr><td class="n">1978</td><td class="n">26.7</td></tr>
+    <tr><td class="n">1979</td><td class="n">25.0</td></tr>
+    <tr><td class="n">1980</td><td class="n">25.5</td></tr>
+    <tr><td class="n">1981</td><td class="n">25.2</td></tr>
+    <tr><td class="n">1982</td><td class="n">27.9</td></tr>
+    <tr><td class="n">1983</td><td class="n">32.2</td></tr>
+    <tr><td class="n">1984</td><td class="n">33.1</td></tr>
+    <tr><td class="n">1985</td><td class="n">35.3</td></tr>
+    <tr><td class="n">1986</td><td class="n">38.5</td></tr>
+    <tr><td class="n">1987</td><td class="n">39.6</td></tr>
+    <tr><td class="n">1988</td><td class="n">39.9</td></tr>
+    <tr><td class="n">1989</td><td class="n">39.4</td></tr>
+    <tr><td class="n">1990</td><td class="n">40.9</td></tr>
+    <tr><td class="n">1991</td><td class="n">44.1</td></tr>
+    <tr><td class="n">1992</td><td class="n">46.8</td></tr>
+    <tr><td class="n">1993</td><td class="n">47.9</td></tr>
+    <tr><td class="n">1994</td><td class="n">47.8</td></tr>
+    <tr><td class="n">1995</td><td class="n">47.7</td></tr>
+    <tr><td class="n">1996</td><td class="n">47.0</td></tr>
+    <tr><td class="n">1997</td><td class="n">44.6</td></tr>
+    <tr><td class="n">1998</td><td class="n">41.7</td></tr>
+    <tr><td class="n">1999</td><td class="n">38.3</td></tr>
+    <tr><td class="n">2000</td><td class="n">33.7</td></tr>
+    <tr><td class="n">2001</td><td class="n">31.5</td></tr>
+    <tr><td class="n">2002</td><td class="n">32.7</td></tr>
+    <tr><td class="n">2003</td><td class="n">34.7</td></tr>
+    <tr><td class="n">2004</td><td class="n">35.7</td></tr>
+    <tr><td class="n">2005</td><td class="n">35.8</td></tr>
+    <tr><td class="n">2006</td><td class="n">35.4</td></tr>
+    <tr><td class="n">2007</td><td class="n">35.2</td></tr>
+    <tr><td class="n">2008</td><td class="n">39.2</td></tr>
+    <tr><td class="n">2009</td><td class="n">52.2</td></tr>
+    <tr><td class="n">2010</td><td class="n">60.6</td></tr>
+    <tr><td class="n">2011</td><td class="n">65.5</td></tr>
+    <tr><td class="n">2012</td><td class="n">70.0</td></tr>
+    <tr><td class="n">2013</td><td class="n">71.8</td></tr>
+    <tr><td class="n">2014</td><td class="n">73.3</td></tr>
+    <tr><td class="n">2015</td><td class="n">72.2</td></tr>
+    <tr><td class="n">2016</td><td class="n">76.0</td></tr>
+    <tr><td class="n">2017</td><td class="n">75.7</td></tr>
+    <tr><td class="n">2018</td><td class="n">77.1</td></tr>
+    <tr><td class="n">2019</td><td class="n">78.9</td></tr>
+    <tr><td class="n">2020</td><td class="n">98.5</td></tr>
+    <tr><td class="n">2021</td><td class="n">96.7</td></tr>
+    <tr><td class="n">2022</td><td class="n">94.9</td></tr>
+    <tr><td class="n">2023</td><td class="n">95.8</td></tr>
+    <tr><td class="n">2024</td><td class="n">97.4</td></tr>
+    <tr><td class="n">2025</td><td class="n">99.5</td></tr>
+    <tr><td class="n">2026</td><td class="n">100.0</td></tr>
+  </tbody></table></div></details>
+  <p class="pf-note">1940—2025 财年按白宫预算管理办公室历史表 7.1；2026 财年按国会预算办公室 2026 年 11 月的统计，用虚线接上。国会预算办公室 2026 年 2 月的预测：现行法律不变，2036 年 120%，2056 年 175%，图上不画</p>
+</figure>
+<div class="quiz" id="q2" data-answer="1">
+  <p class="qq"><span class="qh">小题 2</span>判断：只要政府每年都有赤字，它的债务率就一定会越来越高。</p>
+  <ul class="opts"><li class="add">对</li><li class="add">错</li></ul>
+  <p class="qhint" hidden><b>提示：</b>债务率是一个分数。分母 GDP 也在变，变快了会怎样？</p>
+  <p class="qans" hidden><b>答案：</b>错。如果利率低于增长率，分母长得比利息加上的那部分还快，即使每年有一点基本赤字，债务率也可能走平甚至下降。反过来，利率一旦高过增长率，就需要基本盈余才能让债务率不往上走。</p>
+</div>
+</section>
+
+<section id="s4" aria-labelledby="h-s4"><h2 id="h-s4" tabindex="-1"><span class="hn">第 04 节</span>借谁的钱，借什么钱</h2>
+<p>雪球讲的是慢慢变重。可阿根廷的债是突然压垮的，这和它借的是什么钱有关。</p>
+<p>一个政府要是借的是本国货币，它的央行总能印出这种钱。它不会因为"拿不出钱"而被逼着违约，但印多了，代价是通胀：债主拿回了钱，钱却不值钱了。</p>
+<p>借外国货币就不一样了。政府印不出美元，要还美元，就得先用本币去换。</p>
+<p>印钱也不是一个随时能用的出口。央行要是为了替政府还债拼命印钞，物价就会往上冲，债主于是要求更高的利率来补偿，甚至干脆不愿再借。所以"能印钱"更像一道最后的保险，它保证政府不会因为手里没有这种钱而违约，却不保证这种钱以后还值多少。</p>
+<p>借外币的政府，没有这道保险。它要借新还旧，得有外国债主愿意接着借美元给它；要是外国人不肯借了，它只能拿本币去外汇市场买美元，买的人一多，本币更不值钱，要还的美元债按本币算就更重。到这一步，"欠得不多"也救不了它。</p>
+<p>1921 年 5 月，协约国给德国定下赔款的支付方案：总额以<strong>金马克</strong>计，名义上是 1,320 亿金马克，要用黄金、指定的外国货币或者实物来付。金马克是战前与黄金挂钩的马克，所以德国印再多纸马克，也印不出这笔债。纸马克越不值钱，要换成黄金和外汇就得付出越多纸马克。这笔赔款在行为上更像一笔外币债。</p>
+<p>不过，不能因此说是赔款引发了 1923 年的恶性通胀。那一年 1 月，法国和比利时出兵占领鲁尔工业区，德国政府号召消极抵抗。把印钞机推到极限的，是政府要为消极抵抗付工资和补贴，而税收几乎收不上来。那一年发生了什么，故事《1923：钱变成纸的那一年》有更细的记录。</p>
+<p>阿根廷的麻烦出在另一种外币债上。1990 年代，阿根廷规定一比索兑一美元，政府和企业大量借美元。国际货币基金组织独立评估办公室事后的报告写道：2000 年底，阿根廷公共债务占 GDP 不到 50%，看上去并不算大，但大部分是美元债，接近九成以外币计价。比索一旦不再与美元一比一，债务按比索折算一下子变重。按国际货币基金组织的统计口径，阿根廷政府债务 2001 年约占 GDP 的 48%，2002 年跳到 147%。那几年普通人经历了什么，见故事《布宜诺斯艾利斯，2001：取不出来的存款》。</p>
+<p>经济学家艾肯格林和豪斯曼管这种处境叫<strong>原罪</strong>（original sin）：一个国家在国外借钱，借不到用本国货币计价的钱。很多新兴市场国家不是不想借本币，而是外国债主不肯收。</p>
+<div class="quiz" id="q3" data-answer="1">
+  <p class="qq"><span class="qh">小题 3</span>下面两个国家，哪一个更可能突然还不起债？</p>
+  <ul class="opts"><li>债务是 GDP 的两倍，几乎都是本币国债，有自己的央行</li><li>债务约为 GDP 的一半，九成是美元债，本币刚刚大幅贬值</li></ul>
+  <p class="qhint" hidden><b>提示：</b>本币贬值以后，B 国的美元债按本币算会怎样？A 国缺钱时，央行能做什么？</p>
+  <p class="qans" hidden><b>答案：</b>B。B 国印不出美元，本币一贬值，美元债按本币算立刻变重。A 国的问题更可能是慢慢变重，或者靠印钱带来通胀，但不容易突然"拿不出钱"。</p>
+</div>
+<p>还有第三种情况：借的是本币，可这种钱不归自己印。欧元区国家就是这样。希腊的国债以欧元计价，欧元却由欧洲央行发行。</p>
+<p>这意味着两件事。希腊不能像阿根廷那样让本币贬值，因为它没有自己的本币可以贬；它也不能像日本那样，在最坏的时候指望自己的央行出来买，因为欧洲央行不是希腊一家的央行。市场把这些都算进了利率里。看一个国家的风险，人们常拿它的国债利率和德国的比，两者之差叫<strong>利差</strong>。同样是欧元，利差越大，说明市场越担心拿不回钱。</p>
+<p>后来，市场开始担心希腊还不起。希腊 10 年期国债的月平均利率，2012 年 2 月达到 29.24%；同一时期，德国的利率不到 2%。2012 年 2 月，欧元区财长会议同意希腊对私人债主的债务做一次重组，面值减记 53.5%。担心还蔓延到意大利：它的 10 年期利率 2011 年 11 月平均 7.06%。</p>
+<p>2012 年 7 月 26 日，欧洲央行行长德拉吉在伦敦的一次投资会议上说："在我们的职权范围内，欧洲央行准备不惜一切代价保住欧元。相信我，这就足够了。"9 月 6 日，欧洲央行公布了"直接货币交易"计划：对接受救助计划、遵守条件的国家，可以在市场上买它 1 到 3 年期的国债，事先不设数量上限。之后几个月，意大利的 10 年期利率从 7 月的 6.00% 回落到 12 月的 4.54%，希腊的从 25.82% 回落到 13.33%。</p>
+<figure class="pf" id="fig3" aria-labelledby="fig3-t">
+  <figcaption class="pf-hd"><span class="flab">图 3</span><span id="fig3-t">同样借欧元，利率差了十几倍</span><span class="kind">史料数据</span></figcaption>
+  <p class="pf-desc">10 年期国债利率，月平均，2010—2013 年</p>
+  <div class="pf-stage f3">
+    <svg class="f3w" viewBox="0 0 760 340" role="img" aria-label="2010 到 2013 年三国 10 年期国债利率：德国一直在 1% 到 3.5% 之间；意大利 2011 年 11 月升到 7.06%；希腊 2012 年 2 月升到 29.24%，3 月换债后曲线断开；2012 年 7 月 26 日德拉吉讲话以后，希腊和意大利的利率都往下走"><line class="zr" x1="42" x2="668" y1="306" y2="306"/><text class="ax" x="36" y="310" text-anchor="end">0%</text><line class="gd" x1="42" x2="668" y1="234.5" y2="234.5"/><text class="ax" x="36" y="238.5" text-anchor="end">8%</text><line class="gd" x1="42" x2="668" y1="163" y2="163"/><text class="ax" x="36" y="167" text-anchor="end">16%</text><line class="gd" x1="42" x2="668" y1="91.5" y2="91.5"/><text class="ax" x="36" y="95.5" text-anchor="end">24%</text><line class="gd" x1="42" x2="668" y1="20" y2="20"/><text class="ax" x="36" y="24" text-anchor="end">32%</text><text class="ax" x="120.3" y="324" text-anchor="middle">2010</text><text class="ax" x="276.8" y="324" text-anchor="middle">2011</text><line class="yt" x1="198.5" x2="198.5" y1="306" y2="312"/><text class="ax" x="433.3" y="324" text-anchor="middle">2012</text><line class="yt" x1="355" x2="355" y1="306" y2="312"/><text class="ax" x="589.8" y="324" text-anchor="middle">2013</text><line class="yt" x1="511.5" x2="511.5" y1="306" y2="312"/><line class="ev" x1="443.8" x2="443.8" y1="16" y2="306"/><text class="evl" x="449.8" y="33.4">德拉吉讲话</text><polyline class="ln de" points="48.5,276.9 61.6,277.7 74.6,278.3 87.6,278.7 100.7,281.6 113.7,283.3 126.8,282.6 139.8,285 152.9,285.4 165.9,285 178.9,283.4 192,280 205,279 218.1,277.4 231.1,277.3 244.1,276.1 257.2,278.7 270.2,280.2 283.3,281.5 296.3,286.2 309.4,289.6 322.4,288.1 335.4,289.3 348.5,288.8 361.5,289.7 374.6,289.5 387.6,289.6 400.6,291.5 413.7,294 426.7,294.4 439.8,294.9 452.8,294 465.9,292.7 478.9,292.9 491.9,294 505,294.4 518,292.5 531.1,292.2 544.1,293.9 557.1,295.3 570.2,294.5 583.2,292.3 596.3,292.1 609.3,290.5 622.4,289.1 635.4,290.3 648.4,291 661.5,289.9"/><polyline class="ln it" points="48.5,269.6 61.6,269.8 74.6,270.7 87.6,270.3 100.7,270.4 113.7,269.3 126.8,270 139.8,272 152.9,271.5 165.9,272 178.9,268.6 192,264.9 205,263.7 218.1,263.7 231.1,262.4 244.1,262.7 257.2,263.5 270.2,263 283.3,257.2 296.3,258.9 309.4,254.6 322.4,252.6 335.4,242.9 348.5,245.1 361.5,247.6 374.6,256.4 387.6,260.9 400.6,255.3 413.7,254.3 426.7,253.2 439.8,252.4 452.8,254 465.9,259 478.9,261.7 491.9,262.6 505,265.4 518,268.4 531.1,265.8 544.1,264.5 557.1,267.8 570.2,270.6 583.2,266.9 596.3,266.5 609.3,266.5 622.4,265.4 635.4,268 648.4,269.4 661.5,269.2"/><polyline class="ln gr" points="48.5,252.2 61.6,248.3 74.6,250.2 87.6,236 100.7,234.8 113.7,224.7 126.8,213.6 139.8,210.4 152.9,204.6 165.9,220.5 178.9,203 192,198.7 205,201.2 218.1,204.1 231.1,194.8 244.1,182.1 257.2,163.5 270.2,156.8 283.3,161.7 296.3,163.9 309.4,147.1 322.4,144.8 335.4,145.8 348.5,117.1 361.5,74.4 374.6,44.7"/><polyline class="ln gr" points="387.6,135.6 400.6,114 413.7,65.6 426.7,57.4 439.8,75.2 452.8,88.5 465.9,119.1 478.9,145.5 491.9,152.3 505,186.9 518,206.8 531.1,208.1 544.1,204.3 557.1,202.5 570.2,224.9 583.2,216 596.3,211.9 609.3,216.5 622.4,215.3 635.4,227.9 648.4,230.8 661.5,228.6"/><text class="brk" x="381.1" y="28.9" text-anchor="middle">3 月换债</text><text class="lt gr" x="667.5" y="232.6">希腊</text><text class="lt it" x="667.5" y="273.2">意大利</text><text class="lt de" x="667.5" y="299.9">德国</text></svg>
+    <svg class="f3n" viewBox="0 0 340 270" aria-hidden="true"><line class="zr" x1="30" x2="300" y1="238" y2="238"/><text class="ax" x="24" y="242" text-anchor="end">0%</text><line class="gd" x1="30" x2="300" y1="182" y2="182"/><text class="ax" x="24" y="186" text-anchor="end">8%</text><line class="gd" x1="30" x2="300" y1="126" y2="126"/><text class="ax" x="24" y="130" text-anchor="end">16%</text><line class="gd" x1="30" x2="300" y1="70" y2="70"/><text class="ax" x="24" y="74" text-anchor="end">24%</text><line class="gd" x1="30" x2="300" y1="14" y2="14"/><text class="ax" x="24" y="18" text-anchor="end">32%</text><text class="ax" x="63.8" y="256" text-anchor="middle">2010</text><text class="ax" x="131.3" y="256" text-anchor="middle">2011</text><line class="yt" x1="97.5" x2="97.5" y1="238" y2="244"/><text class="ax" x="198.8" y="256" text-anchor="middle">2012</text><line class="yt" x1="165" x2="165" y1="238" y2="244"/><text class="ax" x="266.3" y="256" text-anchor="middle">2013</text><line class="yt" x1="232.5" x2="232.5" y1="238" y2="244"/><line class="ev" x1="203.3" x2="203.3" y1="10" y2="238"/><text class="evl" x="209.3" y="24.5">德拉吉</text><polyline class="ln de" points="32.8,215.2 38.4,215.8 44.1,216.3 49.7,216.6 55.3,218.9 60.9,220.2 66.6,219.7 72.2,221.6 77.8,221.9 83.4,221.6 89.1,220.3 94.7,217.6 100.3,216.9 105.9,215.6 111.6,215.5 117.2,214.6 122.8,216.6 128.4,217.8 134.1,218.8 139.7,222.5 145.3,225.2 150.9,224 156.6,224.9 162.2,224.5 167.8,225.3 173.4,225.1 179.1,225.2 184.7,226.7 190.3,228.6 195.9,228.9 201.6,229.3 207.2,228.6 212.8,227.6 218.4,227.7 224.1,228.6 229.7,228.9 235.3,227.4 240.9,227.2 246.6,228.6 252.2,229.6 257.8,229 263.4,227.3 269.1,227.1 274.7,225.9 280.3,224.8 285.9,225.7 291.6,226.2 297.2,225.4"/><polyline class="ln it" points="32.8,209.5 38.4,209.7 44.1,210.4 49.7,210 55.3,210.1 60.9,209.3 66.6,209.8 72.2,211.4 77.8,211 83.4,211.4 89.1,208.7 94.7,205.8 100.3,204.9 105.9,204.8 111.6,203.9 117.2,204.1 122.8,204.7 128.4,204.3 134.1,199.8 139.7,201.1 145.3,197.8 150.9,196.2 156.6,188.6 162.2,190.3 167.8,192.2 173.4,199.2 179.1,202.7 184.7,198.3 190.3,197.5 195.9,196.7 201.6,196 207.2,197.2 212.8,201.2 218.4,203.3 224.1,204 229.7,206.2 235.3,208.5 240.9,206.5 246.6,205.5 252.2,208.1 257.8,210.3 263.4,207.3 269.1,207.1 274.7,207.1 280.3,206.2 285.9,208.3 291.6,209.3 297.2,209.2"/><polyline class="ln gr" points="32.8,195.9 38.4,192.8 44.1,194.3 49.7,183.2 55.3,182.2 60.9,174.3 66.6,165.6 72.2,163.1 77.8,158.6 83.4,171 89.1,157.4 94.7,153.9 100.3,155.9 105.9,158.2 111.6,150.9 117.2,141 122.8,126.4 128.4,121.2 134.1,125 139.7,126.7 145.3,113.5 150.9,111.7 156.6,112.6 162.2,90 167.8,56.6 173.4,33.3"/><polyline class="ln gr" points="179.1,104.5 184.7,87.6 190.3,49.7 195.9,43.3 201.6,57.3 207.2,67.6 212.8,91.6 218.4,112.3 224.1,117.6 229.7,144.7 235.3,160.3 240.9,161.4 246.6,158.3 252.2,156.9 257.8,174.5 263.4,167.5 269.1,164.3 274.7,167.9 280.3,167 285.9,176.8 291.6,179.1 297.2,177.4"/><text class="brk" x="176.3" y="21" text-anchor="middle">换债</text><text class="lt gr" x="303.2" y="181.4">希腊</text><text class="lt it" x="303.2" y="213.2">意大利</text><text class="lt de" x="303.2" y="235.4">德国</text></svg>
+    <ul class="f3-lg" aria-hidden="true"><li><i class="gr"></i>希腊</li><li><i class="it"></i>意大利</li><li><i class="de"></i>德国</li></ul>
+  </div>
+  <details class="tbl"><summary>表格：逐月数字（%）</summary><div class="tblw"><table class="bs"><thead><tr><th>月份</th><th>希腊</th><th>意大利</th><th>德国</th></tr></thead><tbody>
+    <tr><td class="n">2010-01</td><td class="n">6.02</td><td class="n">4.08</td><td class="n">3.26</td></tr>
+    <tr><td class="n">2010-02</td><td class="n">6.46</td><td class="n">4.05</td><td class="n">3.17</td></tr>
+    <tr><td class="n">2010-03</td><td class="n">6.24</td><td class="n">3.94</td><td class="n">3.10</td></tr>
+    <tr><td class="n">2010-04</td><td class="n">7.83</td><td class="n">4.00</td><td class="n">3.06</td></tr>
+    <tr><td class="n">2010-05</td><td class="n">7.97</td><td class="n">3.98</td><td class="n">2.73</td></tr>
+    <tr><td class="n">2010-06</td><td class="n">9.10</td><td class="n">4.10</td><td class="n">2.54</td></tr>
+    <tr><td class="n">2010-07</td><td class="n">10.34</td><td class="n">4.03</td><td class="n">2.62</td></tr>
+    <tr><td class="n">2010-08</td><td class="n">10.70</td><td class="n">3.80</td><td class="n">2.35</td></tr>
+    <tr><td class="n">2010-09</td><td class="n">11.34</td><td class="n">3.86</td><td class="n">2.30</td></tr>
+    <tr><td class="n">2010-10</td><td class="n">9.57</td><td class="n">3.80</td><td class="n">2.35</td></tr>
+    <tr><td class="n">2010-11</td><td class="n">11.52</td><td class="n">4.18</td><td class="n">2.53</td></tr>
+    <tr><td class="n">2010-12</td><td class="n">12.01</td><td class="n">4.60</td><td class="n">2.91</td></tr>
+    <tr><td class="n">2011-01</td><td class="n">11.73</td><td class="n">4.73</td><td class="n">3.02</td></tr>
+    <tr><td class="n">2011-02</td><td class="n">11.40</td><td class="n">4.74</td><td class="n">3.20</td></tr>
+    <tr><td class="n">2011-03</td><td class="n">12.44</td><td class="n">4.88</td><td class="n">3.21</td></tr>
+    <tr><td class="n">2011-04</td><td class="n">13.86</td><td class="n">4.84</td><td class="n">3.34</td></tr>
+    <tr><td class="n">2011-05</td><td class="n">15.94</td><td class="n">4.76</td><td class="n">3.06</td></tr>
+    <tr><td class="n">2011-06</td><td class="n">16.69</td><td class="n">4.82</td><td class="n">2.89</td></tr>
+    <tr><td class="n">2011-07</td><td class="n">16.15</td><td class="n">5.46</td><td class="n">2.74</td></tr>
+    <tr><td class="n">2011-08</td><td class="n">15.90</td><td class="n">5.27</td><td class="n">2.21</td></tr>
+    <tr><td class="n">2011-09</td><td class="n">17.78</td><td class="n">5.75</td><td class="n">1.83</td></tr>
+    <tr><td class="n">2011-10</td><td class="n">18.04</td><td class="n">5.97</td><td class="n">2.00</td></tr>
+    <tr><td class="n">2011-11</td><td class="n">17.92</td><td class="n">7.06</td><td class="n">1.87</td></tr>
+    <tr><td class="n">2011-12</td><td class="n">21.14</td><td class="n">6.81</td><td class="n">1.93</td></tr>
+    <tr><td class="n">2012-01</td><td class="n">25.91</td><td class="n">6.54</td><td class="n">1.82</td></tr>
+    <tr><td class="n">2012-02</td><td class="n">29.24</td><td class="n">5.55</td><td class="n">1.85</td></tr>
+    <tr><td class="n">2012-03</td><td class="n">19.07</td><td class="n">5.05</td><td class="n">1.83</td></tr>
+    <tr><td class="n">2012-04</td><td class="n">21.48</td><td class="n">5.68</td><td class="n">1.62</td></tr>
+    <tr><td class="n">2012-05</td><td class="n">26.90</td><td class="n">5.78</td><td class="n">1.34</td></tr>
+    <tr><td class="n">2012-06</td><td class="n">27.82</td><td class="n">5.90</td><td class="n">1.30</td></tr>
+    <tr><td class="n">2012-07</td><td class="n">25.82</td><td class="n">6.00</td><td class="n">1.24</td></tr>
+    <tr><td class="n">2012-08</td><td class="n">24.34</td><td class="n">5.82</td><td class="n">1.34</td></tr>
+    <tr><td class="n">2012-09</td><td class="n">20.91</td><td class="n">5.25</td><td class="n">1.49</td></tr>
+    <tr><td class="n">2012-10</td><td class="n">17.96</td><td class="n">4.95</td><td class="n">1.47</td></tr>
+    <tr><td class="n">2012-11</td><td class="n">17.20</td><td class="n">4.85</td><td class="n">1.34</td></tr>
+    <tr><td class="n">2012-12</td><td class="n">13.33</td><td class="n">4.54</td><td class="n">1.30</td></tr>
+    <tr><td class="n">2013-01</td><td class="n">11.10</td><td class="n">4.21</td><td class="n">1.51</td></tr>
+    <tr><td class="n">2013-02</td><td class="n">10.95</td><td class="n">4.49</td><td class="n">1.54</td></tr>
+    <tr><td class="n">2013-03</td><td class="n">11.38</td><td class="n">4.64</td><td class="n">1.35</td></tr>
+    <tr><td class="n">2013-04</td><td class="n">11.58</td><td class="n">4.28</td><td class="n">1.20</td></tr>
+    <tr><td class="n">2013-05</td><td class="n">9.07</td><td class="n">3.96</td><td class="n">1.29</td></tr>
+    <tr><td class="n">2013-06</td><td class="n">10.07</td><td class="n">4.38</td><td class="n">1.53</td></tr>
+    <tr><td class="n">2013-07</td><td class="n">10.53</td><td class="n">4.42</td><td class="n">1.56</td></tr>
+    <tr><td class="n">2013-08</td><td class="n">10.01</td><td class="n">4.42</td><td class="n">1.73</td></tr>
+    <tr><td class="n">2013-09</td><td class="n">10.15</td><td class="n">4.54</td><td class="n">1.89</td></tr>
+    <tr><td class="n">2013-10</td><td class="n">8.74</td><td class="n">4.25</td><td class="n">1.76</td></tr>
+    <tr><td class="n">2013-11</td><td class="n">8.41</td><td class="n">4.09</td><td class="n">1.68</td></tr>
+    <tr><td class="n">2013-12</td><td class="n">8.66</td><td class="n">4.11</td><td class="n">1.80</td></tr>
+  </tbody></table></div></details>
+  <p class="pf-note">希腊 2012 年 3 月换债，前后的债券不是同一批，曲线在这里断开。资料来源：ECB statistics，数值未作修改</p>
+</figure>
+</section>
+
+<section id="s5" aria-labelledby="h-s5"><h2 id="h-s5" tabindex="-1"><span class="hn">第 05 节</span>信心几天就变</h2>
+<p>有自己的货币、借的又是本币，是不是就高枕无忧？英国 2022 年秋天给了一个反例。</p>
+<p>2022 年 9 月 23 日，英国财政大臣公布《增长计划 2022》：取消最高一档所得税，基本税率从 20% 降到 19%，取消原定把公司税提高到 25% 的计划，同时把普通家庭一年的能源账单限制在平均 2,500 英镑。按计划自己的表，到 2026—27 年度，这些减税一年要少收约 448 亿英镑。计划公布时没有附上英国预算责任办公室的独立预测，那份预测要等到年底才出。</p>
+<p>市场的反应很快。英格兰银行的坎利夫后来写信给议会下院财政委员会，说 30 年期国债利率年初只有 1.2% 左右，几天之内上升了 160 个基点。1 个基点是 0.01 个百分点，160 个基点就是 1.6 个百分点。在此之前，2000 年以来这个利率一天的最大涨幅只有 29 个基点。</p>
+<p>国债利率上升，换个角度看就是国债价格下跌：已经发出去的国债，每年的利息是固定的，市场要求的回报一高，只有价格跌下来，买它的人才能拿到那个更高的回报。期限越长，价格跌得越多。30 年期国债的利率涨 1.6 个百分点，意味着它的价格要跌掉相当大的一截。对政府来说，以后再借钱也要按更高的利率付息。</p>
+<p>利率涨得这么快，还因为一个英国特有的结构。许多英国企业的养老金承诺退休后按工资发一笔确定的钱，这类养老金叫<strong>确定给付型养老金</strong>。几十年后要付的养老金，按今天的钱算值多少，取决于利率：利率越低，这笔负债就显得越大。长期国债的价格恰好也是利率越低越高。为了让资产跟着负债一起涨跌，它们大量使用<strong>负债驱动投资</strong>（liability-driven investment，LDI），里面有借来的钱和衍生品。国债价格一跌，LDI 基金就要补交保证金；要补钱，只能卖国债；一卖，国债价格跌得更多，又要再补。坎利夫在信里把这称为一个自我强化的螺旋。借钱炒股的人碰到"追加保证金"，是同一个机制。</p>
+<details class="more"><summary>展开：要是英格兰银行没出手</summary><p>坎利夫在信里写了另一种结局：很多集合型 LDI 基金的净值会变成负数，养老金投在这些基金里的钱会归零；基金违约，对手方银行就要把抵押的国债抛到本来就没人接手的市场上。他的意思是，问题会从国债市场蔓延到整个金融体系。要注意，归零的是养老金放在这些基金里的那部分，不是养老金本身。</p></details>
+<p>9 月 28 日，英格兰银行宣布临时买入长期国债，目的是"恢复有序的市场状况"，买入"按需要的任何规模进行"，一直做到 10 月 14 日。最后一共买了约 193 亿英镑。</p>
+<p>10 月 17 日，财政大臣亨特宣布，撤回《增长计划》中几乎所有尚未立法的减税措施，基本税率维持 20% 不变。10 月 20 日，首相特拉斯宣布辞去保守党领袖职务。</p>
+<p>英国并没有借美元，央行也是自己的。市场担心的，是一个规模这么大、却没有独立预测的减税计划，以及这个政府以后说话算不算数。英国这次的债务率并没有突然变高，变的是别人对它的信心。</p>
+<p>这和开头的日本放在一起看，就更清楚了。日本欠得更多，市场多年来照样低息借给它；英国一个减税计划，几天里就让借钱成本大涨。区别不全在数字，也在于借钱的人相不相信这个政府有一个说得通的计划，在需要的时候会把账算平。信心不写在任何一张表上，却会马上写进利率里。</p>
+</section>
+
+<section id="s6" aria-labelledby="h-s6"><h2 id="h-s6" tabindex="-1"><span class="hn">第 06 节</span>美国和中国</h2>
+<p>现在回到美国。按美国国会预算办公室 2026 年 11 月的统计，2026 财年末，联邦政府公众持有的债务达到 GDP 的 100%，是 1946 年以来最高。按它 2026 年 2 月、假设现行法律不变的预测，2036 年这个比例会升到 120%，2056 年升到 175%。</p>
+<p>利息也在变重。2025 财年，联邦政府的净利息支出约 9,700 亿美元，占 GDP 的 3.2%，已经超过国防支出的 2.9%。预测里，2056 年的净利息会占 GDP 的 6.9%，比社会保障还多。</p>
+<p>利息多了意味着什么？政府收来的每一块钱里，先要拿出越来越大的一块付给债主，能花在修路、科研、国防上的就少了。下一次遇到危机、需要政府多花钱的时候，回旋的余地也小了。这不是哪一天会突然出事的问题，而是一个慢慢收紧的过程，和前面说的雪球是同一件事。</p>
+<p>美国常常被问起"债务上限"。按美国财政部的说法，债务上限并不批准新的开支，只是允许政府为过去已经承诺的开支借钱。它是国会给借钱设的一道法律程序，不是经济上借不动的那条线。按国会预算办公室 2026 年 2 月的报告，这个上限是 41.1 万亿美元，预计 2027 年某个时候会碰到。</p>
+<p>美国国债是全世界最主要的安全资产。全世界越需要它，美国就能发得越多；可发得越多，人们就越会问同一个问题：这个国家以后会不会用通胀、或者用别的办法，让手里的国债不那么值钱。</p>
+<aside class="cn" aria-label="中国对照"><b>中国对照 · 看中国政府的债，先看口径</b><p>按国务院 2026 年 8 月向全国人大常委会所作的报告，截至 2025 年末，国债余额 41.2 万亿元，地方政府法定债务余额 54.8 万亿元，全国政府法定债务余额 96 万亿元，占 GDP 的 68.5%。报告同时列出地方政府存量隐性债务 6.5 万亿元，加上这部分，负债率为 73.2%。</p><p><strong>隐性债务</strong>多和<strong>地方政府融资平台</strong>有关。按国务院 2010 年的文件，融资平台是地方政府通过财政拨款或注入土地、股权等资产设立、承担政府投资项目融资功能、有独立法人资格的公司。</p><p>国际货币基金组织用的是更宽的"增广口径"，把融资平台、政府引导基金等的债务也算进来，2024 年为 GDP 的 117.0%。中方在同一份报告里表示不同意这样计算。</p><p>把隐性债务换成明面上的政府债券，叫<strong>置换</strong>。2015 年，财政部下达第一批 1 万亿元置换额度，说明这"只是债务形式变化，不增加债务余额"。2024 年 11 月，全国人大常委会批准增加 6 万亿元地方政府债务限额，2024 到 2026 年每年 2 万亿元，用来置换隐性债务；另外从 2024 年起连续五年，每年从新增地方专项债中安排 8,000 亿元用于化债。</p><p>2026 年的赤字率，政府工作报告拟按 4% 左右安排。</p></aside>
+<p>融资平台是公司，它借的钱在法律上是公司的债；可这些钱多半修了路、建了园区，做的是政府要做的事，借钱时靠的也常常是政府的信用和土地。平台要是还不上，最后谁来兜底？口径之争，争的就是这个。</p>
+<p>几个口径差出一大截，差的不是算术，而是"哪些债最后要由政府来还"。这件事在不同国家答案不同，在同一个国家的不同年代，答案也会变。</p>
+<p>开头那两个国家，答案已经有了一半：日本欠的是日元，阿根廷欠的大多是美元。另一半在利率里：日本的利率已经离开了零，它的雪球往哪边滚，接下来几年会给出答案。</p>
+</section>
+
+
+<section id="keys" class="keys" aria-labelledby="h-keys"><h2 id="h-keys" tabindex="-1">本课要点</h2>
+<ul><li>财政赤字是一年的亏空，政府债务是累计的欠条；去掉利息的叫基本赤字。看债务要和 GDP 比。</li><li>债务率怎么走，看利率和增长谁快：利率低于增长率，有一点赤字债务率也可能下降；利率高于增长率，没有基本盈余，债会越滚越大。</li><li>二战后美英的债务率大降，靠的不是还钱，主要是通胀和被压低的利率，增长也出了力。利率会变，日本和美国这几年都在经历。</li><li>借本币，政府不会因拿不出钱而违约，代价可能是通胀；借外币或者借一种自己不能印的钱，本币一贬值或信心一失，就可能突然还不起。</li><li>有自己的货币也不等于没事：英国 2022 年的例子说明，信心可以在几天里改变一个国家的借钱成本。</li></ul></section>
+
+<section class="srcs" id="srcs" aria-labelledby="h-srcs"><h2 id="h-srcs" tabindex="-1">来源</h2>
+<ul><li>International Monetary Fund, <em>World Economic Outlook</em> (October 2026) 与 <em>Fiscal Monitor</em> (October 2026), DataMapper: General government gross debt, https://www.imf.org/external/datamapper/GGXWDG_NGDP .</li><li>日本财务省：国债金利情报（JGB 固定期限收益率历史数据）.</li><li>IMF Independent Evaluation Office, <em>The IMF and Argentina, 1991–2001</em>, 2004.</li><li>Olivier Blanchard, "Public Debt and Low Interest Rates", <em>American Economic Review</em> 109(4), 2019, pp. 1197–1229（引文页码据 PIIE Working Paper 19-4）.</li><li>Carmen M. Reinhart and M. Belen Sbrancia, "The Liquidation of Government Debt", IMF Working Paper WP/15/7, 2015；<em>Economic Policy</em> 30(82), 2015.</li><li>Ali Acalin and Laurence Ball, "Did the United States Really Grow Out of Its World War II Debt?", <em>American Economic Journal: Macroeconomics</em> 18(3), 2026（本课读摘要）.</li><li>Office of Management and Budget, Historical Tables, Table 7.1, "Federal Debt at the End of Year: 1940–2025"（FY2027 Budget）.</li><li>Office for Budget Responsibility, "300 years of UK public finance data", October 12, 2023.</li><li>Board of Governors of the Federal Reserve System, H.15 Selected Interest Rates, 10-Year Treasury Constant Maturity（月平均）.</li><li>Barry Eichengreen and Ricardo Hausmann, "Exchange Rates and Financial Fragility", in <em>New Challenges for Monetary Policy</em>, Federal Reserve Bank of Kansas City, 1999；"Debt Denomination and Financial Instability in Emerging Market Economies: Editors' Introduction", 2003.</li><li>Reparation Commission, Schedule of Payments, London, May 5, 1921；Treaty of Versailles, Article 262（<em>Foreign Relations of the United States, The Paris Peace Conference, 1919</em>, Vol. XIII）.</li><li>Harold James, "Hyperinflation after the First World War in Central Europe", <em>Financial and Economic Review</em> 23(4), 2024.</li><li>Mario Draghi, Speech at the Global Investment Conference, London, July 26, 2012；European Central Bank, "Technical features of Outright Monetary Transactions", press release, September 6, 2012.</li><li>Source: ECB statistics, Long-term interest rate statistics for convergence purposes（希腊、意大利、德国，月平均）.</li><li>Eurogroup Statement, February 21, 2012.</li><li>HM Treasury, <em>The Growth Plan 2022</em> (CP 743), September 23, 2022.</li><li>Jon Cunliffe, Letter to the Chair of the Treasury Committee, Bank of England, October 5, 2022.</li><li>Bank of England, "Bank of England announces gilt market operation", September 28, 2022；"Financial stability buy/sell tools: a gilt market case study", <em>Quarterly Bulletin</em>, November 2023.</li><li>HM Treasury, "Chancellor Statement – 17 October", 2022；Prime Minister's Office, "Prime Minister Liz Truss's statement in Downing Street: 20 October 2022".</li><li>Congressional Budget Office, <em>The Budget and Economic Outlook: 2026 to 2036</em>, February 2026；<em>Monthly Budget Review: Summary for Fiscal Year 2026</em>, November 2026.</li><li>U.S. Department of the Treasury, "Debt Limit".</li><li>国务院：《国务院关于 2025 年度政府债务管理情况的报告》，2026 年 8 月.</li><li>国务院：《国务院关于加强地方政府融资平台公司管理有关问题的通知》（国发〔2010〕19 号）.</li><li>财政部：《财政部有关负责人就下达 1 万亿元地方政府债券置换存量债务额度答记者问》，2015 年 3 月 12 日.</li><li>全国人民代表大会常务委员会：关于批准《国务院关于提请审议增加地方政府债务限额置换存量隐性债务的议案》的决议，2024 年 11 月 8 日；同日新闻发布会文字实录.</li><li>2026 年《政府工作报告》.</li><li>International Monetary Fund, <em>People's Republic of China: 2025 Article IV Consultation</em>, Country Report No. 26/44, 2026, Table 2 and Appendix V.</li><li>文中第二节的国家和数字是教学假设。</li></ul></section>
+    </article>
+
+    <aside class="notesR" aria-label="读图说明">
+      <div><b>读图</b><span class="sw" style="border-top:3px solid var(--ink)"></span>墨黑：债务率、德国<br><span class="sw" style="border-top:8px solid var(--vio)"></span>紫色：希腊、雪球的走向<br><span class="sw" style="border-top:8px solid var(--lime)"></span>荧光：起点和要看的点</div>
+      <div><b>史实与模型</b>开场、图 2、图 3 是官方统计。图 1 和第二节的国家是本课的假设，不对应任何真实国家</div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site"><div class="w">
+  <div class="row"><b style="color:var(--ink)">MarketPilot</b><span>S10-09</span></div>
+  <p class="credits"><b>资料</b> 开场：国际货币基金组织《世界经济展望》2026 年 10 月数据库，一般政府总债务占 GDP · <a href="https://www.imf.org/external/datamapper/GGXWDG_NGDP">IMF DataMapper</a>；日本 10 年期国债利率来自日本财务省。图 2：白宫预算管理办公室历史表 7.1 · <a href="https://www.whitehouse.gov/omb/information-resources/budget/historical-tables/">OMB</a>，2026 财年来自美国国会预算办公室。图 3：<a href="https://data.ecb.europa.eu/data/datasets/IRS">ECB Data Portal</a>，资料来源：ECB statistics。图 1 为原创示意，数字都是假设。</p>
+</div></footer>
+
+<button class="totop" id="totop" type="button" aria-label="回到顶部" title="回到顶部（长按可拖动，双击复位）">
+  <svg class="ring" viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="31" r="28"/></svg>
+  <svg class="ico-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  <svg class="ico-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg>
+</button>
+<div class="totop-tip" id="totop-tip" role="status" aria-live="polite"></div>
+
+<script src="../../assets/totop.js"></script>
+<script src="data.js"></script>
+<script src="steps.js"></script>
+<script src="lesson.js"></script>
+<script src="../S02-02/reader.js"></script>
+</body>
+</html>

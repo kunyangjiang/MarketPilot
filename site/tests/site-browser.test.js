@@ -160,7 +160,7 @@ for (const M of MOUNTS) {
       assert.ok(r.now.every(x => x[1] === false), '首页推荐卡片不应挂状态标签');
       assert.deepEqual(r.nav, ['首页', '课程', '故事']);
       const home = await evaluate(`return {txt:document.querySelector('[data-screen=home]').textContent, sum:document.getElementById('h-lsum').textContent}`);
-      assert.equal(home.sum, '4 层 · 11 个阶段 · 62 课');
+      assert.equal(home.sum, '4 层 · 11 个阶段 · 63 课');
       assert.ok(!/可阅读|筹备中|现在可读|写作中|开发中|待核实/.test(home.txt), '首页仍有状态文字');
       assert.ok(!/关于|来源与方法|设计样稿/.test(r.foot), '页脚不应有「关于 / 来源与方法」或样稿说明');
       if (M === '/') await shot(`site-${dev}-home`, true);
@@ -169,7 +169,7 @@ for (const M of MOUNTS) {
       assert.ok((await here()).endsWith(M + '#courses'));
     });
 
-    test(`[${tag} ${dev}] 课程目录：62 课都链接到课程页，没有只列标题的课；没有任何状态标签；开场和四个层级都有照片`, async () => {
+    test(`[${tag} ${dev}] 课程目录：63 课都链接到课程页，没有只列标题的课；没有任何状态标签；开场和四个层级都有照片`, async () => {
       await viewport(vw, vh, mob);
       await load(M + '#courses');
       assert.equal(await screen(), 'courses');
@@ -182,8 +182,8 @@ for (const M of MOUNTS) {
         planLinks:li.filter(x=>x.classList.contains('plan')).reduce((s,x)=>s+x.querySelectorAll('a,[href],button').length,0),
         stages:[...document.querySelectorAll('.cl-stage')].map(d=>d.id), layers:[...document.querySelectorAll('.cl-layer')].map(s=>s.id),
         legend:!!document.getElementById('c-legend'), all:document.querySelector('[data-screen=courses]').textContent}`);
-      assert.equal(r.n, 62);
-      assert.deepEqual(r.on, [['S01-01', 'lessons/S01-01/', false], ['S01-02', 'lessons/S01-02/', false], ['S01-03', 'lessons/S01-03/', false], ['S01-04', 'lessons/S01-04/', false], ['S01-05', 'lessons/S01-05/', false], ['S01-06', 'lessons/S01-06/', false], ['S02-01', 'lessons/S02-01/', false], ['S02-02', 'lessons/S02-02/', false], ['S02-03', 'lessons/S02-03/', false], ['S02-04', 'lessons/S02-04/', false], ['S02-05', 'lessons/S02-05/', false], ['S03-01', 'lessons/S03-01/', false], ['S03-02', 'lessons/S03-02/', false], ['S03-03', 'lessons/S03-03/', false], ['S03-04', 'lessons/S03-04/', false], ['S03-05', 'lessons/S03-05/', false], ['S03-06', 'lessons/S03-06/', false], ['S03-07', 'lessons/S03-07/', false], ['S04-01', 'lessons/S04-01/', false], ['S04-02', 'lessons/S04-02/', false], ['S04-03', 'lessons/S04-03/', false], ['S04-04', 'lessons/S04-04/', false], ['S04-05', 'lessons/S04-05/', false], ['S04-06', 'lessons/S04-06/', false], ['S05-01', 'lessons/S05-01/', false], ['S05-02', 'lessons/S05-02/', false], ['S05-03', 'lessons/S05-03/', false], ['S05-04', 'lessons/S05-04/', false], ['S06-01', 'lessons/S06-01/', false], ['S06-02', 'lessons/S06-02/', false], ['S06-03', 'lessons/S06-03/', false], ['S06-04', 'lessons/S06-04/', false], ['S07-01', 'lessons/S07-01/', false], ['S07-02', 'lessons/S07-02/', false], ['S07-03', 'lessons/S07-03/', false], ['S07-04', 'lessons/S07-04/', false], ['S07-05', 'lessons/S07-05/', false], ['S08-01', 'lessons/S08-01/', false], ['S08-02', 'lessons/S08-02/', false], ['S08-03', 'lessons/S08-03/', false], ['S08-04', 'lessons/S08-04/', false], ['S08-05', 'lessons/S08-05/', false], ['S09-01', 'lessons/S09-01/', false], ['S09-02', 'lessons/S09-02/', false], ['S09-03', 'lessons/S09-03/', false], ['S09-04', 'lessons/S09-04/', false], ['S09-05', 'lessons/S09-05/', false], ['S09-06', 'lessons/S09-06/', false], ['S09-07', 'lessons/S09-07/', false], ['S09-08', 'lessons/S09-08/', false], ['S10-01', 'lessons/S10-01/', false], ['S10-02', 'lessons/S10-02/', false], ['S10-03', 'lessons/S10-03/', false], ['S10-04', 'lessons/S10-04/', false], ['S10-05', 'lessons/S10-05/', false], ['S10-06', 'lessons/S10-06/', false], ['S10-07', 'lessons/S10-07/', false], ['S10-08', 'lessons/S10-08/', false], ['S11-01', 'lessons/S11-01/', false], ['S11-02', 'lessons/S11-02/', false], ['S11-03', 'lessons/S11-03/', false], ['S11-04', 'lessons/S11-04/', false]]);
+      assert.equal(r.n, 63);
+      assert.deepEqual(r.on, [['S01-01', 'lessons/S01-01/', false], ['S01-02', 'lessons/S01-02/', false], ['S01-03', 'lessons/S01-03/', false], ['S01-04', 'lessons/S01-04/', false], ['S01-05', 'lessons/S01-05/', false], ['S01-06', 'lessons/S01-06/', false], ['S02-01', 'lessons/S02-01/', false], ['S02-02', 'lessons/S02-02/', false], ['S02-03', 'lessons/S02-03/', false], ['S02-04', 'lessons/S02-04/', false], ['S02-05', 'lessons/S02-05/', false], ['S03-01', 'lessons/S03-01/', false], ['S03-02', 'lessons/S03-02/', false], ['S03-03', 'lessons/S03-03/', false], ['S03-04', 'lessons/S03-04/', false], ['S03-05', 'lessons/S03-05/', false], ['S03-06', 'lessons/S03-06/', false], ['S03-07', 'lessons/S03-07/', false], ['S04-01', 'lessons/S04-01/', false], ['S04-02', 'lessons/S04-02/', false], ['S04-03', 'lessons/S04-03/', false], ['S04-04', 'lessons/S04-04/', false], ['S04-05', 'lessons/S04-05/', false], ['S04-06', 'lessons/S04-06/', false], ['S05-01', 'lessons/S05-01/', false], ['S05-02', 'lessons/S05-02/', false], ['S05-03', 'lessons/S05-03/', false], ['S05-04', 'lessons/S05-04/', false], ['S06-01', 'lessons/S06-01/', false], ['S06-02', 'lessons/S06-02/', false], ['S06-03', 'lessons/S06-03/', false], ['S06-04', 'lessons/S06-04/', false], ['S07-01', 'lessons/S07-01/', false], ['S07-02', 'lessons/S07-02/', false], ['S07-03', 'lessons/S07-03/', false], ['S07-04', 'lessons/S07-04/', false], ['S07-05', 'lessons/S07-05/', false], ['S08-01', 'lessons/S08-01/', false], ['S08-02', 'lessons/S08-02/', false], ['S08-03', 'lessons/S08-03/', false], ['S08-04', 'lessons/S08-04/', false], ['S08-05', 'lessons/S08-05/', false], ['S09-01', 'lessons/S09-01/', false], ['S09-02', 'lessons/S09-02/', false], ['S09-03', 'lessons/S09-03/', false], ['S09-04', 'lessons/S09-04/', false], ['S09-05', 'lessons/S09-05/', false], ['S09-06', 'lessons/S09-06/', false], ['S09-07', 'lessons/S09-07/', false], ['S09-08', 'lessons/S09-08/', false], ['S10-01', 'lessons/S10-01/', false], ['S10-02', 'lessons/S10-02/', false], ['S10-03', 'lessons/S10-03/', false], ['S10-04', 'lessons/S10-04/', false], ['S10-05', 'lessons/S10-05/', false], ['S10-06', 'lessons/S10-06/', false], ['S10-07', 'lessons/S10-07/', false], ['S10-08', 'lessons/S10-08/', false], ['S10-09', 'lessons/S10-09/', false], ['S11-01', 'lessons/S11-01/', false], ['S11-02', 'lessons/S11-02/', false], ['S11-03', 'lessons/S11-03/', false], ['S11-04', 'lessons/S11-04/', false]]);
       assert.equal(r.plan.length, 0, JSON.stringify(r.plan));
       assert.equal(r.planLinks, 0);
       assert.deepEqual(r.stages, ['S01', 'S02', 'S03', 'S04', 'S05', 'S06', 'S07', 'S08', 'S09', 'S10', 'S11']);
@@ -330,7 +330,7 @@ for (const M of MOUNTS) {
       r = await evaluate(`return [...document.querySelectorAll('#s-list li')].map(li=>[li.querySelector('.ty').textContent, li.dataset.href, li.textContent])`);
       assert.ok(r[0][1] === 'lessons/S09-03/', JSON.stringify(r[0]));
       assert.ok(r.every(x => !STALE.test(x[1])));
-      // 62 课都有课程页：搜「投资」的结果全部来自课程页或故事页，不再有只按标题出现的目录条目；S11-02、S11-03 能按正文找到
+      // 63 课都有课程页：搜「投资」的结果全部来自课程页或故事页，不再有只按标题出现的目录条目；S11-02、S11-03 能按正文找到
       await load(M + '?search=' + encodeURIComponent('投资'));
       r = await evaluate(`return [...document.querySelectorAll('#s-list li')].map(li=>({ty:li.querySelector('.ty').textContent, href:li.dataset.href, cls:li.className}))`);
       assert.ok(r.length > 3, JSON.stringify(r));
@@ -367,7 +367,7 @@ for (const M of MOUNTS) {
 
   test(`[${tag}] 直接打开课程地址：带斜杠与不带斜杠都能到达，脚本与样式全部加载`, async () => {
     await viewport(1280, 900, false);
-    for (const id of ['S01-01', 'S01-02', 'S01-03', 'S01-04', 'S01-05', 'S01-06', 'S02-01', 'S02-02', 'S02-03', 'S02-04', 'S02-05', 'S03-01', 'S03-02', 'S03-03', 'S03-04', 'S03-05', 'S03-06', 'S03-07', 'S04-01', 'S04-02', 'S04-03', 'S04-04', 'S04-05', 'S04-06', 'S05-01', 'S05-02', 'S05-03', 'S05-04', 'S06-01', 'S06-02', 'S06-03', 'S06-04', 'S07-01', 'S07-02', 'S07-03', 'S07-04', 'S07-05', 'S08-01', 'S08-02', 'S08-03', 'S08-04', 'S08-05', 'S09-01', 'S09-02', 'S09-03', 'S09-04', 'S09-05', 'S09-06', 'S09-07', 'S09-08', 'S10-01', 'S10-02', 'S10-03', 'S10-04', 'S10-05', 'S10-06', 'S10-07', 'S10-08', 'S11-01', 'S11-02', 'S11-03', 'S11-04']) {
+    for (const id of ['S01-01', 'S01-02', 'S01-03', 'S01-04', 'S01-05', 'S01-06', 'S02-01', 'S02-02', 'S02-03', 'S02-04', 'S02-05', 'S03-01', 'S03-02', 'S03-03', 'S03-04', 'S03-05', 'S03-06', 'S03-07', 'S04-01', 'S04-02', 'S04-03', 'S04-04', 'S04-05', 'S04-06', 'S05-01', 'S05-02', 'S05-03', 'S05-04', 'S06-01', 'S06-02', 'S06-03', 'S06-04', 'S07-01', 'S07-02', 'S07-03', 'S07-04', 'S07-05', 'S08-01', 'S08-02', 'S08-03', 'S08-04', 'S08-05', 'S09-01', 'S09-02', 'S09-03', 'S09-04', 'S09-05', 'S09-06', 'S09-07', 'S09-08', 'S10-01', 'S10-02', 'S10-03', 'S10-04', 'S10-05', 'S10-06', 'S10-07', 'S10-08', 'S10-09', 'S11-01', 'S11-02', 'S11-03', 'S11-04']) {
       for (const u of [M + 'lessons/' + id + '/', M + 'lessons/' + id + '/index.html', M + 'lessons/' + id]) {
         await load(u);
         assert.ok((await here()).startsWith(origin + M + 'lessons/' + id + '/'), u);
@@ -379,7 +379,7 @@ for (const M of MOUNTS) {
 
   test(`[${tag}] 链接普查：首页、目录、故事、各课里的所有站内链接都能打开，锚点都存在，没有指向样稿的旧链接`, async () => {
     await viewport(1280, 900, false);
-    const pages = [M, M + 'lessons/S01-01/', M + 'lessons/S01-02/', M + 'lessons/S01-03/', M + 'lessons/S01-04/', M + 'lessons/S01-05/', M + 'lessons/S01-06/', M + 'lessons/S02-01/', M + 'lessons/S02-02/', M + 'lessons/S02-03/', M + 'lessons/S02-04/', M + 'lessons/S02-05/', M + 'lessons/S03-01/', M + 'lessons/S03-02/', M + 'lessons/S03-03/', M + 'lessons/S03-04/', M + 'lessons/S03-05/', M + 'lessons/S03-06/', M + 'lessons/S03-07/', M + 'lessons/S04-01/', M + 'lessons/S04-02/', M + 'lessons/S04-03/', M + 'lessons/S04-04/', M + 'lessons/S04-05/', M + 'lessons/S04-06/', M + 'lessons/S05-01/', M + 'lessons/S05-02/', M + 'lessons/S05-03/', M + 'lessons/S05-04/', M + 'lessons/S06-01/', M + 'lessons/S06-02/', M + 'lessons/S06-03/', M + 'lessons/S06-04/', M + 'lessons/S07-01/', M + 'lessons/S07-02/', M + 'lessons/S07-03/', M + 'lessons/S07-04/', M + 'lessons/S07-05/', M + 'lessons/S08-01/', M + 'lessons/S08-02/', M + 'lessons/S08-03/', M + 'lessons/S08-04/', M + 'lessons/S08-05/', M + 'lessons/S09-01/', M + 'lessons/S09-02/', M + 'lessons/S09-03/', M + 'lessons/S09-04/', M + 'lessons/S09-05/', M + 'lessons/S09-06/', M + 'lessons/S09-07/', M + 'lessons/S09-08/', M + 'lessons/S10-01/', M + 'lessons/S10-02/', M + 'lessons/S10-03/', M + 'lessons/S10-04/', M + 'lessons/S10-05/', M + 'lessons/S10-06/', M + 'lessons/S10-07/', M + 'lessons/S10-08/', M + 'lessons/S11-01/', M + 'lessons/S11-02/', M + 'lessons/S11-03/', M + 'lessons/S11-04/', ...STORIES.list.map(x => M + x.href)];
+    const pages = [M, M + 'lessons/S01-01/', M + 'lessons/S01-02/', M + 'lessons/S01-03/', M + 'lessons/S01-04/', M + 'lessons/S01-05/', M + 'lessons/S01-06/', M + 'lessons/S02-01/', M + 'lessons/S02-02/', M + 'lessons/S02-03/', M + 'lessons/S02-04/', M + 'lessons/S02-05/', M + 'lessons/S03-01/', M + 'lessons/S03-02/', M + 'lessons/S03-03/', M + 'lessons/S03-04/', M + 'lessons/S03-05/', M + 'lessons/S03-06/', M + 'lessons/S03-07/', M + 'lessons/S04-01/', M + 'lessons/S04-02/', M + 'lessons/S04-03/', M + 'lessons/S04-04/', M + 'lessons/S04-05/', M + 'lessons/S04-06/', M + 'lessons/S05-01/', M + 'lessons/S05-02/', M + 'lessons/S05-03/', M + 'lessons/S05-04/', M + 'lessons/S06-01/', M + 'lessons/S06-02/', M + 'lessons/S06-03/', M + 'lessons/S06-04/', M + 'lessons/S07-01/', M + 'lessons/S07-02/', M + 'lessons/S07-03/', M + 'lessons/S07-04/', M + 'lessons/S07-05/', M + 'lessons/S08-01/', M + 'lessons/S08-02/', M + 'lessons/S08-03/', M + 'lessons/S08-04/', M + 'lessons/S08-05/', M + 'lessons/S09-01/', M + 'lessons/S09-02/', M + 'lessons/S09-03/', M + 'lessons/S09-04/', M + 'lessons/S09-05/', M + 'lessons/S09-06/', M + 'lessons/S09-07/', M + 'lessons/S09-08/', M + 'lessons/S10-01/', M + 'lessons/S10-02/', M + 'lessons/S10-03/', M + 'lessons/S10-04/', M + 'lessons/S10-05/', M + 'lessons/S10-06/', M + 'lessons/S10-07/', M + 'lessons/S10-08/', M + 'lessons/S10-09/', M + 'lessons/S11-01/', M + 'lessons/S11-02/', M + 'lessons/S11-03/', M + 'lessons/S11-04/', ...STORIES.list.map(x => M + x.href)];
     const seen = new Map();
     for (const pg of pages) {
       await load(pg);
@@ -438,10 +438,10 @@ for (const M of MOUNTS) {
     }
   });
 
-  test(`[${tag}] 地址片段全覆盖：11 个阶段、62 个课号，直接打开都进入目录、定位正确；课号展开所在阶段，阶段号保持收起`, async () => {
+  test(`[${tag}] 地址片段全覆盖：11 个阶段、63 个课号，直接打开都进入目录、定位正确；课号展开所在阶段，阶段号保持收起`, async () => {
     await viewport(1280, 900, false);
     const all = [...CAT.stages.map(s => [s.id, s.id, null]), ...CAT.lessons.map(l => [l.id, l.stage.id, l.id])];
-    assert.equal(all.length, 73);
+    assert.equal(all.length, 74);
     for (const [h, stage, row] of all) {
       await load(M + '#' + h);
       const r = await evaluate(`const t=document.getElementById(${JSON.stringify(h)}); const b=t.getBoundingClientRect(); return {scr:[...document.querySelectorAll('[data-screen]')].filter(s=>!s.hidden).map(s=>s.dataset.screen).join(), open:document.getElementById('${stage}').open, hit:[...document.querySelectorAll('li.hit')].map(x=>x.id), top:b.top, bottom:b.bottom, jb:document.getElementById('c-jump').getBoundingClientRect().bottom, vh:innerHeight, title:document.title}`);
